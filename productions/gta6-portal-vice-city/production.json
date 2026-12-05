@@ -1,0 +1,159 @@
+{
+  "title": "GTA 6 esconde um portal para Vice City",
+  "topic": "Easter egg de GTA 6: enigma das subestações em Leonida abre um portal para uma Vice City estilizada dos anos 80",
+  "sources": [
+    "https://www.ggrecon.com/articles/gta-6-vice-city-portal-easter-egg/",
+    "https://gtaintel.com/news/gta-6-vice-city-malibu-club-portal"
+  ],
+  "hook": {
+    "text": "Você acredita que GTA 6 escondeu um portal secreto que leva os jogadores de volta ao passado? E não é exagero!",
+    "narration": "productions/gta6-portal-vice-city/01.mp3",
+    "sfx": "sfx/pop.wav",
+    "visual": {
+      "type": "explainer",
+      "windowTitle": "Segredo de GTA 6",
+      "keywords": ["portal", "passado"],
+      "expression": "surprised",
+      "gesture": "point",
+      "demo": {
+        "kind": "prompt",
+        "text": "GTA 6 tem um portal secreto para o passado?"
+      }
+    }
+  },
+  "body": [
+    {
+      "text": "Um jogador descobriu um enigma gigantesco espalhado pelo mapa de Leonida.",
+      "narration": "productions/gta6-portal-vice-city/02.mp3",
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Mapa de Leonida",
+        "step": { "number": 1, "label": "o enigma" },
+        "keywords": ["enigma"],
+        "expression": "thinking",
+        "gesture": "point",
+        "demo": {
+          "kind": "terminal",
+          "lines": [
+            { "text": "mapa: Leonida", "ok": true },
+            { "text": "enigma encontrado", "ok": true },
+            { "text": "espalhado por todo o mapa", "comment": true }
+          ]
+        }
+      }
+    },
+    {
+      "text": "Para resolver, ele precisou seguir fios de energia, encontrar subestações e ativar interruptores na sequência correta.",
+      "narration": "productions/gta6-portal-vice-city/03.mp3",
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Resolvendo o enigma",
+        "step": { "number": 2, "label": "a sequência" },
+        "keywords": ["sequência"],
+        "expression": "thinking",
+        "gesture": "point",
+        "demo": {
+          "kind": "checklist",
+          "items": [
+            "Seguir os fios de energia",
+            "Encontrar as subestações",
+            "Ativar os interruptores em ordem"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Mas o mais impressionante vem depois…",
+      "narration": "productions/gta6-portal-vice-city/04.mp3",
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Enigma resolvido",
+        "keywords": ["impressionante"],
+        "expression": "surprised",
+        "gesture": "idle",
+        "demo": {
+          "kind": "prompt",
+          "text": "O que acontece depois?"
+        }
+      }
+    },
+    {
+      "text": "Ao completar o desafio, um portal se abre e transporta o jogador para uma versão estilizada de GTA Vice City, lembrando o visual clássico dos anos 80!",
+      "narration": "productions/gta6-portal-vice-city/05.mp3",
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Portal",
+        "step": { "number": 3, "label": "o portal" },
+        "keywords": ["portal", "Vice"],
+        "expression": "happy",
+        "gesture": "point",
+        "demo": {
+          "kind": "terminal",
+          "lines": [
+            { "text": "desafio concluído", "ok": true },
+            { "text": "portal aberto", "ok": true },
+            { "text": "destino: Vice City estilizada", "ok": true },
+            { "text": "visual clássico dos anos 80", "comment": true }
+          ]
+        }
+      }
+    },
+    {
+      "text": "E ainda tem mais: o segredo inclui uma participação especial de Kent Paul e recompensa o jogador com uma camisa e uma moto relacionadas a Tommy Vercetti!",
+      "narration": "productions/gta6-portal-vice-city/06.mp3",
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Recompensas",
+        "step": { "number": 4, "label": "as recompensas" },
+        "keywords": ["Kent", "recompensa"],
+        "expression": "happy",
+        "gesture": "celebrate",
+        "demo": {
+          "kind": "checklist",
+          "items": [
+            "Participação de Kent Paul",
+            "Camisa de Tommy Vercetti",
+            "Moto de Tommy Vercetti"
+          ]
+        }
+      }
+    },
+    {
+      "text": "A descoberta levou três dias de investigação.",
+      "narration": "productions/gta6-portal-vice-city/07.mp3",
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Investigação",
+        "step": { "number": 5, "label": "três dias" },
+        "keywords": ["três"],
+        "expression": "thinking",
+        "gesture": "idle",
+        "demo": {
+          "kind": "checklist",
+          "items": ["Dia 1", "Dia 2", "Dia 3: segredo revelado"]
+        }
+      }
+    }
+  ],
+  "outro": {
+    "text": "Agora me diz: você teria paciência para descobrir um segredo desses sem nenhuma ajuda?",
+    "narration": "productions/gta6-portal-vice-city/08.mp3",
+    "visual": {
+      "type": "explainer",
+      "windowTitle": "Sua vez",
+      "keywords": ["paciência"],
+      "expression": "happy",
+      "gesture": "celebrate",
+      "demo": {
+        "kind": "prompt",
+        "text": "Você descobriria esse segredo sozinho?"
+      }
+    }
+  }
+}
