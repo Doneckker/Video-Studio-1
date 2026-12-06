@@ -1,185 +1,96 @@
-#  Style Guide
+# Style Guide — Além da Fogueira
 
 ## 1. Objetivo
-
-Este guia define a identidade visual, a edição, o movimento e o áudio
-dos vídeos do canal. Toda produção deve manter a identidade do
-canal, adaptando as cenas ao tema. Não repetir mecanicamente a mesma
-composição em todas as produções.
-
-Referências analisadas: os vídeos enviados de Dead by Daylight e The
-Binding of Isaac, além das orientações do usuário.
+Este guia define a identidade visual, a edição, o movimento, o áudio e o uso do mascote nos vídeos do canal Além da Fogueira. Toda produção deve seguir também `CLAUDE.md` e `docs/DIRECAO_VISUAL.md`, sem perder a personalidade própria de cada tema.
 
 ## 2. Formato e identidade visual
+- Formato principal: vertical, 1080 × 1920.
+- Frame rate: 30 fps.
+- Estética: fantasia sombria, aventura dark fantasy e linguagem cinematográfica dinâmica.
+- Atmosfera de cenário: fundos escuros, texturas discretas de pedra, metal, couro, madeira e fumaça.
+- Iluminação quente e dramática, como luz de fogueira, brasa e tochas.
+- Contraste alto e leitura clara em telas de celular.
 
--   Formato vertical: 1080 × 1920.
--   Frame rate: 30 fps.
--   Estética: dark, tecnológica, cinematográfica e dinâmica.
--   Fundo predominantemente preto, com variações de marrom escuro, âmbar
-    e iluminação laranja.
--   Contraste alto e leitura clara em telas de celular.
+### Paleta e iluminação
+- Fundo principal: preto e carvão.
+- Fundos secundários: marrom escuro, ferrugem e tons terrosos.
+- Texto principal: branco ou cinza muito claro.
+- Texto secundário: cinza médio.
+- Acentos de interface e informação: laranja da marca, com moderação.
+- Âmbar e dourado devem aparecer principalmente como luz ambiente, reflexos de fogo e detalhes do cenário — não como cor padrão de texto.
+- Vermelho pode aparecer em elementos narrativos e no figurino do mascote, sem competir com a informação principal.
 
-### Paleta
-
--   Fundo principal: preto ou quase preto.
--   Fundo secundário: marrom escuro e tons quentes discretos.
--   Texto principal: branco ou cinza muito claro.
--   Texto secundário: cinza médio.
--   Destaque: laranja Além da Fogueira.
--   Cartões e interfaces: creme, branco ou cinza claro quando necessário
-    para representar interfaces e evidências.
-
-O laranja destaca palavras, contornos, ícones, números e informações
-importantes. Evitar muitas cores de destaque simultâneas.
+A iluminação quente deve criar profundidade e atmosfera, sem transformar toda a tela em laranja. Evitar estética futurista/tecnológica como linguagem dominante.
 
 ## 3. Composição visual
+A composição deve priorizar:
+- Narração e texto curto sincronizado com a fala.
+- Evidências visuais relacionadas ao assunto: capturas, interfaces, documentos, gráficos, comentários ou ilustrações.
+- Donecker como apresentador/mascote em momentos de reação, transição ou ênfase, sem competir com a informação central.
 
-A composição deve seguir a linguagem observada nos vídeos:
-
--   Frase ou palavra da narração na região superior.
--   Selo, categoria ou identificador pequeno quando necessário.
--   Elemento visual principal no centro: captura, interface, cartão,
-    gráfico, documento, comentário ou ilustração.
--   Mascote apresentador na região inferior, sem competir com o conteúdo
-    principal.
-
-Manter margens seguras para que textos e informações importantes não
-sejam encobertos pelas interfaces das plataformas.
-
-A composição pode variar conforme a cena, preservando a hierarquia:
-narração, evidência visual e apresentador.
+Manter margens seguras para textos e informações importantes. A composição pode variar conforme a cena; não repetir mecanicamente o mesmo enquadramento.
 
 ## 4. Tipografia e textos na tela
+- Usar tipografia forte, moderna e legível.
+- Frases curtas e impactantes.
+- Branco para leitura principal; laranja apenas para destaques pontuais.
+- Sincronizar palavras e frases com a narração.
+- Evitar parágrafos longos e excesso de elementos simultâneos.
 
--   Usar tipografia sans-serif moderna, forte e legível.
--   Frases curtas e impactantes.
--   Sincronizar textos com a narração.
--   Preferir palavras ou pequenos grupos de palavras em vez de
-    parágrafos longos.
--   Usar branco para a leitura principal e laranja para destacar termos
-    importantes.
--   Aplicar sublinhados, contornos, selos ou pequenos destaques quando
-    ajudarem a compreensão.
+## 5. Apresentador e mascote oficial — Donecker
+Donecker é o mascote oficial e definitivo de Além da Fogueira. A arte aprovada pelo usuário é a referência de identidade do personagem. O robô grafite das versões antigas não deve ser tratado como mascote oficial nem como referência para redesenhar Donecker.
 
-Os textos devem acompanhar o ritmo da fala, sem aparecer muito antes ou
-depois da informação narrada. Cada elemento textual deve contribuir para
-contar a história.
+### Identidade visual a preservar
+- Personagem chibi de fantasia/aventura, com chapéu de palha de aba larga e faixa vermelha.
+- Cabelo escuro espetado, expressão determinada e cicatriz facial.
+- Capa vermelha com o brasão solar no peito/ombro.
+- Armadura escura segmentada, com detalhes metálicos, correias e fivelas.
+- Espada grande de duas mãos, com lâmina larga e aspecto pesado.
+- Silhueta, proporções, paleta, cicatriz, brasão e detalhes do figurino devem permanecer reconhecíveis.
 
-## 5. Apresentador e mascote oficial
+### Uso e animação
+- Usar a arte oficial como fonte de verdade; não substituir por outro personagem ou redesenhar detalhes sem aprovação.
+- Para animação por partes, consultar a prancha de peças/rig aprovada pelo usuário e preservar a separação das camadas.
+- Priorizar movimentos sutis e legíveis: balanço, inclinação, piscadas, gestos de mão e reações sincronizadas à narração.
+- Usar expressões e poses coerentes com o conteúdo (neutro, confiante, explicando, apontando, pensando, surpreso, animado, sério, preocupado, bravo e concluindo).
+- Não exagerar nos movimentos nem deixar o mascote encobrir evidências importantes.
 
-O apresentador oficial do canal é o novo mascote anexado pelo usuário:
-AVATAR.png
-
-O robô grafite usado nos vídeos antigos não deve mais ser utilizado como
-apresentador principal.
-
-### Uso do mascote
-
--   Remover o fundo branco da imagem original para integrá-lo aos fundos
-    escuros.
--   Preservar proporções, cores, capelo e características faciais.
--   Usar movimentos sutis de balanço, inclinação, gestos e pequenas
-    reações.
--   Pode apontar, reagir, demonstrar surpresa ou enfatizar momentos
-    importantes.
--   Evitar movimentos exagerados que desviem a atenção da narração.
--   Não redesenhar o personagem como outro mascote nem alterar sua
-    identidade.
-
-O mascote conduz o vídeo, mas o conteúdo visual central continua sendo o
-foco da explicação.
+### Arquivos do mascote
+- Arte principal destinada ao projeto: `public/mascot/donecker.png`.
+- A prancha de peças e articulações serve como referência de rig; não deve ser usada como se fosse uma pose final de apresentação.
+- Não usar `AVATAR.png` na raiz: esse arquivo foi descontinuado.
 
 ## 6. Imagens, evidências e cenas
+Ilustrar o que está sendo narrado com capturas reais, interfaces, documentos, publicações, gráficos, comparações, linhas do tempo ou ilustrações contextualizadas. Não apresentar imagens inventadas como registros reais. Comentários individuais não representam automaticamente toda a comunidade.
 
-O vídeo deve ilustrar o que está sendo narrado. Utilizar, quando
-apropriado:
-
--   Capturas reais do jogo ou evento.
--   Interfaces e telas relacionadas ao assunto.
--   Cartões de informação.
--   Comentários e publicações da comunidade.
--   Gráficos, comparações e linhas do tempo.
--   Ilustrações e elementos gráficos explicativos.
-
-Não inventar imagens de acontecimentos específicos e apresentá-las como
-registros reais. Quando não houver imagens reais disponíveis, usar
-ilustrações claramente contextualizadas como representação visual.
-Comentários individuais não devem ser apresentados como se
-representassem toda a comunidade.
-
-## 7. Movimento e ritmo de edição
-
-O vídeo deve ter ritmo dinâmico, com imagens, cortes, textos e efeitos
-visuais que mantenham a atenção.
-
--   Evitar cenas completamente paradas.
--   Imagens estáticas devem receber movimentos sutis, como zoom lento,
-    pan ou parallax.
--   Interfaces e cartões podem entrar, sair, ampliar, destacar ou mudar
-    de estado.
--   Usar cortes e transições de acordo com a narração.
--   Alternar cenas para evitar repetição visual prolongada.
--   Usar animações para enfatizar informações, não apenas como
-    decoração.
-
-O movimento deve ser perceptível, mas não excessivo. A edição precisa
-manter a atenção sem prejudicar a leitura.
+## 7. Movimento e ritmo
+- Manter ritmo dinâmico com cortes, movimentos de câmera, textos e transições coerentes.
+- Imagens estáticas podem receber zoom, pan ou parallax discretos.
+- Interfaces, cartões e elementos gráficos devem se mover para explicar ou enfatizar, não apenas decorar.
+- Alternar enquadramentos para evitar repetição prolongada.
+- Movimento perceptível, sem prejudicar a leitura.
 
 ## 8. Efeitos sonoros e música
-
-**Todos os vídeos devem conter efeitos sonoros.**
-
-Os efeitos sonoros devem:
-
--   Enfatizar mudanças de cena e momentos importantes.
--   Acompanhar entradas de textos, cartões, números e elementos
-    gráficos.
--   Ser discretos, curtos e coerentes com a ação visual.
--   Evitar repetição excessiva ou sons que distraiam.
-
-A música de fundo deve permanecer muito baixa. A narração é sempre o
-elemento sonoro principal. Música e efeitos não podem competir com a
-voz, dificultar a compreensão ou encobrir palavras.
+Todos os vídeos devem conter efeitos sonoros discretos, curtos e coerentes com mudanças de cena e momentos importantes. A música de fundo deve permanecer muito baixa; a narração é sempre o elemento sonoro principal.
 
 ## 9. Encerramento e comentários
-
-O final deve destacar uma pergunta provocativa relacionada diretamente
-ao tema do vídeo.
-
-A pergunta deve:
-
--   Apresentar dois lados ou opiniões possíveis.
--   Ser fácil de entender e responder.
--   Incentivar o espectador a comentar sua posição.
--   Permanecer visível tempo suficiente para ser lida.
-
-A composição final deve destacar a pergunta com texto grande, contraste
-e movimento visual discreto. Evitar encerramentos neutros que apenas
-resumem o assunto sem estimular a participação.
+Encerrar com uma pergunta provocativa diretamente relacionada ao tema, fácil de entender e responder, que apresente opiniões possíveis e incentive o espectador a comentar.
 
 ## 10. Regras obrigatórias
-
-1.  Manter a identidade visual dark de Além da Fogueira.
-2.  Usar o mascote oficial novo, não o robô antigo.
-3.  Incluir efeitos sonoros em todos os vídeos.
-4.  Manter música de fundo muito baixa e voz em primeiro plano.
-5.  Sincronizar textos com a narração.
-6.  Animar imagens estáticas com movimentos sutis.
-7.  Não inventar registros visuais de acontecimentos reais.
-8.  Manter edição dinâmica sem exagerar nos efeitos.
-9.  Encerrar com uma pergunta provocativa que incentive comentários.
-10. Adaptar as cenas ao tema, preservando a identidade do canal.
+1. Manter a identidade dark fantasy de Além da Fogueira, com iluminação quente de fogueira.
+2. Preservar a identidade oficial de Donecker.
+3. Não reutilizar o robô antigo como mascote oficial.
+4. Incluir efeitos sonoros em todos os vídeos.
+5. Manter música baixa e voz em primeiro plano.
+6. Sincronizar textos com a narração.
+7. Não inventar registros visuais de acontecimentos reais.
+8. Manter edição dinâmica sem exagerar nos efeitos.
+9. Encerrar com pergunta que estimule comentários.
+10. Adaptar cenas ao tema sem descaracterizar o canal.
 
 ## 11. Referências do projeto
-
-Consultar também:
-
--   `CLAUDE.md`
--   `docs/DIRECAO_VISUAL.md`
--   `src/config/theme.ts`
--   `src/config/layout.ts`
-
-Este guia atualiza a orientação de apresentador: o novo mascote de Além da Fogueira
-substitui o robô grafite usado anteriormente. Em caso de divergência
-sobre componentes, estrutura ou valores técnicos implementados,
-consultar os arquivos oficiais do projeto.
+- `CLAUDE.md`
+- `docs/DIRECAO_VISUAL.md`
+- `src/config/theme.ts`
+- `src/config/layout.ts`
+- `public/mascot/donecker.png` (arte principal do mascote)
