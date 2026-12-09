@@ -1,0 +1,276 @@
+{
+  "words": [
+    {
+      "text": "Mas",
+      "start": 0.097,
+      "end": 0.38
+    },
+    {
+      "text": "calma",
+      "start": 0.392,
+      "end": 0.817
+    },
+    {
+      "text": "As",
+      "start": 1.627,
+      "end": 1.757
+    },
+    {
+      "text": "entradas",
+      "start": 1.769,
+      "end": 2.205
+    },
+    {
+      "text": "apontam",
+      "start": 2.217,
+      "end": 2.7
+    },
+    {
+      "text": "para",
+      "start": 2.712,
+      "end": 2.842
+    },
+    {
+      "text": "o",
+      "start": 2.854,
+      "end": 2.866
+    },
+    {
+      "text": "GTA",
+      "start": 2.877,
+      "end": 3.184
+    },
+    {
+      "text": "5",
+      "start": 3.196,
+      "end": 3.632
+    },
+    {
+      "text": "algumas",
+      "start": 3.785,
+      "end": 4.092
+    },
+    {
+      "text": "existem",
+      "start": 4.104,
+      "end": 4.599
+    },
+    {
+      "text": "há",
+      "start": 4.611,
+      "end": 4.67
+    },
+    {
+      "text": "anos",
+      "start": 4.682,
+      "end": 5.047
+    },
+    {
+      "text": "e",
+      "start": 5.354,
+      "end": 5.425
+    },
+    {
+      "text": "as",
+      "start": 5.436,
+      "end": 5.542
+    },
+    {
+      "text": "mudanças",
+      "start": 5.554,
+      "end": 6.085
+    },
+    {
+      "text": "coincidiram",
+      "start": 6.097,
+      "end": 6.616
+    },
+    {
+      "text": "com",
+      "start": 6.627,
+      "end": 6.757
+    },
+    {
+      "text": "uma",
+      "start": 6.769,
+      "end": 6.863
+    },
+    {
+      "text": "atualização",
+      "start": 6.875,
+      "end": 7.429
+    },
+    {
+      "text": "automática",
+      "start": 7.441,
+      "end": 8.019
+    },
+    {
+      "text": "que",
+      "start": 8.031,
+      "end": 8.125
+    },
+    {
+      "text": "mexeu",
+      "start": 8.137,
+      "end": 8.467
+    },
+    {
+      "text": "em",
+      "start": 8.479,
+      "end": 8.55
+    },
+    {
+      "text": "milhares",
+      "start": 8.561,
+      "end": 8.998
+    },
+    {
+      "text": "de",
+      "start": 9.009,
+      "end": 9.068
+    },
+    {
+      "text": "aplicativos",
+      "start": 9.08,
+      "end": 9.835
+    }
+  ],
+  "aligned": [
+    {
+      "text": "Mas",
+      "start": 0.097,
+      "end": 0.38
+    },
+    {
+      "text": "calma.",
+      "start": 0.392,
+      "end": 0.817
+    },
+    {
+      "text": "As",
+      "start": 1.627,
+      "end": 1.757
+    },
+    {
+      "text": "entradas",
+      "start": 1.769,
+      "end": 2.205
+    },
+    {
+      "text": "apontam",
+      "start": 2.217,
+      "end": 2.7
+    },
+    {
+      "text": "para",
+      "start": 2.712,
+      "end": 2.842
+    },
+    {
+      "text": "o",
+      "start": 2.854,
+      "end": 2.866
+    },
+    {
+      "text": "GTA",
+      "start": 2.877,
+      "end": 3.184
+    },
+    {
+      "text": "5,",
+      "start": 3.196,
+      "end": 3.632
+    },
+    {
+      "text": "algumas",
+      "start": 3.785,
+      "end": 4.092
+    },
+    {
+      "text": "existem",
+      "start": 4.104,
+      "end": 4.599
+    },
+    {
+      "text": "há",
+      "start": 4.611,
+      "end": 4.67
+    },
+    {
+      "text": "anos,",
+      "start": 4.682,
+      "end": 5.047
+    },
+    {
+      "text": "e",
+      "start": 5.354,
+      "end": 5.425
+    },
+    {
+      "text": "as",
+      "start": 5.436,
+      "end": 5.542
+    },
+    {
+      "text": "mudanças",
+      "start": 5.554,
+      "end": 6.085
+    },
+    {
+      "text": "coincidiram",
+      "start": 6.097,
+      "end": 6.616
+    },
+    {
+      "text": "com",
+      "start": 6.627,
+      "end": 6.757
+    },
+    {
+      "text": "uma",
+      "start": 6.769,
+      "end": 6.863
+    },
+    {
+      "text": "atualização",
+      "start": 6.875,
+      "end": 7.429
+    },
+    {
+      "text": "automática",
+      "start": 7.441,
+      "end": 8.019
+    },
+    {
+      "text": "que",
+      "start": 8.031,
+      "end": 8.125
+    },
+    {
+      "text": "mexeu",
+      "start": 8.137,
+      "end": 8.467
+    },
+    {
+      "text": "em",
+      "start": 8.479,
+      "end": 8.55
+    },
+    {
+      "text": "milhares",
+      "start": 8.561,
+      "end": 8.998
+    },
+    {
+      "text": "de",
+      "start": 9.009,
+      "end": 9.068
+    },
+    {
+      "text": "aplicativos.",
+      "start": 9.08,
+      "end": 9.835
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+// Linha de produção do Além da Fogueira.
+//
+//   npm run studio -- new <slug>             cria productions/<slug>/roteiro.md
+//   npm run studio -- plan <slug> [--force]  roteiro → plan.json (cenas, poses, layouts)
+//   npm run studio -- research <slug> [--ai] notícias, imagens, créditos, checagem.md
+//   npm run studio -- voice <slug> [--voice=pt-BR-FranciscaNeural] [--provider=elevenlabs]
+//   npm run studio -- build <slug> [--safe-zones]
+//   npm run studio -- render <slug> [opções do remotion render]
+//   npm run studio -- make <slug> [--ai]      todas as etapas em sequência
+//   npm run studio -- status <slug>
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { assertSlug, paths, readJson } from "./lib/common.mjs";
+import { buildProduction } from "./pipeline/build.mjs";
+import { planProduction } from "./pipeline/plan.mjs";
+import { renderProduction } from "./pipeline/render.mjs";
+import { researchProduction } from "./pipeline/research.mjs";
+import { voiceProduction } from "./pipeline/voice.mjs";
+
+// Em redes com proxy (HTTPS_PROXY), o fetch do Node só o usa com NODE_USE_ENV_PROXY=1.
+if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
+  const r = spawnSync(process.execPath, ["--no-warnings", ...process.argv.slice(1)], {
+    stdio: "inherit",
+    env: { ...process.env, NODE_USE_ENV_PROXY: "1" },
+  });
+  process.exit(r.status ?? 1);
+}
+
+const [cmd, slugArg, ...rest] = process.argv.slice(2);
+const flags = Object.fromEntries(
+  rest.filter((a) => a.startsWith("--")).map((a) => {
+    const [k, v] = a.slice(2).split("=");
+    return [k, v ?? true];
+  }),
+);
+
+const TEMPLATE = `---
+titulo: Título do vídeo
+tema: assunto principal
+pesquisa: termos para buscar notícias
+voz: pt-BR-AntonioNeural
+---
+
+[gancho: Frase de impacto]
+Primeira frase forte, que prende a atenção em até três segundos.
+
+[quadro: Contexto | imagem: nome do jogo ou produto]
+Explique o que aconteceu. As imagens pesquisadas aparecem dentro do quadro.
+
+[manchete]
+Segundo o veículo tal, o fato aconteceu. A manchete real é buscada automaticamente.
+
+[numero: 10 milhões | rotulo: o dado em destaque]
+Um número importante, dito na narração.
+
+[apresentador]
+Comentário do apresentador sobre o assunto.
+
+[pergunta: E você, o que acha?]
+Encerramento com uma pergunta para os comentários.
+`;
+
+async function main() {
+  if (!cmd || cmd === "help") {
+    console.log(readHelp());
+    return;
+  }
+  const slug = assertSlug(slugArg);
+  const P = paths(slug);
+  switch (cmd) {
+    case "new":
+      if (existsSync(P.roteiro)) throw new Error(`Já existe: ${P.roteiro}`);
+      mkdirSync(P.dir, { recursive: true });
+      writeFileSync(P.roteiro, TEMPLATE);
+      console.log(`Roteiro criado: ${P.roteiro}`);
+      break;
+    case "plan":
+      planProduction(slug, { force: Boolean(flags.force) });
+      break;
+    case "research":
+      await researchProduction(slug, { refresh: Boolean(flags.refresh), ai: Boolean(flags.ai) });
+      break;
+    case "voice":
+      await voiceProduction(slug, { provider: flags.provider, voice: flags.voice, rate: flags.rate });
+      break;
+    case "build":
+      buildProduction(slug, { safeZones: Boolean(flags["safe-zones"]) });
+      break;
+    case "render":
+      renderProduction(slug, rest.filter((a) => !["--ai"].includes(a)));
+      break;
+    case "make":
+      planProduction(slug, { force: Boolean(flags.force) });
+      if (!flags["skip-research"]) await researchProduction(slug, { ai: Boolean(flags.ai) });
+      await voiceProduction(slug, { provider: flags.provider, voice: flags.voice, rate: flags.rate });
+      buildProduction(slug);
+      if (!flags["no-render"]) renderProduction(slug);
+      break;
+    case "status": {
+      const has = (f) => (existsSync(f) ? "✔" : "·");
+      console.log(`${slug}\n ${has(P.roteiro)} roteiro.md\n ${has(P.plan)} plan.json\n ${has(P.research)} research.json / checagem.md\n ${has(P.voice)} voice.json\n ${has(P.video)} video.json`);
+      const v = readJson(P.video);
+      if (v) console.log(` duração: ${v.durationInSeconds.toFixed(1)}s, ${v.scenes.length} cenas`);
+      break;
+    }
+    default:
+      throw new Error(`Comando desconhecido: ${cmd}`);
+  }
+}
+
+function readHelp() {
+  return `Uso: npm run studio -- <comando> <slug>\nComandos: new, plan, research, voice, build, render, make, status (veja docs/PRODUCAO.md)`;
+}
+
+if (!process.exitCode) main().catch((e) => {
+  console.error(`✖ ${e.message}`);
+  process.exit(1);
+});

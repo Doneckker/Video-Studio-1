@@ -1,0 +1,185 @@
+{
+  "slug": "gta6-pc-rumor-steam",
+  "title": "GTA 6 no PC? O mistério da Steam",
+  "tema": "GTA 6 no PC",
+  "pesquisa": "Rockstar Steam GTA 6 PC",
+  "voice": "pt-BR-AntonioNeural",
+  "createdAt": "2026-12-09T17:05:09.789Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "A Rockstar mexeu na Steam, e a internet inteira acordou sonhando com GTA 6 no PC.",
+      "title": "GTA 6 no PC?",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "bem-vindo",
+      "keywords": [
+        "Rockstar",
+        "Steam",
+        "GTA 6",
+        "6"
+      ],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "frame",
+      "text": "Nos dias oito e nove de dezembro, entradas de teste ligadas à Rockstar North surgiram no SteamDB, o site que monitora cada mudança da Steam.",
+      "title": "O que apareceu",
+      "imageQueries": [
+        "Grand Theft Auto V"
+      ],
+      "background": "frame",
+      "poseLocked": false,
+      "pose": "apontando-direita",
+      "keywords": [
+        "Rockstar North",
+        "SteamDB",
+        "Steam"
+      ],
+      "media": [
+        {
+          "src": "productions/gta6-pc-rumor-steam/media/c02-1.jpg",
+          "credit": "Grand Theft Auto V Enhanced · Steam / Rockstar Games / Rockstar North",
+          "license": "Material oficial de divulgação (Steam)",
+          "sourceUrl": "https://store.steampowered.com/app/3240220/",
+          "illustrative": false,
+          "fit": "cover"
+        },
+        {
+          "src": "productions/gta6-pc-rumor-steam/media/c02-2.jpg",
+          "credit": "Grand Theft Auto V Enhanced · Steam / Rockstar Games / Rockstar North",
+          "license": "Material oficial de divulgação (Steam)",
+          "sourceUrl": "https://store.steampowered.com/app/3240220/",
+          "illustrative": false,
+          "fit": "cover"
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "layout": "fact",
+      "text": "Foram 44 entradas com o nome genérico ValveTestApp. E justo às vésperas do The Game Awards.",
+      "fact": {
+        "value": "44",
+        "label": "entradas \"ValveTestApp\" da Rockstar North no SteamDB"
+      },
+      "background": "open",
+      "poseLocked": false,
+      "pose": "surpreso",
+      "keywords": [
+        "ValveTestApp",
+        "The Game Awards",
+        "44"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "headline",
+      "text": "Segundo o Eurogamer e outros sites, os rumores de GTA 6 no PC aumentaram depois das alterações da Rockstar na Steam.",
+      "headline": {
+        "title": "Aumentam rumores de GTA 6 no PC depois de alterações da Rockstar no Steam",
+        "source": "Eurogamer.pt",
+        "date": "09/12/2026",
+        "url": ""
+      },
+      "imageQueries": [
+        "Grand Theft Auto IV"
+      ],
+      "background": "open",
+      "poseLocked": false,
+      "pose": "apontando-direita",
+      "keywords": [
+        "Eurogamer",
+        "GTA 6",
+        "Rockstar",
+        "Steam",
+        "6"
+      ],
+      "media": [
+        {
+          "src": "productions/gta6-pc-rumor-steam/media/c04-1.jpg",
+          "credit": "Grand Theft Auto IV: The Complete Edition · Steam / Rockstar Games / Rockstar North",
+          "license": "Material oficial de divulgação (Steam)",
+          "sourceUrl": "https://store.steampowered.com/app/12210/",
+          "illustrative": false,
+          "fit": "cover"
+        },
+        {
+          "src": "productions/gta6-pc-rumor-steam/media/c04-2.jpg",
+          "credit": "Grand Theft Auto IV: The Complete Edition · Steam / Rockstar Games / Rockstar North",
+          "license": "Material oficial de divulgação (Steam)",
+          "sourceUrl": "https://store.steampowered.com/app/12210/",
+          "illustrative": false,
+          "fit": "cover"
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Mas calma. As entradas apontam para o GTA 5, algumas existem há anos, e as mudanças coincidiram com uma atualização automática que mexeu em milhares de aplicativos.",
+      "title": "Calma, viajante",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "GTA 5",
+        "5,"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "frame",
+      "text": "O que é oficial: GTA 6 saiu em 19 de novembro, só para PlayStation 5 e Xbox Series. A Rockstar não anunciou versão para PC e não comentou o caso.",
+      "title": "O que é oficial",
+      "imageQueries": [
+        "PlayStation 5",
+        "Xbox Series X"
+      ],
+      "background": "frame",
+      "poseLocked": false,
+      "pose": "joinha",
+      "keywords": [
+        "GTA 6",
+        "PlayStation 5",
+        "Xbox Series",
+        "Rockstar",
+        "6",
+        "19"
+      ],
+      "media": [
+        {
+          "src": "productions/gta6-pc-rumor-steam/media/c06-1.png",
+          "credit": "Soberian (this retouched file)Osh33m (original photograph) · Wikimedia Commons (CC BY-SA 4.0)",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense_with_transparent_background.png",
+          "illustrative": true,
+          "fit": "contain"
+        },
+        {
+          "src": "productions/gta6-pc-rumor-steam/media/c06-2.jpg",
+          "credit": "Osh33m · Wikimedia Commons (CC BY-SA 4.0)",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense.jpg",
+          "illustrative": true,
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "id": "c07",
+      "layout": "outro",
+      "text": "Por enquanto, é rumor. E você? Vai esperar o PC ou já garantiu no console? Conta aqui embaixo.",
+      "title": "GTA 6 no PC em 2027: você espera ou já foi de console?",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "descanso-com-caneca",
+      "keywords": [],
+      "media": []
+    }
+  ]
+}

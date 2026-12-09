@@ -1,0 +1,73 @@
+# Estrutura de pastas
+
+```
+public/                         Arquivos servidos ao Remotion (caminhos relativos a public/)
+  assets/
+    scenes/                     Cenários oficiais (cópias exatas do ZIP, não editar)
+      background-with-frame.png
+      background-without-frame.png
+    presenter/                  Apresentador oficial, uma pasta por categoria
+      references/               pranchas de referência (não são poses de cena)
+      presentation/             bem-vindo, maos-abertas
+      gestures/                 aceno, apontando-direita, sinal-de-vitoria
+      reactions/                surpreso, joinha, defesa-bracos-abertos
+      emotions/                 (vazia — expressões futuras)
+      action/                   avanco-de-combate
+      rest/                     descanso-com-caneca
+      objects/                  (vazia — adereços futuros)
+    pose-catalog/               catalog.json (fonte), README.md e index.html (gerados)
+  fonts/                        Cinzel e Alegreya Sans (OFL)
+  audio/sfx/, audio/music/      Efeitos e trilha próprios (gerados por npm run audio:generate)
+  productions/<slug>/           Mídia baixada e narração de cada vídeo (gerado pelo pipeline)
+
+productions/<slug>/             Texto e dados de cada vídeo
+  roteiro.md                    ENTRADA: roteiro escrito à mão
+  plan.json                     cenas, layouts, poses, consultas e mídia (editável)
+  research.json, checagem.md    notícias, contexto, imagens e conferência de fatos
+  voice.json                    tempos da narração por cena e por palavra
+  video.json                    dados finais lidos pelo Remotion
+  CREDITOS.md                   fontes e créditos para a descrição do vídeo
+
+references/source/AVATAR REFERENCIA.zip   Arquivo original do canal (preservado, não alterar)
+references/estilo-visual/       Capturas de referência anteriores
+
+scripts/
+  studio.mjs                    CLI da linha de produção (npm run studio -- …)
+  catalog.mjs                   atualiza o catálogo de poses (npm run catalog)
+  pipeline/                     roteiro, plan, sources, research, ai-check, voice, build, render
+  tts/edge_tts_words.py         voz neural com tempos por palavra
+  audio/generate-audio.mjs      síntese da trilha e dos efeitos
+  lib/                          utilidades (PNG, tamanho de imagem, ffmpeg/navegador)
+
+src/                            Motor de vídeo (Remotion + React)
+  config/                       video.ts (formato), theme.ts (identidade), layout.ts (posições)
+  components/                   Scenery, Embers, Presenter, Captions, MediaView, Panel, Plaque,
+                                AudioTrack, SceneFlash, SafeZones, FontLoader
+  scenes/                       um componente por layout (Host, Frame, Showcase, Headline,
+                                Fact, Quote, Outro)
+  lib/                          catálogo, linha do tempo, movimento, assets
+  Video.tsx                     ordem das camadas
+  Root.tsx, productions.ts      registra uma composição por productions/<slug>/video.json
+  preview.ts                    composição "preview-layouts" com todos os layouts
+
+out/<slug>/<slug>_<data>.mp4    vídeos renderizados (ignorado pelo Git)
+```
+
+## Origem dos assets do ZIP
+
+| Arquivo no projeto | Original no ZIP |
+| --- | --- |
+| scenes/background-with-frame.png | 00_Cenario e Quadro/Alem_da_Fogueira_Fundo_Com_Quadro_Atualizado_1080x1920.png |
+| scenes/background-without-frame.png | 00_Cenario e Quadro/Alem_da_Fogueira_Fundo_Sem_Quadro_Atualizado_1080x1920.png |
+| presenter/presentation/bem-vindo.png | 01_Apresentacao/01_BemVindo_Apresentacao.png |
+| presenter/presentation/maos-abertas.png | 01_Apresentacao/02_MaosAbertas_Apresentando.png |
+| presenter/gestures/sinal-de-vitoria.png | 01_Gestos/01_Sinal_de_Vitoria.png |
+| presenter/gestures/apontando-direita.png | 02_Enfase/03_Apontando_Direita.png |
+| presenter/gestures/aceno.png | 04_Saudacao/04_Aceno.png |
+| presenter/reactions/surpreso.png | 03_Reacoes/04_Surpreso.png |
+| presenter/reactions/joinha.png | 04_Aprovacao/05_Joinha_Confirmacao.png |
+| presenter/reactions/defesa-bracos-abertos.png | 02_Defesa/02_Defesa_com_Bracos_Abertos.png |
+| presenter/action/avanco-de-combate.png | 03_Acao/03_Avanco_de_Combate.png |
+| presenter/rest/descanso-com-caneca.png | 05_Descanso/05_Descanso_com_Caneca.png |
+
+Todos são cópias byte a byte (o `sha256` de cada pose está em `catalog.json`).

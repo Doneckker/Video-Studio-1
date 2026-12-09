@@ -1,38 +1,22 @@
-import { spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { THEME } from "../config/theme";
+import { interpolate, spring } from "remotion";
+import { MOTION } from "../config/theme";
 
-type SpringConfig = { damping?: number; mass?: number; stiffness?: number };
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-/** Progresso 0→1 de uma entrada com mola, a partir de `delay` frames. */
-export const useSpringIn = (
-  delay = 0,
-  config: SpringConfig = THEME.motion.springEnter,
-): number => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  return spring({ frame: frame - delay, fps, config });
-};
+/** Progresso 0..1 de entrada (mola) a partir de `delay` quadros. */
+export const enter = (frame: number, fps: number, delay = 0, soft = false) =>
+  spring({ frame: frame - delay, fps, config: soft ? MOTION.springSoft : MOTION.spring });
 
-/** Oscilação senoidal suave (-1..1) para respiração e flutuação. */
-export const oscillate = (
-  frame: number,
-  fps: number,
-  periodSeconds: number = THEME.motion.floatPeriodSeconds,
-  phase = 0,
-): number => Math.sin((frame / fps / periodSeconds) * Math.PI * 2 + phase);
+/** 1 durante a cena, caindo a 0 nos últimos quadros (saída). */
+export const exitFactor = (frame: number, durationInFrames: number, frames: number = MOTION.exitFrames) =>
+  interpolate(frame, [durationInFrames - frames, durationInFrames], [1, 0], clamp);
 
-/**
- * Distribui `count` eventos ao longo de uma janela de frames, retornando
- * o frame de início de cada um (usado para revelar itens em sequência).
- */
-export const spreadFrames = (
-  count: number,
-  startFrame: number,
-  endFrame: number,
-): number[] => {
-  if (count <= 1) return [startFrame];
-  const step = Math.max(1, (endFrame - startFrame) / count);
-  return Array.from({ length: count }, (_, i) =>
-    Math.round(startFrame + i * step),
-  );
-};
+/** Cintilação de fogo determinística (soma de senos incomensuráveis). */
+export const flicker = (t: number, seed = 0) =>
+  0.5 +
+  0.22 * Math.sin(t * 7.3 + seed) +
+  0.15 * Math.sin(t * 13.1 + seed * 2.1) +
+  0.08 * Math.sin(t * 23.7 + seed * 0.7) +
+  0.05 * Math.sin(t * 41.9 + seed * 3.3);
+
+export { clamp };

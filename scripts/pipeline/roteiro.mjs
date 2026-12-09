@@ -1,0 +1,127 @@
+// Leitura do roteiro (productions/<slug>/roteiro.md).
+//
+// Formato:
+//   ---
+//   titulo: Título do vídeo
+//   tema: Assunto principal (usado na pesquisa)
+//   pesquisa: termos para buscar notícias (opcional; padrão = tema)
+//   voz: pt-BR-AntonioNeural (opcional)
+//   ---
+//   [gancho: Título de impacto]
+//   Texto narrado...
+//
+//   [quadro: Título na faixa | imagem: consulta de imagem; outra consulta | pose: surpreso]
+//   Texto narrado...
+//
+// Tipos: gancho, apresentador, quadro, destaque, manchete, numero, citacao, pergunta.
+// Opções: titulo, imagem, midia, pose, fundo (quadro|aberto), destaque (palavras),
+//         fonte, data, url (manchete), rotulo (numero), autor (citacao), ilustrativa (sim).
+// Texto sem marcação vira cenas automáticas (um parágrafo por cena).
+import { readFileSync } from "node:fs";
+import { norm } from "../lib/common.mjs";
+
+const TYPES = {
+  gancho: "host", abertura: "host", apresentador: "host", comentario: "host", host: "host",
+  quadro: "frame", frame: "frame",
+  destaque: "showcase", midia: "showcase", imagem: "showcase", showcase: "showcase",
+  manchete: "headline", noticia: "headline", headline: "headline",
+  numero: "fact", dado: "fact", fact: "fact",
+  citacao: "quote", declaracao: "quote", quote: "quote",
+  pergunta: "outro", final: "outro", encerramento: "outro", outro: "outro",
+};
+
+const splitList = (v) => (v ?? "").split(";").map((s) => s.trim()).filter(Boolean);
+
+function parseDirective(line) {
+  const body = line.trim().slice(1, -1);
+  const parts = body.split("|").map((p) => p.trim()).filter(Boolean);
+  const [head, ...rest] = parts;
+  const hi = head.indexOf(":");
+  const kind = norm(hi >= 0 ? head.slice(0, hi) : head);
+  const value = hi >= 0 ? head.slice(hi + 1).trim() : "";
+  const opts = {};
+  for (const p of rest) {
+    const i = p.indexOf(":");
+    if (i < 0) opts[norm(p)] = "sim";
+    else opts[norm(p.slice(0, i))] = p.slice(i + 1).trim();
+  }
+  const layout = TYPES[kind];
+  if (!layout) throw new Error(`Tipo de cena desconhecido no roteiro: [${body}]`);
+  return { kind, layout, value, opts };
+}
+
+export function parseRoteiro(file) {
+  const raw = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+  const meta = {};
+  let body = raw;
+  const fm = raw.match(/^---\n([\s\S]*?)\n---\n?/);
+  if (fm) {
+    for (const line of fm[1].split("\n")) {
+      const i = line.indexOf(":");
+      if (i > 0) meta[norm(line.slice(0, i))] = line.slice(i + 1).trim();
+    }
+    body = raw.slice(fm[0].length);
+  }
+
+  const scenes = [];
+  let current = null;
+  let buffer = [];
+  const flushAuto = (lines) => {
+    // Texto sem marcação: um parágrafo por cena.
+    const paragraphs = lines.join("\n").split(/\n\s*\n/).map((p) => p.replace(/\s+/g, " ").trim()).filter(Boolean);
+    for (const text of paragraphs) scenes.push({ layout: "auto", text, opts: {} });
+  };
+  const flush = () => {
+    if (current) {
+      current.text = buffer.join(" ").replace(/\s+/g, " ").trim();
+      scenes.push(current);
+    } else {
+      flushAuto(buffer);
+    }
+    buffer = [];
+  };
+
+  for (const line of body.split("\n")) {
+    if (/^\s*#/.test(line) && !current && !buffer.length) continue; // títulos markdown soltos
+    if (/^\s*\[.+\]\s*$/.test(line)) {
+      flush();
+      current = parseDirective(line);
+    } else if (/^\s*<!--/.test(line)) {
+      continue;
+    } else {
+      buffer.push(line);
+    }
+  }
+  flush();
+
+  const out = scenes
+    .filter((s) => s.text)
+    .map((s) => {
+      const o = s.opts ?? {};
+      const scene = { layout: s.layout, text: s.text, kind: s.kind ?? "auto" };
+      const value = s.value ?? "";
+      if (o.titulo) scene.title = o.titulo;
+      if (["host", "frame", "showcase"].includes(s.layout) && value) scene.title = value;
+      if (s.layout === "outro") scene.title = value || o.titulo || undefined;
+      if (s.layout === "headline") {
+        scene.headline = { title: value || o.titulo || "", source: o.fonte ?? "", date: o.data ?? "", url: o.url ?? "" };
+      }
+      if (s.layout === "fact") scene.fact = { value: value, label: o.rotulo ?? o.legenda ?? "" };
+      if (s.layout === "quote") scene.quote = { text: value.replace(/^["“]|["”]$/g, ""), author: o.autor ?? "" };
+      if (o.imagem) scene.imageQueries = splitList(o.imagem);
+      if (o.midia) scene.media = splitList(o.midia).map((src) => ({ src, credit: o.credito ?? "", illustrative: o.ilustrativa === "sim" }));
+      if (o.pose) scene.pose = o.pose;
+      if (o.fundo) scene.background = norm(o.fundo).startsWith("q") ? "frame" : "open";
+      if (o.destaque) scene.keywords = splitList(o.destaque.replace(/,/g, ";"));
+      if (o.ilustrativa) scene.illustrative = o.ilustrativa === "sim";
+      return scene;
+    });
+
+  return {
+    title: meta.titulo ?? meta.title ?? "Sem título",
+    tema: meta.tema ?? meta.titulo ?? "",
+    pesquisa: meta.pesquisa ?? meta.tema ?? meta.titulo ?? "",
+    voz: meta.voz ?? "",
+    scenes: out,
+  };
+}

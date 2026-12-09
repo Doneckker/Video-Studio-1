@@ -1,23 +1,24 @@
-import type { SceneSpec } from "../types/script";
-import { BulletsScene } from "./BulletsScene";
-import { MediaScene } from "./MediaScene";
-import { PresenterExplainer } from "./PresenterExplainer";
-import { TitleScene } from "./TitleScene";
+import type { Layout } from "../types";
+import type { SceneProps } from "./common";
+import { FactScene } from "./FactScene";
+import { FrameScene } from "./FrameScene";
+import { HeadlineScene } from "./HeadlineScene";
+import { HostScene } from "./HostScene";
+import { OutroScene } from "./OutroScene";
+import { QuoteScene } from "./QuoteScene";
+import { ShowcaseScene } from "./ShowcaseScene";
 
-/** Seleciona o componente visual de acordo com o tipo da cena. */
-export const SceneRenderer: React.FC<{
-  scene: SceneSpec;
-  /** Frame global de início da cena. */
-  startFrame?: number;
-}> = ({ scene, startFrame }) => {
-  switch (scene.type) {
-    case "title":
-      return <TitleScene scene={scene} />;
-    case "media":
-      return <MediaScene scene={scene} />;
-    case "bullets":
-      return <BulletsScene scene={scene} />;
-    case "explainer":
-      return <PresenterExplainer scene={scene} startFrame={startFrame} />;
-  }
+const SCENES: Record<Layout, React.FC<SceneProps>> = {
+  host: HostScene,
+  frame: FrameScene,
+  showcase: ShowcaseScene,
+  headline: HeadlineScene,
+  fact: FactScene,
+  quote: QuoteScene,
+  outro: OutroScene,
+};
+
+export const SceneRenderer: React.FC<SceneProps> = (props) => {
+  const Component = SCENES[props.scene.layout] ?? HostScene;
+  return <Component {...props} />;
 };

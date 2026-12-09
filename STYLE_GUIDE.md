@@ -1,93 +1,109 @@
 # Style Guide — Além da Fogueira
 
-## 1. Objetivo
-Este guia define a identidade visual, a edição, o movimento, o áudio e o uso do mascote nos vídeos do canal Além da Fogueira. Toda produção deve seguir também `CLAUDE.md` e `docs/DIRECAO_VISUAL.md`, sem perder a personalidade própria de cada tema.
+A sensação de cada vídeo: uma história contada ao redor da fogueira. Os valores implementados
+estão em `src/config/theme.ts` (cores, fontes, movimento) e `src/config/layout.ts` (posições).
 
-## 2. Formato e identidade visual
-- Formato principal: vertical, 1080 × 1920.
-- Frame rate: 30 fps.
-- Estética: fantasia sombria, aventura dark fantasy e linguagem cinematográfica dinâmica.
-- Atmosfera de cenário: fundos escuros, texturas discretas de pedra, metal, couro, madeira e fumaça.
-- Iluminação quente e dramática, como luz de fogueira, brasa e tochas.
-- Contraste alto e leitura clara em telas de celular.
+## 1. Formato
 
-### Paleta e iluminação
-- Fundo principal: preto e carvão.
-- Fundos secundários: marrom escuro, ferrugem e tons terrosos.
-- Texto principal: branco ou cinza muito claro.
-- Texto secundário: cinza médio.
-- Acentos de interface e informação: laranja da marca, com moderação.
-- Âmbar e dourado devem aparecer principalmente como luz ambiente, reflexos de fogo e detalhes do cenário — não como cor padrão de texto.
-- Vermelho pode aparecer em elementos narrativos e no figurino do mascote, sem competir com a informação principal.
+| Item | Padrão |
+| --- | --- |
+| Resolução / proporção | 1080 × 1920, 9:16 |
+| FPS | 30 |
+| Arquivo | MP4 (H.264 + AAC) |
+| Prioridade | YouTube Shorts (serve também para TikTok e Reels) |
+| Duração | a que o assunto pede, sem enrolação |
 
-A iluminação quente deve criar profundidade e atmosfera, sem transformar toda a tela em laranja. Evitar estética futurista/tecnológica como linguagem dominante.
+Áreas cobertas pela interface dos apps (topo 210 px, base 380 px, coluna direita
+x > 930 entre y 1000–1700) não recebem texto importante. Revise com `--safe-zones` no build.
 
-## 3. Composição visual
-A composição deve priorizar:
-- Narração e texto curto sincronizado com a fala.
-- Evidências visuais relacionadas ao assunto: capturas, interfaces, documentos, gráficos, comentários ou ilustrações.
-- Donecker como apresentador/mascote em momentos de reação, transição ou ênfase, sem competir com a informação central.
+## 2. Identidade visual
 
-Manter margens seguras para textos e informações importantes. A composição pode variar conforme a cena; não repetir mecanicamente o mesmo enquadramento.
+- Fantasia sombria medieval, aventura, linguagem cinematográfica.
+- Luz quente de fogueira; contraste forte entre luz e sombra.
+- Paleta: noite/carvão (`#0b0705`, `#140d09`), brasa (`#ff7a1a`), dourado (`#f2b84b`),
+  vermelho-sangue (`#b3141b`), texto claro (`#fbf3e6`).
+- Âmbar e dourado são luz e acabamento (bordas, reflexos, números); texto corrido é claro.
+- Proibido: estética tecnológica/futurista, neon, interfaces "sci-fi", fundos genéricos.
 
-## 4. Tipografia e textos na tela
-- Usar tipografia forte, moderna e legível.
-- Frases curtas e impactantes.
-- Branco para leitura principal; laranja apenas para destaques pontuais.
-- Sincronizar palavras e frases com a narração.
-- Evitar parágrafos longos e excesso de elementos simultâneos.
+## 3. Cenário oficial (permanente)
 
-## 5. Apresentador e mascote oficial — Donecker
-Donecker é o mascote oficial e definitivo de Além da Fogueira. A arte aprovada pelo usuário é a referência de identidade do personagem.
+Dois arquivos, usados em todos os vídeos, sem modificação:
 
-### Identidade visual a preservar
-- Personagem chibi de fantasia/aventura, com chapéu de palha de aba larga e faixa vermelha.
-- Cabelo escuro espetado, expressão determinada e cicatriz facial.
-- Capa vermelha com o brasão solar no peito/ombro.
-- Armadura escura segmentada, com detalhes metálicos, correias e fivelas.
-- Espada grande de duas mãos, com lâmina larga e aspecto pesado.
-- Silhueta, proporções, paleta, cicatriz, brasão e detalhes do figurino devem permanecer reconhecíveis.
+- **Com quadro** (`background-with-frame.png`): o quadro de ferro exibe a mídia da notícia.
+  Área interna medida: x 128, y 532, 824 × 474 (`FRAME_WINDOW`). A faixa vermelha recebe o
+  título da cena (`FRAME_BANNER`).
+- **Sem quadro** (`background-without-frame.png`): céu, ruínas e fogueira livres para o
+  apresentador, cartões flutuantes, manchetes e números.
 
-### Uso e animação
-- Usar a arte oficial como fonte de verdade; não substituir por outro personagem ou redesenhar detalhes sem aprovação.
-- Para animação por partes, consultar a prancha de peças/rig aprovada pelo usuário e preservar a separação das camadas.
-- Priorizar movimentos sutis e legíveis: balanço, inclinação, piscadas, gestos de mão e reações sincronizadas à narração.
-- Usar expressões e poses coerentes com o conteúdo (neutro, confiante, explicando, apontando, pensando, surpreso, animado, sério, preocupado, bravo e concluindo).
-- Não exagerar nos movimentos nem deixar o mascote encobrir evidências importantes.
+O motor só adiciona camadas: pulsação da luz da fogueira, brasas subindo, vinheta e um zoom
+muito lento. A troca entre os dois cenários é uma fusão suave. A fogueira deve ficar visível na
+maior parte do tempo (o apresentador fica à esquerda dela).
 
-### Arquivos do mascote
-- As amostras de peças e articulações serve como referência de rig; não deve ser usada como se fosse uma pose final de apresentação.
+## 4. Tipografia
 
-## 6. Imagens, evidências e cenas
-Ilustrar o que está sendo narrado com capturas reais, interfaces, documentos, publicações, gráficos, comparações, linhas do tempo ou ilustrações contextualizadas. Não apresentar imagens inventadas como registros reais. Comentários individuais não representam automaticamente toda a comunidade.
+- Títulos, placas e números: **Cinzel** (serifada de inscrição romana/medieval), peso 800–900.
+- Legendas e textos: **Alegreya Sans** Black/ExtraBold — humanista, forte e legível.
+- Legendas em caixa alta, 3–4 palavras por vez, contorno escuro; a palavra falada fica em laranja
+  brasa, nomes e números do roteiro em dourado.
+- Fontes em `public/fonts/` (licença OFL).
 
-## 7. Movimento e ritmo
-- Manter ritmo dinâmico com cortes, movimentos de câmera, textos e transições coerentes.
-- Imagens estáticas podem receber zoom, pan ou parallax discretos.
-- Interfaces, cartões e elementos gráficos devem se mover para explicar ou enfatizar, não apenas decorar.
-- Alternar enquadramentos para evitar repetição prolongada.
-- Movimento perceptível, sem prejudicar a leitura.
+## 5. Layouts de cena
 
-## 8. Efeitos sonoros e música
-Todos os vídeos devem conter efeitos sonoros discretos, curtos e coerentes com mudanças de cena e momentos importantes. A música de fundo deve permanecer muito baixa; a narração é sempre o elemento sonoro principal.
+| Layout | Cenário | Uso |
+| --- | --- | --- |
+| `host` | sem quadro | gancho com título de impacto; comentários do apresentador |
+| `frame` | com quadro | imagens/capturas da notícia dentro do quadro oficial |
+| `showcase` | sem quadro | imagem grande em cartão de ferro flutuante |
+| `headline` | sem quadro | manchete real: veículo, data e título (+ imagem) |
+| `fact` | sem quadro | número em destaque com contagem |
+| `quote` | sem quadro | declaração com autoria |
+| `outro` | sem quadro | pergunta final + "Conta nos comentários" |
 
-## 9. Encerramento e comentários
-Encerrar com uma pergunta provocativa diretamente relacionada ao tema, fácil de entender e responder, que apresente opiniões possíveis e incentive o espectador a comentar.
+Ritmo típico de um Short: gancho (`host`) → contexto com imagens (`frame`) → evidência
+(`headline`/`fact`) → comentário (`host`) → o que é oficial (`frame`/`showcase`) → pergunta.
+Não repetir o mesmo layout em sequência sem motivo.
 
-## 10. Regras obrigatórias
-1. Manter a identidade dark fantasy de Além da Fogueira, com iluminação quente de fogueira.
-2. Preservar a identidade oficial de Donecker.
-3. Não reutilizar o robô antigo como mascote oficial.
-4. Incluir efeitos sonoros em todos os vídeos.
-5. Manter música baixa e voz em primeiro plano.
-6. Sincronizar textos com a narração.
-7. Não inventar registros visuais de acontecimentos reais.
-8. Manter edição dinâmica sem exagerar nos efeitos.
-9. Encerrar com pergunta que estimule comentários.
-10. Adaptar cenas ao tema sem descaracterizar o canal.
+## 6. Apresentador oficial — Donecker (Chibi)
 
-## 11. Referências do projeto
-- `CLAUDE.md`
-- `docs/DIRECAO_VISUAL.md`
-- `src/config/theme.ts`
-- `src/config/layout.ts`
+Personagem chibi com chapéu de palha de aba larga e faixa vermelha, cabelo escuro espetado,
+rosto com cicatriz, armadura escura segmentada, capa vermelha com brasão solar e espada grande
+nas costas. Esse design é fixo.
+
+- Só imagens do catálogo; nunca gerar poses novas, redesenhar ou espelhar (espelhar inverte
+  cicatriz e brasão).
+- Pose por contexto: introdução → bem-vindo; explicação → mãos abertas; evidência → apontando;
+  revelação → surpreso; cautela/rumor → defesa; confirmação → joinha; conquista → sinal de vitória;
+  energia/lançamento → avanço de combate; reflexão/pergunta → descanso com caneca; despedida → aceno.
+- Movimento sutil: respiração, leve balanço, salto suave acompanhando a intensidade da voz,
+  "pop" curto na troca de pose. Desliza entre posições quando o layout muda.
+- Nunca cobrir a informação principal; fica à esquerda, de pé sobre o chão do cenário.
+
+## 7. Imagens externas
+
+- Ordem de preferência: material oficial (ex.: capturas da página da Steam) → licenças livres
+  (Wikimedia Commons, Openverse com uso comercial) → imagem fornecida manualmente.
+- Todo item leva crédito na tela e entra em `CREDITOS.md` (descrição do vídeo).
+- Selo "Imagem ilustrativa" em tudo que não for registro do fato narrado.
+- Imagens ganham zoom/pan lento (Ken Burns) e uma leve correção quente para integrar ao cenário.
+
+## 8. Movimento e edição
+
+- Corte por cena acompanhando a narração, com clarão de brasa e "whoosh".
+- Elementos entram com mola e saem nos últimos quadros da cena; nada fica parado.
+- Mais de uma imagem por cena alterna com deslize + fusão.
+- Efeitos discretos: nada que prejudique a leitura.
+
+## 9. Narração e áudio
+
+- Voz neural pt-BR natural (padrão `pt-BR-AntonioNeural`, levemente acelerada), loudness
+  normalizado; pausas curtas entre cenas e respiro maior antes do fim.
+- Trilha própria (alaúde, tambor, pad grave em Ré menor) muito baixa; ambiente de fogueira baixo.
+- Efeitos próprios em todos os vídeos: whoosh nos cortes, impacto em números e no gancho,
+  pergaminho em manchetes, lâmina em citações e no encerramento, estalo de brasa nas trocas de pose.
+
+## 10. Texto e conteúdo
+
+- Gancho forte nos 3 primeiros segundos.
+- Frases curtas, linguagem de conversa ao redor da fogueira ("viajante").
+- Rumores identificados como rumores; separar o que é oficial do que é especulação.
+- Encerrar com pergunta simples que convide a comentar.

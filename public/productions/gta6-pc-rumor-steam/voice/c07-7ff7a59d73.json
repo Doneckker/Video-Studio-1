@@ -1,0 +1,186 @@
+{
+  "words": [
+    {
+      "text": "Por",
+      "start": 0.097,
+      "end": 0.215
+    },
+    {
+      "text": "enquanto",
+      "start": 0.227,
+      "end": 0.769
+    },
+    {
+      "text": "é",
+      "start": 0.864,
+      "end": 0.982
+    },
+    {
+      "text": "rumor",
+      "start": 0.993,
+      "end": 1.394
+    },
+    {
+      "text": "E",
+      "start": 2.205,
+      "end": 2.323
+    },
+    {
+      "text": "você",
+      "start": 2.335,
+      "end": 2.748
+    },
+    {
+      "text": "Vai",
+      "start": 3.561,
+      "end": 3.774
+    },
+    {
+      "text": "esperar",
+      "start": 3.785,
+      "end": 4.163
+    },
+    {
+      "text": "o",
+      "start": 4.175,
+      "end": 4.222
+    },
+    {
+      "text": "PC",
+      "start": 4.234,
+      "end": 4.623
+    },
+    {
+      "text": "ou",
+      "start": 4.634,
+      "end": 4.776
+    },
+    {
+      "text": "já",
+      "start": 4.788,
+      "end": 4.941
+    },
+    {
+      "text": "garantiu",
+      "start": 4.953,
+      "end": 5.342
+    },
+    {
+      "text": "no",
+      "start": 5.354,
+      "end": 5.436
+    },
+    {
+      "text": "console",
+      "start": 5.448,
+      "end": 6.002
+    },
+    {
+      "text": "Conta",
+      "start": 6.816,
+      "end": 7.146
+    },
+    {
+      "text": "aqui",
+      "start": 7.158,
+      "end": 7.3
+    },
+    {
+      "text": "embaixo",
+      "start": 7.311,
+      "end": 7.854
+    }
+  ],
+  "aligned": [
+    {
+      "text": "Por",
+      "start": 0.097,
+      "end": 0.215
+    },
+    {
+      "text": "enquanto,",
+      "start": 0.227,
+      "end": 0.769
+    },
+    {
+      "text": "é",
+      "start": 0.864,
+      "end": 0.982
+    },
+    {
+      "text": "rumor.",
+      "start": 0.993,
+      "end": 1.394
+    },
+    {
+      "text": "E",
+      "start": 2.205,
+      "end": 2.323
+    },
+    {
+      "text": "você?",
+      "start": 2.335,
+      "end": 2.748
+    },
+    {
+      "text": "Vai",
+      "start": 3.561,
+      "end": 3.774
+    },
+    {
+      "text": "esperar",
+      "start": 3.785,
+      "end": 4.163
+    },
+    {
+      "text": "o",
+      "start": 4.175,
+      "end": 4.222
+    },
+    {
+      "text": "PC",
+      "start": 4.234,
+      "end": 4.623
+    },
+    {
+      "text": "ou",
+      "start": 4.634,
+      "end": 4.776
+    },
+    {
+      "text": "já",
+      "start": 4.788,
+      "end": 4.941
+    },
+    {
+      "text": "garantiu",
+      "start": 4.953,
+      "end": 5.342
+    },
+    {
+      "text": "no",
+      "start": 5.354,
+      "end": 5.436
+    },
+    {
+      "text": "console?",
+      "start": 5.448,
+      "end": 6.002
+    },
+    {
+      "text": "Conta",
+      "start": 6.816,
+      "end": 7.146
+    },
+    {
+      "text": "aqui",
+      "start": 7.158,
+      "end": 7.3
+    },
+    {
+      "text": "embaixo.",
+      "start": 7.311,
+      "end": 7.854
+    }
+  ]
+}

@@ -1,7 +1,47 @@
-# Instruções do projeto
+# Instruções do projeto — Além da Fogueira | Video Studio
 
-- Toda nova cena, template ou produção deve seguir rigorosamente `docs/DIRECAO_VISUAL.md` e `STYLE_GUIDE.md`: fantasia sombria, aventura dark fantasy, atmosfera cinematográfica e iluminação quente de fogueira. Donecker é o mascote oficial.
-- A arte oficial do mascote que for disponibilzada tem que Preservar o design aprovado e consultar a prancha de rig quando trabalhar com animação por camadas.
-- Cores, tipografia, espaçamentos e movimento implementados: `src/config/theme.ts`. Composição e posições: `src/config/layout.ts`. Não introduzir valores fixos nos componentes sem necessidade.
-- Estrutura e comandos: ver `README.md`.
-- Verificação: `npm run lint` e `npm run build`.
+Estúdio que transforma um roteiro em um vídeo vertical completo (narração, apresentador,
+cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal Além da Fogueira.
+
+## Regras de identidade (obrigatórias)
+
+- Seguir `STYLE_GUIDE.md` em toda cena, template ou produção: fantasia sombria medieval,
+  aventura cinematográfica, luz quente de fogueira, tons escuros com vermelho, laranja e dourado.
+  Nunca estética tecnológica/futurista.
+- **Cenário:** usar somente `public/assets/scenes/background-with-frame.png` e
+  `background-without-frame.png`. Não recriar, substituir, editar ou gerar cenários com IA.
+  Efeitos (luz, brasas, zoom) são camadas por cima, nunca alterações no arquivo.
+- **Apresentador (Donecker, o Chibi oficial):** usar somente as imagens de
+  `public/assets/presenter/`, escolhidas pelo catálogo (`public/assets/pose-catalog/`).
+  Não gerar, redesenhar, espelhar ou deformar poses. Preservar chapéu de palha, cabelo, rosto e
+  cicatriz, armadura escura, capa vermelha, brasão solar e espada. Sem pose adequada: usar a mais
+  próxima do catálogo. Não manter a mesma pose o vídeo inteiro.
+- **Fatos:** não inventar informações; não apresentar rumor como fato; em controvérsias, mostrar
+  os lados. Conferir `checagem.md` de cada produção antes de publicar.
+- **Imagens externas:** priorizar material oficial e licenças livres; registrar fonte, autor,
+  licença e URL (o pipeline faz isso). Não presumir que imagem de busca é livre. Imagem que não
+  documenta o fato recebe o selo "Imagem ilustrativa".
+- Não reutilizar o robô, componentes ou estruturas do Video Studio anterior.
+
+## Onde ficam as coisas
+
+- Cores, tipografia, movimento: `src/config/theme.ts`. Posições e áreas medidas nos cenários:
+  `src/config/layout.ts`. Não colocar valores fixos de estilo/posição nos componentes sem motivo.
+- Estrutura de pastas: `docs/ESTRUTURA.md`. Processo de produção: `docs/PRODUCAO.md`.
+- Catálogo de poses: `public/assets/pose-catalog/README.md` (gerado de `catalog.json`).
+
+## Fluxo de trabalho
+
+- Novo vídeo: `npm run studio -- new <slug>`, escrever `productions/<slug>/roteiro.md`,
+  depois `npm run studio -- make <slug>` (ou etapa por etapa; ver `docs/PRODUCAO.md`).
+- Novas poses adicionadas manualmente: colocar o PNG (fundo transparente) na categoria certa e
+  rodar `npm run catalog`; depois completar descrição, `keywords` e `moods` em `catalog.json`.
+- Ao pesquisar um assunto em sessão do Claude Code, apurar com fontes atuais e confiáveis e
+  registrar as fontes no comentário do roteiro.
+
+## Verificação
+
+- `npm run lint` e `npm run build` precisam passar.
+- Para revisar visualmente: `npx remotion still <composição> out/x.png --frame=N`
+  (no ambiente de nuvem, `--browser-executable=/opt/pw-browsers/chromium_headless_shell`).
+- Manter esta documentação, `STYLE_GUIDE.md` e `docs/` atualizados quando o projeto mudar.

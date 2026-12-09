@@ -1,138 +1,73 @@
-/**
- * Identidade visual do estúdio: tema escuro (único tema nesta versão).
- * Documentação e justificativas: docs/DIRECAO_VISUAL.md.
- * Componentes devem ler cores, fontes, tamanhos e movimentos daqui,
- * nunca usar valores fixos.
- */
+// Identidade visual implementada: cores, tipografia e movimento.
+// Siga STYLE_GUIDE.md antes de alterar qualquer valor.
 
-/** Paleta base. Nomes descrevem a função, não a cor. */
-const palette = {
-  // Fundo
-  background: "#0A0907", // quase preto, levemente quente
-  backgroundRaised: "#14110E", // camadas e painéis sobre o fundo
-  glow: "rgba(242, 106, 46, 0.14)", // brilho quente atrás do apresentador
-
-  // Superfícies (janelas de demonstração)
-  surface: "#F4F2EC", // corpo da janela (creme)
-  surfaceHeader: "#E9E6DE", // barra de título da janela
-  surfaceBorder: "rgba(22, 19, 15, 0.08)",
-  surfaceText: "#16130F",
-  surfaceTextMuted: "#77726A",
-  terminal: "#110D0A", // terminal/código dentro da janela
-  terminalText: "#EDE9E2",
-
-  // Destaques
-  orange: "#F26A2E", // destaque principal da marca
-  orangeSoft: "rgba(242, 106, 46, 0.18)",
-  green: "#2BAA5E", // sucesso, checks, números positivos
-
-  // Texto sobre o fundo escuro
-  text: "#F5F5F0", // palavra atual / texto principal
-  textSpoken: "#6B6B66", // palavras já faladas na frase
-  textMuted: "#A3A19B", // apoio
-
-  // Apresentador (robô)
-  robotBody: "#2B2D33", // grafite
-  robotBodyLight: "#3D4048", // realce das formas arredondadas
-  robotVisor: "#07090C", // tela do rosto
-  robotGlow: "#FF8A4C", // olhos e antena (luz laranja)
-
-  // Gráficos: sequência para séries/cartões; laranja sempre primeiro
-  chart: [
-    "#F26A2E",
-    "#3B82F6",
-    "#2BAA5E",
-    "#8B5CF6",
-    "#EAB308",
-    "#EF4444",
-    "#06B6D4",
-  ],
+export const COLORS = {
+  night: "#0b0705",
+  charcoal: "#140d09",
+  ember: "#ff7a1a",
+  emberSoft: "#ff9a3d",
+  gold: "#f2b84b",
+  goldPale: "#ffd98a",
+  blood: "#b3141b",
+  crimson: "#d42a1e",
+  iron: "#3a2a20",
+  ironLight: "#7a4a24",
+  parchment: "#efe2c6",
+  text: "#fbf3e6",
+  textMuted: "#cbb8a0",
+  shadow: "rgba(0,0,0,0.75)",
 } as const;
 
-export const THEME = {
-  colors: {
-    ...palette,
-    // Aliases usados pelos componentes existentes (manter compatibilidade).
-    backgroundAlt: palette.backgroundRaised,
-    primary: palette.orange,
-    accent: palette.orange,
-    captionHighlight: palette.orange,
-  },
-
-  fonts: {
-    // Preferência: Inter e JetBrains Mono (licença livre). Enquanto não forem
-    // incluídas como arquivos locais, valem as alternativas do sistema.
-    heading:
-      "'Inter', 'Segoe UI', 'Helvetica Neue', Arial, system-ui, sans-serif",
-    body: "'Inter', 'Segoe UI', 'Helvetica Neue', Arial, system-ui, sans-serif",
-    mono: "'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace",
-  },
-
-  /** Tamanhos em px para 1080x1920. */
-  fontSizes: {
-    headline: 92, // frase falada
-    title: 104, // títulos de abertura
-    subtitle: 52,
-    badge: 40, // selo de etapa
-    body: 48,
-    windowTitle: 28, // título da barra da janela
-    windowBody: 40, // texto dentro da janela
-    mono: 34, // código, listas de tarefas
-    caption: 68,
-  },
-
-  fontWeights: {
-    regular: 400,
-    medium: 600,
-    bold: 700,
-    heavy: 800,
-  },
-
-  lineHeights: {
-    tight: 1.05,
-    normal: 1.25,
-    relaxed: 1.4,
-  },
-
-  /** Escala de espaçamento (múltiplos de 8). */
-  spacing: {
-    xs: 8,
-    sm: 16,
-    md: 24,
-    lg: 40,
-    xl: 64,
-    xxl: 96,
-  },
-
-  radii: {
-    sm: 12,
-    md: 20,
-    lg: 32, // janelas
-    pill: 999,
-  },
-  /** Alias usado pelos componentes existentes. */
-  radius: 32,
-
-  shadows: {
-    window: "0 30px 80px rgba(0, 0, 0, 0.55)",
-    soft: "0 12px 32px rgba(0, 0, 0, 0.35)",
-  },
-
-  /** Parâmetros de movimento compartilhados. */
-  motion: {
-    /** Entrada padrão de elementos (spring do Remotion). */
-    springEnter: { damping: 200 },
-    /** Entrada com leve "pop" (selos, palavras-chave). */
-    springPop: { damping: 14, mass: 0.6 },
-    /** Respiração da janela: escala mínima → máxima. */
-    windowBreath: [1, 1.01] as const,
-    /** Amplitude de flutuação de elementos e do apresentador, em px. */
-    floatAmplitude: 10,
-    /** Ciclo de flutuação/respiração, em segundos. */
-    floatPeriodSeconds: 3,
-    /** Atraso entre itens em sequência, em frames. */
-    staggerFrames: 6,
-  },
+export const FONTS = {
+  title: "Cinzel",
+  body: "Alegreya Sans",
 } as const;
 
-export type Theme = typeof THEME;
+/** Arquivos em public/fonts (licença OFL). */
+export const FONT_FILES = [
+  { family: FONTS.title, file: "fonts/Cinzel-Variable.ttf", weight: "400 900" },
+  { family: FONTS.body, file: "fonts/AlegreyaSans-Medium.ttf", weight: "500" },
+  { family: FONTS.body, file: "fonts/AlegreyaSans-Bold.ttf", weight: "700" },
+  { family: FONTS.body, file: "fonts/AlegreyaSans-ExtraBold.ttf", weight: "800" },
+  { family: FONTS.body, file: "fonts/AlegreyaSans-Black.ttf", weight: "900" },
+] as const;
+
+export const TYPE = {
+  caption: 78,
+  hookTitle: 104,
+  plaque: 46,
+  banner: 34,
+  headline: 54,
+  factValue: 190,
+  factLabel: 50,
+  quote: 54,
+  credit: 22,
+} as const;
+
+/** Texto legível sobre fundo de fogo: contorno escuro + brilho quente discreto. */
+export const TEXT_SHADOW = {
+  strong: "0 4px 0 rgba(0,0,0,0.85), 0 0 18px rgba(0,0,0,0.9), 0 0 42px rgba(0,0,0,0.6)",
+  warmGlow: "0 0 24px rgba(255,122,26,0.55), 0 4px 0 rgba(0,0,0,0.8)",
+} as const;
+
+export const GRADIENTS = {
+  fireText: `linear-gradient(180deg, ${"#fff1c9"} 0%, ${"#ffc65a"} 45%, ${"#ff7a1a"} 100%)`,
+  ironPanel: "linear-gradient(180deg, rgba(38,24,16,0.94) 0%, rgba(18,11,8,0.96) 100%)",
+  ironBorder: "linear-gradient(135deg, #c98a3e 0%, #6b3a1c 35%, #e0a050 55%, #5a3016 80%, #b87632 100%)",
+} as const;
+
+export const MOTION = {
+  /** Mola padrão para entradas. */
+  spring: { damping: 14, stiffness: 120, mass: 0.8 },
+  springSoft: { damping: 20, stiffness: 80, mass: 1 },
+  /** Troca de cenário (com/sem quadro), em quadros. */
+  backgroundCrossfade: 14,
+  /** Saída dos elementos antes do fim da cena, em quadros. */
+  exitFrames: 8,
+  /** Zoom lento do cenário ao longo do vídeo. */
+  sceneryZoom: 0.035,
+  presenterBreath: 0.012,
+  presenterSway: 0.8,
+  presenterTalkBounce: 14,
+  kenBurnsZoom: 0.12,
+} as const;

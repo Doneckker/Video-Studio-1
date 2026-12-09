@@ -1,7 +1,7 @@
 {
-  "name": "video-studio-base",
+  "name": "alem-da-fogueira-studio",
   "version": "1.0.0",
-  "description": "Estúdio automatizado de vídeos curtos verticais (YouTube Shorts / TikTok) com Remotion",
+  "description": "Estúdio automatizado de vídeos verticais do canal Além da Fogueira (Remotion)",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
@@ -9,6 +9,7 @@
   },
   "private": true,
   "dependencies": {
+    "@anthropic-ai/sdk": "1.18.0",
     "@remotion/cli": "4.0.547",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -27,10 +28,11 @@
     "build": "remotion bundle",
     "lint": "eslint src && tsc",
     "compositions": "remotion compositions",
-    "render:demo": "remotion render DemoVertical out/demo.mp4",
-    "still:demo": "remotion still DemoVertical out/demo.png --frame=100",
-    "upgrade": "remotion upgrade",
-    "produce": "node scripts/produce.mjs"
+    "studio": "node scripts/studio.mjs",
+    "catalog": "node scripts/catalog.mjs",
+    "audio:generate": "node scripts/audio/generate-audio.mjs",
+    "preview:still": "remotion still preview-layouts out/preview.png --frame=150",
+    "upgrade": "remotion upgrade"
   },
   "allowScripts": {
     "esbuild": false

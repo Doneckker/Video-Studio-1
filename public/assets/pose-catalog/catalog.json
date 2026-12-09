@@ -1,0 +1,422 @@
+{
+  "$comment": "Gerado/atualizado por `npm run catalog`. Edite livremente label, description, useWhen, moods, energy, keywords, anchorX e heightFactor: o script preserva esses campos.",
+  "updatedAt": "2026-12-09",
+  "poses": [
+    {
+      "label": "Avanço de combate",
+      "description": "Correndo para frente, punho cerrado e capa ao vento. Energia, urgência e ação.",
+      "useWhen": [
+        "lançamento",
+        "corrida",
+        "batalha",
+        "virada de ritmo"
+      ],
+      "moods": [
+        "hype",
+        "transition"
+      ],
+      "energy": "high",
+      "keywords": [
+        "lançamento",
+        "lança",
+        "chegou",
+        "corrida",
+        "guerra",
+        "batalha",
+        "rápido",
+        "agora",
+        "urgente",
+        "ataque",
+        "disputa",
+        "vamos"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 1,
+      "id": "avanco-de-combate",
+      "originalFile": "03_Acao/03_Avanco_de_Combate.png",
+      "src": "assets/presenter/action/avanco-de-combate.png",
+      "category": "action",
+      "width": 1199,
+      "height": 1312,
+      "bbox": {
+        "x": 12,
+        "y": 9,
+        "w": 1130,
+        "h": 1297
+      },
+      "sha256": "d91c4c64879aaf6a1d85e85720d0a7ced77b80acb716761020c761a3c8c20a86"
+    },
+    {
+      "label": "Aceno",
+      "description": "Acena com a mão erguida e a outra na cintura. Saudação e despedida.",
+      "useWhen": [
+        "encerramento",
+        "despedida",
+        "até a próxima"
+      ],
+      "moods": [
+        "outro",
+        "intro"
+      ],
+      "energy": "medium",
+      "keywords": [
+        "até",
+        "comenta",
+        "comente",
+        "conta aqui",
+        "despeço",
+        "inscreva",
+        "me conta",
+        "nos comentários",
+        "próxima",
+        "segue",
+        "tchau"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 1,
+      "id": "aceno",
+      "originalFile": "04_Saudacao/04_Aceno.png",
+      "src": "assets/presenter/gestures/aceno.png",
+      "category": "gestures",
+      "width": 1199,
+      "height": 1312,
+      "bbox": {
+        "x": 135,
+        "y": 3,
+        "w": 927,
+        "h": 1263
+      },
+      "sha256": "2b74218c145b15c132a6719117c54d37779f31250e37200f9503bd58294dba61"
+    },
+    {
+      "label": "Apontando à direita",
+      "description": "Aponta firme para o lado direito da tela. Chama atenção para imagem, número ou manchete.",
+      "useWhen": [
+        "destacar uma evidência",
+        "olha isso",
+        "mostrar dado importante"
+      ],
+      "moods": [
+        "emphasis"
+      ],
+      "energy": "medium",
+      "keywords": [
+        "olha",
+        "veja",
+        "repara",
+        "aqui",
+        "isso",
+        "atenção",
+        "mostra",
+        "imagem",
+        "segundo",
+        "anunciou",
+        "confirmou"
+      ],
+      "anchorX": 0.42,
+      "heightFactor": 1,
+      "id": "apontando-direita",
+      "originalFile": "02_Enfase/03_Apontando_Direita.png",
+      "src": "assets/presenter/gestures/apontando-direita.png",
+      "category": "gestures",
+      "width": 1199,
+      "height": 1312,
+      "bbox": {
+        "x": 50,
+        "y": 8,
+        "w": 1038,
+        "h": 1281
+      },
+      "sha256": "7af3c02cf29727829b7cbe447583d96ba6692c46f846aaf3a5b6d5f62c85b38e"
+    },
+    {
+      "label": "Sinal de vitória",
+      "description": "Piscadela com sinal de V perto do olho. Celebração descontraída.",
+      "useWhen": [
+        "conquista",
+        "recorde",
+        "boa notícia",
+        "dica esperta"
+      ],
+      "moods": [
+        "celebrate"
+      ],
+      "energy": "high",
+      "keywords": [
+        "vitória",
+        "venceu",
+        "recorde",
+        "conquista",
+        "sucesso",
+        "ganhou",
+        "finalmente",
+        "boa notícia"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 1,
+      "id": "sinal-de-vitoria",
+      "originalFile": "01_Gestos/01_Sinal_de_Vitoria.png",
+      "src": "assets/presenter/gestures/sinal-de-vitoria.png",
+      "category": "gestures",
+      "width": 1199,
+      "height": 1312,
+      "bbox": {
+        "x": 79,
+        "y": 14,
+        "w": 1038,
+        "h": 1279
+      },
+      "sha256": "9097b1edecb04c50493491b68aabb659ec0a8b69b3e3077b6b997646f220eb9f"
+    },
+    {
+      "label": "Bem-vindo",
+      "description": "Acena com uma mão e abre a outra, sorrindo. Pose de abertura e recepção.",
+      "useWhen": [
+        "gancho e introdução",
+        "convite para ouvir a história"
+      ],
+      "moods": [
+        "intro",
+        "outro"
+      ],
+      "energy": "medium",
+      "keywords": [
+        "olá",
+        "bem-vindo",
+        "bem-vindos",
+        "viajante",
+        "viajantes",
+        "hoje",
+        "sente-se",
+        "chegou"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 1,
+      "id": "bem-vindo",
+      "originalFile": "01_Apresentacao/01_BemVindo_Apresentacao.png",
+      "src": "assets/presenter/presentation/bem-vindo.png",
+      "category": "presentation",
+      "width": 1087,
+      "height": 1447,
+      "bbox": {
+        "x": 66,
+        "y": 7,
+        "w": 925,
+        "h": 1424
+      },
+      "sha256": "7aa0a4a93ed7db5f924b84d37c0ea65f517b9bbf6bad782548891ae1df18e4d5"
+    },
+    {
+      "label": "Mãos abertas",
+      "description": "Braços abertos, palmas para cima: explicando ou apresentando um assunto.",
+      "useWhen": [
+        "explicação",
+        "contexto",
+        "apresentar um tema"
+      ],
+      "moods": [
+        "explain",
+        "intro"
+      ],
+      "energy": "medium",
+      "keywords": [
+        "explica",
+        "entenda",
+        "basicamente",
+        "contexto",
+        "funciona",
+        "ou seja",
+        "isso significa",
+        "porque"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 1,
+      "id": "maos-abertas",
+      "originalFile": "01_Apresentacao/02_MaosAbertas_Apresentando.png",
+      "src": "assets/presenter/presentation/maos-abertas.png",
+      "category": "presentation",
+      "width": 1170,
+      "height": 1344,
+      "bbox": {
+        "x": 73,
+        "y": 0,
+        "w": 1024,
+        "h": 1325
+      },
+      "sha256": "f5e90e531eb1a634e54a0da1b90a78ca838112a3649ca3879f09e6a496a51e00"
+    },
+    {
+      "label": "Defesa (braços abertos)",
+      "description": "Postura de guarda com as mãos à frente: calma, alerta ou cautela.",
+      "useWhen": [
+        "calma, não é bem assim",
+        "alerta",
+        "rumor não confirmado",
+        "cuidado"
+      ],
+      "moods": [
+        "caution"
+      ],
+      "energy": "high",
+      "keywords": [
+        "calma",
+        "espera",
+        "cuidado",
+        "atenção",
+        "rumor",
+        "boato",
+        "não é bem assim",
+        "alerta",
+        "perigo",
+        "problema",
+        "críticas",
+        "porém",
+        "mas"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 1,
+      "id": "defesa-bracos-abertos",
+      "originalFile": "02_Defesa/02_Defesa_com_Bracos_Abertos.png",
+      "src": "assets/presenter/reactions/defesa-bracos-abertos.png",
+      "category": "reactions",
+      "width": 1199,
+      "height": 1312,
+      "bbox": {
+        "x": 11,
+        "y": 13,
+        "w": 1173,
+        "h": 1292
+      },
+      "sha256": "ae4073046bc2a331430f92928be2e4015e17a8b94fcd24b705fc602ff0dbe013"
+    },
+    {
+      "label": "Joinha",
+      "description": "Polegar para cima com sorriso confiante. Aprovação, confirmação ou recomendação.",
+      "useWhen": [
+        "confirmação oficial",
+        "aprovação",
+        "recomendação"
+      ],
+      "moods": [
+        "celebrate",
+        "confirm"
+      ],
+      "energy": "medium",
+      "keywords": [
+        "confirmado",
+        "confirmada",
+        "oficial",
+        "aprovado",
+        "vale a pena",
+        "recomendo",
+        "positivo",
+        "bom",
+        "ótimo",
+        "melhorou"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 1,
+      "id": "joinha",
+      "originalFile": "04_Aprovacao/05_Joinha_Confirmacao.png",
+      "src": "assets/presenter/reactions/joinha.png",
+      "category": "reactions",
+      "width": 1024,
+      "height": 1536,
+      "bbox": {
+        "x": 17,
+        "y": 10,
+        "w": 949,
+        "h": 1490
+      },
+      "sha256": "e2a4591225976cb16c57302ff9a2b5c97c0c1308b45340b6b6404273e83c7551"
+    },
+    {
+      "label": "Surpreso",
+      "description": "Mãos no rosto, boca aberta e sinais de espanto. Revelações e notícias inesperadas.",
+      "useWhen": [
+        "notícia surpreendente",
+        "número absurdo",
+        "reviravolta"
+      ],
+      "moods": [
+        "reaction"
+      ],
+      "energy": "high",
+      "keywords": [
+        "incrível",
+        "absurdo",
+        "inacreditável",
+        "surpresa",
+        "chocou",
+        "chocante",
+        "ninguém esperava",
+        "simplesmente",
+        "acredite",
+        "milhões",
+        "bilhões",
+        "polêmica",
+        "vazou",
+        "vazamento"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 1,
+      "id": "surpreso",
+      "originalFile": "03_Reacoes/04_Surpreso.png",
+      "src": "assets/presenter/reactions/surpreso.png",
+      "category": "reactions",
+      "width": 1070,
+      "height": 1470,
+      "bbox": {
+        "x": 71,
+        "y": 7,
+        "w": 923,
+        "h": 1447
+      },
+      "sha256": "454e66b40cb28fcc660e5439451052bb6793006bb5d3e1febcb613d802daaf56"
+    },
+    {
+      "label": "Descanso com caneca",
+      "description": "Sentado em uma pedra com caneca quente. Tom de conversa, reflexão e histórias ao redor da fogueira.",
+      "useWhen": [
+        "reflexão",
+        "curiosidade histórica",
+        "conversa tranquila",
+        "pergunta final"
+      ],
+      "moods": [
+        "calm",
+        "story",
+        "outro"
+      ],
+      "energy": "low",
+      "keywords": [
+        "história",
+        "antigamente",
+        "lembra",
+        "curiosidade",
+        "reflexão",
+        "pensa",
+        "imagine",
+        "enquanto isso",
+        "você acha",
+        "e você"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 0.9,
+      "id": "descanso-com-caneca",
+      "originalFile": "05_Descanso/05_Descanso_com_Caneca.png",
+      "src": "assets/presenter/rest/descanso-com-caneca.png",
+      "category": "rest",
+      "width": 1230,
+      "height": 1278,
+      "bbox": {
+        "x": 14,
+        "y": 5,
+        "w": 1184,
+        "h": 1265
+      },
+      "sha256": "8f6af986bff5416ba9516853c19c06176d0cb131f21f02c80ba1c0d13cc83656"
+    }
+  ],
+  "objects": []
+}
