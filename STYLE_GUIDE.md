@@ -38,7 +38,7 @@ Manter margens seguras para textos e informações importantes. A composição p
 - Evitar parágrafos longos e excesso de elementos simultâneos.
 
 ## 5. Apresentador e mascote oficial — Donecker
-Donecker é o mascote oficial e definitivo de Além da Fogueira. A arte aprovada pelo usuário é a referência de identidade do personagem. O robô grafite das versões antigas não deve ser tratado como mascote oficial nem como referência para redesenhar Donecker.
+Donecker é o mascote oficial e definitivo de Além da Fogueira. A arte aprovada pelo usuário é a referência de identidade do personagem.
 
 ### Identidade visual a preservar
 - Personagem chibi de fantasia/aventura, com chapéu de palha de aba larga e faixa vermelha.
@@ -56,9 +56,7 @@ Donecker é o mascote oficial e definitivo de Além da Fogueira. A arte aprovada
 - Não exagerar nos movimentos nem deixar o mascote encobrir evidências importantes.
 
 ### Arquivos do mascote
-- Arte principal destinada ao projeto: `public/mascot/donecker.png`.
-- A prancha de peças e articulações serve como referência de rig; não deve ser usada como se fosse uma pose final de apresentação.
-- Não usar `AVATAR.png` na raiz: esse arquivo foi descontinuado.
+- As amostras de peças e articulações serve como referência de rig; não deve ser usada como se fosse uma pose final de apresentação.
 
 ## 6. Imagens, evidências e cenas
 Ilustrar o que está sendo narrado com capturas reais, interfaces, documentos, publicações, gráficos, comparações, linhas do tempo ou ilustrações contextualizadas. Não apresentar imagens inventadas como registros reais. Comentários individuais não representam automaticamente toda a comunidade.
@@ -93,4 +91,3 @@ Encerrar com uma pergunta provocativa diretamente relacionada ao tema, fácil de
 - `docs/DIRECAO_VISUAL.md`
 - `src/config/theme.ts`
 - `src/config/layout.ts`
-- `public/mascot/donecker.png` (arte principal do mascote)
