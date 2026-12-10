@@ -1,0 +1,116 @@
+{
+  "performance": [
+    {
+      "text": "Segundo o Eurogamer e outros sites, os rumores de GTA 6 no PC aumentaram depois das alterações da Rockstar na Steam.",
+      "emotion": "enfatico",
+      "pauseAfter": 0
+    }
+  ],
+  "aligned": [
+    {
+      "text": "Segundo",
+      "start": 0.097,
+      "end": 0.576
+    },
+    {
+      "text": "o",
+      "start": 0.587,
+      "end": 0.622
+    },
+    {
+      "text": "Eurogamer",
+      "start": 0.634,
+      "end": 1.113
+    },
+    {
+      "text": "e",
+      "start": 1.125,
+      "end": 1.207
+    },
+    {
+      "text": "outros",
+      "start": 1.218,
+      "end": 1.475
+    },
+    {
+      "text": "sites,",
+      "start": 1.487,
+      "end": 1.943
+    },
+    {
+      "text": "os",
+      "start": 2.246,
+      "end": 2.351
+    },
+    {
+      "text": "rumores",
+      "start": 2.363,
+      "end": 2.784
+    },
+    {
+      "text": "de",
+      "start": 2.795,
+      "end": 2.865
+    },
+    {
+      "text": "GTA",
+      "start": 2.877,
+      "end": 3.239
+    },
+    {
+      "text": "6",
+      "start": 3.251,
+      "end": 3.395
+    },
+    {
+      "text": "no",
+      "start": 3.395,
+      "end": 3.683
+    },
+    {
+      "text": "PC",
+      "start": 3.695,
+      "end": 3.94
+    },
+    {
+      "text": "aumentaram",
+      "start": 3.952,
+      "end": 4.419
+    },
+    {
+      "text": "depois",
+      "start": 4.431,
+      "end": 4.793
+    },
+    {
+      "text": "das",
+      "start": 4.805,
+      "end": 4.898
+    },
+    {
+      "text": "alterações",
+      "start": 4.91,
+      "end": 5.552
+    },
+    {
+      "text": "da",
+      "start": 5.564,
+      "end": 5.657
+    },
+    {
+      "text": "Rockstar",
+      "start": 5.669,
+      "end": 6.195
+    },
+    {
+      "text": "na",
+      "start": 6.207,
+      "end": 6.312
+    },
+    {
+      "text": "Steam.",
+      "start": 6.323,
+      "end": 6.627
+    }
+  ]
+}

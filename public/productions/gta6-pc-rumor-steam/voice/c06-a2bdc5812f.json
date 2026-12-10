@@ -1,0 +1,166 @@
+{
+  "performance": [
+    {
+      "text": "O que é oficial: GTA 6 saiu em 19 de novembro, só para PlayStation 5 e Xbox Series.",
+      "emotion": "confiante",
+      "pauseAfter": 0.2
+    },
+    {
+      "text": "A Rockstar não anunciou versão para PC e não comentou o caso.",
+      "emotion": "confiante",
+      "pauseAfter": 0
+    }
+  ],
+  "aligned": [
+    {
+      "text": "O",
+      "start": 0.096,
+      "end": 0.2
+    },
+    {
+      "text": "que",
+      "start": 0.212,
+      "end": 0.362
+    },
+    {
+      "text": "é",
+      "start": 0.374,
+      "end": 0.455
+    },
+    {
+      "text": "oficial:",
+      "start": 0.467,
+      "end": 1.022
+    },
+    {
+      "text": "GTA",
+      "start": 1.312,
+      "end": 1.694
+    },
+    {
+      "text": "6",
+      "start": 1.705,
+      "end": 1.818
+    },
+    {
+      "text": "saiu",
+      "start": 1.818,
+      "end": 2.272
+    },
+    {
+      "text": "em",
+      "start": 2.284,
+      "end": 2.342
+    },
+    {
+      "text": "19",
+      "start": 2.353,
+      "end": 2.51
+    },
+    {
+      "text": "de",
+      "start": 2.51,
+      "end": 2.667
+    },
+    {
+      "text": "novembro,",
+      "start": 2.667,
+      "end": 3.372
+    },
+    {
+      "text": "só",
+      "start": 3.638,
+      "end": 3.788
+    },
+    {
+      "text": "para",
+      "start": 3.8,
+      "end": 3.997
+    },
+    {
+      "text": "PlayStation",
+      "start": 4.008,
+      "end": 4.599
+    },
+    {
+      "text": "5",
+      "start": 4.61,
+      "end": 4.848
+    },
+    {
+      "text": "e",
+      "start": 4.848,
+      "end": 5.085
+    },
+    {
+      "text": "Xbox",
+      "start": 5.096,
+      "end": 5.744
+    },
+    {
+      "text": "Series.",
+      "start": 5.756,
+      "end": 6.231
+    },
+    {
+      "text": "A",
+      "start": 7.328,
+      "end": 7.432
+    },
+    {
+      "text": "Rockstar",
+      "start": 7.444,
+      "end": 8
+    },
+    {
+      "text": "não",
+      "start": 8.011,
+      "end": 8.162
+    },
+    {
+      "text": "anunciou",
+      "start": 8.173,
+      "end": 8.567
+    },
+    {
+      "text": "versão",
+      "start": 8.578,
+      "end": 8.949
+    },
+    {
+      "text": "para",
+      "start": 8.96,
+      "end": 9.122
+    },
+    {
+      "text": "PC",
+      "start": 9.134,
+      "end": 9.435
+    },
+    {
+      "text": "e",
+      "start": 9.446,
+      "end": 9.516
+    },
+    {
+      "text": "não",
+      "start": 9.527,
+      "end": 9.701
+    },
+    {
+      "text": "comentou",
+      "start": 9.713,
+      "end": 10.175
+    },
+    {
+      "text": "o",
+      "start": 10.187,
+      "end": 10.233
+    },
+    {
+      "text": "caso.",
+      "start": 10.245,
+      "end": 10.592
+    }
+  ]
+}

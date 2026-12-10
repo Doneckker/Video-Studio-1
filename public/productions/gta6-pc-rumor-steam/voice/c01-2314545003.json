@@ -1,0 +1,91 @@
+{
+  "performance": [
+    {
+      "text": "A Rockstar mexeu na Steam, e a internet inteira acordou sonhando com GTA 6 no PC.",
+      "emotion": "animado",
+      "pauseAfter": 0
+    }
+  ],
+  "aligned": [
+    {
+      "text": "A",
+      "start": 0.094,
+      "end": 0.194
+    },
+    {
+      "text": "Rockstar",
+      "start": 0.205,
+      "end": 0.669
+    },
+    {
+      "text": "mexeu",
+      "start": 0.681,
+      "end": 0.968
+    },
+    {
+      "text": "na",
+      "start": 0.979,
+      "end": 1.079
+    },
+    {
+      "text": "Steam,",
+      "start": 1.09,
+      "end": 1.411
+    },
+    {
+      "text": "e",
+      "start": 1.687,
+      "end": 1.776
+    },
+    {
+      "text": "a",
+      "start": 1.787,
+      "end": 1.831
+    },
+    {
+      "text": "internet",
+      "start": 1.842,
+      "end": 2.362
+    },
+    {
+      "text": "inteira",
+      "start": 2.373,
+      "end": 2.639
+    },
+    {
+      "text": "acordou",
+      "start": 2.65,
+      "end": 3.015
+    },
+    {
+      "text": "sonhando",
+      "start": 3.026,
+      "end": 3.479
+    },
+    {
+      "text": "com",
+      "start": 3.49,
+      "end": 3.612
+    },
+    {
+      "text": "GTA",
+      "start": 3.623,
+      "end": 3.944
+    },
+    {
+      "text": "6",
+      "start": 3.955,
+      "end": 4.099
+    },
+    {
+      "text": "no",
+      "start": 4.099,
+      "end": 4.386
+    },
+    {
+      "text": "PC.",
+      "start": 4.397,
+      "end": 4.773
+    }
+  ]
+}

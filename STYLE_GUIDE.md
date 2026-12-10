@@ -95,8 +95,10 @@ nas costas. Esse design é fixo.
 
 ## 9. Narração e áudio
 
-- Voz neural pt-BR natural (padrão `pt-BR-AntonioNeural`, levemente acelerada), loudness
-  normalizado; pausas curtas entre cenas e respiro maior antes do fim.
+- A voz é a do personagem: jovem, calorosa e com energia de aventureiro contando uma história.
+  Nunca monótona: cada frase tem emoção (animado no gancho, surpreso nas revelações, calmo e
+  sério para conter rumores, caloroso na despedida), coerente com a pose em cena.
+- Loudness normalizado; pausas naturais entre frases e respiro maior antes do fim.
 - Trilha própria (alaúde, tambor, pad grave em Ré menor) muito baixa; ambiente de fogueira baixo.
 - Efeitos próprios em todos os vídeos: whoosh nos cortes, impacto em números e no gancho,
   pergaminho em manchetes, lâmina em citações e no encerramento, estalo de brasa nas trocas de pose.

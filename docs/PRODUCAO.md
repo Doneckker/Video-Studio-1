@@ -44,6 +44,8 @@ Texto narrado enquanto as imagens aparecem no quadro.
 [apresentador: Calma, viajante | pose: defesa-bracos-abertos]
 [destaque: Título | midia: productions/slug/media/minha.png | credito: Fonte]
 [pergunta: Pergunta exibida no cartão final]
+[quadro: Título | emocao: misterioso]             (emoção da voz na cena)
+(surpreso) Frase com emoção própria.             (emoção de uma frase)
 ```
 
 Opções em qualquer cena: `pose`, `fundo: quadro|aberto`, `destaque: palavra, palavra`,
@@ -86,11 +88,22 @@ Uma imagem errada ou fraca pode ser trocada no `plan.json` (`media`) — o créd
 - Padrão: vozes neurais pt-BR via `edge-tts` (gratuito, sem chave, requer Python + internet):
   `pt-BR-AntonioNeural` (masculina, padrão), `pt-BR-FranciscaNeural`,
   `pt-BR-ThalitaMultilingualNeural`. Instalação: `pip install edge-tts`.
-- Alternativa premium: ElevenLabs (`--provider=elevenlabs`, `ELEVENLABS_API_KEY`,
-  `ELEVENLABS_VOICE_ID`), mais expressiva; também devolve tempos por caractere.
-- Cada cena é sintetizada separadamente (cache por texto) e unida com pausas; loudness
-  normalizado (−15 LUFS). Os tempos por palavra alimentam legendas e trocas de pose, e a
-  intensidade da voz quadro a quadro anima o apresentador.
+- Vozes multilíngues (mais conversacionais, também falam pt-BR): `en-US-AndrewMultilingualNeural`,
+  `en-US-BrianMultilingualNeural`, `en-AU-WilliamMultilingualNeural`, `it-IT-GiuseppeMultilingualNeural`
+  (use `voz:` no roteiro ou `--voice=`).
+- Alternativa premium, a mais emotiva: ElevenLabs v3 (`--provider=elevenlabs`,
+  `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`; modelo padrão `eleven_v3`, troque com
+  `ELEVENLABS_MODEL`). Recebe as emoções como audio tags e devolve tempos por caractere.
+- **Interpretação (voz com emoção):** cada frase é sintetizada separadamente com uma emoção
+  (`scripts/pipeline/emotion.mjs`), que vira velocidade, tom e volume no edge-tts ou "audio tag"
+  na ElevenLabs v3. A emoção vem, nesta ordem: da marcação no roteiro (`emocao: empolgado` na
+  cena ou `(surpreso)` no começo de uma frase), das palavras de reação do catálogo ("calma",
+  "inacreditável", "confirmado"), da pose da cena (a voz acompanha o corpo) e da pontuação.
+  Emoções: neutro, animado, empolgado, surpreso, enfatico, confiante, misterioso, calmo, serio,
+  caloroso, ironico. O ajuste fixo do personagem (`CHARACTER`) deixa a voz um pouco mais jovem.
+- As frases são unidas com pausas naturais (mais longas após perguntas e reticências) e o
+  áudio final é normalizado (−15 LUFS). Os tempos por palavra alimentam legendas e trocas de
+  pose, e a intensidade da voz quadro a quadro anima o apresentador.
 - Ajustes de pronúncia ficam em `SPOKEN` (`scripts/pipeline/voice.mjs`), sem mudar as legendas.
 
 ## 5. Montagem (`video.json`)

@@ -8,14 +8,16 @@
 //   alinhamento por caractere).
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ROOT, log, paths, readJson, writeJson } from "../lib/common.mjs";
 import { decodePcm, findFfmpeg, findPython, mediaDuration } from "../lib/tools.mjs";
+import { CHARACTER, EMOTIONS, elevenTagged, performScene, prosody } from "./emotion.mjs";
 
 const FPS = 30;
 export const DEFAULT_VOICE = "pt-BR-AntonioNeural";
-const DEFAULT_RATE = "+6%";
+const DEFAULT_RATE = "+0%";
 /** Pausa após cada cena (respiro entre ideias). */
 const GAP = { default: 0.32, host: 0.4, outro: 1.6 };
 
@@ -64,20 +66,49 @@ export function alignWords(text, boundaries) {
   return out;
 }
 
-async function ttsEdge(text, voice, rate, mp3, json) {
+/** Sintetiza os trechos (um por frase, cada um com sua entonação) e os une com pausas. */
+async function ttsEdge(segs, voice, baseRate, mp3, workDir) {
   const py = findPython();
   if (!py) throw new Error("Python não encontrado (necessário para edge-tts).");
-  const txt = mp3.replace(/\.mp3$/, ".txt");
-  writeFileSync(txt, spoken(text));
-  execFileSync(py, ["-I", join(ROOT, "scripts/tts/edge_tts_words.py"), "--voice", voice, "--rate", rate, "--text-file", txt, "--out-audio", mp3, "--out-json", json], {
+  const parts = segs.map((sg, i) => ({
+    text: spoken(sg.text),
+    ...prosody(sg, baseRate),
+    out_audio: join(workDir, `seg-${i}.mp3`),
+    out_json: join(workDir, `seg-${i}.json`),
+  }));
+  const list = join(workDir, "segments.json");
+  writeFileSync(list, JSON.stringify(parts));
+  execFileSync(py, ["-I", join(ROOT, "scripts/tts/edge_tts_words.py"), "--voice", voice, "--segments", list], {
     stdio: ["ignore", "inherit", "inherit"],
   });
-  rmSync(txt);
-  const { words } = readJson(json);
+  // Junta os trechos com as pausas e acumula os tempos das palavras.
+  const words = [];
+  let t = 0;
+  const durations = parts.map((part, i) => {
+    const d = mediaDuration(part.out_audio) + segs[i].pauseAfter;
+    const local = alignWords(segs[i].text, readJson(part.out_json).words);
+    for (const w of local) words.push({ text: w.text, start: +(t + w.start).toFixed(3), end: +(t + w.end).toFixed(3) });
+    t += d;
+    return d;
+  });
+  concatWithPads(parts.map((p) => p.out_audio), durations, mp3);
   return words;
 }
 
-async function ttsElevenLabs(text, mp3) {
+function concatWithPads(files, durations, out) {
+  const ff = findFfmpeg();
+  const filter =
+    files.map((_, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono,apad=whole_dur=${durations[i].toFixed(3)}[a${i}]`).join(";") +
+    ";" +
+    files.map((_, i) => `[a${i}]`).join("") +
+    `concat=n=${files.length}:v=0:a=1[out]`;
+  execFileSync(ff[0], [...ff.slice(1), "-y", "-loglevel", "error", ...files.flatMap((f) => ["-i", f]), "-filter_complex", filter, "-map", "[out]", "-b:a", "192k", out]);
+}
+
+async function ttsElevenLabs(segs, mp3) {
+  const model = process.env.ELEVENLABS_MODEL ?? "eleven_v3";
+  // v3 interpreta "audio tags" de emoção; modelos anteriores recebem o texto puro.
+  const text = model.includes("v3") ? elevenTagged(segs.map((x) => ({ ...x, text: spoken(x.text) }))) : spoken(segs.map((x) => x.text).join(" "));
   const key = process.env.ELEVENLABS_API_KEY;
   const voiceId = process.env.ELEVENLABS_VOICE_ID;
   if (!key || !voiceId) throw new Error("Defina ELEVENLABS_API_KEY e ELEVENLABS_VOICE_ID.");
@@ -85,10 +116,12 @@ async function ttsElevenLabs(text, mp3) {
     method: "POST",
     headers: { "xi-api-key": key, "Content-Type": "application/json" },
     body: JSON.stringify({
-      text: spoken(text),
-      model_id: process.env.ELEVENLABS_MODEL ?? "eleven_multilingual_v2",
+      text,
+      model_id: model,
       language_code: "pt",
-      voice_settings: { stability: 0.4, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true },
+      voice_settings: model.includes("v3")
+        ? { stability: 0.3, similarity_boost: 0.8, use_speaker_boost: true }
+        : { stability: 0.35, similarity_boost: 0.8, style: 0.45, use_speaker_boost: true },
     }),
   });
   if (!res.ok) throw new Error(`ElevenLabs HTTP ${res.status}: ${await res.text()}`);
@@ -108,7 +141,9 @@ async function ttsElevenLabs(text, mp3) {
     }
   });
   if (cur) words.push(cur);
-  return words;
+  // remove as audio tags ([excited]...) e realinha com o texto original
+  const spokenWords = words.filter((w) => !/^\[.*\]$/.test(w.text) && !/^\[|\]$/.test(w.text));
+  return alignWords(segs.map((x) => x.text).join(" "), spokenWords);
 }
 
 /** Intensidade da voz por quadro (0..1). */
@@ -138,23 +173,32 @@ export async function voiceProduction(slug, { provider = process.env.TTS_PROVIDE
   const dir = join(P.publicDir, "voice");
   mkdirSync(dir, { recursive: true });
   const prev = readJson(P.voice, { scenes: [] });
+  const catalog = readJson(join(ROOT, "public/assets/pose-catalog/catalog.json"));
 
   let cursor = 0;
   const scenes = [];
   const words = [];
   const segs = [];
   for (const s of plan.scenes) {
-    const hash = createHash("sha1").update(`${provider}|${v}|${rate}|${s.text}`).digest("hex").slice(0, 10);
+    const segsSpec = performScene(s, catalog);
+    const hash = createHash("sha1")
+      .update(`${provider}|${v}|${rate}|${JSON.stringify(segsSpec)}|${JSON.stringify(EMOTIONS)}|${JSON.stringify(CHARACTER)}`)
+      .digest("hex")
+      .slice(0, 10);
     const mp3 = join(dir, `${s.id}-${hash}.mp3`);
     const json = join(dir, `${s.id}-${hash}.json`);
     let local;
     if (existsSync(mp3) && existsSync(json)) {
       local = readJson(json).aligned;
     } else {
-      log(`Narração ${s.id} (${provider}, ${v})`);
-      const raw = provider === "elevenlabs" ? await ttsElevenLabs(s.text, mp3) : await ttsEdge(s.text, v, rate, mp3, json);
-      local = alignWords(s.text, raw);
-      writeJson(json, { words: raw, aligned: local });
+      log(`Narração ${s.id} (${provider}, ${v}): ${segsSpec.map((x) => x.emotion).join(" → ")}`);
+      const work = mkdtempSync(join(tmpdir(), "studio-voice-"));
+      try {
+        local = provider === "elevenlabs" ? await ttsElevenLabs(segsSpec, mp3) : await ttsEdge(segsSpec, v, parseFloat(rate), mp3, work);
+      } finally {
+        rmSync(work, { recursive: true, force: true });
+      }
+      writeJson(json, { performance: segsSpec, aligned: local });
     }
     const audioLen = mediaDuration(mp3);
     const duration = +(audioLen + (GAP[s.layout] ?? GAP.default)).toFixed(3);

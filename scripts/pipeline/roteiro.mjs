@@ -14,7 +14,8 @@
 //   Texto narrado...
 //
 // Tipos: gancho, apresentador, quadro, destaque, manchete, numero, citacao, pergunta.
-// Opções: titulo, imagem, midia, pose, fundo (quadro|aberto), destaque (palavras),
+// Emoção da voz: `emocao: empolgado` na cena ou "(surpreso)" no começo de uma frase.
+// Opções: titulo, imagem, midia, pose, emocao, fundo (quadro|aberto), destaque (palavras),
 //         fonte, data, url (manchete), rotulo (numero), autor (citacao), ilustrativa (sim).
 // Texto sem marcação vira cenas automáticas (um parágrafo por cena).
 import { readFileSync } from "node:fs";
@@ -111,6 +112,7 @@ export function parseRoteiro(file) {
       if (o.imagem) scene.imageQueries = splitList(o.imagem);
       if (o.midia) scene.media = splitList(o.midia).map((src) => ({ src, credit: o.credito ?? "", illustrative: o.ilustrativa === "sim" }));
       if (o.pose) scene.pose = o.pose;
+      if (o.emocao) scene.emotion = o.emocao;
       if (o.fundo) scene.background = norm(o.fundo).startsWith("q") ? "frame" : "open";
       if (o.destaque) scene.keywords = splitList(o.destaque.replace(/,/g, ";"));
       if (o.ilustrativa) scene.illustrative = o.ilustrativa === "sim";
