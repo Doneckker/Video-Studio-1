@@ -1,0 +1,171 @@
+{
+  "performance": [
+    {
+      "text": "O preço da caneca dobrou.",
+      "spoken": "O preço da caneca dobrou!",
+      "emphasisWords": [],
+      "emotion": "angry",
+      "intensity": "normal",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 0,
+      "endOfSentence": true,
+      "pauseAfter": 0.22
+    },
+    {
+      "text": "Dobrou!",
+      "spoken": "Dobrou!",
+      "emphasisWords": [
+        "Dobrou"
+      ],
+      "emotion": "angry",
+      "intensity": "normal",
+      "role": "emphasis",
+      "source": "roteiro",
+      "sentence": 1,
+      "endOfSentence": true,
+      "pauseAfter": 0.22
+    },
+    {
+      "text": "E ninguém avisou os aventureiros.",
+      "spoken": "E ninguém avisou os aventureiros!",
+      "emphasisWords": [],
+      "emotion": "angry",
+      "intensity": "normal",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 2,
+      "endOfSentence": true,
+      "pauseAfter": 0.32
+    },
+    {
+      "text": "Claro, porque todo mundo adora pagar mais caro por menos hidromel, né?",
+      "spoken": "Claro, porque todo mundo adora pagar mais caro por menos hidromel, né?",
+      "emphasisWords": [],
+      "emotion": "sarcastic",
+      "intensity": "normal",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 3,
+      "endOfSentence": true,
+      "pauseAfter": 0
+    }
+  ],
+  "aligned": [
+    {
+      "text": "O",
+      "start": 0,
+      "end": 0.115
+    },
+    {
+      "text": "preço",
+      "start": 0.127,
+      "end": 0.52
+    },
+    {
+      "text": "da",
+      "start": 0.532,
+      "end": 0.636
+    },
+    {
+      "text": "caneca",
+      "start": 0.648,
+      "end": 1.041
+    },
+    {
+      "text": "dobrou.",
+      "start": 1.053,
+      "end": 1.481
+    },
+    {
+      "text": "Dobrou!",
+      "start": 1.77,
+      "end": 2.348
+    },
+    {
+      "text": "E",
+      "start": 2.64,
+      "end": 2.72
+    },
+    {
+      "text": "ninguém",
+      "start": 2.732,
+      "end": 3.137
+    },
+    {
+      "text": "avisou",
+      "start": 3.149,
+      "end": 3.554
+    },
+    {
+      "text": "os",
+      "start": 3.565,
+      "end": 3.612
+    },
+    {
+      "text": "aventureiros.",
+      "start": 3.623,
+      "end": 4.48
+    },
+    {
+      "text": "Claro,",
+      "start": 4.88,
+      "end": 5.24
+    },
+    {
+      "text": "porque",
+      "start": 5.587,
+      "end": 5.976
+    },
+    {
+      "text": "todo",
+      "start": 5.99,
+      "end": 6.379
+    },
+    {
+      "text": "mundo",
+      "start": 6.393,
+      "end": 6.684
+    },
+    {
+      "text": "adora",
+      "start": 6.698,
+      "end": 7.046
+    },
+    {
+      "text": "pagar",
+      "start": 7.059,
+      "end": 7.393
+    },
+    {
+      "text": "mais",
+      "start": 7.407,
+      "end": 7.726
+    },
+    {
+      "text": "caro",
+      "start": 7.74,
+      "end": 8.046
+    },
+    {
+      "text": "por",
+      "start": 8.059,
+      "end": 8.254
+    },
+    {
+      "text": "menos",
+      "start": 8.268,
+      "end": 8.643
+    },
+    {
+      "text": "hidromel,",
+      "start": 8.657,
+      "end": 9.212
+    },
+    {
+      "text": "né?",
+      "start": 9.462,
+      "end": 9.74
+    }
+  ]
+}

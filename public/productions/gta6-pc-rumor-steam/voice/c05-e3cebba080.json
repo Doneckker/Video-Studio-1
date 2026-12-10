@@ -1,0 +1,165 @@
+{
+  "performance": [
+    {
+      "text": "Mas calma.",
+      "spoken": "Mas calma.",
+      "emphasisWords": [],
+      "emotion": "confident",
+      "intensity": "suave",
+      "role": null,
+      "source": "texto: calma",
+      "sentence": 0,
+      "endOfSentence": true,
+      "pauseAfter": 0.24
+    },
+    {
+      "text": "As entradas apontam para o GTA 5, algumas existem há anos, e as mudanças coincidiram com uma atualização automática que mexeu em milhares de aplicativos.",
+      "spoken": "As entradas apontam para o GTA 5, algumas existem há anos, e as mudanças coincidiram com uma atualização automática que mexeu em milhares de aplicativos.",
+      "emphasisWords": [],
+      "emotion": "confident",
+      "intensity": "suave",
+      "role": null,
+      "source": "continuação",
+      "sentence": 1,
+      "endOfSentence": true,
+      "pauseAfter": 0
+    }
+  ],
+  "aligned": [
+    {
+      "text": "Mas",
+      "start": 0,
+      "end": 0.275
+    },
+    {
+      "text": "calma.",
+      "start": 0.288,
+      "end": 0.756
+    },
+    {
+      "text": "As",
+      "start": 1.08,
+      "end": 1.194
+    },
+    {
+      "text": "entradas",
+      "start": 1.206,
+      "end": 1.659
+    },
+    {
+      "text": "apontam",
+      "start": 1.672,
+      "end": 2.174
+    },
+    {
+      "text": "para",
+      "start": 2.186,
+      "end": 2.321
+    },
+    {
+      "text": "o",
+      "start": 2.334,
+      "end": 2.374
+    },
+    {
+      "text": "GTA",
+      "start": 2.358,
+      "end": 2.677
+    },
+    {
+      "text": "5,",
+      "start": 2.689,
+      "end": 3.142
+    },
+    {
+      "text": "algumas",
+      "start": 3.302,
+      "end": 3.62
+    },
+    {
+      "text": "existem",
+      "start": 3.633,
+      "end": 4.147
+    },
+    {
+      "text": "há",
+      "start": 4.16,
+      "end": 4.221
+    },
+    {
+      "text": "anos,",
+      "start": 4.233,
+      "end": 4.613
+    },
+    {
+      "text": "e",
+      "start": 4.932,
+      "end": 5.005
+    },
+    {
+      "text": "as",
+      "start": 5.017,
+      "end": 5.128
+    },
+    {
+      "text": "mudanças",
+      "start": 5.14,
+      "end": 5.691
+    },
+    {
+      "text": "coincidiram",
+      "start": 5.704,
+      "end": 6.243
+    },
+    {
+      "text": "com",
+      "start": 6.255,
+      "end": 6.39
+    },
+    {
+      "text": "uma",
+      "start": 6.402,
+      "end": 6.5
+    },
+    {
+      "text": "atualização",
+      "start": 6.512,
+      "end": 7.088
+    },
+    {
+      "text": "automática",
+      "start": 7.101,
+      "end": 7.701
+    },
+    {
+      "text": "que",
+      "start": 7.713,
+      "end": 7.811
+    },
+    {
+      "text": "mexeu",
+      "start": 7.824,
+      "end": 8.167
+    },
+    {
+      "text": "em",
+      "start": 8.179,
+      "end": 8.253
+    },
+    {
+      "text": "milhares",
+      "start": 8.265,
+      "end": 8.718
+    },
+    {
+      "text": "de",
+      "start": 8.731,
+      "end": 8.792
+    },
+    {
+      "text": "aplicativos.",
+      "start": 8.804,
+      "end": 9.588
+    }
+  ]
+}

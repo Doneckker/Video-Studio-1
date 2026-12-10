@@ -4,6 +4,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, log, norm, paths, readJson, warn, writeJson } from "../lib/common.mjs";
+import { cleanScript, performScene } from "./emotion.mjs";
 import { parseRoteiro } from "./roteiro.mjs";
 
 const CATALOG = join(ROOT, "public/assets/pose-catalog/catalog.json");
@@ -64,14 +65,47 @@ export function extractEntities(text) {
   return [...new Set(out)].filter((e) => e.length > 2);
 }
 
-function scorePoses(catalog, scene, role, usage, prevPose, nextPose) {
+/** Clima de pose que combina com a emoção da voz (o corpo acompanha a interpretação). */
+const EMOTION_MOODS = {
+  excited: ["hype", "celebrate"],
+  surprised: ["reaction"],
+  angry: ["emphasis", "caution"],
+  sad: ["calm"],
+  disappointed: ["calm", "caution"],
+  serious: ["explain", "emphasis"],
+  dramatic: ["hype", "emphasis"],
+  curious: ["explain", "story"],
+  sarcastic: ["story", "calm"],
+  happy: ["celebrate", "confirm"],
+  fearful: ["caution", "reaction"],
+  confident: ["confirm", "emphasis"],
+  whispering: ["story", "explain"],
+  amused: ["story", "calm"],
+};
+const HIGH_ENERGY = new Set(["excited", "surprised", "angry", "dramatic"]);
+const LOW_ENERGY = new Set(["sad", "disappointed", "whispering"]);
+
+/**
+ * Emoção com que a cena abre, se vier do roteiro ou do texto (não da própria pose).
+ * Viradas de emoção no meio da cena viram trocas de pose na montagem (build).
+ */
+function sceneEmotion(scene, index, total) {
+  const first = performScene({ ...scene, pose: undefined }, { index, total })[0];
+  return first && !/^(pose|cena)/.test(first.source) ? first.emotion : null;
+}
+
+function scorePoses(catalog, scene, role, usage, prevPose, nextPose, emotion = null) {
   const text = " " + norm(scene.text) + " ";
   const moods = LAYOUT_MOODS[role] ?? LAYOUT_MOODS[scene.layout] ?? [];
+  const voiceMoods = EMOTION_MOODS[emotion] ?? [];
   return catalog.poses
     .map((p) => {
       let s = 0;
       for (const k of p.keywords ?? []) if (text.includes(" " + norm(k) + " ") || text.includes(" " + norm(k))) s += 2;
       for (const m of p.moods ?? []) if (moods.includes(m)) s += moods.indexOf(m) === 0 ? 3 : 1.5;
+      for (const m of p.moods ?? []) if (voiceMoods.includes(m)) s += voiceMoods.indexOf(m) === 0 ? 3 : 2;
+      if (HIGH_ENERGY.has(emotion) && p.energy === "low") s -= 3;
+      if (LOW_ENERGY.has(emotion) && p.energy === "high") s -= 3;
       s -= (usage.get(p.id) ?? 0) * 1.6;
       if (p.id === prevPose || p.id === nextPose) s -= 4;
       if (role === "hook" && p.id === "bem-vindo") s += 2;
@@ -96,7 +130,14 @@ export function planProduction(slug, { force = false } = {}) {
   const r = parseRoteiro(P.roteiro);
 
   // Expande cenas automáticas longas.
-  const raw = r.scenes.flatMap((s) => (s.layout === "auto" ? splitLong(s.text).map((text) => ({ ...s, text })) : [s]));
+  const raw = r.scenes.flatMap((s) =>
+    s.layout === "auto"
+      ? splitLong(s.script ?? s.text).map((script) => {
+          const text = cleanScript(script);
+          return text === script ? { ...s, text, script: undefined } : { ...s, text, script };
+        })
+      : [s],
+  );
   const last = raw.length - 1;
   const usage = new Map();
   let prevPose = null;
@@ -135,7 +176,7 @@ export function planProduction(slug, { force = false } = {}) {
     scene.poseLocked = Boolean(scene.pose);
     // Evita repetir a pose vizinha, inclusive a pose fixada na cena seguinte.
     const nextPose = raw[i + 1]?.pose && poseIds.has(raw[i + 1].pose) ? raw[i + 1].pose : null;
-    if (!scene.pose) scene.pose = scorePoses(catalog, scene, role, usage, prevPose, nextPose)[0].id;
+    if (!scene.pose) scene.pose = scorePoses(catalog, scene, role, usage, prevPose, nextPose, sceneEmotion(scene, i, raw.length))[0].id;
     usage.set(scene.pose, (usage.get(scene.pose) ?? 0) + 1);
     prevPose = scene.pose;
 

@@ -1,0 +1,144 @@
+{
+  "performance": [
+    {
+      "text": "Por enquanto, é rumor.",
+      "spoken": "Por enquanto, é rumor.",
+      "emphasisWords": [],
+      "emotion": "serious",
+      "intensity": "suave",
+      "role": null,
+      "source": "texto: rumor",
+      "sentence": 0,
+      "endOfSentence": true,
+      "pauseAfter": 0.3
+    },
+    {
+      "text": "E você?",
+      "spoken": "E você?",
+      "emphasisWords": [],
+      "emotion": "curious",
+      "intensity": "suave",
+      "role": null,
+      "source": "texto: ?",
+      "sentence": 1,
+      "endOfSentence": true,
+      "pauseAfter": 0.34
+    },
+    {
+      "text": "Vai esperar o PC ou já garantiu no console?",
+      "spoken": "Vai esperar o PC ou já garantiu no console?",
+      "emphasisWords": [],
+      "emotion": "curious",
+      "intensity": "suave",
+      "role": null,
+      "source": "continuação",
+      "sentence": 2,
+      "endOfSentence": true,
+      "pauseAfter": 0.44
+    },
+    {
+      "text": "Conta aqui embaixo.",
+      "spoken": "Conta aqui embaixo!",
+      "emphasisWords": [],
+      "emotion": "happy",
+      "intensity": "normal",
+      "role": null,
+      "source": "despedida",
+      "sentence": 3,
+      "endOfSentence": true,
+      "pauseAfter": 0
+    }
+  ],
+  "aligned": [
+    {
+      "text": "Por",
+      "start": 0,
+      "end": 0.059
+    },
+    {
+      "text": "enquanto,",
+      "start": 0.071,
+      "end": 0.658
+    },
+    {
+      "text": "é",
+      "start": 0.76,
+      "end": 0.888
+    },
+    {
+      "text": "rumor.",
+      "start": 0.9,
+      "end": 1.334
+    },
+    {
+      "text": "E",
+      "start": 1.71,
+      "end": 1.812
+    },
+    {
+      "text": "você?",
+      "start": 1.826,
+      "end": 2.307
+    },
+    {
+      "text": "Vai",
+      "start": 2.77,
+      "end": 2.963
+    },
+    {
+      "text": "esperar",
+      "start": 2.976,
+      "end": 3.389
+    },
+    {
+      "text": "o",
+      "start": 3.402,
+      "end": 3.453
+    },
+    {
+      "text": "PC",
+      "start": 3.466,
+      "end": 3.891
+    },
+    {
+      "text": "ou",
+      "start": 3.904,
+      "end": 4.059
+    },
+    {
+      "text": "já",
+      "start": 4.072,
+      "end": 4.239
+    },
+    {
+      "text": "garantiu",
+      "start": 4.252,
+      "end": 4.677
+    },
+    {
+      "text": "no",
+      "start": 4.69,
+      "end": 4.78
+    },
+    {
+      "text": "console?",
+      "start": 4.793,
+      "end": 5.399
+    },
+    {
+      "text": "Conta",
+      "start": 5.93,
+      "end": 6.233
+    },
+    {
+      "text": "aqui",
+      "start": 6.245,
+      "end": 6.399
+    },
+    {
+      "text": "embaixo.",
+      "start": 6.411,
+      "end": 6.995
+    }
+  ]
+}

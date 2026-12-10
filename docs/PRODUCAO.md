@@ -44,9 +44,13 @@ Texto narrado enquanto as imagens aparecem no quadro.
 [apresentador: Calma, viajante | pose: defesa-bracos-abertos]
 [destaque: Título | midia: productions/slug/media/minha.png | credito: Fonte]
 [pergunta: Pergunta exibida no cartão final]
-[quadro: Título | emocao: misterioso]             (emoção da voz na cena)
-(surpreso) Frase com emoção própria.             (emoção de uma frase)
+[quadro: Título | emocao: serious]                (emoção da voz na cena inteira)
+[excited] Você não vai acreditar no que aconteceu! (emoção a partir deste ponto)
+[curious] Tudo começou... [surprised+] E então!   (troca no meio do parágrafo; + forte, - suave)
+O preço *dobrou*.                                 (ênfase numa palavra)
 ```
+
+As tags de emoção nunca são faladas nem aparecem nas legendas (ver seção 4).
 
 Opções em qualquer cena: `pose`, `fundo: quadro|aberto`, `destaque: palavra, palavra`,
 `imagem: consulta; outra consulta`, `midia`, `ilustrativa: sim`. Texto sem marcação vira cenas
@@ -55,8 +59,8 @@ automáticas (um parágrafo por cena; parágrafos longos são divididos em frase
 ## 2. Plano (`plan.json`)
 
 - Define layout, cenário (quadro para `frame`, aberto para o resto) e pose de cada cena.
-- Pose: pontuação por palavras-chave do catálogo + afinidade com o layout − repetição; evita a
-  pose da cena anterior e da seguinte. `pose:` no roteiro fixa a escolha.
+- Pose: pontuação por palavras-chave do catálogo + afinidade com o layout + afinidade com a
+  emoção de abertura da cena − repetição; evita a pose da cena anterior e da seguinte. `pose:` no roteiro fixa a escolha.
 - Destaques das legendas: nomes próprios e números.
 - Consultas de imagem: `imagem:` do roteiro ou nomes próprios da cena (manchetes usam o tema).
 - `--force` refaz a partir do roteiro, reaproveitando imagens e manchetes já pesquisadas.
@@ -94,17 +98,59 @@ Uma imagem errada ou fraca pode ser trocada no `plan.json` (`media`) — o créd
 - Alternativa premium, a mais emotiva: ElevenLabs v3 (`--provider=elevenlabs`,
   `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`; modelo padrão `eleven_v3`, troque com
   `ELEVENLABS_MODEL`). Recebe as emoções como audio tags e devolve tempos por caractere.
-- **Interpretação (voz com emoção):** cada frase é sintetizada separadamente com uma emoção
-  (`scripts/pipeline/emotion.mjs`), que vira velocidade, tom e volume no edge-tts ou "audio tag"
-  na ElevenLabs v3. A emoção vem, nesta ordem: da marcação no roteiro (`emocao: empolgado` na
-  cena ou `(surpreso)` no começo de uma frase), das palavras de reação do catálogo ("calma",
-  "inacreditável", "confirmado"), da pose da cena (a voz acompanha o corpo) e da pontuação.
-  Emoções: neutro, animado, empolgado, surpreso, enfatico, confiante, misterioso, calmo, serio,
-  caloroso, ironico. O ajuste fixo do personagem (`CHARACTER`) deixa a voz um pouco mais jovem.
-- As frases são unidas com pausas naturais (mais longas após perguntas e reticências) e o
-  áudio final é normalizado (−15 LUFS). Os tempos por palavra alimentam legendas e trocas de
-  pose, e a intensidade da voz quadro a quadro anima o apresentador.
 - Ajustes de pronúncia ficam em `SPOKEN` (`scripts/pipeline/voice.mjs`), sem mudar as legendas.
+
+### Interpretação (emoção da voz)
+
+Antes de gerar o áudio, a etapa `voice` analisa o roteiro frase a frase e grava
+`productions/<slug>/interpretacao.md`: cada trecho com emoção, intensidade, de onde ela veio
+e a prosódia aplicada. Para revisar só a análise, sem gerar áudio:
+`npm run studio -- interpret <slug>`.
+
+**Emoções** (tags em inglês; nomes em português também valem, ex. `[surpreso]`):
+`neutral`, `excited`, `curious`, `surprised`, `angry`, `sad`, `serious`, `dramatic`,
+`sarcastic`, `happy`, `fearful`, `confident`, `whispering`, `amused`, `disappointed`.
+Intensidade: `[tag-]` suave, `[tag]` normal, `[tag+]` forte. Ênfase: `*palavra*`.
+
+**De onde vem a emoção** (nesta ordem):
+1. tag no roteiro: `[excited]` vale até a próxima tag da cena; `emocao:` vale para a cena;
+   `(surpreso)` no começo da frase continua funcionando;
+2. análise com IA (`interpret --ai` ou `voice --ai`, grava `interpretacao.json`; precisa de
+   `ant auth login` ou `ANTHROPIC_API_KEY`). O Claude lê o roteiro inteiro e escolhe pelo contexto;
+3. análise do texto: expressões em português ("não vai acreditar" → surpresa, "absurdo" →
+   indignação, "oficialmente" → sério, "adiado" → decepção, "cá entre nós" → sussurro...),
+   pontuação e posição (o gancho abre empolgado; a despedida é alegre). Pistas fracas saem
+   suaves, e a emoção detectada se estende, mais leve, à frase seguinte;
+4. tipo da cena (manchete e citação: sério; número: confiante; pergunta: curioso) ou pose.
+
+**Como cada serviço recebe a emoção** (`scripts/pipeline/emotion.mjs`):
+
+| Recurso | edge-tts (padrão) | ElevenLabs v3 |
+| --- | --- | --- |
+| Emotion tags | não aceita: convertidas pela camada de interpretação | aceita audio tags (`[excited]`, `[whispers]`...) |
+| Velocidade, tom, volume | sim, por trecho (`rate`, `pitch`, `volume`) | pela interpretação do modelo |
+| Intensidade | escala da prosódia + ganho em dB aplicado no áudio | pela tag e pelo texto |
+| Pausas | silêncio das pontas cortado; pausa medida por emoção e pontuação | reticências |
+| Ênfase | o trecho da palavra é dito mais lento e mais forte | palavra em MAIÚSCULAS |
+| Sussurro | filtro de áudio (som de ar) sobre a voz | `[whispers]` |
+| SSML (`<break>`, `<emphasis>`, estilos) | recusado pelo serviço (testado) | — |
+
+No edge-tts, além da prosódia, a interpretação muda a pontuação falada (frase empolgada,
+surpresa ou indignada termina em "!"; o suspense termina em "…"), divide a frase dramática
+em preparação + pausa + revelação e dá um respiro maior quando o clima muda muito. As legendas
+usam sempre o texto original. O ajuste fixo do personagem (`CHARACTER`) mantém a voz jovem.
+Os perfis (`EMOTIONS`) são contidos de propósito: emoção clara, sem caricatura.
+
+A voz também mexe no corpo: a pose de cada cena leva em conta a emoção com que ela abre, e
+uma virada de emoção no meio da cena (surpresa, empolgação, ironia...) troca a pose naquele
+momento. O áudio final é normalizado em duas passagens em modo linear (−15 LUFS), para manter
+a diferença de volume entre as emoções. Os tempos por palavra e a intensidade da voz quadro a
+quadro continuam alimentando legendas e a animação da fala.
+
+**Comparar:** `npm run studio -- voice <slug> --sem-emocao` gera a mesma narração toda neutra.
+Demonstrações: `productions/demo-emocoes` (história fictícia com várias emoções) e
+`productions/demo-galeria-emocoes` (a mesma frase nas 15 emoções).
+
 
 ## 5. Montagem (`video.json`)
 

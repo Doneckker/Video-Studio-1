@@ -1,0 +1,123 @@
+{
+  "performance": [
+    {
+      "text": "Segundo o Eurogamer e outros sites, os rumores de GTA 6 no PC aumentaram depois das alterações da Rockstar na Steam.",
+      "spoken": "Segundo o Eurogamer e outros sites, os rumores de GTA 6 no PC aumentaram depois das alterações da Rockstar na Steam.",
+      "emphasisWords": [],
+      "emotion": "serious",
+      "intensity": "normal",
+      "role": null,
+      "source": "texto: segundo o, rumores",
+      "sentence": 0,
+      "endOfSentence": true,
+      "pauseAfter": 0
+    }
+  ],
+  "aligned": [
+    {
+      "text": "Segundo",
+      "start": 0,
+      "end": 0.46
+    },
+    {
+      "text": "o",
+      "start": 0.473,
+      "end": 0.513
+    },
+    {
+      "text": "Eurogamer",
+      "start": 0.524,
+      "end": 1.053
+    },
+    {
+      "text": "e",
+      "start": 1.066,
+      "end": 1.156
+    },
+    {
+      "text": "outros",
+      "start": 1.169,
+      "end": 1.452
+    },
+    {
+      "text": "sites,",
+      "start": 1.465,
+      "end": 1.968
+    },
+    {
+      "text": "os",
+      "start": 2.303,
+      "end": 2.419
+    },
+    {
+      "text": "rumores",
+      "start": 2.432,
+      "end": 2.895
+    },
+    {
+      "text": "de",
+      "start": 2.908,
+      "end": 2.986
+    },
+    {
+      "text": "GTA",
+      "start": 2.999,
+      "end": 3.398
+    },
+    {
+      "text": "6",
+      "start": 3.411,
+      "end": 3.57
+    },
+    {
+      "text": "no",
+      "start": 3.57,
+      "end": 3.888
+    },
+    {
+      "text": "PC",
+      "start": 3.901,
+      "end": 4.171
+    },
+    {
+      "text": "aumentaram",
+      "start": 4.184,
+      "end": 4.7
+    },
+    {
+      "text": "depois",
+      "start": 4.712,
+      "end": 5.112
+    },
+    {
+      "text": "das",
+      "start": 5.125,
+      "end": 5.228
+    },
+    {
+      "text": "alterações",
+      "start": 5.241,
+      "end": 5.95
+    },
+    {
+      "text": "da",
+      "start": 5.962,
+      "end": 6.066
+    },
+    {
+      "text": "Rockstar",
+      "start": 6.078,
+      "end": 6.658
+    },
+    {
+      "text": "na",
+      "start": 6.671,
+      "end": 6.787
+    },
+    {
+      "text": "Steam.",
+      "start": 6.8,
+      "end": 7.135
+    }
+  ]
+}

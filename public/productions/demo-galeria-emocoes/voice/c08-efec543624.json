@@ -1,0 +1,112 @@
+{
+  "performance": [
+    {
+      "text": "Dramático.",
+      "spoken": "Dramático.",
+      "emphasisWords": [],
+      "emotion": "neutral",
+      "intensity": "normal",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 0,
+      "endOfSentence": true,
+      "pauseAfter": 0.52
+    },
+    {
+      "text": "O portão do castelo se abriu ao amanhecer,",
+      "spoken": "O portão do castelo se abriu ao amanhecer…",
+      "emphasisWords": [],
+      "emotion": "dramatic",
+      "intensity": "normal",
+      "role": "setup",
+      "source": "roteiro",
+      "sentence": 1,
+      "endOfSentence": false,
+      "pauseAfter": 0.5
+    },
+    {
+      "text": "e a caravana seguiu viagem.",
+      "spoken": "e a caravana seguiu viagem.",
+      "emphasisWords": [],
+      "emotion": "dramatic",
+      "intensity": "normal",
+      "role": "reveal",
+      "source": "roteiro",
+      "sentence": 1,
+      "endOfSentence": true,
+      "pauseAfter": 0
+    }
+  ],
+  "aligned": [
+    {
+      "text": "Dramático.",
+      "start": 0,
+      "end": 0.711
+    },
+    {
+      "text": "O",
+      "start": 1.34,
+      "end": 1.448
+    },
+    {
+      "text": "portão",
+      "start": 1.463,
+      "end": 1.957
+    },
+    {
+      "text": "do",
+      "start": 1.971,
+      "end": 2.088
+    },
+    {
+      "text": "castelo",
+      "start": 2.102,
+      "end": 2.654
+    },
+    {
+      "text": "se",
+      "start": 2.669,
+      "end": 2.8
+    },
+    {
+      "text": "abriu",
+      "start": 2.814,
+      "end": 3.221
+    },
+    {
+      "text": "ao",
+      "start": 3.236,
+      "end": 3.41
+    },
+    {
+      "text": "amanhecer,",
+      "start": 3.425,
+      "end": 4.151
+    },
+    {
+      "text": "e",
+      "start": 4.78,
+      "end": 4.879
+    },
+    {
+      "text": "a",
+      "start": 4.894,
+      "end": 4.966
+    },
+    {
+      "text": "caravana",
+      "start": 4.981,
+      "end": 5.62
+    },
+    {
+      "text": "seguiu",
+      "start": 5.635,
+      "end": 6.143
+    },
+    {
+      "text": "viagem.",
+      "start": 6.158,
+      "end": 6.798
+    }
+  ]
+}

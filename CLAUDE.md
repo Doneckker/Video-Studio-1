@@ -34,6 +34,10 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
 
 - Novo vídeo: `npm run studio -- new <slug>`, escrever `productions/<slug>/roteiro.md`,
   depois `npm run studio -- make <slug>` (ou etapa por etapa; ver `docs/PRODUCAO.md`).
+- Voz: o Donecker interpreta cada frase. Marcar emoções no roteiro com tags em inglês
+  (`[excited]`, `[curious]`, `[serious]`, `[surprised+]`...) quando o contexto pedir, e revisar
+  `productions/<slug>/interpretacao.md`. Tags nunca são enviadas ao TTS como texto; a conversão
+  para cada serviço fica em `scripts/pipeline/emotion.mjs`.
 - Novas poses adicionadas manualmente: colocar o PNG (fundo transparente) na categoria certa e
   rodar `npm run catalog`; depois completar descrição, `keywords` e `moods` em `catalog.json`.
 - Ao pesquisar um assunto em sessão do Claude Code, apurar com fontes atuais e confiáveis e

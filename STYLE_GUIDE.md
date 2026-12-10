@@ -96,9 +96,13 @@ nas costas. Esse design é fixo.
 ## 9. Narração e áudio
 
 - A voz é a do personagem: jovem, calorosa e com energia de aventureiro contando uma história.
-  Nunca monótona: cada frase tem emoção (animado no gancho, surpreso nas revelações, calmo e
-  sério para conter rumores, caloroso na despedida), coerente com a pose em cena.
-- Loudness normalizado; pausas naturais entre frases e respiro maior antes do fim.
+  Ele interpreta o que conta: empolgado com novidades, curioso diante de um mistério, surpreso
+  com uma reviravolta, sério com o que é oficial, indignado com uma polêmica, sensível com uma
+  notícia triste, irônico e divertido nos comentários, e cria expectativa antes de revelar algo.
+- A emoção muda ao longo do vídeo, frase a frase, sem saltos bruscos e sem exagero. Nunca
+  monótona, nunca grave demais, nunca caricata. Corpo e voz combinam (pose acompanha a emoção).
+- Loudness normalizado sem achatar a dinâmica; pausas naturais, medidas pela emoção e pela
+  pontuação, e respiro maior antes do fim.
 - Trilha própria (alaúde, tambor, pad grave em Ré menor) muito baixa; ambiente de fogueira baixo.
 - Efeitos próprios em todos os vídeos: whoosh nos cortes, impacto em números e no gancho,
   pergaminho em manchetes, lâmina em citações e no encerramento, estalo de brasa nas trocas de pose.

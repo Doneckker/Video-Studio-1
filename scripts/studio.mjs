@@ -4,7 +4,8 @@
 //   npm run studio -- new <slug>             cria productions/<slug>/roteiro.md
 //   npm run studio -- plan <slug> [--force]  roteiro → plan.json (cenas, poses, layouts)
 //   npm run studio -- research <slug> [--ai] notícias, imagens, créditos, checagem.md
-//   npm run studio -- voice <slug> [--voice=pt-BR-FranciscaNeural] [--provider=elevenlabs]
+//   npm run studio -- interpret <slug> [--ai] emoção de cada frase → interpretacao.md (sem áudio)
+//   npm run studio -- voice <slug> [--ai] [--voice=pt-BR-FranciscaNeural] [--provider=elevenlabs] [--sem-emocao]
 //   npm run studio -- build <slug> [--safe-zones]
 //   npm run studio -- render <slug> [opções do remotion render]
 //   npm run studio -- make <slug> [--ai]      todas as etapas em sequência
@@ -12,11 +13,12 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { assertSlug, paths, readJson } from "./lib/common.mjs";
+import { aiInterpret } from "./pipeline/ai-emotion.mjs";
 import { buildProduction } from "./pipeline/build.mjs";
 import { planProduction } from "./pipeline/plan.mjs";
 import { renderProduction } from "./pipeline/render.mjs";
 import { researchProduction } from "./pipeline/research.mjs";
-import { voiceProduction } from "./pipeline/voice.mjs";
+import { interpretProduction, voiceProduction } from "./pipeline/voice.mjs";
 
 // Em redes com proxy (HTTPS_PROXY), o fetch do Node só o usa com NODE_USE_ENV_PROXY=1.
 if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
@@ -43,7 +45,7 @@ voz: pt-BR-AntonioNeural
 ---
 
 [gancho: Frase de impacto]
-Primeira frase forte, que prende a atenção em até três segundos.
+[excited] Primeira frase forte, que prende a atenção em até três segundos.
 
 [quadro: Contexto | imagem: nome do jogo ou produto]
 Explique o que aconteceu. As imagens pesquisadas aparecem dentro do quadro.
@@ -55,11 +57,14 @@ Segundo o veículo tal, o fato aconteceu. A manchete real é buscada automaticam
 Um número importante, dito na narração.
 
 [apresentador]
-Comentário do apresentador sobre o assunto.
+[curious] Comentário do apresentador. As tags de emoção ([curious], [serious], [surprised+]...)
+mudam a interpretação da voz e não são faladas; sem tag, a emoção é escolhida pelo texto.
 
 [pergunta: E você, o que acha?]
 Encerramento com uma pergunta para os comentários.
 `;
+
+const voiceOptions = () => ({ provider: flags.provider, voice: flags.voice, rate: flags.rate, flat: Boolean(flags["sem-emocao"]) });
 
 async function main() {
   if (!cmd || cmd === "help") {
@@ -81,8 +86,14 @@ async function main() {
     case "research":
       await researchProduction(slug, { refresh: Boolean(flags.refresh), ai: Boolean(flags.ai) });
       break;
+    case "interpret":
+      if (flags.ai) await aiInterpret(slug);
+      interpretProduction(slug);
+      console.log(`Interpretação: ${P.dir}/interpretacao.md`);
+      break;
     case "voice":
-      await voiceProduction(slug, { provider: flags.provider, voice: flags.voice, rate: flags.rate });
+      if (flags.ai) await aiInterpret(slug);
+      await voiceProduction(slug, voiceOptions());
       break;
     case "build":
       buildProduction(slug, { safeZones: Boolean(flags["safe-zones"]) });
@@ -93,7 +104,8 @@ async function main() {
     case "make":
       planProduction(slug, { force: Boolean(flags.force) });
       if (!flags["skip-research"]) await researchProduction(slug, { ai: Boolean(flags.ai) });
-      await voiceProduction(slug, { provider: flags.provider, voice: flags.voice, rate: flags.rate });
+      if (flags.ai) await aiInterpret(slug);
+      await voiceProduction(slug, voiceOptions());
       buildProduction(slug);
       if (!flags["no-render"]) renderProduction(slug);
       break;
@@ -110,7 +122,7 @@ async function main() {
 }
 
 function readHelp() {
-  return `Uso: npm run studio -- <comando> <slug>\nComandos: new, plan, research, voice, build, render, make, status (veja docs/PRODUCAO.md)`;
+  return `Uso: npm run studio -- <comando> <slug>\nComandos: new, plan, research, interpret, voice, build, render, make, status (veja docs/PRODUCAO.md)`;
 }
 
 if (!process.exitCode) main().catch((e) => {

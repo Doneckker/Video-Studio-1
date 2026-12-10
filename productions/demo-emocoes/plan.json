@@ -1,0 +1,91 @@
+{
+  "slug": "demo-emocoes",
+  "title": "Demonstração de voz — as emoções do Donecker",
+  "tema": "teste de interpretação da narração",
+  "pesquisa": "teste de interpretação da narração",
+  "voice": "pt-BR-AntonioNeural",
+  "createdAt": "2026-12-10T00:45:23.819Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Viajante, você não vai acreditar no que aconteceu na taverna ontem à noite!",
+      "script": "[excited] Viajante, você não vai acreditar no que aconteceu na taverna ontem à noite!",
+      "title": "Teste de voz",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "bem-vindo",
+      "keywords": [
+        "Viajante"
+      ],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Tudo começou quando os bardos perceberam algo estranho no fundo do barril de hidromel... O taverneiro confirmou: o barril estava vazio. Completamente vazio. Mas o que aconteceu depois foi ainda pior!",
+      "script": "[curious] Tudo começou quando os bardos perceberam algo estranho no fundo do barril de hidromel... [serious] O taverneiro confirmou: o barril estava vazio. Completamente vazio. [surprised+] Mas o que aconteceu depois foi ainda pior!",
+      "title": "A história",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "maos-abertas",
+      "keywords": [
+        "Completamente"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "O preço da caneca dobrou. Dobrou! E ninguém avisou os aventureiros. Claro, porque todo mundo adora pagar mais caro por menos hidromel, né?",
+      "script": "[angry] O preço da caneca dobrou. *Dobrou*! E ninguém avisou os aventureiros. [sarcastic] Claro, porque todo mundo adora pagar mais caro por menos hidromel, né?",
+      "title": "A revolta",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "apontando-direita",
+      "keywords": [
+        "Dobrou",
+        "Claro"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "Cá entre nós... dizem que foi o próprio taverneiro que bebeu tudo. E pelo jeito que ele roncava em cima do balcão, eu acredito.",
+      "script": "[whispering] Cá entre nós... dizem que foi o próprio taverneiro que bebeu tudo. [amused] E pelo jeito que ele roncava em cima do balcão, eu acredito.",
+      "title": "O segredo",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "descanso-com-caneca",
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "E agora, com o barril vazio e a festa marcada para amanhã, o futuro da taverna está em dúvida. Sem hidromel, a fogueira fica mais fria. Mas fica tranquilo: aventureiro de verdade nunca deixa uma festa morrer.",
+      "script": "[dramatic] E agora, com o barril vazio e a festa marcada para amanhã, o futuro da taverna está em dúvida. [sad-] Sem hidromel, a fogueira fica mais fria. [confident] Mas fica tranquilo: aventureiro de verdade nunca deixa uma festa morrer.",
+      "title": "O futuro",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "avanco-de-combate",
+      "keywords": [
+        "Sem"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "outro",
+      "text": "Então me conta aqui embaixo: o que você levaria pra salvar essa festa?",
+      "script": "[happy] Então me conta aqui embaixo: o que você levaria pra salvar essa festa?",
+      "title": "E você, salvaria a festa?",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "aceno",
+      "keywords": [],
+      "media": []
+    }
+  ]
+}

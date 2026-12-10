@@ -1,0 +1,239 @@
+{
+  "performance": [
+    {
+      "text": "E agora, com o barril vazio e a festa marcada para amanhã,",
+      "spoken": "E agora, com o barril vazio e a festa marcada para amanhã…",
+      "emphasisWords": [],
+      "emotion": "dramatic",
+      "intensity": "normal",
+      "role": "setup",
+      "source": "roteiro",
+      "sentence": 0,
+      "endOfSentence": false,
+      "pauseAfter": 0.5
+    },
+    {
+      "text": "o futuro da taverna está em dúvida.",
+      "spoken": "o futuro da taverna está em dúvida.",
+      "emphasisWords": [],
+      "emotion": "dramatic",
+      "intensity": "normal",
+      "role": "reveal",
+      "source": "roteiro",
+      "sentence": 0,
+      "endOfSentence": true,
+      "pauseAfter": 0.56
+    },
+    {
+      "text": "Sem hidromel, a fogueira fica mais fria.",
+      "spoken": "Sem hidromel, a fogueira fica mais fria.",
+      "emphasisWords": [],
+      "emotion": "sad",
+      "intensity": "suave",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 1,
+      "endOfSentence": true,
+      "pauseAfter": 0.52
+    },
+    {
+      "text": "Mas fica tranquilo: aventureiro de verdade nunca deixa uma festa morrer.",
+      "spoken": "Mas fica tranquilo: aventureiro de verdade nunca deixa uma festa morrer.",
+      "emphasisWords": [],
+      "emotion": "confident",
+      "intensity": "normal",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 2,
+      "endOfSentence": true,
+      "pauseAfter": 0
+    }
+  ],
+  "aligned": [
+    {
+      "text": "E",
+      "start": 0,
+      "end": 0.093
+    },
+    {
+      "text": "agora,",
+      "start": 0.108,
+      "end": 0.646
+    },
+    {
+      "text": "com",
+      "start": 1.009,
+      "end": 1.154
+    },
+    {
+      "text": "o",
+      "start": 1.169,
+      "end": 1.213
+    },
+    {
+      "text": "barril",
+      "start": 1.227,
+      "end": 1.605
+    },
+    {
+      "text": "vazio",
+      "start": 1.62,
+      "end": 2.128
+    },
+    {
+      "text": "e",
+      "start": 2.143,
+      "end": 2.187
+    },
+    {
+      "text": "a",
+      "start": 2.201,
+      "end": 2.317
+    },
+    {
+      "text": "festa",
+      "start": 2.332,
+      "end": 2.768
+    },
+    {
+      "text": "marcada",
+      "start": 2.782,
+      "end": 3.349
+    },
+    {
+      "text": "para",
+      "start": 3.364,
+      "end": 3.538
+    },
+    {
+      "text": "amanhã,",
+      "start": 3.553,
+      "end": 4.003
+    },
+    {
+      "text": "o",
+      "start": 4.64,
+      "end": 4.704
+    },
+    {
+      "text": "futuro",
+      "start": 4.719,
+      "end": 5.257
+    },
+    {
+      "text": "da",
+      "start": 5.271,
+      "end": 5.388
+    },
+    {
+      "text": "taverna",
+      "start": 5.402,
+      "end": 5.94
+    },
+    {
+      "text": "está",
+      "start": 5.954,
+      "end": 6.187
+    },
+    {
+      "text": "em",
+      "start": 6.202,
+      "end": 6.347
+    },
+    {
+      "text": "dúvida.",
+      "start": 6.361,
+      "end": 6.885
+    },
+    {
+      "text": "Sem",
+      "start": 7.54,
+      "end": 7.841
+    },
+    {
+      "text": "hidromel,",
+      "start": 7.855,
+      "end": 8.371
+    },
+    {
+      "text": "a",
+      "start": 8.548,
+      "end": 8.629
+    },
+    {
+      "text": "fogueira",
+      "start": 8.643,
+      "end": 9.105
+    },
+    {
+      "text": "fica",
+      "start": 9.118,
+      "end": 9.39
+    },
+    {
+      "text": "mais",
+      "start": 9.404,
+      "end": 9.662
+    },
+    {
+      "text": "fria.",
+      "start": 9.675,
+      "end": 10.11
+    },
+    {
+      "text": "Mas",
+      "start": 10.74,
+      "end": 11.024
+    },
+    {
+      "text": "fica",
+      "start": 11.036,
+      "end": 11.291
+    },
+    {
+      "text": "tranquilo:",
+      "start": 11.303,
+      "end": 11.813
+    },
+    {
+      "text": "aventureiro",
+      "start": 12.043,
+      "end": 12.541
+    },
+    {
+      "text": "de",
+      "start": 12.553,
+      "end": 12.626
+    },
+    {
+      "text": "verdade",
+      "start": 12.638,
+      "end": 13.148
+    },
+    {
+      "text": "nunca",
+      "start": 13.16,
+      "end": 13.56
+    },
+    {
+      "text": "deixa",
+      "start": 13.573,
+      "end": 13.828
+    },
+    {
+      "text": "uma",
+      "start": 13.84,
+      "end": 13.985
+    },
+    {
+      "text": "festa",
+      "start": 13.997,
+      "end": 14.349
+    },
+    {
+      "text": "morrer.",
+      "start": 14.361,
+      "end": 14.738
+    }
+  ]
+}

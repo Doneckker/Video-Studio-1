@@ -1,0 +1,83 @@
+{
+  "performance": [
+    {
+      "text": "Viajante, você não vai acreditar no que aconteceu na taverna ontem à noite!",
+      "spoken": "Viajante, você não vai acreditar no que aconteceu na taverna ontem à noite!",
+      "emphasisWords": [],
+      "emotion": "excited",
+      "intensity": "normal",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 0,
+      "endOfSentence": true,
+      "pauseAfter": 0
+    }
+  ],
+  "aligned": [
+    {
+      "text": "Viajante,",
+      "start": 0,
+      "end": 0.592
+    },
+    {
+      "text": "você",
+      "start": 0.859,
+      "end": 1.072
+    },
+    {
+      "text": "não",
+      "start": 1.083,
+      "end": 1.201
+    },
+    {
+      "text": "vai",
+      "start": 1.211,
+      "end": 1.34
+    },
+    {
+      "text": "acreditar",
+      "start": 1.35,
+      "end": 1.831
+    },
+    {
+      "text": "no",
+      "start": 1.842,
+      "end": 1.927
+    },
+    {
+      "text": "que",
+      "start": 1.938,
+      "end": 1.991
+    },
+    {
+      "text": "aconteceu",
+      "start": 2.002,
+      "end": 2.493
+    },
+    {
+      "text": "na",
+      "start": 2.504,
+      "end": 2.6
+    },
+    {
+      "text": "taverna",
+      "start": 2.611,
+      "end": 3.081
+    },
+    {
+      "text": "ontem",
+      "start": 3.092,
+      "end": 3.423
+    },
+    {
+      "text": "à",
+      "start": 3.434,
+      "end": 3.487
+    },
+    {
+      "text": "noite!",
+      "start": 3.498,
+      "end": 3.893
+    }
+  ]
+}

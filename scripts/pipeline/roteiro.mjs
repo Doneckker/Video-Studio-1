@@ -14,12 +14,18 @@
 //   Texto narrado...
 //
 // Tipos: gancho, apresentador, quadro, destaque, manchete, numero, citacao, pergunta.
-// Emoção da voz: `emocao: empolgado` na cena ou "(surpreso)" no começo de uma frase.
+// Emoção da voz (ver scripts/pipeline/emotion.mjs): tags no texto, que valem até a
+// próxima tag da cena e nunca são faladas nem aparecem nas legendas:
+//   [excited] Você não vai acreditar no que aconteceu!
+//   [curious] Tudo começou quando... [surprised+] E ninguém esperava isso.
+// Intensidade: [tag-] suave, [tag+] forte. Ênfase em palavra: *palavra*.
+// Também valem `emocao: dramatic` na cena e "(surpreso)" no começo de uma frase.
 // Opções: titulo, imagem, midia, pose, emocao, fundo (quadro|aberto), destaque (palavras),
 //         fonte, data, url (manchete), rotulo (numero), autor (citacao), ilustrativa (sim).
 // Texto sem marcação vira cenas automáticas (um parágrafo por cena).
 import { readFileSync } from "node:fs";
 import { norm } from "../lib/common.mjs";
+import { cleanScript, parseTag } from "./emotion.mjs";
 
 const TYPES = {
   gancho: "host", abertura: "host", apresentador: "host", comentario: "host", host: "host",
@@ -84,7 +90,10 @@ export function parseRoteiro(file) {
 
   for (const line of body.split("\n")) {
     if (/^\s*#/.test(line) && !current && !buffer.length) continue; // títulos markdown soltos
-    if (/^\s*\[.+\]\s*$/.test(line)) {
+    const bracket = line.match(/^\s*\[(.+)\]\s*$/);
+    if (bracket && parseTag(bracket[1])) {
+      buffer.push(line.trim()); // tag de emoção sozinha na linha: vale para o texto seguinte
+    } else if (bracket) {
       flush();
       current = parseDirective(line);
     } else if (/^\s*<!--/.test(line)) {
@@ -96,10 +105,12 @@ export function parseRoteiro(file) {
   flush();
 
   const out = scenes
-    .filter((s) => s.text)
+    .filter((s) => cleanScript(s.text))
     .map((s) => {
       const o = s.opts ?? {};
-      const scene = { layout: s.layout, text: s.text, kind: s.kind ?? "auto" };
+      // `text` é o texto limpo (legendas, pesquisa); `script` guarda as tags de interpretação.
+      const scene = { layout: s.layout, text: cleanScript(s.text), kind: s.kind ?? "auto" };
+      if (scene.text !== s.text) scene.script = s.text;
       const value = s.value ?? "";
       if (o.titulo) scene.title = o.titulo;
       if (["host", "frame", "showcase"].includes(s.layout) && value) scene.title = value;

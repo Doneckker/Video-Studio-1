@@ -1,0 +1,110 @@
+{
+  "performance": [
+    {
+      "text": "Foram 44 entradas com o nome genérico ValveTestApp.",
+      "spoken": "Foram 44 entradas com o nome genérico ValveTestApp.",
+      "emphasisWords": [],
+      "emotion": "confident",
+      "intensity": "normal",
+      "role": null,
+      "source": "cena fact",
+      "sentence": 0,
+      "endOfSentence": true,
+      "pauseAfter": 0.24
+    },
+    {
+      "text": "E justo às vésperas do The Game Awards.",
+      "spoken": "E justo às vésperas do The Game Awards.",
+      "emphasisWords": [],
+      "emotion": "confident",
+      "intensity": "normal",
+      "role": null,
+      "source": "cena fact",
+      "sentence": 1,
+      "endOfSentence": true,
+      "pauseAfter": 0
+    }
+  ],
+  "aligned": [
+    {
+      "text": "Foram",
+      "start": 0,
+      "end": 0.182
+    },
+    {
+      "text": "44",
+      "start": 0.194,
+      "end": 0.437
+    },
+    {
+      "text": "entradas",
+      "start": 0.437,
+      "end": 1.408
+    },
+    {
+      "text": "com",
+      "start": 1.42,
+      "end": 1.565
+    },
+    {
+      "text": "o",
+      "start": 1.578,
+      "end": 1.618
+    },
+    {
+      "text": "nome",
+      "start": 1.614,
+      "end": 1.845
+    },
+    {
+      "text": "genérico",
+      "start": 1.857,
+      "end": 2.366
+    },
+    {
+      "text": "ValveTestApp.",
+      "start": 2.379,
+      "end": 3.386
+    },
+    {
+      "text": "E",
+      "start": 3.69,
+      "end": 3.766
+    },
+    {
+      "text": "justo",
+      "start": 3.778,
+      "end": 4.215
+    },
+    {
+      "text": "às",
+      "start": 4.227,
+      "end": 4.385
+    },
+    {
+      "text": "vésperas",
+      "start": 4.397,
+      "end": 4.919
+    },
+    {
+      "text": "do",
+      "start": 4.931,
+      "end": 5.052
+    },
+    {
+      "text": "The",
+      "start": 5.064,
+      "end": 5.198
+    },
+    {
+      "text": "Game",
+      "start": 5.21,
+      "end": 5.525
+    },
+    {
+      "text": "Awards.",
+      "start": 5.537,
+      "end": 6.156
+    }
+  ]
+}

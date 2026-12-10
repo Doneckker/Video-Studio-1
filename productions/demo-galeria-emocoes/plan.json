@@ -1,0 +1,220 @@
+{
+  "slug": "demo-galeria-emocoes",
+  "title": "Galeria de emoções do Donecker",
+  "tema": "teste de interpretação da narração",
+  "pesquisa": "teste de interpretação da narração",
+  "voice": "pt-BR-AntonioNeural",
+  "createdAt": "2026-12-10T00:40:13.604Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Neutro. O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "script": "[neutral] Neutro. [neutral] O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "title": "Neutro",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "maos-abertas",
+      "keywords": [
+        "Neutro"
+      ],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Empolgado. O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "script": "[neutral] Empolgado. [excited] O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "title": "Empolgado",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "descanso-com-caneca",
+      "keywords": [
+        "Empolgado"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "Curioso. O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "script": "[neutral] Curioso. [curious] O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "title": "Curioso",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "maos-abertas",
+      "keywords": [
+        "Curioso"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "Surpreso. O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "script": "[neutral] Surpreso. [surprised] O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "title": "Surpreso",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "aceno",
+      "keywords": [
+        "Surpreso"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Indignado. O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "script": "[neutral] Indignado. [angry] O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "title": "Indignado",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "bem-vindo",
+      "keywords": [
+        "Indignado"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "Triste. O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "script": "[neutral] Triste. [sad] O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "title": "Triste",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "descanso-com-caneca",
+      "keywords": [
+        "Triste"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "Sério. O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "script": "[neutral] Sério. [serious] O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "title": "Sério",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "maos-abertas",
+      "keywords": [
+        "Sério"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "Dramático. O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "script": "[neutral] Dramático. [dramatic] O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "title": "Dramático",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "avanco-de-combate",
+      "keywords": [
+        "Dramático"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "Irônico. O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "script": "[neutral] Irônico. [sarcastic] O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "title": "Irônico",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "apontando-direita",
+      "keywords": [
+        "Irônico"
+      ],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "Alegre. O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "script": "[neutral] Alegre. [happy] O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "title": "Alegre",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "sinal-de-vitoria",
+      "keywords": [
+        "Alegre"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "Apreensivo. O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "script": "[neutral] Apreensivo. [fearful] O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "title": "Apreensivo",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "defesa-bracos-abertos",
+      "keywords": [
+        "Apreensivo"
+      ],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "Confiante. O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "script": "[neutral] Confiante. [confident] O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "title": "Confiante",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "joinha",
+      "keywords": [
+        "Confiante"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "Sussurrando. O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "script": "[neutral] Sussurrando. [whispering] O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "title": "Sussurrando",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "surpreso",
+      "keywords": [
+        "Sussurrando"
+      ],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "Divertido. O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "script": "[neutral] Divertido. [amused] O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "title": "Divertido",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "aceno",
+      "keywords": [
+        "Divertido"
+      ],
+      "media": []
+    },
+    {
+      "id": "c15",
+      "layout": "host",
+      "text": "Decepcionado. O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "script": "[neutral] Decepcionado. [disappointed] O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "title": "Decepcionado",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "bem-vindo",
+      "keywords": [
+        "Decepcionado"
+      ],
+      "media": []
+    }
+  ]
+}

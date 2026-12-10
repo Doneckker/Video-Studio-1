@@ -1,0 +1,162 @@
+{
+  "performance": [
+    {
+      "text": "Cá entre nós...",
+      "spoken": "Cá entre nós...",
+      "emphasisWords": [],
+      "emotion": "whispering",
+      "intensity": "normal",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 0,
+      "endOfSentence": true,
+      "pauseAfter": 0.5
+    },
+    {
+      "text": "dizem que foi o próprio taverneiro que bebeu tudo.",
+      "spoken": "dizem que foi o próprio taverneiro que bebeu tudo.",
+      "emphasisWords": [],
+      "emotion": "whispering",
+      "intensity": "normal",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 1,
+      "endOfSentence": true,
+      "pauseAfter": 0.44
+    },
+    {
+      "text": "E pelo jeito que ele roncava em cima do balcão, eu acredito.",
+      "spoken": "E pelo jeito que ele roncava em cima do balcão, eu acredito.",
+      "emphasisWords": [],
+      "emotion": "amused",
+      "intensity": "normal",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 2,
+      "endOfSentence": true,
+      "pauseAfter": 0
+    }
+  ],
+  "aligned": [
+    {
+      "text": "Cá",
+      "start": 0,
+      "end": 0.158
+    },
+    {
+      "text": "entre",
+      "start": 0.173,
+      "end": 0.56
+    },
+    {
+      "text": "nós...",
+      "start": 0.575,
+      "end": 1.125
+    },
+    {
+      "text": "dizem",
+      "start": 1.71,
+      "end": 2.134
+    },
+    {
+      "text": "que",
+      "start": 2.148,
+      "end": 2.287
+    },
+    {
+      "text": "foi",
+      "start": 2.301,
+      "end": 2.467
+    },
+    {
+      "text": "o",
+      "start": 2.481,
+      "end": 2.564
+    },
+    {
+      "text": "próprio",
+      "start": 2.578,
+      "end": 3.023
+    },
+    {
+      "text": "taverneiro",
+      "start": 3.037,
+      "end": 3.634
+    },
+    {
+      "text": "que",
+      "start": 3.648,
+      "end": 3.731
+    },
+    {
+      "text": "bebeu",
+      "start": 3.745,
+      "end": 4.092
+    },
+    {
+      "text": "tudo.",
+      "start": 4.106,
+      "end": 4.523
+    },
+    {
+      "text": "E",
+      "start": 5.04,
+      "end": 5.123
+    },
+    {
+      "text": "pelo",
+      "start": 5.135,
+      "end": 5.394
+    },
+    {
+      "text": "jeito",
+      "start": 5.406,
+      "end": 5.76
+    },
+    {
+      "text": "que",
+      "start": 5.772,
+      "end": 5.854
+    },
+    {
+      "text": "ele",
+      "start": 5.866,
+      "end": 5.984
+    },
+    {
+      "text": "roncava",
+      "start": 5.996,
+      "end": 6.456
+    },
+    {
+      "text": "em",
+      "start": 6.468,
+      "end": 6.538
+    },
+    {
+      "text": "cima",
+      "start": 6.55,
+      "end": 6.845
+    },
+    {
+      "text": "do",
+      "start": 6.857,
+      "end": 6.916
+    },
+    {
+      "text": "balcão,",
+      "start": 6.928,
+      "end": 7.328
+    },
+    {
+      "text": "eu",
+      "start": 7.576,
+      "end": 7.706
+    },
+    {
+      "text": "acredito.",
+      "start": 7.718,
+      "end": 8.237
+    }
+  ]
+}

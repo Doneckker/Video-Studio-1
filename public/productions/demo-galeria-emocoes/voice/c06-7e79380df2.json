@@ -1,0 +1,100 @@
+{
+  "performance": [
+    {
+      "text": "Triste.",
+      "spoken": "Triste.",
+      "emphasisWords": [],
+      "emotion": "neutral",
+      "intensity": "normal",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 0,
+      "endOfSentence": true,
+      "pauseAfter": 0.34
+    },
+    {
+      "text": "O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "spoken": "O portão do castelo se abriu ao amanhecer, e a caravana seguiu viagem.",
+      "emphasisWords": [],
+      "emotion": "sad",
+      "intensity": "normal",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 1,
+      "endOfSentence": true,
+      "pauseAfter": 0
+    }
+  ],
+  "aligned": [
+    {
+      "text": "Triste.",
+      "start": 0,
+      "end": 0.538
+    },
+    {
+      "text": "O",
+      "start": 0.97,
+      "end": 1.063
+    },
+    {
+      "text": "portão",
+      "start": 1.078,
+      "end": 1.558
+    },
+    {
+      "text": "do",
+      "start": 1.572,
+      "end": 1.688
+    },
+    {
+      "text": "castelo",
+      "start": 1.703,
+      "end": 2.241
+    },
+    {
+      "text": "se",
+      "start": 2.255,
+      "end": 2.372
+    },
+    {
+      "text": "abriu",
+      "start": 2.386,
+      "end": 2.779
+    },
+    {
+      "text": "ao",
+      "start": 2.793,
+      "end": 2.953
+    },
+    {
+      "text": "amanhecer,",
+      "start": 2.968,
+      "end": 3.694
+    },
+    {
+      "text": "e",
+      "start": 4.101,
+      "end": 4.159
+    },
+    {
+      "text": "a",
+      "start": 4.174,
+      "end": 4.247
+    },
+    {
+      "text": "caravana",
+      "start": 4.261,
+      "end": 4.872
+    },
+    {
+      "text": "seguiu",
+      "start": 4.886,
+      "end": 5.366
+    },
+    {
+      "text": "viagem.",
+      "start": 5.38,
+      "end": 5.947
+    }
+  ]
+}

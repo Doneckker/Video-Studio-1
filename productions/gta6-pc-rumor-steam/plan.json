@@ -4,7 +4,7 @@
   "tema": "GTA 6 no PC",
   "pesquisa": "Rockstar Steam GTA 6 PC",
   "voice": "pt-BR-AntonioNeural",
-  "createdAt": "2026-12-09T17:05:09.789Z",
+  "createdAt": "2026-12-10T00:45:24.188Z",
   "scenes": [
     {
       "id": "c01",
@@ -142,7 +142,7 @@
       ],
       "background": "frame",
       "poseLocked": false,
-      "pose": "joinha",
+      "pose": "maos-abertas",
       "keywords": [
         "GTA 6",
         "PlayStation 5",

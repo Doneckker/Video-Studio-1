@@ -19,7 +19,18 @@ const AMBIENCE = { src: "audio/music/fogueira-ambiente.mp3", volume: 0.1 };
 /** Poses de reação que podem entrar no meio de uma cena, na palavra certa. */
 const REACTION_POSES = ["surpreso", "defesa-bracos-abertos", "joinha", "sinal-de-vitoria", "apontando-direita"];
 
-function poseBeats(scene, sceneWords, catalog) {
+/** Emoções da voz que pedem uma reação do corpo quando surgem no meio da cena. */
+const EMOTION_POSES = {
+  surprised: "surpreso",
+  excited: "sinal-de-vitoria",
+  happy: "joinha",
+  confident: "joinha",
+  angry: "apontando-direita",
+  sarcastic: "descanso-com-caneca",
+  amused: "descanso-com-caneca",
+};
+
+function poseBeats(scene, sceneWords, catalog, sceneSegments = []) {
   if (scene.poseLocked || scene.poseBeats?.length) return scene.poseBeats ?? [];
   // Encerramento: despedida com aceno na última frase.
   if (scene.layout === "outro" && scene.pose !== "aceno") {
@@ -45,6 +56,16 @@ function poseBeats(scene, sceneWords, catalog) {
         return [{ at: +Math.max(minAt, at - 0.1).toFixed(2), pose: id }];
       }
     }
+  }
+  // Sem palavra de reação: a pose acompanha uma virada de emoção forte da voz.
+  let prev = sceneSegments[0]?.emotion;
+  for (const seg of sceneSegments) {
+    const at = seg.start - scene.start;
+    const pose = EMOTION_POSES[seg.emotion];
+    const turned = seg.emotion !== prev;
+    prev = seg.emotion;
+    if (!turned || !pose || pose === scene.pose || seg.intensity === "suave") continue;
+    if (at >= minAt && at <= maxAt) return [{ at: +Math.max(minAt, at - 0.1).toFixed(2), pose }];
   }
   return [];
 }
@@ -78,7 +99,8 @@ export function buildProduction(slug, { safeZones = false } = {}) {
     };
     if (scene.layout === "host") scene.background = s.background === "frame" && !s.media?.length ? "open" : scene.background;
     const sceneWords = voice.words.filter((w) => w.start >= t.start && w.start < t.start + t.duration);
-    scene.poseBeats = poseBeats({ ...scene, poseLocked: s.poseLocked, poseBeats: s.poseBeats }, sceneWords, catalog);
+    const sceneSegments = (voice.segments ?? []).filter((g) => g.scene === s.id);
+    scene.poseBeats = poseBeats({ ...scene, poseLocked: s.poseLocked, poseBeats: s.poseBeats }, sceneWords, catalog, sceneSegments);
 
     if (i > 0) sfx.push({ src: SFX.whoosh, at: Math.max(0, t.start - 0.12), volume: 0.28 });
     if (scene.layout === "headline") sfx.push({ src: SFX.parchment, at: t.start + 0.15, volume: 0.45 });

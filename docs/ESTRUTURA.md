@@ -24,7 +24,9 @@ productions/<slug>/             Texto e dados de cada vídeo
   roteiro.md                    ENTRADA: roteiro escrito à mão
   plan.json                     cenas, layouts, poses, consultas e mídia (editável)
   research.json, checagem.md    notícias, contexto, imagens e conferência de fatos
-  voice.json                    tempos da narração por cena e por palavra
+  interpretacao.md              emoção de cada trecho da narração (gerado; revisar)
+  interpretacao.json            análise emocional feita com IA (opcional, --ai)
+  voice.json                    tempos da narração por cena, por trecho (com emoção) e por palavra
   video.json                    dados finais lidos pelo Remotion
   CREDITOS.md                   fontes e créditos para a descrição do vídeo
 
@@ -34,7 +36,8 @@ references/estilo-visual/       Capturas de referência anteriores
 scripts/
   studio.mjs                    CLI da linha de produção (npm run studio -- …)
   catalog.mjs                   atualiza o catálogo de poses (npm run catalog)
-  pipeline/                     roteiro, plan, sources, research, ai-check, voice, build, render
+  pipeline/                     roteiro, plan, sources, research, ai-check, emotion (interpretação
+                                da voz), ai-emotion, voice, build, render
   tts/edge_tts_words.py         voz neural com tempos por palavra
   audio/generate-audio.mjs      síntese da trilha e dos efeitos
   lib/                          utilidades (PNG, tamanho de imagem, ffmpeg/navegador)

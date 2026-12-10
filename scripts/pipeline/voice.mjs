@@ -1,25 +1,32 @@
 // Etapa 3 — narração: gera a voz de cada cena com tempos por palavra, junta tudo
 // em um único áudio com pausas e mede a intensidade da voz quadro a quadro.
 //
+// A interpretação (emoção de cada frase) vem de emotion.mjs e é registrada em
+// productions/<slug>/interpretacao.md antes da síntese.
+//
 // Provedores:
 // - edge (padrão): vozes neurais pt-BR (pt-BR-AntonioNeural, pt-BR-FranciscaNeural,
 //   pt-BR-ThalitaMultilingualNeural) via pacote Python `edge-tts`. Sem chave.
-// - elevenlabs: ELEVENLABS_API_KEY e ELEVENLABS_VOICE_ID (modelo multilíngue,
+//   Cada trecho é sintetizado com sua prosódia; o silêncio das pontas é cortado e as
+//   pausas são colocadas sob medida.
+// - elevenlabs: ELEVENLABS_API_KEY e ELEVENLABS_VOICE_ID (eleven_v3 com audio tags,
 //   alinhamento por caractere).
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ROOT, log, paths, readJson, writeJson } from "../lib/common.mjs";
+import { ROOT, log, norm, paths, readJson, writeJson } from "../lib/common.mjs";
 import { decodePcm, findFfmpeg, findPython, mediaDuration } from "../lib/tools.mjs";
-import { CHARACTER, EMOTIONS, elevenTagged, performScene, prosody } from "./emotion.mjs";
+import { CHARACTER, EMOTIONS, describe, effectFor, elevenTagged, gainDb, performScene, prosody } from "./emotion.mjs";
 
 const FPS = 30;
 export const DEFAULT_VOICE = "pt-BR-AntonioNeural";
 const DEFAULT_RATE = "+0%";
-/** Pausa após cada cena (respiro entre ideias). */
-const GAP = { default: 0.32, host: 0.4, outro: 1.6 };
+/** Pausa após cada cena (respiro entre ideias), além da expectativa da emoção seguinte. */
+const GAP = { default: 0.42, host: 0.48, outro: 1.6 };
+/** Versão da interpretação (entra no cache dos áudios). */
+const PERFORMANCE_VERSION = 4;
 
 /** Pronúncia: ajustes de texto falado (não altera legendas). */
 const SPOKEN = [
@@ -66,12 +73,31 @@ export function alignWords(text, boundaries) {
   return out;
 }
 
-/** Sintetiza os trechos (um por frase, cada um com sua entonação) e os une com pausas. */
+/** Início e fim da fala no arquivo (s), ignorando o silêncio que o TTS deixa nas pontas. */
+function speechBounds(file) {
+  const sr = 16000;
+  const pcm = decodePcm(file, sr);
+  const win = sr / 100; // 10 ms
+  const rms = [];
+  for (let i = 0; i + win <= pcm.length; i += win) {
+    let sum = 0;
+    for (let k = i; k < i + win; k++) sum += (pcm[k] / 32768) ** 2;
+    rms.push(Math.sqrt(sum / win));
+  }
+  const peak = Math.max(...rms, 1e-6);
+  const thr = Math.max(peak * 0.04, 0.002);
+  const first = rms.findIndex((v) => v > thr);
+  const last = rms.length - 1 - [...rms].reverse().findIndex((v) => v > thr);
+  if (first < 0) return { start: 0, end: pcm.length / sr };
+  return { start: first / 100, end: (last + 1) / 100 };
+}
+
+/** Sintetiza os trechos (cada um com sua entonação) e os une com as pausas da interpretação. */
 async function ttsEdge(segs, voice, baseRate, mp3, workDir) {
   const py = findPython();
   if (!py) throw new Error("Python não encontrado (necessário para edge-tts).");
   const parts = segs.map((sg, i) => ({
-    text: spoken(sg.text),
+    text: spoken(sg.spoken ?? sg.text),
     ...prosody(sg, baseRate),
     out_audio: join(workDir, `seg-${i}.mp3`),
     out_json: join(workDir, `seg-${i}.json`),
@@ -81,34 +107,46 @@ async function ttsEdge(segs, voice, baseRate, mp3, workDir) {
   execFileSync(py, ["-I", join(ROOT, "scripts/tts/edge_tts_words.py"), "--voice", voice, "--segments", list], {
     stdio: ["ignore", "inherit", "inherit"],
   });
-  // Junta os trechos com as pausas e acumula os tempos das palavras.
+  // Corta o silêncio das pontas, aplica efeitos e acumula os tempos das palavras.
   const words = [];
   let t = 0;
-  const durations = parts.map((part, i) => {
-    const d = mediaDuration(part.out_audio) + segs[i].pauseAfter;
-    const local = alignWords(segs[i].text, readJson(part.out_json).words);
-    for (const w of local) words.push({ text: w.text, start: +(t + w.start).toFixed(3), end: +(t + w.end).toFixed(3) });
-    t += d;
-    return d;
+  const pieces = parts.map((part, i) => {
+    const total = mediaDuration(part.out_audio);
+    const b = speechBounds(part.out_audio);
+    const from = Math.max(0, b.start - 0.04);
+    const to = Math.min(total, b.end + 0.09);
+    const len = to - from;
+    for (const w of alignWords(segs[i].text, readJson(part.out_json).words)) {
+      const ws = Math.min(len, Math.max(0, w.start - from));
+      const we = Math.min(len, Math.max(ws + 0.04, w.end - from));
+      words.push({ text: w.text, start: +(t + ws).toFixed(3), end: +(t + we).toFixed(3) });
+    }
+    const dur = len + segs[i].pauseAfter;
+    t += dur;
+    return { file: part.out_audio, from, to, dur, seg: segs[i] };
   });
-  concatWithPads(parts.map((p) => p.out_audio), durations, mp3);
+  joinPieces(pieces, mp3);
   return words;
 }
 
-function concatWithPads(files, durations, out) {
+/** Une trechos: recorte [from,to], efeito da emoção e pausa (apad) em um só ffmpeg. */
+function joinPieces(pieces, out) {
   const ff = findFfmpeg();
-  const filter =
-    files.map((_, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono,apad=whole_dur=${durations[i].toFixed(3)}[a${i}]`).join(";") +
-    ";" +
-    files.map((_, i) => `[a${i}]`).join("") +
-    `concat=n=${files.length}:v=0:a=1[out]`;
-  execFileSync(ff[0], [...ff.slice(1), "-y", "-loglevel", "error", ...files.flatMap((f) => ["-i", f]), "-filter_complex", filter, "-map", "[out]", "-b:a", "192k", out]);
+  const chains = pieces.map((p, i) => {
+    const pre = `[${i}:a]atrim=start=${p.from.toFixed(3)}:end=${p.to.toFixed(3)},asetpts=PTS-STARTPTS,aresample=44100,aformat=channel_layouts=mono,volume=${gainDb(p.seg)}dB`;
+    const fx = effectFor(p.seg, `p${i}`, `f${i}`);
+    return fx ? `${pre}[p${i}];${fx};[f${i}]apad=whole_dur=${p.dur.toFixed(3)}[a${i}]` : `${pre},apad=whole_dur=${p.dur.toFixed(3)}[a${i}]`;
+  });
+  const filter = chains.join(";") + ";" + pieces.map((_, i) => `[a${i}]`).join("") + `concat=n=${pieces.length}:v=0:a=1[out]`;
+  execFileSync(ff[0], [...ff.slice(1), "-y", "-loglevel", "error", ...pieces.flatMap((p) => ["-i", p.file]), "-filter_complex", filter, "-map", "[out]", "-b:a", "192k", out]);
 }
 
 async function ttsElevenLabs(segs, mp3) {
   const model = process.env.ELEVENLABS_MODEL ?? "eleven_v3";
   // v3 interpreta "audio tags" de emoção; modelos anteriores recebem o texto puro.
-  const text = model.includes("v3") ? elevenTagged(segs.map((x) => ({ ...x, text: spoken(x.text) }))) : spoken(segs.map((x) => x.text).join(" "));
+  const text = model.includes("v3")
+    ? elevenTagged(segs.map((x) => ({ ...x, spoken: spoken(x.spoken ?? x.text) })))
+    : spoken(segs.map((x) => x.text).join(" "));
   const key = process.env.ELEVENLABS_API_KEY;
   const voiceId = process.env.ELEVENLABS_VOICE_ID;
   if (!key || !voiceId) throw new Error("Defina ELEVENLABS_API_KEY e ELEVENLABS_VOICE_ID.");
@@ -141,8 +179,8 @@ async function ttsElevenLabs(segs, mp3) {
     }
   });
   if (cur) words.push(cur);
-  // remove as audio tags ([excited]...) e realinha com o texto original
-  const spokenWords = words.filter((w) => !/^\[.*\]$/.test(w.text) && !/^\[|\]$/.test(w.text));
+  // remove as audio tags ([excited]...) e reticências soltas; realinha com o texto original
+  const spokenWords = words.filter((w) => !/^\[.*\]$/.test(w.text) && !/^\[|\]$/.test(w.text) && /[\p{L}\p{N}]/u.test(w.text));
   return alignWords(segs.map((x) => x.text).join(" "), spokenWords);
 }
 
@@ -163,26 +201,91 @@ function envelope(file, seconds) {
   return rms.map((v) => +Math.max(0, Math.min(1, (v / p95 - 0.08) / 0.92)).toFixed(3));
 }
 
-export async function voiceProduction(slug, { provider = process.env.TTS_PROVIDER ?? "edge", voice, rate = DEFAULT_RATE } = {}) {
+/** Rótulos da análise com IA (interpretacao.json), por frase normalizada. */
+function aiLabels(P) {
+  const data = readJson(join(P.dir, "interpretacao.json"), null);
+  return new Map((data?.labels ?? []).filter((l) => EMOTIONS[l.emotion]).map((l) => [norm(l.text), l]));
+}
+
+/** Interpretação de todas as cenas (sem gerar áudio). */
+export function interpretProduction(slug, { write = true, flat = false } = {}) {
   const P = paths(slug);
   const plan = readJson(P.plan);
   if (!plan) throw new Error("Rode a etapa plan primeiro.");
+  const catalog = readJson(join(ROOT, "public/assets/pose-catalog/catalog.json"));
+  const ai = aiLabels(P);
+  const performances = plan.scenes.map((s, index) => performScene(s, { catalog, index, total: plan.scenes.length, ai, flat }));
+  if (write) writeInterpretation(P, plan, performances, ai.size > 0);
+  return { plan, performances };
+}
+
+/** Relatório legível da interpretação: frase, emoção, intensidade, origem e prosódia. */
+function writeInterpretation(P, plan, performances, usedAi) {
+  const lines = [
+    `# Interpretação da narração — ${plan.title}`,
+    "",
+    "Gerado pela etapa `voice` (ou `interpret`). Para mudar uma emoção, coloque a tag no roteiro",
+    "(ex.: `[surprised] Frase…`, `[serious-]`, `[excited+]`) e rode a etapa de novo.",
+    usedAi ? "Análise com IA aplicada (interpretacao.json); tags do roteiro têm prioridade." : "Análise automática pelo texto; para análise com IA: `npm run studio -- interpret <slug> --ai`.",
+    "",
+    "| Cena | Trecho | Emoção | Intensidade | Origem | Prosódia (edge-tts) | Pausa |",
+    "| --- | --- | --- | --- | --- | --- | --- |",
+  ];
+  plan.scenes.forEach((s, i) => {
+    for (const seg of performances[i]) {
+      const p = prosody(seg);
+      const g = gainDb(seg);
+      const role = seg.role ? ` _(${seg.role === "setup" ? "suspense" : seg.role === "reveal" ? "revelação" : "ênfase"})_` : "";
+      lines.push(
+        `| ${s.id} | ${seg.text.replace(/\|/g, "/")}${role} | \`${seg.emotion}\` ${EMOTIONS[seg.emotion].label} | ${seg.intensity} | ${seg.source} | ${p.rate} ${p.pitch} ${p.volume}${g ? ` ${g > 0 ? "+" : ""}${g}dB` : ""} | ${seg.pauseAfter ? seg.pauseAfter + "s" : "—"} |`,
+      );
+    }
+  });
+  writeFileSync(join(P.dir, "interpretacao.md"), lines.join("\n") + "\n");
+}
+
+/** Normalização em duas passagens (modo linear): mantém a diferença de volume entre emoções. */
+function loudnorm(input, out) {
+  const ff = findFfmpeg();
+  const target = "I=-15:TP=-1.5:LRA=14";
+  const probe = execFileSync(ff[0], [...ff.slice(1), "-hide_banner", "-i", input, "-af", `loudnorm=${target}:print_format=json`, "-f", "null", "-"], {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  let m;
+  try {
+    m = JSON.parse(probe.slice(probe.lastIndexOf("{")));
+  } catch {
+    m = null;
+  }
+  const af = m
+    ? `loudnorm=${target}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`
+    : `loudnorm=${target}`;
+  execFileSync(ff[0], [...ff.slice(1), "-y", "-loglevel", "error", "-i", input, "-af", af, "-ar", "44100", "-b:a", "192k", out]);
+}
+
+export async function voiceProduction(slug, { provider = process.env.TTS_PROVIDER ?? "edge", voice, rate = DEFAULT_RATE, flat = false } = {}) {
+  const P = paths(slug);
   const ff = findFfmpeg();
   if (!ff) throw new Error("ffmpeg não encontrado.");
+  // 1. Análise emocional do roteiro inteiro (antes de gerar qualquer áudio).
+  const { plan, performances } = interpretProduction(slug, { flat });
+  log(`Interpretação → ${join(P.dir, "interpretacao.md")}`);
   const v = voice ?? plan.voice ?? DEFAULT_VOICE;
   const dir = join(P.publicDir, "voice");
   mkdirSync(dir, { recursive: true });
   const prev = readJson(P.voice, { scenes: [] });
-  const catalog = readJson(join(ROOT, "public/assets/pose-catalog/catalog.json"));
 
+  // 2. Síntese cena a cena (com cache por interpretação).
   let cursor = 0;
   const scenes = [];
   const words = [];
-  const segs = [];
-  for (const s of plan.scenes) {
-    const segsSpec = performScene(s, catalog);
+  const segments = [];
+  const files = [];
+  for (const [i, s] of plan.scenes.entries()) {
+    const segsSpec = performances[i];
     const hash = createHash("sha1")
-      .update(`${provider}|${v}|${rate}|${JSON.stringify(segsSpec)}|${JSON.stringify(EMOTIONS)}|${JSON.stringify(CHARACTER)}`)
+      .update(`${PERFORMANCE_VERSION}|${provider}|${v}|${rate}|${JSON.stringify(segsSpec)}|${JSON.stringify(EMOTIONS)}|${JSON.stringify(CHARACTER)}`)
       .digest("hex")
       .slice(0, 10);
     const mp3 = join(dir, `${s.id}-${hash}.mp3`);
@@ -191,7 +294,7 @@ export async function voiceProduction(slug, { provider = process.env.TTS_PROVIDE
     if (existsSync(mp3) && existsSync(json)) {
       local = readJson(json).aligned;
     } else {
-      log(`Narração ${s.id} (${provider}, ${v}): ${segsSpec.map((x) => x.emotion).join(" → ")}`);
+      log(`Narração ${s.id} (${provider}, ${v}): ${describe(segsSpec)}`);
       const work = mkdtempSync(join(tmpdir(), "studio-voice-"));
       try {
         local = provider === "elevenlabs" ? await ttsElevenLabs(segsSpec, mp3) : await ttsEdge(segsSpec, v, parseFloat(rate), mp3, work);
@@ -200,32 +303,54 @@ export async function voiceProduction(slug, { provider = process.env.TTS_PROVIDE
       }
       writeJson(json, { performance: segsSpec, aligned: local });
     }
-    const audioLen = mediaDuration(mp3);
-    const duration = +(audioLen + (GAP[s.layout] ?? GAP.default)).toFixed(3);
+    // respiro entre cenas + expectativa se a próxima cena abre dramática/surpresa
+    const nextFirst = performances[i + 1]?.[0];
+    const gap = (GAP[s.layout] ?? GAP.default) + (nextFirst ? EMOTIONS[nextFirst.emotion].before ?? 0 : 0);
+    const duration = +(mediaDuration(mp3) + gap).toFixed(3);
     scenes.push({ id: s.id, start: +cursor.toFixed(3), duration, audio: mp3 });
     for (const w of local) words.push({ text: w.text, start: +(cursor + w.start).toFixed(3), end: +(cursor + w.end).toFixed(3) });
-    segs.push({ mp3, duration });
+    // trechos com tempo (para poses e conferência): palavras distribuídas na ordem
+    let wi = 0;
+    for (const seg of segsSpec) {
+      const n = seg.text.split(/\s+/).filter(Boolean).length;
+      const ws = local.slice(wi, wi + n);
+      wi += n;
+      if (!ws.length) continue;
+      segments.push({
+        scene: s.id,
+        start: +(cursor + ws[0].start).toFixed(3),
+        end: +(cursor + ws[ws.length - 1].end).toFixed(3),
+        emotion: seg.emotion,
+        intensity: seg.intensity,
+        text: seg.text,
+      });
+    }
+    files.push({ mp3, duration });
     cursor += duration;
   }
 
-  // Junta as cenas em um único arquivo com as pausas.
+  // 3. Junta as cenas com as pausas e normaliza o volume preservando a dinâmica.
   const out = join(dir, "narracao.mp3");
-  const inputs = segs.flatMap((sg) => ["-i", sg.mp3]);
+  const tmp = join(dir, "narracao-bruta.wav");
   const filter =
-    segs.map((sg, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono,apad=whole_dur=${sg.duration}[a${i}]`).join(";") +
+    files.map((sg, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono,apad=whole_dur=${sg.duration}[a${i}]`).join(";") +
     ";" +
-    segs.map((_, i) => `[a${i}]`).join("") +
-    `concat=n=${segs.length}:v=0:a=1,loudnorm=I=-15:TP=-1.5:LRA=9[out]`;
-  execFileSync(ff[0], [...ff.slice(1), "-y", "-loglevel", "error", ...inputs, "-filter_complex", filter, "-map", "[out]", "-ar", "44100", "-b:a", "192k", out]);
+    files.map((_, i) => `[a${i}]`).join("") +
+    `concat=n=${files.length}:v=0:a=1[out]`;
+  execFileSync(ff[0], [...ff.slice(1), "-y", "-loglevel", "error", ...files.flatMap((sg) => ["-i", sg.mp3]), "-filter_complex", filter, "-map", "[out]", tmp]);
+  loudnorm(tmp, out);
+  rmSync(tmp, { force: true });
 
   const total = +cursor.toFixed(3);
   const result = {
     provider,
     voice: v,
     rate,
+    interpretation: flat ? "sem-emocao" : "emocional",
     durationInSeconds: total,
     narration: `${P.publicRel}/voice/narracao.mp3`,
     scenes: scenes.map(({ audio, ...rest }) => ({ ...rest, audio: audio.slice(join(ROOT, "public").length + 1) })),
+    segments,
     words,
     envelope: envelope(out, total),
   };
@@ -236,6 +361,6 @@ export async function voiceProduction(slug, { provider = process.env.TTS_PROVIDE
     }
   }
   writeJson(P.voice, result);
-  log(`Narração: ${total.toFixed(1)}s, ${words.length} palavras → ${out}`);
+  log(`Narração: ${total.toFixed(1)}s, ${words.length} palavras, ${segments.length} trechos → ${out}`);
   return result;
 }

@@ -1,0 +1,209 @@
+{
+  "performance": [
+    {
+      "text": "Tudo começou quando os bardos perceberam algo estranho no fundo do barril de hidromel...",
+      "spoken": "Tudo começou quando os bardos perceberam algo estranho no fundo do barril de hidromel...",
+      "emphasisWords": [],
+      "emotion": "curious",
+      "intensity": "normal",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 0,
+      "endOfSentence": true,
+      "pauseAfter": 0.46
+    },
+    {
+      "text": "O taverneiro confirmou: o barril estava vazio.",
+      "spoken": "O taverneiro confirmou: o barril estava vazio.",
+      "emphasisWords": [],
+      "emotion": "serious",
+      "intensity": "normal",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 1,
+      "endOfSentence": true,
+      "pauseAfter": 0.3
+    },
+    {
+      "text": "Completamente vazio.",
+      "spoken": "Completamente vazio.",
+      "emphasisWords": [],
+      "emotion": "serious",
+      "intensity": "normal",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 2,
+      "endOfSentence": true,
+      "pauseAfter": 0.52
+    },
+    {
+      "text": "Mas o que aconteceu depois foi ainda pior!",
+      "spoken": "Mas o que aconteceu depois foi ainda pior!",
+      "emphasisWords": [],
+      "emotion": "surprised",
+      "intensity": "forte",
+      "role": null,
+      "source": "roteiro",
+      "sentence": 3,
+      "endOfSentence": true,
+      "pauseAfter": 0
+    }
+  ],
+  "aligned": [
+    {
+      "text": "Tudo",
+      "start": 0,
+      "end": 0.232
+    },
+    {
+      "text": "começou",
+      "start": 0.245,
+      "end": 0.772
+    },
+    {
+      "text": "quando",
+      "start": 0.785,
+      "end": 0.995
+    },
+    {
+      "text": "os",
+      "start": 1.008,
+      "end": 1.127
+    },
+    {
+      "text": "bardos",
+      "start": 1.14,
+      "end": 1.601
+    },
+    {
+      "text": "perceberam",
+      "start": 1.614,
+      "end": 2.272
+    },
+    {
+      "text": "algo",
+      "start": 2.285,
+      "end": 2.522
+    },
+    {
+      "text": "estranho",
+      "start": 2.535,
+      "end": 3.022
+    },
+    {
+      "text": "no",
+      "start": 3.035,
+      "end": 3.153
+    },
+    {
+      "text": "fundo",
+      "start": 3.166,
+      "end": 3.535
+    },
+    {
+      "text": "do",
+      "start": 3.548,
+      "end": 3.666
+    },
+    {
+      "text": "barril",
+      "start": 3.679,
+      "end": 4.061
+    },
+    {
+      "text": "de",
+      "start": 4.074,
+      "end": 4.166
+    },
+    {
+      "text": "hidromel...",
+      "start": 4.179,
+      "end": 4.732
+    },
+    {
+      "text": "O",
+      "start": 5.24,
+      "end": 5.318
+    },
+    {
+      "text": "taverneiro",
+      "start": 5.33,
+      "end": 5.872
+    },
+    {
+      "text": "confirmou:",
+      "start": 5.885,
+      "end": 6.529
+    },
+    {
+      "text": "o",
+      "start": 6.825,
+      "end": 6.903
+    },
+    {
+      "text": "barril",
+      "start": 6.915,
+      "end": 7.302
+    },
+    {
+      "text": "estava",
+      "start": 7.315,
+      "end": 7.65
+    },
+    {
+      "text": "vazio.",
+      "start": 7.663,
+      "end": 8.165
+    },
+    {
+      "text": "Completamente",
+      "start": 8.55,
+      "end": 9.36
+    },
+    {
+      "text": "vazio.",
+      "start": 9.374,
+      "end": 9.937
+    },
+    {
+      "text": "Mas",
+      "start": 10.56,
+      "end": 10.72
+    },
+    {
+      "text": "o",
+      "start": 10.731,
+      "end": 10.863
+    },
+    {
+      "text": "que",
+      "start": 10.874,
+      "end": 10.94
+    },
+    {
+      "text": "aconteceu",
+      "start": 10.951,
+      "end": 11.422
+    },
+    {
+      "text": "depois",
+      "start": 11.433,
+      "end": 11.817
+    },
+    {
+      "text": "foi",
+      "start": 11.828,
+      "end": 11.981
+    },
+    {
+      "text": "ainda",
+      "start": 11.992,
+      "end": 12.266
+    },
+    {
+      "text": "pior!",
+      "start": 12.277,
+      "end": 12.606
+    }
+  ]
+}
