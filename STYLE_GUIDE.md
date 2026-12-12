@@ -63,9 +63,9 @@ Ritmo típico de um Short: gancho (`host`) → contexto com imagens (`frame`) �
 (`headline`/`fact`) → comentário (`host`) → o que é oficial (`frame`/`showcase`) → pergunta.
 Não repetir o mesmo layout em sequência sem motivo.
 
-## 6. Apresentador oficial — Donecker (Chibi)
+## 6. Apresentador oficial — Donecker
 
-Personagem chibi com chapéu de palha de aba larga e faixa vermelha, cabelo escuro espetado,
+Personagem com chapéu de palha de aba larga e faixa vermelha, cabelo escuro espetado,
 rosto com cicatriz, armadura escura segmentada, capa vermelha com brasão solar e espada grande
 nas costas. Esse design é fixo.
 

@@ -11,7 +11,7 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
 - **Cenário:** usar somente `public/assets/scenes/background-with-frame.png` e
   `background-without-frame.png`. Não recriar, substituir, editar ou gerar cenários com IA.
   Efeitos (luz, brasas, zoom) são camadas por cima, nunca alterações no arquivo.
-- **Apresentador (Donecker, o Chibi oficial):** usar somente as imagens de
+- **Apresentador (Donecker):** usar somente as imagens de
   `public/assets/presenter/`, escolhidas pelo catálogo (`public/assets/pose-catalog/`).
   Não gerar, redesenhar, espelhar ou deformar poses. Preservar chapéu de palha, cabelo, rosto e
   cicatriz, armadura escura, capa vermelha, brasão solar e espada. Sem pose adequada: usar a mais

@@ -1,7 +1,7 @@
 # Além da Fogueira — Video Studio
 
 Transforma um roteiro em um vídeo vertical completo para o canal **Além da Fogueira**:
-narração neural em português, apresentador oficial (Donecker, o Chibi) com poses escolhidas
+narração neural em português, apresentador oficial (Donecker) com poses escolhidas
 pelo contexto, cenário oficial com fogueira viva, notícias e imagens pesquisadas na internet
 com créditos e licenças, legendas sincronizadas palavra por palavra, trilha e efeitos próprios.
 
