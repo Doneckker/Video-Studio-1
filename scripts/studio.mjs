@@ -5,7 +5,9 @@
 //   npm run studio -- plan <slug> [--force]  roteiro → plan.json (cenas, poses, layouts)
 //   npm run studio -- research <slug> [--ai] notícias, imagens, créditos, checagem.md
 //   npm run studio -- interpret <slug> [--ai] emoção de cada frase → interpretacao.md (sem áudio)
-//   npm run studio -- voice <slug> [--ai] [--voice=pt-BR-FranciscaNeural] [--provider=elevenlabs] [--sem-emocao]
+//   npm run studio -- voice <slug> [--ai] [--provider=edge] [--voice=ID] [--sem-emocao]
+//                                    (padrão: ElevenLabs, voz o1OFbwdvCgUIEgO4HfqF, modelo eleven_v4)
+//   npm run studio -- import-voice <slug> <audio.mp3>  narração gravada fora (ex.: site da ElevenLabs)
 //   npm run studio -- build <slug> [--safe-zones]
 //   npm run studio -- render <slug> [opções do remotion render]
 //   npm run studio -- make <slug> [--ai]      todas as etapas em sequência
@@ -15,10 +17,14 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { assertSlug, paths, readJson } from "./lib/common.mjs";
 import { aiInterpret } from "./pipeline/ai-emotion.mjs";
 import { buildProduction } from "./pipeline/build.mjs";
+import { importVoice } from "./pipeline/import-voice.mjs";
 import { planProduction } from "./pipeline/plan.mjs";
 import { renderProduction } from "./pipeline/render.mjs";
 import { researchProduction } from "./pipeline/research.mjs";
 import { interpretProduction, voiceProduction } from "./pipeline/voice.mjs";
+
+// Credenciais locais (ELEVENLABS_API_KEY...) ficam no .env, ignorado pelo git.
+if (existsSync(".env")) process.loadEnvFile(".env");
 
 // Em redes com proxy (HTTPS_PROXY), o fetch do Node só o usa com NODE_USE_ENV_PROXY=1.
 if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
@@ -95,6 +101,9 @@ async function main() {
       if (flags.ai) await aiInterpret(slug);
       await voiceProduction(slug, voiceOptions());
       break;
+    case "import-voice":
+      await importVoice(slug, rest.find((a) => !a.startsWith("--")));
+      break;
     case "build":
       buildProduction(slug, { safeZones: Boolean(flags["safe-zones"]) });
       break;
@@ -122,7 +131,7 @@ async function main() {
 }
 
 function readHelp() {
-  return `Uso: npm run studio -- <comando> <slug>\nComandos: new, plan, research, interpret, voice, build, render, make, status (veja docs/PRODUCAO.md)`;
+  return `Uso: npm run studio -- <comando> <slug>\nComandos: new, plan, research, interpret, voice, import-voice, build, render, make, status (veja docs/PRODUCAO.md)`;
 }
 
 if (!process.exitCode) main().catch((e) => {

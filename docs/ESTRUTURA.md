@@ -37,7 +37,7 @@ scripts/
   studio.mjs                    CLI da linha de produção (npm run studio -- …)
   catalog.mjs                   atualiza o catálogo de poses (npm run catalog)
   pipeline/                     roteiro, plan, sources, research, ai-check, emotion (interpretação
-                                da voz), ai-emotion, voice, build, render
+                                da voz), ai-emotion, elevenlabs, voice, build, render
   tts/edge_tts_words.py         voz neural com tempos por palavra
   audio/generate-audio.mjs      síntese da trilha e dos efeitos
   lib/                          utilidades (PNG, tamanho de imagem, ffmpeg/navegador)

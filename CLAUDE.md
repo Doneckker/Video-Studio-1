@@ -38,6 +38,10 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
   (`[excited]`, `[curious]`, `[serious]`, `[surprised+]`...) quando o contexto pedir, e revisar
   `productions/<slug>/interpretacao.md`. Tags nunca são enviadas ao TTS como texto; a conversão
   para cada serviço fica em `scripts/pipeline/emotion.mjs`.
+- Narração padrão: ElevenLabs, voz oficial `o1OFbwdvCgUIEgO4HfqF`, modelo
+  `eleven_v4` (`scripts/pipeline/elevenlabs.mjs`). A chave fica só em `ELEVENLABS_API_KEY`
+  (`.env`, ignorado pelo git, ou segredo do ambiente): nunca no código, em commits ou no chat.
+  `--provider=edge` usa o edge-tts gratuito.
 - Novas poses adicionadas manualmente: colocar o PNG (fundo transparente) na categoria certa e
   rodar `npm run catalog`; depois completar descrição, `keywords` e `moods` em `catalog.json`.
 - Ao pesquisar um assunto em sessão do Claude Code, apurar com fontes atuais e confiáveis e

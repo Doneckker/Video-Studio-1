@@ -89,15 +89,61 @@ Uma imagem errada ou fraca pode ser trocada no `plan.json` (`media`) — o créd
 
 ## 4. Narração
 
-- Padrão: vozes neurais pt-BR via `edge-tts` (gratuito, sem chave, requer Python + internet):
-  `pt-BR-AntonioNeural` (masculina, padrão), `pt-BR-FranciscaNeural`,
+### ElevenLabs (padrão) — voz oficial do Donecker
+
+- Voz: `o1OFbwdvCgUIEgO4HfqF` (substituiu a Gyro - PT-BR em dez/2026), modelo **`eleven_v4`**, endpoint
+  "Create speech with timing" (`/v1/text-to-speech/{voz}/with-timestamps`), que devolve o
+  tempo de cada caractere para legendas e animação da fala. Código: `scripts/pipeline/elevenlabs.mjs`.
+- **Chave:** `npx -y @elevenlabs/cli@latest onboard init` cria o `.env` (ignorado pelo git) e
+  `onboard check` confere a chave. Ela fica só em `ELEVENLABS_API_KEY` (começa com `sk_`; o "ID
+  da chave" não funciona). Precisa da permissão Text to Speech. Modelo: `.env.example`.
+  No ambiente de nuvem do Claude Code, a chave fica nos segredos de rede do ambiente
+  (injetada pelo proxy em `api.elevenlabs.io`) e o `.env` guarda só `proxy-injected`.
+- **Plano:** vozes da biblioteca (como a voz oficial) só podem ser usadas pela API em plano pago; no
+  plano gratuito a API responde 402 e a etapa para com essa explicação.
+- Trocas: `ELEVENLABS_VOICE_ID` / `--voice=ID` e `ELEVENLABS_MODEL` (no `.env` ou no comando).
+  `--provider=edge` volta para o edge-tts (gratuito).
+- **Modelos** (testados com chamadas reais em dez/2026):
+
+| Modelo | Audio tags de emoção | `language_code` | Contexto entre cenas | Observação |
+| --- | --- | --- | --- | --- |
+| `eleven_v4` (padrão) | sim, não são faladas | sim | sim (`previous_text`/`next_text`) | maior variação emocional em pt-BR nos testes |
+| `eleven_v3` | sim, não são faladas | sim | não usado | emoções mais discretas (curioso ≈ neutro) |
+| `eleven_multilingual_v2` | **não** (lê as tags em voz alta) | não aceita | sim | recebe texto puro |
+
+- **Emoções no v4:** cada mudança de emoção vira uma audio tag antes do trecho
+  (`[excited]`, `[curious]`, `[surprised]`, `[angry]`, `[sad]`, `[serious]`, `[dramatic]`,
+  `[sarcastic]`, `[happy]`, `[nervous]`, `[confident]`, `[whispers]`, `[amused]`,
+  `[disappointed]`); neutro não leva tag. Emoções suaves vindas de pistas fracas do texto vão
+  sem tag (leitura natural); tags escritas no roteiro sempre vão. Ênfase (`*palavra*`) vira
+  MAIÚSCULAS; pausas longas viram "…". As tags são interpretadas pelo modelo e dependem da voz.
+  Prosódia, ganho e filtro de sussurro do edge-tts não são aplicados (o modelo interpreta).
+- As tags aparecem no alinhamento devolvido com ~0,05 s e são removidas antes das legendas; o
+  silêncio das pontas de cada cena é cortado e os tempos das palavras ajustados.
+
+### Narração gerada fora do estúdio (`import-voice`)
+
+Para usar um áudio feito no site da ElevenLabs (ou gravado):
+
+1. Gere o áudio com **exatamente as palavras do roteiro**. Tags de emoção (`[excited]`...)
+   podem ser usadas no site, mas nenhuma palavra pode mudar, sair ou entrar.
+2. `npm run studio -- import-voice <slug> caminho/do/audio.mp3`
+3. `npm run studio -- build <slug>` e `npm run studio -- render <slug>`.
+
+O estúdio envia o áudio e o texto à ElevenLabs Forced Alignment (`/v1/forced-alignment`), que
+devolve o tempo de cada palavra. Com isso recalcula o início de cada cena (0,25 s antes da
+primeira palavra), legendas, trocas de pose, efeitos e a animação da fala; o volume é
+normalizado (−15 LUFS). Se faltar palavra ou o texto não bater, a etapa para com a explicação.
+Requer a permissão **Forced Alignment** na chave (ElevenLabs → API Keys).
+
+### edge-tts (alternativa gratuita: `--provider=edge`)
+
+- Vozes neurais pt-BR via `edge-tts` (sem chave, requer Python + internet):
+  `pt-BR-AntonioNeural` (padrão do edge), `pt-BR-FranciscaNeural`,
   `pt-BR-ThalitaMultilingualNeural`. Instalação: `pip install edge-tts`.
-- Vozes multilíngues (mais conversacionais, também falam pt-BR): `en-US-AndrewMultilingualNeural`,
-  `en-US-BrianMultilingualNeural`, `en-AU-WilliamMultilingualNeural`, `it-IT-GiuseppeMultilingualNeural`
-  (use `voz:` no roteiro ou `--voice=`).
-- Alternativa premium, a mais emotiva: ElevenLabs v3 (`--provider=elevenlabs`,
-  `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`; modelo padrão `eleven_v3`, troque com
-  `ELEVENLABS_MODEL`). Recebe as emoções como audio tags e devolve tempos por caractere.
+  Vozes multilíngues também falam pt-BR: `en-US-AndrewMultilingualNeural`,
+  `en-US-BrianMultilingualNeural`, `en-AU-WilliamMultilingualNeural`,
+  `it-IT-GiuseppeMultilingualNeural` (`voz:` no roteiro ou `--voice=`).
 - Ajustes de pronúncia ficam em `SPOKEN` (`scripts/pipeline/voice.mjs`), sem mudar as legendas.
 
 ### Interpretação (emoção da voz)
@@ -125,7 +171,7 @@ Intensidade: `[tag-]` suave, `[tag]` normal, `[tag+]` forte. Ênfase: `*palavra*
 
 **Como cada serviço recebe a emoção** (`scripts/pipeline/emotion.mjs`):
 
-| Recurso | edge-tts (padrão) | ElevenLabs v3 |
+| Recurso | edge-tts | ElevenLabs v4 / v3 |
 | --- | --- | --- |
 | Emotion tags | não aceita: convertidas pela camada de interpretação | aceita audio tags (`[excited]`, `[whispers]`...) |
 | Velocidade, tom, volume | sim, por trecho (`rate`, `pitch`, `volume`) | pela interpretação do modelo |

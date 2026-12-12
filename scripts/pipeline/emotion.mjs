@@ -455,11 +455,13 @@ export function elevenTagged(segs) {
   let prev = null;
   return segs
     .map((s, i) => {
-      const e = EMOTIONS[s.emotion] ?? EMOTIONS.neutral;
       let text = s.spoken ?? s.text;
       for (const w of s.emphasisWords ?? []) text = text.replace(w, w.toUpperCase());
-      const tag = s.emotion !== prev && e.eleven ? `${e.eleven} ` : "";
-      prev = s.emotion;
+      // emoção suave vinda de pista fraca do texto vai sem tag (leitura natural, sem exagero)
+      const weak = s.intensity === "suave" && s.source !== "roteiro" && s.source !== "cena";
+      const want = weak ? null : s.emotion;
+      const tag = want && want !== prev && EMOTIONS[want]?.eleven ? `${EMOTIONS[want].eleven} ` : "";
+      prev = want ?? prev;
       const pause = s.pauseAfter >= 0.45 && i < segs.length - 1 && !/(…|\.\.\.)$/.test(text) ? " …" : "";
       return `${tag}${text}${pause}`;
     })

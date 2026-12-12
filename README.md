@@ -6,14 +6,17 @@ pelo contexto, cenário oficial com fogueira viva, notícias e imagens pesquisad
 com créditos e licenças, legendas sincronizadas palavra por palavra, trilha e efeitos próprios.
 
 - Formato: 1080×1920, 9:16, 30 fps, MP4 (prioridade YouTube Shorts).
-- Motor: [Remotion](https://remotion.dev) (React). Pipeline: scripts Node sem serviços pagos
-  obrigatórios. Opcionais: checagem com o Claude (`--ai`) e voz ElevenLabs.
+- Motor: [Remotion](https://remotion.dev) (React). Pipeline em scripts Node.
+- Voz oficial: ElevenLabs, voz `o1OFbwdvCgUIEgO4HfqF`, modelo `eleven_v4`, com emoções por frase
+  (requer chave e plano que libere vozes da biblioteca pela API). Alternativa gratuita:
+  edge-tts (`--provider=edge`). Opcional: checagem e análise emocional com o Claude (`--ai`).
 
 ## Começo rápido
 
 ```bash
 npm i
-pip install edge-tts
+npx -y @elevenlabs/cli@latest onboard init   # cria o .env com ELEVENLABS_API_KEY (não versionado)
+pip install edge-tts                         # só para a alternativa gratuita (--provider=edge)
 npm run studio -- new meu-video        # edite productions/meu-video/roteiro.md
 npm run studio -- make meu-video       # pesquisa, narração, montagem e render
 ```
@@ -27,7 +30,7 @@ Exemplo completo: `productions/gta6-pc-rumor-steam/` (primeiro vídeo do canal).
 
 | Comando | O que faz |
 | --- | --- |
-| `npm run studio -- <etapa> <slug>` | linha de produção (`new`, `plan`, `research`, `voice`, `build`, `render`, `make`, `status`) |
+| `npm run studio -- <etapa> <slug>` | linha de produção (`new`, `plan`, `research`, `interpret`, `voice`, `import-voice`, `build`, `render`, `make`, `status`) |
 | `npm run dev` | Remotion Studio: prévia das produções e da composição `preview-layouts` |
 | `npm run catalog` | atualiza o catálogo de poses após adicionar imagens do apresentador |
 | `npm run audio:generate` | regera a trilha e os efeitos sonoros próprios |
