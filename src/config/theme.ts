@@ -44,6 +44,9 @@ export const TYPE = {
   credit: 22,
 } as const;
 
+/** Largura média de uma letra maiúscula do Cinzel (em "em"): estima se um título cabe numa faixa. */
+export const TITLE_CHAR_EM = 0.62;
+
 /** Texto legível sobre fundo de fogo: contorno escuro + brilho quente discreto. */
 export const TEXT_SHADOW = {
   strong: "0 4px 0 rgba(0,0,0,0.85), 0 0 18px rgba(0,0,0,0.9), 0 0 42px rgba(0,0,0,0.6)",

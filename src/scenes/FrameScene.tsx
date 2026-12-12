@@ -1,9 +1,27 @@
 import { AbsoluteFill, interpolate } from "remotion";
 import { MediaSequence } from "../components/MediaView";
 import { FRAME_BANNER, FRAME_WINDOW } from "../config/layout";
-import { COLORS, FONTS, TEXT_SHADOW, TYPE } from "../config/theme";
+import { COLORS, FONTS, TEXT_SHADOW, TITLE_CHAR_EM, TYPE } from "../config/theme";
 import type { SceneProps } from "./common";
 import { useSceneMotion } from "./common";
+
+const BANNER_LETTER_SPACING = 2;
+const BANNER_PADDING = 24;
+
+/**
+ * Título da faixa: uma linha no tamanho padrão; se não couber, duas linhas equilibradas,
+ * com a fonte reduzida só o necessário para caber na faixa (nada é cortado).
+ */
+function bannerType(text: string) {
+  const width = FRAME_BANNER.w - BANNER_PADDING;
+  const charWidth = (size: number) => size * TITLE_CHAR_EM + BANNER_LETTER_SPACING;
+  if (text.length * charWidth(TYPE.banner) <= width) return { fontSize: TYPE.banner, twoLines: false };
+  // folga para a quebra cair entre palavras
+  const perLine = Math.ceil(text.length / 2) + 3;
+  const byWidth = (width / perLine - BANNER_LETTER_SPACING) / TITLE_CHAR_EM;
+  const byHeight = FRAME_BANNER.h / 2;
+  return { fontSize: Math.floor(Math.min(TYPE.banner, byWidth, byHeight)), twoLines: true };
+}
 
 /** Mídia exibida dentro do quadro oficial do cenário. */
 export const FrameScene: React.FC<SceneProps> = ({ scene, durationInFrames }) => {
@@ -11,6 +29,7 @@ export const FrameScene: React.FC<SceneProps> = ({ scene, durationInFrames }) =>
   const reveal = inAt(2, true);
   const title = inAt(6);
   const w = FRAME_WINDOW;
+  const banner = bannerType(scene.title ?? "");
   return (
     <AbsoluteFill>
       <div
@@ -41,12 +60,17 @@ export const FrameScene: React.FC<SceneProps> = ({ scene, durationInFrames }) =>
             justifyContent: "center",
             fontFamily: FONTS.title,
             fontWeight: 800,
-            fontSize: TYPE.banner,
+            fontSize: banner.fontSize,
+            lineHeight: 1,
+            textAlign: "center",
+            textWrap: "balance",
             color: COLORS.goldPale,
             textTransform: "uppercase",
-            letterSpacing: 2,
+            letterSpacing: BANNER_LETTER_SPACING,
             textShadow: TEXT_SHADOW.strong,
-            whiteSpace: "nowrap",
+            whiteSpace: banner.twoLines ? "normal" : "nowrap",
+            padding: `0 ${BANNER_PADDING / 2}px`,
+            boxSizing: "border-box",
             overflow: "hidden",
             opacity: title,
             transform: `scale(${0.85 + title * 0.15})`,

@@ -31,7 +31,8 @@ Dois arquivos, usados em todos os vídeos, sem modificação:
 
 - **Com quadro** (`background-with-frame.png`): o quadro de ferro exibe a mídia da notícia.
   Área interna medida: x 128, y 532, 824 × 474 (`FRAME_WINDOW`). A faixa vermelha recebe o
-  título da cena (`FRAME_BANNER`).
+  título da cena (`FRAME_BANNER`): até ~22 caracteres em uma linha; título mais longo quebra em
+  duas linhas com fonte menor (nada é cortado), mas títulos curtos leem melhor.
 - **Sem quadro** (`background-without-frame.png`): céu, ruínas e fogueira livres para o
   apresentador, cartões flutuantes, manchetes e números.
 
