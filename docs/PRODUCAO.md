@@ -86,6 +86,10 @@ Modelo: `claude-opus-5-5` (troque com `STUDIO_AI_MODEL`).
 
 **Sempre** leia `checagem.md` antes de publicar e ajuste o roteiro se algo não se confirmar.
 Uma imagem errada ou fraca pode ser trocada no `plan.json` (`media`) — o crédito vai junto.
+Enquadramento (`fit`): a imagem preenche o quadro (`cover`) quando o corte mantém ao menos 70%
+dela; retratos (proporção abaixo de ~1,2) e panorâmicas ou logos (acima de ~2,5) entram inteiros
+(`contain`, sobre fundo desfocado). A regra fica em `scripts/lib/media-fit.mjs`; mídia sem `fit`
+(ex.: `midia:` no roteiro) é enquadrada no build. Para forçar, edite `fit` no `plan.json`.
 
 ## 4. Narração
 
@@ -205,6 +209,9 @@ Demonstrações: `productions/demo-emocoes` (história fictícia com várias emo
   ("calma", "inacreditável", "confirmado"...); no encerramento, aceno na última frase.
 - Efeitos sonoros por tipo de cena; trilha e ambiente de fogueira baixos, com fade.
 - Cena `frame`/`showcase` sem imagem vira `host` (nada de quadro vazio).
+- Título da faixa do quadro: a fonte diminui de `TYPE.banner` até `TYPE.bannerMin` para caber.
+  Até ~20 caracteres sai no tamanho cheio; acima de ~29, nem o mínimo cabe, o título termina em
+  reticências e o build avisa. Prefira títulos curtos.
 
 ## 6. Render
 

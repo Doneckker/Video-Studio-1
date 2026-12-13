@@ -36,7 +36,9 @@ export const TYPE = {
   caption: 78,
   hookTitle: 104,
   plaque: 46,
+  /** Título na faixa do quadro: começa em `banner` e diminui até `bannerMin` para caber. */
   banner: 34,
+  bannerMin: 24,
   headline: 54,
   factValue: 190,
   factLabel: 50,

@@ -3,7 +3,8 @@
 // trilha e créditos (CREDITOS.md para a descrição do vídeo).
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, log, norm, paths, readJson, writeJson } from "../lib/common.mjs";
+import { ROOT, log, norm, paths, readJson, warn, writeJson } from "../lib/common.mjs";
+import { fitForMedia } from "../lib/media-fit.mjs";
 
 const SFX = {
   whoosh: "audio/sfx/whoosh.wav",
@@ -15,6 +16,13 @@ const SFX = {
 };
 const MUSIC = { src: "audio/music/trilha-fogueira-sombria.mp3", volume: 0.07 };
 const AMBIENCE = { src: "audio/music/fogueira-ambiente.mp3", volume: 0.1 };
+
+/**
+ * Título da faixa do quadro: o FrameScene reduz a fonte até caber (TYPE.banner → TYPE.bannerMin
+ * em src/config/theme.ts, largura FRAME_BANNER em src/config/layout.ts). No menor tamanho cabem
+ * cerca de 29 caracteres (Cinzel 800 ≈ 0,64 em por letra); acima disso o título acaba em "…".
+ */
+const FRAME_TITLE_MAX_CHARS = 29;
 
 /** Poses de reação que podem entrar no meio de uma cena, na palavra certa. */
 const REACTION_POSES = ["surpreso", "defesa-bracos-abertos", "joinha", "sinal-de-vitoria", "apontando-direita"];
@@ -91,13 +99,16 @@ export function buildProduction(slug, { safeZones = false } = {}) {
       text: s.text,
       title: s.title,
       pose: s.pose,
-      media: s.media ?? [],
+      media: (s.media ?? []).map((m) => (m.fit ? m : { ...m, fit: fitForMedia(m) })),
       headline: s.headline,
       fact: s.fact,
       quote: s.quote,
       keywords: s.keywords ?? [],
     };
     if (scene.layout === "host") scene.background = s.background === "frame" && !s.media?.length ? "open" : scene.background;
+    if (scene.layout === "frame" && [...(scene.title ?? "")].length > FRAME_TITLE_MAX_CHARS) {
+      warn(`${s.id}: título do quadro longo demais ("${scene.title}"): vai terminar em reticências. Use até ${FRAME_TITLE_MAX_CHARS} caracteres.`);
+    }
     const sceneWords = voice.words.filter((w) => w.start >= t.start && w.start < t.start + t.duration);
     const sceneSegments = (voice.segments ?? []).filter((g) => g.scene === s.id);
     scene.poseBeats = poseBeats({ ...scene, poseLocked: s.poseLocked, poseBeats: s.poseBeats }, sceneWords, catalog, sceneSegments);

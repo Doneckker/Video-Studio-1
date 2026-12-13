@@ -9,6 +9,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { formatDateBR, httpGet, log, norm, paths, readJson, warn, writeJson } from "../lib/common.mjs";
 import { imageSize } from "../lib/image-size.mjs";
+import { fitFor } from "../lib/media-fit.mjs";
 import { extractEntities } from "./plan.mjs";
 import { searchImages, searchNews, wikiSummary } from "./sources.mjs";
 
@@ -113,7 +114,7 @@ export async function researchProduction(slug, { refresh = false, ai = false } =
             license: item.license,
             sourceUrl: item.sourceUrl,
             illustrative: s.illustrative ?? !item.official,
-            fit: got.width / got.height < 1.2 ? "contain" : "cover",
+            fit: fitFor(got.width, got.height),
           };
           s.media = [...(s.media ?? []), media];
           research.images.push({ scene: s.id, query: q, file: media.src, width: got.width, height: got.height, ...item });
