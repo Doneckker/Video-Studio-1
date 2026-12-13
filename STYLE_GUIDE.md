@@ -39,7 +39,8 @@ Dois arquivos, usados em todos os vídeos, sem modificação:
   colados no topo com um vazio no meio da tela.
 
 O motor só adiciona camadas: pulsação da luz da fogueira, brasas subindo, vinheta e um zoom
-muito lento. A troca entre os dois cenários é uma fusão suave. A fogueira deve ficar visível na
+muito lento. O conteúdo das cenas (mídia no quadro, faixa, painéis) acompanha esse zoom para
+continuar alinhado ao cenário; apresentador e legendas ficam fixos. A troca entre os dois cenários é uma fusão suave. A fogueira deve ficar visível na
 maior parte do tempo (o apresentador fica à esquerda dela).
 
 ## 4. Tipografia

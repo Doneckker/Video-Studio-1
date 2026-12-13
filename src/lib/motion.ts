@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import { interpolate, spring } from "remotion";
+import { FIRE } from "../config/layout";
 import { MOTION } from "../config/theme";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -20,3 +22,12 @@ export const flicker = (t: number, seed = 0) =>
   0.05 * Math.sin(t * 41.9 + seed * 3.3);
 
 export { clamp };
+
+/**
+ * Zoom lento do cenário ao longo do vídeo (quadro global). O conteúdo das cenas usa o mesmo
+ * movimento para continuar alinhado ao quadro e à faixa do cenário.
+ */
+export const sceneryCamera = (frame: number, durationInFrames: number): CSSProperties => ({
+  transform: `scale(${1 + MOTION.sceneryZoom * interpolate(frame, [0, durationInFrames], [0, 1], clamp)})`,
+  transformOrigin: `${FIRE.x}px ${FIRE.y - 300}px`,
+});
