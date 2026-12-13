@@ -12,8 +12,26 @@ export type BackgroundId = "frame" | "open";
  * - fact: número/dado em destaque.
  * - quote: declaração com autoria.
  * - outro: pergunta final e despedida.
+ * - graphic: gráfico animado desenhado pelo motor (src/graphics), com textos sincronizados à fala.
  */
-export type Layout = "host" | "frame" | "showcase" | "headline" | "fact" | "quote" | "outro";
+export type Layout = "host" | "frame" | "showcase" | "headline" | "fact" | "quote" | "outro" | "graphic";
+
+/** Texto que entra num instante da cena (segundos desde o início da cena). */
+export type Beat = { text: string; at: number };
+
+/**
+ * Gráfico animado. `type` escolhe o componente em src/graphics; cada tipo usa os grupos
+ * de textos à sua maneira (ver docs/PRODUCAO.md, "Gráficos animados").
+ */
+export type Graphic = {
+  type: string;
+  title?: Beat;
+  items?: Beat[];
+  labels?: Beat[];
+  stamp?: Beat;
+  /** Crédito ou observação curta exibida junto do gráfico. */
+  note?: string;
+};
 
 export type MediaItem = {
   /** Caminho relativo a public/ ou URL absoluta. */
@@ -52,6 +70,7 @@ export type Scene = {
   quote?: { text: string; author: string };
   /** Palavras destacadas nas legendas. */
   keywords?: string[];
+  graphic?: Graphic;
 };
 
 export type Word = { text: string; start: number; end: number };

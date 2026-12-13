@@ -18,6 +18,30 @@ export const COLORS = {
   shadow: "rgba(0,0,0,0.75)",
 } as const;
 
+/**
+ * Cores de um jogo citado no vídeo: só dentro dos elementos desse jogo (ex.: o rosa e o
+ * ciano de Vice City nas cenas de GTA 6), nunca em placas, legendas ou na identidade do canal.
+ */
+export const GAME_COLORS = {
+  viceCity: {
+    pink: "#ff2e88",
+    magenta: "#c2187a",
+    purple: "#5b1a7a",
+    deep: "#1c0b2b",
+    cyan: "#26d0ff",
+    sunset: "#ff8a3d",
+    sun: "#ffd36e",
+  },
+  /** Faroeste (Red Dead): sépia e poeira. */
+  western: {
+    sky: "#e9a45a",
+    dust: "#c98a4f",
+    rock: "#6e3b1f",
+    shadow: "#3a1d0e",
+    paper: "#d9b98a",
+  },
+} as const;
+
 export const FONTS = {
   title: "Cinzel",
   body: "Alegreya Sans",
@@ -51,6 +75,10 @@ export const TEXT_SHADOW = {
 } as const;
 
 export const GRADIENTS = {
+  /** Texto de alerta (vermelho-sangue aceso). */
+  alertText: "linear-gradient(180deg, #ffd0a0 0%, #ff5a2a 45%, #b3141b 100%)",
+  /** Texto de elemento do GTA (rosa/ciano de Vice City, ver GAME_COLORS). */
+  viceText: "linear-gradient(180deg, #ffe3f1 0%, #ff5fa8 45%, #c2187a 100%)",
   fireText: `linear-gradient(180deg, ${"#fff1c9"} 0%, ${"#ffc65a"} 45%, ${"#ff7a1a"} 100%)`,
   ironPanel: "linear-gradient(180deg, rgba(38,24,16,0.94) 0%, rgba(18,11,8,0.96) 100%)",
   ironBorder: "linear-gradient(135deg, #c98a3e 0%, #6b3a1c 35%, #e0a050 55%, #5a3016 80%, #b87632 100%)",

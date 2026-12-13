@@ -27,6 +27,8 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
 
 - Cores, tipografia, movimento: `src/config/theme.ts`. Posições e áreas medidas nos cenários:
   `src/config/layout.ts`. Não colocar valores fixos de estilo/posição nos componentes sem motivo.
+- Gráficos animados (`[grafico: tipo]` no roteiro, textos com `@palavra`): `src/graphics/`, tipos
+  e regras em `docs/PRODUCAO.md`. Cores de jogo (`GAME_COLORS`) só dentro dos elementos do jogo.
 - Estrutura de pastas: `docs/ESTRUTURA.md`. Processo de produção: `docs/PRODUCAO.md`.
 - Catálogo de poses: `public/assets/pose-catalog/README.md` (gerado de `catalog.json`).
 

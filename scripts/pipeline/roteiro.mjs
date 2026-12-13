@@ -13,7 +13,11 @@
 //   [quadro: Título na faixa | imagem: consulta de imagem; outra consulta | pose: surpreso]
 //   Texto narrado...
 //
-// Tipos: gancho, apresentador, quadro, destaque, manchete, numero, citacao, pergunta.
+// Tipos: gancho, apresentador, quadro, destaque, manchete, numero, citacao, pergunta, grafico.
+// Gráfico animado (src/graphics): [grafico: tipo | titulo: TEXTO@palavra | itens: A@palavra; B@palavra |
+//   rotulos: X; Y | carimbo: TEXTO@palavra | nota: crédito]. "@palavra" faz o texto entrar
+//   quando a narração diz essa palavra (ver docs/PRODUCAO.md).
+// Reação no meio de qualquer cena: reacao: pose@palavra (troca a pose naquela palavra).
 // Emoção da voz (ver scripts/pipeline/emotion.mjs): tags no texto, que valem até a
 // próxima tag da cena e nunca são faladas nem aparecem nas legendas:
 //   [excited] Você não vai acreditar no que aconteceu!
@@ -35,9 +39,18 @@ const TYPES = {
   numero: "fact", dado: "fact", fact: "fact",
   citacao: "quote", declaracao: "quote", quote: "quote",
   pergunta: "outro", final: "outro", encerramento: "outro", outro: "outro",
+  grafico: "graphic", animacao: "graphic", graphic: "graphic",
 };
 
 const splitList = (v) => (v ?? "").split(";").map((s) => s.trim()).filter(Boolean);
+
+/** "TEXTO@palavra" → { text, cue }: o texto entra quando a narração diz a palavra. */
+const beat = (v) => {
+  if (!v) return undefined;
+  const i = v.lastIndexOf("@");
+  return i > 0 ? { text: v.slice(0, i).trim(), cue: v.slice(i + 1).trim() } : { text: v.trim() };
+};
+const beats = (v) => (v ? splitList(v).map(beat) : undefined);
 
 function parseDirective(line) {
   const body = line.trim().slice(1, -1);
@@ -69,6 +82,8 @@ export function parseRoteiro(file) {
     }
     body = raw.slice(fm[0].length);
   }
+  // Comentários HTML (notas de apuração, de uma ou várias linhas) não entram no vídeo.
+  body = body.replace(/<!--[\s\S]*?-->/g, "");
 
   const scenes = [];
   let current = null;
@@ -112,8 +127,17 @@ export function parseRoteiro(file) {
       const scene = { layout: s.layout, text: cleanScript(s.text), kind: s.kind ?? "auto" };
       if (scene.text !== s.text) scene.script = s.text;
       const value = s.value ?? "";
-      if (o.titulo) scene.title = o.titulo;
+      if (o.titulo) scene.title = beat(o.titulo).text;
       if (["host", "frame", "showcase"].includes(s.layout) && value) scene.title = value;
+      if (s.layout === "graphic") {
+        scene.graphic = { type: norm(value) };
+        if (o.titulo) scene.graphic.title = beat(o.titulo);
+        if (o.itens) scene.graphic.items = beats(o.itens);
+        if (o.rotulos) scene.graphic.labels = beats(o.rotulos);
+        if (o.carimbo) scene.graphic.stamp = beat(o.carimbo);
+        if (o.nota) scene.graphic.note = o.nota;
+      }
+      if (o.reacao) scene.poseCues = beats(o.reacao).map((b) => ({ pose: b.text, cue: b.cue }));
       if (s.layout === "outro") scene.title = value || o.titulo || undefined;
       if (s.layout === "headline") {
         scene.headline = { title: value || o.titulo || "", source: o.fonte ?? "", date: o.data ?? "", url: o.url ?? "" };

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { LAYOUTS } from "../config/layout";
+import { LAYOUTS, sceneLayout } from "../config/layout";
 import { COLORS, FONTS, TEXT_SHADOW, TYPE } from "../config/theme";
 import { clamp } from "../lib/motion";
 import { sceneIndexAt } from "../lib/timeline";
@@ -62,7 +62,7 @@ export const Captions: React.FC<{ words: Word[]; scenes: Scene[] }> = ({ words, 
   const page = pages.find((p) => t >= p.start && t < p.end);
   if (!page) return null;
   const scene = scenes[page.sceneIndex];
-  const spec = LAYOUTS[scene?.layout ?? "host"].captions;
+  const spec = scene ? sceneLayout(scene).captions : LAYOUTS.host.captions;
   const keywords = new Set((scene?.keywords ?? []).flatMap((k) => k.split(/\s+/)).map(normalize));
   const pop = spring({ frame: frame - Math.round(page.start * fps), fps, config: { damping: 12, stiffness: 200 } });
 
