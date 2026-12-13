@@ -21,7 +21,7 @@
       "id": "c02",
       "layout": "frame",
       "text": "No dia cinco de dezembro, o Fortnite Infinite estreou logo depois do show do Drake. Em poucas horas, o X e o Reddit se encheram de prints.",
-      "title": "5 de dezembro - Fortnite Infinite",
+      "title": "Fortnite Infinite",
       "imageQueries": [
         "Fortnite"
       ],
@@ -169,7 +169,7 @@
       "id": "c09",
       "layout": "frame",
       "text": "Detalhe: a própria Epic já deixa você gerar skins com IA no modo criativo.",
-      "title": "Skins com IA no modo criativo",
+      "title": "IA no modo criativo",
       "imageQueries": [
         "Unreal Editor for Fortnite"
       ],
@@ -188,7 +188,7 @@
           "license": "CC0",
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:UNREAL_EDITOR_FOR_FORTNITE_Logo.png",
           "illustrative": true,
-          "fit": "cover"
+          "fit": "contain"
         }
       ]
     },

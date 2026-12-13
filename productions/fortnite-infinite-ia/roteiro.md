@@ -9,7 +9,7 @@ pesquisa: Fortnite Infinite AI backlash Epic Games
 [gancho: Sua skin pode ser IA | pose: surpreso]
 [dramatic] A skin que você comprou… pode ter sido feita por IA?
 
-[quadro: 5 de dezembro - Fortnite Infinite | imagem: Fortnite | emocao: curious]
+[quadro: Fortnite Infinite | imagem: Fortnite | emocao: curious]
 No dia cinco de dezembro, o Fortnite Infinite estreou logo depois do show do Drake. Em poucas horas, o X e o Reddit se encheram de prints.
 
 [quadro: Skins na mira | imagem: Fortnite skins | ilustrativa: sim | pose: maos-abertas]
@@ -30,7 +30,7 @@ O cofundador Mark Rein partiu pra briga: rebateu cinco jogadores em doze horas. 
 [apresentador: E as picaretas? | pose: descanso-com-caneca]
 [sarcastic] E ainda se gabou de quantas picaretas tem.
 
-[quadro: Skins com IA no modo criativo | imagem: Unreal Editor for Fortnite | ilustrativa: sim]
+[quadro: IA no modo criativo | imagem: Unreal Editor for Fortnite | ilustrativa: sim]
 Detalhe: a própria Epic já deixa você gerar skins com IA no modo criativo.
 
 [apresentador: Não confirmado | pose: defesa-bracos-abertos]
