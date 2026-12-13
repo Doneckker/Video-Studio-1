@@ -58,6 +58,7 @@ maior parte do tempo (o apresentador fica à esquerda dela).
 | `fact` | sem quadro | número em destaque com contagem |
 | `quote` | sem quadro | declaração com autoria |
 | `outro` | sem quadro | pergunta final + "Conta nos comentários" |
+| `stage` (palco) | sem quadro | animações do storyboard (`src/effects/`) com placa de título; no gancho, letreiro palavra por palavra |
 
 Ritmo típico de um Short: gancho (`host`) → contexto com imagens (`frame`) → evidência
 (`headline`/`fact`) → comentário (`host`) → o que é oficial (`frame`/`showcase`) → pergunta.
@@ -95,6 +96,16 @@ nas costas. Esse design é fixo.
 - Elementos entram com mola e saem nos últimos quadros da cena; nada fica parado.
 - Mais de uma imagem por cena alterna com deslize + fusão.
 - Efeitos discretos: nada que prejudique a leitura.
+
+### Animações do palco
+
+- Desenhadas em código no estilo do canal: ferro, madeira, pergaminho, cera, fogo e Cinzel.
+  Capinhas de jogos são genéricas (cor + emblema), nunca capas reais; jogo "feito em massa" é
+  cinza, todo igual, escrito JOGO.
+- Azul da loja (`STORE` em `theme.ts`) só em elementos que representam a loja (ex.: placa STEAM).
+- Gráficos são proporcionais e com base zero; a barra que "rasga o teto" rasga a moldura do
+  gráfico, sem distorcer a proporção. Dados levam fonte no rodapé (`nota`).
+- Impactos (carimbo, selo, estouro) tremem a tela por menos de meio segundo.
 
 ## 9. Narração e áudio
 

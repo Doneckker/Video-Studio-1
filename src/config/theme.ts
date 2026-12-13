@@ -18,6 +18,32 @@ export const COLORS = {
   shadow: "rgba(0,0,0,0.75)",
 } as const;
 
+/**
+ * Cores da loja (Steam): usadas só em elementos que representam a loja
+ * (placa da loja, por exemplo), nunca no restante da identidade.
+ */
+export const STORE = {
+  dark: "#171a21",
+  panel: "#1b2838",
+  blue: "#66c0f4",
+  text: "#c7d5e0",
+} as const;
+
+/** Capas genéricas desenhadas nas animações (capinhas de jogos). */
+export const CASE_COVERS = [
+  ["#7a1b1b", "#2a0a0a"],
+  ["#1f3b4d", "#0b141c"],
+  ["#4a2a5c", "#170b1f"],
+  ["#5c4a1f", "#1c1508"],
+  ["#2f4f2a", "#0d170b"],
+  ["#8a3d12", "#2a1005"],
+  ["#3a3a46", "#121218"],
+  ["#6b1f3a", "#200912"],
+] as const;
+export const CASE_ACCENTS = ["#f2b84b", "#ff9a3d", "#efe2c6", "#ff5a3c", "#ffd98a"] as const;
+/** Jogo genérico "feito em massa": todos iguais, sem arte. */
+export const SLOP_CASE = { cover: ["#6a655d", "#3e3a35"], text: "#d8d0c2" } as const;
+
 export const FONTS = {
   title: "Cinzel",
   body: "Alegreya Sans",
@@ -42,6 +68,10 @@ export const TYPE = {
   factLabel: 50,
   quote: 54,
   credit: 22,
+  outroQuestion: 64,
+  counter: 170,
+  stamp: 88,
+  note: 26,
 } as const;
 
 /** Texto legível sobre fundo de fogo: contorno escuro + brilho quente discreto. */
@@ -70,4 +100,6 @@ export const MOTION = {
   presenterSway: 0.8,
   presenterTalkBounce: 14,
   kenBurnsZoom: 0.12,
+  /** Tremor de tela nos impactos (carimbo, selo, estouro). */
+  shake: { duration: 0.45, amplitude: 26, rotate: 1.2, zoom: 0.035 },
 } as const;

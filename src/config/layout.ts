@@ -56,4 +56,21 @@ export const LAYOUTS: Record<Layout, LayoutSpec> = {
     captions: { x: 540, y: 820, maxWidth: 900 },
     content: { x: 80, y: 260, w: 920, h: 440 },
   },
+  stage: {
+    presenter: { x: 230, y: 1890, height: 640 },
+    captions: { x: 650, y: 1330, maxWidth: 560 },
+    content: { x: 60, y: 330, w: 960, h: 760 },
+  },
 };
+
+/** Palco das animações (layout stage). */
+export const STAGE = {
+  /** Topo da placa de título (fora da faixa coberta pela interface). */
+  plaqueY: 225,
+  /** Título grande do gancho, palavra por palavra (abaixo da animação). */
+  hookTitle: { x: 60, y: 1030, w: 960, h: 220 } as Rect,
+  /** Nota de rodapé (fonte do dado), logo abaixo da área de conteúdo. */
+  noteY: 1112,
+  /** Contador no gancho: centro vertical do número. */
+  counterY: 300,
+} as const;

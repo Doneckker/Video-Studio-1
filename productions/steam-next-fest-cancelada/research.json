@@ -1,0 +1,51 @@
+{
+  "news": [
+    {
+      "title": "Steam Next Fest de fevereiro de 2027 cancelado: novas datas",
+      "source": "games.gg",
+      "date": "2026-12-02T08:00:00.000Z",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNMUl0OU1LQmJSZjhPRERfRHZ3TU9Iek5Qc2VtWXdkY2haLVdkUWtsZWNkQU9kWnRKbUV2bWVpSHNYd1ZGSENfV1RpMEI3NVUtTUtzZ04yWHFRTDhCWWlBUTdvM3l1MkRvQl9FRU9qd1hfSFQ4VWR5TEFlUUpLRlFPb1ZVdmtfZnB1OW8wblRUc0pDdUV5c2dJMzBfcWQyZjhVekE?oc=5",
+      "provider": "Google Notícias"
+    },
+    {
+      "title": "Character.AI, 42 procuradores dos EUA contra venda de chats",
+      "source": "Meteora Web",
+      "date": "2026-11-26T08:00:00.000Z",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTHZ6azd2QTdISkJTNXE5QXh1R1R4VUtOTThmY2E3MXZhNFB4aHFNMUs3U2ZLQV8ySUlZMHJIc0RBMGU5bGJlNlpMN2xoTUZmMHVXemRMdF9jTFMzTUFjN0VjRHBNRzRpSGNXdzdkNm5objlWRGlIZmFsR215ZTFZZUQwUXVWOV9RaTBaeTlWOC1rTnpaT3F2TW5qZ0lYR3BYanpHWjlTZDRZd0RvN01HYWNlOUc?oc=5",
+      "provider": "Google Notícias"
+    },
+    {
+      "title": "Microsoft Código Vermelho após apagão do Outlook e M365",
+      "source": "Meteora Web",
+      "date": "2026-11-25T08:00:00.000Z",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOTEE5OFRHN3lJbnpVQ1hHRWxxRGdoZ0VLM2phemVHaTNmS2dpajU3U1VhNlFHZS16c2NuU3NVVzdFRW1lUEp1cXdkNmxiY3lqamZmVHhvN2FWQnRMSmNVdHNuS1kybnExMk5oZGxKTGtKSEZ5dVprNnVBMHY3UTlSZk95bnplSTMwdmk2U0stLVRDQlZvMHdMVmZqMHBfN0NrMmc?oc=5",
+      "provider": "Google Notícias"
+    }
+  ],
+  "newsQuery": "Steam Next Fest February 2027 cancelled Valve",
+  "searchedAt": "2026-12-13T15:14:48.480Z",
+  "context": [
+    {
+      "term": "Steam",
+      "lang": "pt",
+      "title": "Steam",
+      "extract": "Steam é um serviço de distribuição digital de jogos eletrônicos e loja gerenciada pela Valve Corporation de plataformas digitais como jogos e aplicativos de programação, e fornece serviços facilitados como atualização automática de jogos, e preços acessíveis aos usuários. As funções do cliente Steam incluem automação de atualização de jogos, armazenamento em nuvem para o progresso do jogo e recursos da comunidade, como mensagens diretas, funções de sobreposição no jogo e um mercado virtual colecionável.",
+      "url": "https://pt.wikipedia.org/wiki/Steam"
+    },
+    {
+      "term": "Valve",
+      "lang": "pt",
+      "title": "Valve Corporation",
+      "extract": "Valve Corporation é uma empresa norte-americana desenvolvedora de jogos eletrônicos e de distribuição digital, com sede em Bellevue, Washington, Estados Unidos. É a desenvolvedora da plataforma de distribuição de software Steam e das franquias Half-Life, Counter-Strike, Dota, Portal, Day of Defeat, Team Fortress e Left 4 Dead.",
+      "url": "https://pt.wikipedia.org/wiki/Valve_Corporation"
+    },
+    {
+      "term": "2027",
+      "lang": "pt",
+      "title": "2027",
+      "extract": "2027 será um ano comum do século XXI que começará numa sexta-feira, segundo o calendário gregoriano. A sua letra dominical será C. A terça-feira de Carnaval ocorrerá a 9 de fevereiro e o domingo de Páscoa a 28 de março. Segundo o horóscopo chinês, será o ano da Cabra, começando a 6 de fevereiro.\n",
+      "url": "https://pt.wikipedia.org/wiki/2027"
+    }
+  ],
+  "images": []
+}

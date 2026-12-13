@@ -28,6 +28,9 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
 - Cores, tipografia, movimento: `src/config/theme.ts`. Posições e áreas medidas nos cenários:
   `src/config/layout.ts`. Não colocar valores fixos de estilo/posição nos componentes sem motivo.
 - Estrutura de pastas: `docs/ESTRUTURA.md`. Processo de produção: `docs/PRODUCAO.md`.
+- Animações de storyboard (enxurrada, carimbo, selo, barras, calendário...): `src/effects/`,
+  declaradas no roteiro como opções da cena (`docs/PRODUCAO.md`, "Animações do palco") e
+  cronometradas pela fala em `scripts/pipeline/effects.mjs`.
 - Catálogo de poses: `public/assets/pose-catalog/README.md` (gerado de `catalog.json`).
 
 ## Fluxo de trabalho

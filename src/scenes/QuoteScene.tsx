@@ -11,6 +11,8 @@ export const QuoteScene: React.FC<SceneProps> = ({ scene, durationInFrames }) =>
   const box = LAYOUTS.quote.content;
   const q = scene.quote ?? { text: scene.text, author: "" };
   const p = inAt(0);
+  // Com o pergaminho (fx "scroll"), a citação é desenhada pela animação.
+  if (scene.fx?.some((fx) => fx.kind === "scroll")) return null;
   return (
     <AbsoluteFill>
       <Panel

@@ -9,6 +9,17 @@ const demo: Array<Omit<Scene, "id" | "start" | "duration">> = [
   { layout: "headline", background: "open", pose: "surpreso", text: "Manchetes reais com veículo e data.", headline: { source: "Veículo de exemplo", date: "09/12/2026", title: "Exemplo de manchete exibida com a fonte original" } },
   { layout: "fact", background: "open", pose: "sinal-de-vitoria", title: "Números", text: "Dados importantes ganham destaque.", fact: { value: "12,5 milhões", label: "de exemplo em destaque" } },
   { layout: "quote", background: "frame", pose: "defesa-bracos-abertos", text: "Declarações com autoria.", quote: { text: "Uma declaração citada da fonte original.", author: "Autor da declaração" } },
+  {
+    layout: "stage",
+    background: "open",
+    pose: "surpreso",
+    title: "Palco de animações",
+    text: "Animações do storyboard no palco.",
+    fx: [
+      { kind: "counter", text: "12.345", label: "exemplo de contador", at: 0.2, duration: 0.6, hits: [{ at: 0.8, strength: 0.35 }] },
+      { kind: "stamp", text: "EXEMPLO", at: 1.6, hits: [{ at: 1.6, strength: 1 }] },
+    ],
+  },
   { layout: "outro", background: "open", pose: "aceno", title: "Qual layout você mais gostou?", text: "E você? Conta nos comentários." },
 ];
 

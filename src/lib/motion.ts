@@ -19,4 +19,11 @@ export const flicker = (t: number, seed = 0) =>
   0.08 * Math.sin(t * 23.7 + seed * 0.7) +
   0.05 * Math.sin(t * 41.9 + seed * 3.3);
 
+/** Progresso 0..1 de `t` entre `a` e `b` (seguro para intervalos vazios ou infinitos). */
+export const ramp = (t: number, a: number, b: number, easing: (x: number) => number = (x) => x) => {
+  if (!Number.isFinite(a) || t <= a) return 0;
+  if (!Number.isFinite(b) || b <= a) return t >= a ? 1 : 0;
+  return easing(Math.min(1, (t - a) / (b - a)));
+};
+
 export { clamp };

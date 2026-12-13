@@ -62,6 +62,7 @@ export const Captions: React.FC<{ words: Word[]; scenes: Scene[] }> = ({ words, 
   const page = pages.find((p) => t >= p.start && t < p.end);
   if (!page) return null;
   const scene = scenes[page.sceneIndex];
+  if (scene?.hideCaptions) return null;
   const spec = LAYOUTS[scene?.layout ?? "host"].captions;
   const keywords = new Set((scene?.keywords ?? []).flatMap((k) => k.split(/\s+/)).map(normalize));
   const pop = spring({ frame: frame - Math.round(page.start * fps), fps, config: { damping: 12, stiffness: 200 } });

@@ -1,0 +1,287 @@
+{
+  "slug": "steam-next-fest-cancelada",
+  "title": "A Steam está se afogando… e a culpa pode ser da IA",
+  "tema": "Steam Next Fest de fevereiro de 2027 cancelada",
+  "pesquisa": "Steam Next Fest February 2027 cancelled Valve",
+  "createdAt": "2026-12-13T15:13:23.970Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "stage",
+      "text": "A Steam tá se afogando… e cancelou um dos seus maiores eventos.",
+      "script": "[dramatic] A Steam tá se afogando… e cancelou um dos seus maiores eventos.",
+      "fx": [
+        {
+          "kind": "flood",
+          "text": "STEAM"
+        },
+        {
+          "kind": "counter",
+          "text": "29.555",
+          "label": "jogos lançados na Steam em 2026",
+          "cue": "afogando"
+        },
+        {
+          "kind": "stamp",
+          "text": "EVENTO CANCELADO",
+          "cue": "seus"
+        }
+      ],
+      "titleStyle": "hook",
+      "title": "TÁ SE AFOGANDO",
+      "pose": "defesa-bracos-abertos",
+      "hideCaptions": true,
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Steam"
+      ],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "stage",
+      "text": "A Valve cancelou a Next Fest de fevereiro de 2027.",
+      "script": "[serious] A Valve cancelou a Next Fest de fevereiro de 2027.",
+      "fx": [
+        {
+          "kind": "banner",
+          "text": "NEXT FEST",
+          "label": "FEVEREIRO 2027",
+          "cue": "cancelou"
+        }
+      ],
+      "title": "Next Fest cancelada",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Valve",
+        "Next Fest",
+        "2027",
+        "2027."
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "stage",
+      "text": "Aquela semana de demos grátis que todo dev indie espera.",
+      "fx": [
+        {
+          "kind": "booths",
+          "count": 6,
+          "cue": "grátis"
+        }
+      ],
+      "title": "Demos grátis",
+      "pose": "espada-sobre-ombro",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "stage",
+      "text": "O motivo? Tem jogo demais.",
+      "script": "[curious] O motivo? [surprised] Tem jogo demais.",
+      "fx": [
+        {
+          "kind": "pile",
+          "cue": "demais"
+        }
+      ],
+      "title": "Tem jogo demais",
+      "pose": "reflexao",
+      "poseCues": [
+        {
+          "pose": "apontando-direita",
+          "cue": "tem"
+        }
+      ],
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Tem"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "stage",
+      "text": "Em 2026, até primeiro de dezembro, saíram 29.555 jogos na Steam. O ano passado inteiro teve 21 mil.",
+      "fx": [
+        {
+          "kind": "bars",
+          "items": [
+            {
+              "label": "2025",
+              "value": "21.170",
+              "cue": "ano .. 21"
+            },
+            {
+              "label": "2026*",
+              "value": "29.555",
+              "cue": "2026 .. 29.555"
+            }
+          ]
+        }
+      ],
+      "title": "Lançamentos na Steam",
+      "pose": "maos-abertas",
+      "note": "*2026 até 1º de dezembro · Fonte: SteamDB (estimativa)",
+      "poseCues": [
+        {
+          "pose": "surpreso",
+          "cue": "29.555"
+        }
+      ],
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "2026",
+        "29.555",
+        "Steam",
+        "2026,",
+        "21 mil"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "stage",
+      "text": "A última Next Fest teve mais de 7 mil demos. A equipe de revisão simplesmente não deu conta.",
+      "fx": [
+        {
+          "kind": "desk",
+          "text": "APROVADO",
+          "cue": "simplesmente"
+        }
+      ],
+      "title": "+7 mil demos",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Next Fest",
+        "7 mil"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "quote",
+      "text": "A Valve até pediu desculpas…",
+      "script": "[sarcastic-] A Valve até pediu desculpas…",
+      "fx": [
+        {
+          "kind": "scroll",
+          "label": "Comunicado de 30/11/2026 (tradução livre)"
+        }
+      ],
+      "quote": {
+        "text": "Lamentamos ter que tomar essa decisão.",
+        "author": "Valve"
+      },
+      "pose": "bracos-cruzados",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Valve"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "stage",
+      "text": "Mas teve gente reclamando que o comunicado nem citou o slop… jogo feito em massa, sem cuidado.",
+      "script": "[angry-] Mas teve gente reclamando que o comunicado nem citou o slop… jogo feito em massa, sem cuidado.",
+      "fx": [
+        {
+          "kind": "conveyor",
+          "text": "E O SLOP?",
+          "cue": "slop"
+        }
+      ],
+      "pose": "irritado",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "stage",
+      "text": "Resultado: estúdio pequeno perdeu a vitrine. A próxima chance? Só em junho.",
+      "script": "[disappointed] Resultado: estúdio pequeno perdeu a vitrine. A próxima chance? Só em junho.",
+      "fx": [
+        {
+          "kind": "lonelyDev"
+        },
+        {
+          "kind": "calendar",
+          "steps": [
+            "FEV 2027",
+            "MAR 2027",
+            "ABR 2027",
+            "MAI 2027",
+            "JUNHO 2027"
+          ],
+          "cue": "chance"
+        }
+      ],
+      "title": "Próxima chance: junho",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Resultado"
+      ],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "outro",
+      "text": "Então me diz… jogo feito com IA devia ter selo obrigatório na Steam?",
+      "script": "[curious] Então me diz… jogo feito com IA devia ter selo obrigatório na Steam?",
+      "fx": [
+        {
+          "kind": "sparks"
+        }
+      ],
+      "title": "Selo de IA: sim ou não?",
+      "pose": "maos-abertas",
+      "poseCues": [
+        {
+          "pose": "gargalhada",
+          "cue": "fim"
+        }
+      ],
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Steam"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "stage",
+      "text": "E sim… esse vídeo foi feito com IA. Mas pelo menos não é jogo.",
+      "script": "[amused] E sim… esse vídeo foi feito com IA. Mas pelo menos não é jogo.",
+      "fx": [
+        {
+          "kind": "seal",
+          "text": "FEITO COM IA",
+          "cue": "IA"
+        }
+      ],
+      "pose": "sinal-de-vitoria",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    }
+  ]
+}

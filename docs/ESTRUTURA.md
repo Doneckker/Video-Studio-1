@@ -36,8 +36,9 @@ references/estilo-visual/       Capturas de referência anteriores
 scripts/
   studio.mjs                    CLI da linha de produção (npm run studio -- …)
   catalog.mjs                   atualiza o catálogo de poses (npm run catalog)
-  pipeline/                     roteiro, plan, sources, research, ai-check, emotion (interpretação
-                                da voz), ai-emotion, elevenlabs, voice, build, render
+  pipeline/                     roteiro, plan, sources, research, ai-check, effects (animações),
+                                emotion (interpretação da voz), ai-emotion, elevenlabs, voice,
+                                build, render
   tts/edge_tts_words.py         voz neural com tempos por palavra
   audio/generate-audio.mjs      síntese da trilha e dos efeitos
   lib/                          utilidades (PNG, tamanho de imagem, ffmpeg/navegador)
@@ -47,8 +48,10 @@ src/                            Motor de vídeo (Remotion + React)
   components/                   Scenery, Embers, Presenter, Captions, MediaView, Panel, Plaque,
                                 AudioTrack, SceneFlash, SafeZones, FontLoader
   scenes/                       um componente por layout (Host, Frame, Showcase, Headline,
-                                Fact, Quote, Outro)
-  lib/                          catálogo, linha do tempo, movimento, assets
+                                Fact, Quote, Outro, Stage)
+  effects/                      animações do palco (Flood, Pile, Counter, Stamp, Seal, Banner,
+                                Booths, Bars, Desk, Scroll, Conveyor, Calendar, PixelDev, Sparks)
+  lib/                          catálogo, linha do tempo, movimento, contagem, tremor, assets
   Video.tsx                     ordem das camadas
   Root.tsx, productions.ts      registra uma composição por productions/<slug>/video.json
   preview.ts                    composição "preview-layouts" com todos os layouts

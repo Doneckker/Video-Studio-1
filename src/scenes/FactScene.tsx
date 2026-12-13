@@ -2,21 +2,9 @@ import { AbsoluteFill } from "remotion";
 import { Plaque } from "../components/Plaque";
 import { LAYOUTS } from "../config/layout";
 import { COLORS, FONTS, GRADIENTS, TEXT_SHADOW, TYPE } from "../config/theme";
+import { countUp } from "../lib/count";
 import type { SceneProps } from "./common";
 import { useSceneMotion } from "./common";
-
-/** Conta de 0 até o número (mantendo prefixos/sufixos como "R$", "mi", "%"). */
-const countUp = (value: string, k: number) => {
-  const m = value.match(/^(\D*?)(\d[\d.]*(?:,\d+)?)(.*)$/);
-  if (!m) return value;
-  const [, pre, num, post] = m;
-  const decimals = num.includes(",") ? num.split(",")[1].length : 0;
-  const n = parseFloat(num.replace(/\./g, "").replace(",", "."));
-  if (!isFinite(n)) return value;
-  const cur = n * Math.min(1, k);
-  const txt = cur.toLocaleString("pt-BR", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-  return `${pre}${k >= 1 ? num : txt}${post}`;
-};
 
 export const FactScene: React.FC<SceneProps> = ({ scene, durationInFrames }) => {
   const { inAt, frame, fps } = useSceneMotion(durationInFrames);
