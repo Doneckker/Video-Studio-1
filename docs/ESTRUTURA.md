@@ -8,12 +8,12 @@ public/                         Arquivos servidos ao Remotion (caminhos relativo
       background-without-frame.png
     presenter/                  Apresentador oficial, uma pasta por categoria
       references/               pranchas de referência (não são poses de cena)
-      presentation/             bem-vindo, maos-abertas
-      gestures/                 aceno, apontando-direita, sinal-de-vitoria
+      presentation/             bem-vindo, maos-abertas, leitura
+      gestures/                 aceno, apontando-direita, sinal-de-vitoria, bracos-cruzados
       reactions/                surpreso, joinha, defesa-bracos-abertos
-      emotions/                 (vazia — expressões futuras)
-      action/                   avanco-de-combate
-      rest/                     descanso-com-caneca
+      emotions/                 reflexao, gargalhada, irritado
+      action/                   avanco-de-combate, posicao-de-combate, espada-sobre-ombro
+      rest/                     descanso-com-caneca, meditacao
       objects/                  (vazia — adereços futuros)
     pose-catalog/               catalog.json (fonte), README.md e index.html (gerados)
   fonts/                        Cinzel e Alegreya Sans (OFL)
@@ -73,4 +73,19 @@ out/<slug>/<slug>_<data>.mp4    vídeos renderizados (ignorado pelo Git)
 | presenter/action/avanco-de-combate.png | 03_Acao/03_Avanco_de_Combate.png |
 | presenter/rest/descanso-com-caneca.png | 05_Descanso/05_Descanso_com_Caneca.png |
 
-Todos são cópias byte a byte (o `sha256` de cada pose está em `catalog.json`).
+Poses adicionadas depois, a partir de `Donecker_Novas_Poses_20261213.zip` (PNGs individuais
+1087 × 1447, sem pastas; o ZIP não fica no repositório):
+
+| Arquivo no projeto | Original no ZIP |
+| --- | --- |
+| presenter/gestures/bracos-cruzados.png | 01_bracos_cruzados.png |
+| presenter/emotions/reflexao.png | 02_reflexao.png |
+| presenter/emotions/gargalhada.png | 03_gargalhada.png |
+| presenter/emotions/irritado.png | 04_irritado.png |
+| presenter/action/posicao-de-combate.png | 05_posicao_de_combate.png |
+| presenter/action/espada-sobre-ombro.png | 06_espada_sobre_ombro.png |
+| presenter/presentation/leitura.png | 07_leitura.png |
+| presenter/rest/meditacao.png | 10_meditacao.png |
+
+Todos são cópias byte a byte (o `sha256` de cada pose está em `catalog.json`). Poses agachadas
+ou sentadas usam `heightFactor` < 1 no catálogo para a cabeça manter o tamanho das poses de pé.

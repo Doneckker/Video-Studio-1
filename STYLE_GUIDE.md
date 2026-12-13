@@ -73,7 +73,10 @@ nas costas. Esse design é fixo.
   cicatriz e brasão).
 - Pose por contexto: introdução → bem-vindo; explicação → mãos abertas; evidência → apontando;
   revelação → surpreso; cautela/rumor → defesa; confirmação → joinha; conquista → sinal de vitória;
-  energia/lançamento → avanço de combate; reflexão/pergunta → descanso com caneca; despedida → aceno.
+  energia/lançamento → avanço de combate; reflexão/pergunta → descanso com caneca; despedida → aceno;
+  dúvida/mistério → reflexão; opinião firme → braços cruzados; humor/ironia → gargalhada;
+  polêmica/indignação → irritado; desafio/confronto → posição de combate; começo de jornada →
+  espada sobre o ombro; lore/documento → leitura; calma/paciência → meditação.
 - Movimento sutil: respiração, leve balanço, salto suave acompanhando a intensidade da voz,
   "pop" curto na troca de pose. Desliza entre posições quando o layout muda.
 - Nunca cobrir a informação principal; fica à esquerda, de pé sobre o chão do cenário.

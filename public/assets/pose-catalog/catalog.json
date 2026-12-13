@@ -1,6 +1,6 @@
 {
   "$comment": "Gerado/atualizado por `npm run catalog`. Edite livremente label, description, useWhen, moods, energy, keywords, anchorX e heightFactor: o script preserva esses campos.",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-13",
   "poses": [
     {
       "label": "Avanço de combate",
@@ -45,6 +45,212 @@
         "h": 1297
       },
       "sha256": "d91c4c64879aaf6a1d85e85720d0a7ced77b80acb716761020c761a3c8c20a86"
+    },
+    {
+      "label": "Espada sobre o ombro",
+      "description": "Espadão apoiado no ombro e sorriso confiante. Pronto para a aventura: começo de jornada, novidade chegando.",
+      "useWhen": [
+        "começo de jornada",
+        "vamos nessa",
+        "missão aceita",
+        "novidade chegando"
+      ],
+      "moods": [
+        "intro",
+        "hype"
+      ],
+      "energy": "medium",
+      "keywords": [
+        "jornada",
+        "aventura",
+        "missão",
+        "vamos nessa",
+        "bora",
+        "partiu",
+        "chegou a hora",
+        "começou"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 1,
+      "id": "espada-sobre-ombro",
+      "originalFile": "Donecker_Novas_Poses_20261213.zip/06_espada_sobre_ombro.png",
+      "src": "assets/presenter/action/espada-sobre-ombro.png",
+      "category": "action",
+      "width": 1087,
+      "height": 1447,
+      "bbox": {
+        "x": 3,
+        "y": 1,
+        "w": 1078,
+        "h": 1441
+      },
+      "sha256": "0e983d0cba9b19c5fefa518ea6376df1a1889a5153a11a677e68df266b9db2fb"
+    },
+    {
+      "label": "Posição de combate",
+      "description": "Agachado, com a mão no chão e o espadão erguido, pronto para atacar. Desafio, tensão e confronto.",
+      "useWhen": [
+        "desafio",
+        "chefe difícil",
+        "confronto",
+        "preparar para a batalha"
+      ],
+      "moods": [
+        "hype",
+        "transition"
+      ],
+      "energy": "high",
+      "keywords": [
+        "desafio",
+        "chefão",
+        "boss",
+        "confronto",
+        "combate",
+        "luta",
+        "duelo",
+        "prepare-se",
+        "preparem-se"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 0.73,
+      "id": "posicao-de-combate",
+      "originalFile": "Donecker_Novas_Poses_20261213.zip/05_posicao_de_combate.png",
+      "src": "assets/presenter/action/posicao-de-combate.png",
+      "category": "action",
+      "width": 1087,
+      "height": 1447,
+      "bbox": {
+        "x": 8,
+        "y": 147,
+        "w": 1063,
+        "h": 1152
+      },
+      "sha256": "a3f075868cedfe06572371d9914af07d07eed5250611bb5b6a8e8fa6ba132e86"
+    },
+    {
+      "label": "Gargalhada",
+      "description": "Rindo de olhos fechados, mão na barriga e apontando. Humor, ironia e situações absurdas.",
+      "useWhen": [
+        "piada",
+        "ironia",
+        "situação absurda",
+        "comentário bem-humorado"
+      ],
+      "moods": [
+        "reaction",
+        "story"
+      ],
+      "energy": "high",
+      "keywords": [
+        "engraçado",
+        "piada",
+        "risada",
+        "hilário",
+        "ironia",
+        "irônico",
+        "meme",
+        "zoeira",
+        "kkk",
+        "ridículo"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 1,
+      "id": "gargalhada",
+      "originalFile": "Donecker_Novas_Poses_20261213.zip/03_gargalhada.png",
+      "src": "assets/presenter/emotions/gargalhada.png",
+      "category": "emotions",
+      "width": 1087,
+      "height": 1447,
+      "bbox": {
+        "x": 38,
+        "y": 12,
+        "w": 1010,
+        "h": 1427
+      },
+      "sha256": "16ef0ca4224d6afedde34f04e4cca2db163e480eb5d2c75df817d13834f5dc86"
+    },
+    {
+      "label": "Irritado",
+      "description": "Punhos cerrados, dentes à mostra, veia saltando e bufando. Indignação com polêmicas e abusos.",
+      "useWhen": [
+        "polêmica",
+        "indignação",
+        "abuso com o jogador",
+        "injustiça"
+      ],
+      "moods": [
+        "reaction",
+        "caution"
+      ],
+      "energy": "high",
+      "keywords": [
+        "revolta",
+        "revoltante",
+        "inaceitável",
+        "abuso",
+        "abusivo",
+        "indignação",
+        "vergonha",
+        "ganância",
+        "desrespeito",
+        "irritante"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 1,
+      "id": "irritado",
+      "originalFile": "Donecker_Novas_Poses_20261213.zip/04_irritado.png",
+      "src": "assets/presenter/emotions/irritado.png",
+      "category": "emotions",
+      "width": 1087,
+      "height": 1447,
+      "bbox": {
+        "x": 43,
+        "y": 8,
+        "w": 1001,
+        "h": 1423
+      },
+      "sha256": "5655b8a69e1b8c3a8e3d2db003782b3a55d29596940456cca17114d5b025d1c2"
+    },
+    {
+      "label": "Reflexão",
+      "description": "Mão no queixo, olhar de canto e um ponto de interrogação. Dúvida, mistério e perguntas em aberto.",
+      "useWhen": [
+        "dúvida",
+        "mistério",
+        "pergunta sem resposta",
+        "teoria"
+      ],
+      "moods": [
+        "story",
+        "explain"
+      ],
+      "energy": "low",
+      "keywords": [
+        "será que",
+        "mistério",
+        "dúvida",
+        "estranho",
+        "por que",
+        "como assim",
+        "ninguém sabe",
+        "teoria",
+        "suspeita"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 1,
+      "id": "reflexao",
+      "originalFile": "Donecker_Novas_Poses_20261213.zip/02_reflexao.png",
+      "src": "assets/presenter/emotions/reflexao.png",
+      "category": "emotions",
+      "width": 1087,
+      "height": 1447,
+      "bbox": {
+        "x": 53,
+        "y": 10,
+        "w": 980,
+        "h": 1417
+      },
+      "sha256": "a83bfe0d2353b0916f2c77fffd29d41a342c5b3aeadf5b6dfd1d705da9e8ad61"
     },
     {
       "label": "Aceno",
@@ -130,6 +336,46 @@
       "sha256": "7af3c02cf29727829b7cbe447583d96ba6692c46f846aaf3a5b6d5f62c85b38e"
     },
     {
+      "label": "Braços cruzados",
+      "description": "De braços cruzados, com meio sorriso confiante. Opinião firme, veredito e \"eu avisei\".",
+      "useWhen": [
+        "opinião firme",
+        "veredito",
+        "eu avisei",
+        "postura confiante"
+      ],
+      "moods": [
+        "confirm",
+        "story"
+      ],
+      "energy": "medium",
+      "keywords": [
+        "eu avisei",
+        "na minha opinião",
+        "minha opinião",
+        "veredito",
+        "tenho certeza",
+        "sem dúvida",
+        "pode apostar",
+        "fato é"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 1,
+      "id": "bracos-cruzados",
+      "originalFile": "Donecker_Novas_Poses_20261213.zip/01_bracos_cruzados.png",
+      "src": "assets/presenter/gestures/bracos-cruzados.png",
+      "category": "gestures",
+      "width": 1087,
+      "height": 1447,
+      "bbox": {
+        "x": 91,
+        "y": 8,
+        "w": 905,
+        "h": 1419
+      },
+      "sha256": "4d1691f72fc1122122d69a7761295e3e249d9fb971ae5f018784d62da94bd888"
+    },
+    {
       "label": "Sinal de vitória",
       "description": "Piscadela com sinal de V perto do olho. Celebração descontraída.",
       "useWhen": [
@@ -205,6 +451,48 @@
         "h": 1424
       },
       "sha256": "7aa0a4a93ed7db5f924b84d37c0ea65f517b9bbf6bad782548891ae1df18e4d5"
+    },
+    {
+      "label": "Leitura",
+      "description": "Lê um livro com o brasão solar, mão no queixo e olhar atento. Lore, registros, documentos e textos oficiais.",
+      "useWhen": [
+        "lore e história",
+        "documento ou registro",
+        "o que diz o texto oficial",
+        "notas de atualização"
+      ],
+      "moods": [
+        "explain",
+        "story"
+      ],
+      "energy": "low",
+      "keywords": [
+        "lore",
+        "livro",
+        "registro",
+        "documento",
+        "de acordo com",
+        "relatório",
+        "notas",
+        "patch",
+        "lenda",
+        "diz o texto"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 1,
+      "id": "leitura",
+      "originalFile": "Donecker_Novas_Poses_20261213.zip/07_leitura.png",
+      "src": "assets/presenter/presentation/leitura.png",
+      "category": "presentation",
+      "width": 1087,
+      "height": 1447,
+      "bbox": {
+        "x": 104,
+        "y": 14,
+        "w": 879,
+        "h": 1413
+      },
+      "sha256": "f611d6cf8625365339ccd4d39b63859942f8fd7718ba7d47ec11aac0a9a6def3"
     },
     {
       "label": "Mãos abertas",
@@ -416,6 +704,47 @@
         "h": 1265
       },
       "sha256": "8f6af986bff5416ba9516853c19c06176d0cb131f21f02c80ba1c0d13cc83656"
+    },
+    {
+      "label": "Meditação",
+      "description": "Sentado de pernas cruzadas, olhos fechados e sorriso sereno. Calma, paciência e um respiro antes da próxima notícia.",
+      "useWhen": [
+        "paciência",
+        "espera longa",
+        "tranquilidade",
+        "respiro"
+      ],
+      "moods": [
+        "calm",
+        "story"
+      ],
+      "energy": "low",
+      "keywords": [
+        "paciência",
+        "tranquilo",
+        "tranquilidade",
+        "respira",
+        "zen",
+        "sereno",
+        "relaxa",
+        "aguardar",
+        "sem pressa"
+      ],
+      "anchorX": 0.5,
+      "heightFactor": 0.78,
+      "id": "meditacao",
+      "originalFile": "Donecker_Novas_Poses_20261213.zip/10_meditacao.png",
+      "src": "assets/presenter/rest/meditacao.png",
+      "category": "rest",
+      "width": 1087,
+      "height": 1447,
+      "bbox": {
+        "x": 7,
+        "y": 40,
+        "w": 1070,
+        "h": 1362
+      },
+      "sha256": "b18e57dfa9b694935bd0499cbeeab5c42e87c81673f5c4c352b8de00cb24b5b3"
     }
   ],
   "objects": []

@@ -218,6 +218,14 @@ const POSE_EMOTION = {
   "avanco-de-combate": "excited",
   "descanso-com-caneca": "amused",
   aceno: "happy",
+  "bracos-cruzados": "confident",
+  reflexao: "curious",
+  gargalhada: "amused",
+  irritado: "angry",
+  "posicao-de-combate": "dramatic",
+  "espada-sobre-ombro": "confident",
+  leitura: "serious",
+  meditacao: "neutral",
 };
 
 /** Emoção de base pelo tipo de cena. */
