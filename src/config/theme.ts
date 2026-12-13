@@ -40,9 +40,14 @@ export const TYPE = {
   banner: 34,
   bannerMin: 24,
   headline: 54,
+  /** Manchete e citação dentro do quadro diminuem até aqui para caber na janela. */
+  headlineMin: 38,
   factValue: 190,
   factLabel: 50,
   quote: 54,
+  /** Citação curta no quadro cresce até aqui. */
+  quoteFrameMax: 72,
+  quoteMin: 38,
   credit: 22,
 } as const;
 
@@ -56,6 +61,8 @@ export const GRADIENTS = {
   fireText: `linear-gradient(180deg, ${"#fff1c9"} 0%, ${"#ffc65a"} 45%, ${"#ff7a1a"} 100%)`,
   ironPanel: "linear-gradient(180deg, rgba(38,24,16,0.94) 0%, rgba(18,11,8,0.96) 100%)",
   ironBorder: "linear-gradient(135deg, #c98a3e 0%, #6b3a1c 35%, #e0a050 55%, #5a3016 80%, #b87632 100%)",
+  /** Escurece a janela do quadro por trás de manchete e citação (a arte do cenário continua visível). */
+  frameText: "radial-gradient(ellipse at 50% 45%, rgba(10,6,4,0.35) 0%, rgba(10,6,4,0.6) 100%)",
 } as const;
 
 export const MOTION = {

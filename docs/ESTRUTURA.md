@@ -46,10 +46,11 @@ scripts/
 src/                            Motor de vídeo (Remotion + React)
   config/                       video.ts (formato), theme.ts (identidade), layout.ts (posições)
   components/                   Scenery, Embers, Presenter, Captions, MediaView, Panel, Plaque,
-                                AudioTrack, SceneFlash, SafeZones, FontLoader
+                                AudioTrack, SceneFlash, SafeZones, FontLoader, FrameParts
   scenes/                       um componente por layout (Host, Frame, Showcase, Headline,
                                 Fact, Quote, Outro)
-  lib/                          catálogo, linha do tempo, movimento, assets, ajuste de texto
+  lib/                          catálogo, linha do tempo, movimento, assets, ajuste de texto,
+                                texto no quadro (frame-text)
   Video.tsx                     ordem das camadas
   Root.tsx, productions.ts      registra uma composição por productions/<slug>/video.json
   preview.ts                    composição "preview-layouts" com todos os layouts

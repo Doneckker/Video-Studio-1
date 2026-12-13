@@ -94,6 +94,7 @@ export function buildProduction(slug, { safeZones = false } = {}) {
       id: s.id,
       layout: s.media?.length || !["frame", "showcase"].includes(s.layout) ? s.layout : "host",
       background: s.background,
+      backgroundLocked: s.backgroundLocked || undefined,
       start: t.start,
       duration: t.duration,
       text: s.text,

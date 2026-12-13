@@ -55,6 +55,8 @@ As tags de emoção nunca são faladas nem aparecem nas legendas (ver seção 4)
 Opções em qualquer cena: `pose`, `fundo: quadro|aberto`, `destaque: palavra, palavra`,
 `imagem: consulta; outra consulta`, `midia`, `ilustrativa: sim`. Texto sem marcação vira cenas
 automáticas (um parágrafo por cena; parágrafos longos são divididos em frases).
+`fundo:` fixa o cenário; sem ele, manchete sem imagem e citação vão para o quadro quando cabem
+(seção 5).
 
 ## 2. Plano (`plan.json`)
 
@@ -212,6 +214,12 @@ Demonstrações: `productions/demo-emocoes` (história fictícia com várias emo
 - Título da faixa do quadro: a fonte diminui de `TYPE.banner` até `TYPE.bannerMin` para caber.
   Até ~20 caracteres sai no tamanho cheio; acima de ~29, nem o mínimo cabe, o título termina em
   reticências e o build avisa. Prefira títulos curtos.
+- Manchete sem imagem e citação vão para o cenário com quadro quando o texto cabe na janela
+  (medido no render com as fontes do canal, `src/lib/frame-text.ts`): o veículo (ou
+  "Declaração") vai na faixa e o texto diminui até `TYPE.headlineMin`/`TYPE.quoteMin` para
+  caber; citação curta cresce até `TYPE.quoteFrameMax`. Manchete com imagem, texto longo demais
+  ou `fundo: aberto` ficam no painel do cenário aberto, centrado na altura do quadro. O
+  `plan.json` mostra o fundo pedido; a troca para o quadro acontece no render.
 
 ## 6. Render
 

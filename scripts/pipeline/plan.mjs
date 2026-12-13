@@ -166,6 +166,8 @@ export function planProduction(slug, { force = false } = {}) {
       const q = scene.text.match(/[^.!?]*\?/g);
       scene.title = q ? q[q.length - 1].trim() : scene.text;
     }
+    // `fundo:` no roteiro fixa o cenário; sem ele, manchete e citação podem ir para o quadro no render.
+    scene.backgroundLocked = Boolean(scene.background);
     scene.background ??= scene.layout === "frame" ? "frame" : "open";
 
     // Pose
