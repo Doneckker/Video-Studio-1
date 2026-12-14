@@ -24,7 +24,9 @@ npm run studio -- make meu-video       # pesquisa, narração, montagem e render
 O vídeo sai em `out/meu-video/`. Antes de publicar, leia `productions/meu-video/checagem.md`
 e use `CREDITOS.md` na descrição.
 
-Exemplo completo: `productions/gta6-pc-rumor-steam/` (primeiro vídeo do canal).
+Exemplo completo: `productions/gta6-pc-rumor-steam/` (primeiro vídeo do canal). Roteiro com cenas
+animadas cena a cena (placa, carimbo, lupa, contador…) e narração importada:
+`productions/fortnite-ia-all-in/`.
 
 ## Comandos
 

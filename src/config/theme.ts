@@ -18,6 +18,32 @@ export const COLORS = {
   shadow: "rgba(0,0,0,0.75)",
 } as const;
 
+/**
+ * Cores de jogo (ex.: roxo/azul do Fortnite) só em elementos que representam o jogo:
+ * ônibus, logo, ícones de skin/menu. O resto segue a paleta de fogueira.
+ */
+export const GAME_COLORS = {
+  blue: "#2f7bff",
+  blueLight: "#7fd0ff",
+  purple: "#7a3cff",
+  purpleDeep: "#3a1a8a",
+  pink: "#d94bff",
+} as const;
+
+/** Madeira, pergaminho e tinta dos objetos desenhados (placas, calendário, abaixo-assinado). */
+export const PROP_COLORS = {
+  woodLight: "#b07a43",
+  wood: "#8a5a2e",
+  woodDark: "#4a2c14",
+  woodEdge: "#2a170a",
+  ink: "#2a1608",
+  stampRed: "#d42a1e",
+  wax: "#a3121a",
+  waxLight: "#e0443a",
+  felt: "#1f3a2a",
+  glass: "rgba(190,225,255,0.18)",
+} as const;
+
 export const FONTS = {
   title: "Cinzel",
   body: "Alegreya Sans",

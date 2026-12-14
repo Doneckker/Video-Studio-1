@@ -27,6 +27,7 @@ productions/<slug>/             Texto e dados de cada vídeo
   interpretacao.md              emoção de cada trecho da narração (gerado; revisar)
   interpretacao.json            análise emocional feita com IA (opcional, --ai)
   voice.json                    tempos da narração por cena, por trecho (com emoção) e por palavra
+  youtube.md                    comentário fixado e descrição (opcional, escrito à mão)
   video.json                    dados finais lidos pelo Remotion
   CREDITOS.md                   fontes e créditos para a descrição do vídeo
 
@@ -46,9 +47,11 @@ src/                            Motor de vídeo (Remotion + React)
   config/                       video.ts (formato), theme.ts (identidade), layout.ts (posições)
   components/                   Scenery, Embers, Presenter, Captions, MediaView, Panel, Plaque,
                                 AudioTrack, SceneFlash, SafeZones, FontLoader
+    graphics/                   elementos das cenas animadas (placa, carimbo, lupa, selo, contador…),
+                                GraphicsLayer e tremor de tela (ShakeFrame)
   scenes/                       um componente por layout (Host, Frame, Showcase, Headline,
-                                Fact, Quote, Outro)
-  lib/                          catálogo, linha do tempo, movimento, assets
+                                Fact, Quote, Outro; Motion para motion/stage)
+  lib/                          catálogo, linha do tempo, movimento, assets, texto
   Video.tsx                     ordem das camadas
   Root.tsx, productions.ts      registra uma composição por productions/<slug>/video.json
   preview.ts                    composição "preview-layouts" com todos os layouts

@@ -5,11 +5,15 @@ import type { VideoData } from "../types";
 /** Narração (principal), trilha e ambiente baixos e efeitos sonoros pontuais. */
 export const AudioTrack: React.FC<{ data: VideoData }> = ({ data }) => {
   const { fps, durationInFrames } = useVideoConfig();
+  const clampBoth = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+  // silêncios dramáticos: trilha e ambiente descem e voltam em 0,25 s
+  const duck = (f: number) =>
+    (data.ducks ?? []).reduce((v, d) => {
+      const k = interpolate(f / fps, [d.from - 0.25, d.from, d.to, d.to + 0.25], [0, 1, 1, 0], clampBoth);
+      return Math.min(v, 1 - k * (1 - d.level));
+    }, 1);
   const fadeOut = (base: number) => (f: number) =>
-    base * interpolate(f, [0, fps, durationInFrames - fps * 1.5, durationInFrames], [0, 1, 1, 0], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    });
+    base * duck(f) * interpolate(f, [0, fps, durationInFrames - fps * 1.5, durationInFrames], [0, 1, 1, 0], clampBoth);
   return (
     <>
       {data.narration ? <Html5Audio src={resolveAsset(data.narration.src)} volume={data.narration.volume ?? 1} /> : null}

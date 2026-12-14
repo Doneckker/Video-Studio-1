@@ -58,10 +58,17 @@ maior parte do tempo (o apresentador fica à esquerda dela).
 | `fact` | sem quadro | número em destaque com contagem |
 | `quote` | sem quadro | declaração com autoria |
 | `outro` | sem quadro | pergunta final + "Conta nos comentários" |
+| `motion` | sem quadro | cena animada do roteiro: objetos desenhados (placa, carimbo, lupa, selo, contador…) |
+| `stage` | sem quadro | apresentador grande perto da fogueira com elementos no alto (pergunta final, conversa) |
 
 Ritmo típico de um Short: gancho (`host`) → contexto com imagens (`frame`) → evidência
 (`headline`/`fact`) → comentário (`host`) → o que é oficial (`frame`/`showcase`) → pergunta.
 Não repetir o mesmo layout em sequência sem motivo.
+
+Elementos animados (`src/components/graphics/`): objetos do mundo da fogueira — madeira entalhada,
+pergaminho, cera, ferro e ouro — com entrada de mola, impacto com poeira/tremor e brilho de brasa.
+Roxo/azul de um jogo só no que representa o jogo (ônibus, nome, ícones). Desenho que recria algo real
+(placa do jogo, post de rede social) leva o selo "Ilustração". Lista e opções: `docs/PRODUCAO.md`.
 
 ## 6. Apresentador oficial — Donecker
 
