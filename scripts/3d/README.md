@@ -23,8 +23,8 @@ No `roteiro.md`, cada cena escolhe a sua com `cena3d: nome`. O Studio 2D ignora 
     python3 scripts/3d/film.py <slug> render 1080x1920 1.5 video.mp4 1/1
     python3 scripts/3d/mix.py <slug> video.mp4 final.mp4
 
-O `align.py` grava `productions/<slug>/video.json` no formato do 3D, no lugar do que o `build` do Studio 2D gera.
-Não rode os dois na mesma produção. Sem áudio, pule o `align.py`: o vídeo sai com tempos estimados e a boca parada.
+O `align.py` grava `productions/<slug>/video3d.json`, separado do `video.json` que o Studio 2D lê.
+Sem áudio, pule o `align.py`: o vídeo sai com tempos estimados e a boca parada.
 
 Testar quadros soltos (cena:fração): `film.py <slug> stills 540x960 1.5 teste.png final:0.5`
 

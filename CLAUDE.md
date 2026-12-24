@@ -3,15 +3,28 @@
 Estúdio que transforma um roteiro em um vídeo vertical completo (narração, apresentador,
 cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal Além da Fogueira.
 
+## Formato: 3D ou 2D
+
+- **Vídeos de história** (o Donecker vivendo ou contando algo do universo de um jogo) são feitos em
+  **3D low poly**, com o módulo `scripts/3d/`. Ler `scripts/3d/README.md` antes de começar.
+- **O formato 2D** (Remotion, com cenários e poses oficiais) continua disponível para notícias,
+  curiosidades e quando o dono do canal pedir. Na dúvida sobre qual usar, perguntar.
+- No 3D, as regras de **Cenário** e **Apresentador** abaixo mudam: cenários, câmeras, poses e
+  expressões novas podem ser criados em código. O visual do Donecker não muda sem o dono pedir:
+  usar sempre o modelo de `scripts/3d/don.py` (folha em `scripts/3d/modelo.png`).
+- Todas as outras regras (identidade visual, fatos, voz, legendas) valem para os dois formatos.
+- Nunca passar de 3 minutos. A duração vem do tamanho do roteiro: cerca de 3 palavras por segundo
+  (405 palavras deram 2min15).
+
 ## Regras de identidade (obrigatórias)
 
 - Seguir `STYLE_GUIDE.md` em toda cena, template ou produção: fantasia sombria medieval,
   aventura cinematográfica, luz quente de fogueira, tons escuros com vermelho, laranja e dourado.
   Nunca estética tecnológica/futurista.
-- **Cenário:** usar somente `public/assets/scenes/background-with-frame.png` e
+- **Cenário (2D):** usar somente `public/assets/scenes/background-with-frame.png` e
   `background-without-frame.png`. Não recriar, substituir, editar ou gerar cenários com IA.
   Efeitos (luz, brasas, zoom) são camadas por cima, nunca alterações no arquivo.
-- **Apresentador (Donecker):** usar somente as imagens de
+- **Apresentador (Donecker, 2D):** usar somente as imagens de
   `public/assets/presenter/`, escolhidas pelo catálogo (`public/assets/pose-catalog/`).
   Não gerar, redesenhar, espelhar ou deformar poses. Preservar chapéu de palha, cabelo, rosto e
   cicatriz, armadura escura, capa vermelha, brasão solar e espada. Sem pose adequada: usar a mais
@@ -32,7 +45,8 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
 
 ## Fluxo de trabalho
 
-- Novo vídeo: `npm run studio -- new <slug>`, escrever `productions/<slug>/roteiro.md`,
+- Vídeo 3D: seguir os comandos de `scripts/3d/README.md`.
+- Novo vídeo 2D: `npm run studio -- new <slug>`, escrever `productions/<slug>/roteiro.md`,
   depois `npm run studio -- make <slug>` (ou etapa por etapa; ver `docs/PRODUCAO.md`).
 - Voz: o Donecker interpreta cada frase. Marcar emoções no roteiro com tags em inglês
   (`[excited]`, `[curious]`, `[serious]`, `[surprised+]`...) quando o contexto pedir, e revisar

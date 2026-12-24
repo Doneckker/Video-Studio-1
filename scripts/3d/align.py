@@ -1,5 +1,5 @@
 """Alinha a narracao ao roteiro pelas pausas. uso: align.py <slug> audio.mp3
-Gera productions/<slug>/video.json (cenas, palavras, abertura da boca) e public/productions/<slug>/voice/narracao.wav"""
+Gera productions/<slug>/video3d.json (cenas, palavras, abertura da boca) e public/productions/<slug>/voice/narracao.wav"""
 import sys,os,re,json,subprocess,numpy as np
 ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..'));slug,aud=sys.argv[1:3];SR=24000;HOP=240
 def dec(f,af=None): return np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',f]+(['-af',af] if af else [])+['-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
@@ -55,5 +55,5 @@ subprocess.run(['ffmpeg','-y','-loglevel','error','-f','f32le','-ar',str(SR),'-a
 from scipy.signal import butter,sosfiltfilt
 v=sosfiltfilt(butter(3,[220,3500],'band',fs=SR,output='sos'),y);H=SR//60;m=len(v)//H;r=np.sqrt((v[:m*H].reshape(m,H)**2).mean(1));r=np.convolve(r,[.25,.5,.25],'same')
 lo,hi=np.percentile(r[r>1e-4],12),np.percentile(r,94);mo=np.clip((r-lo)/(hi-lo),0,1)**.7
-json.dump(dict(cena3d=True,durationInSeconds=round(len(y)/SR,3),scenes=scenes,words=[dict(text=w,start=round(a,3),end=round(b,3)) for w,a,b in ws],mouth=[round(float(q),2) for q in mo]),open(f'{ROOT}/productions/{slug}/video.json','w'),ensure_ascii=False)
+json.dump(dict(cena3d=True,durationInSeconds=round(len(y)/SR,3),scenes=scenes,words=[dict(text=w,start=round(a,3),end=round(b,3)) for w,a,b in ws],mouth=[round(float(q),2) for q in mo]),open(f'{ROOT}/productions/{slug}/video3d.json','w'),ensure_ascii=False)
 print('total',len(y)/SR)

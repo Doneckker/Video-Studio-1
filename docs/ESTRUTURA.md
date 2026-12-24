@@ -28,6 +28,7 @@ productions/<slug>/             Texto e dados de cada vídeo
   interpretacao.json            análise emocional feita com IA (opcional, --ai)
   voice.json                    tempos da narração por cena, por trecho (com emoção) e por palavra
   video.json                    dados finais lidos pelo Remotion
+  video3d.json                  tempos da voz e abertura da boca, lidos por scripts/3d
   CREDITOS.md                   fontes e créditos para a descrição do vídeo
 
 references/source/AVATAR REFERENCIA.zip   Arquivo original do canal (preservado, não alterar)
@@ -38,6 +39,7 @@ scripts/
   catalog.mjs                   atualiza o catálogo de poses (npm run catalog)
   pipeline/                     roteiro, plan, sources, research, ai-check, emotion (interpretação
                                 da voz), ai-emotion, elevenlabs, voice, build, render
+  3d/                           Donecker em 3D low poly: modelo, cenas, sincronia da boca, mixagem
   tts/edge_tts_words.py         voz neural com tempos por palavra
   audio/generate-audio.mjs      síntese da trilha e dos efeitos
   lib/                          utilidades (PNG, tamanho de imagem, ffmpeg/navegador)

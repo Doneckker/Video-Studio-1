@@ -1,7 +1,7 @@
 """Cenas 3D do Donecker. uso:
   python3 scripts/3d/film.py <slug> stills 540x960 1.5 saida.png cena:0.5 ...     (quadros de teste)
   python3 scripts/3d/film.py <slug> render 1080x1920 1.5 saida.mp4 1/1  (video)
-Le productions/<slug>/video.json (voz pronta) ou plan.json (tempos estimados)."""
+Le productions/<slug>/video3d.json (voz pronta) ou plan.json (tempos estimados)."""
 import sys,math,json,subprocess,os,re,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from eng import *;from don import *
@@ -307,7 +307,7 @@ def voz(t,sc,cs,ws,mouth):
 MOUTH=None
 def timeline(slug):
     P=os.path.join(ROOT,'productions',slug);cs=re.findall(r'cena3d:\s*([\w-]+)',re.sub(r'<!--.*?-->','',open(P+'/roteiro.md').read(),flags=re.S))
-    v=P+'/video.json'
+    v=P+'/video3d.json'
     if os.path.exists(v): d=json.load(open(v));global MOUTH;MOUTH=d.get('mouth');return cs,[(s['start'],s['duration']) for s in d['scenes']],[(w['text'],w['start'],w['end']) for w in d['words']]
     t=0;sc=[];ws=[]
     for c,s in zip(cs,json.load(open(P+'/plan.json'))['scenes']):

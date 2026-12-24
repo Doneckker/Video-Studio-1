@@ -3,6 +3,9 @@
 A sensação de cada vídeo: uma história contada ao redor da fogueira. Os valores implementados
 estão em `src/config/theme.ts` (cores, fontes, movimento) e `src/config/layout.ts` (posições).
 
+> As seções 3, 5 e 6 (cenário, layouts e apresentador) valem para o formato 2D. Vídeos de história são em
+> 3D: ver "Formato: 3D ou 2D" no `CLAUDE.md` e `scripts/3d/README.md`.
+
 ## 1. Formato
 
 | Item | Padrão |
