@@ -18,6 +18,7 @@ public/                         Arquivos servidos ao Remotion (caminhos relativo
     pose-catalog/               catalog.json (fonte), README.md e index.html (gerados)
   fonts/                        Cinzel e Alegreya Sans (OFL)
   audio/sfx/, audio/music/      Efeitos e trilha próprios (gerados por npm run audio:generate)
+  audio/sfx/3d/                 Efeitos dos vídeos 3D e piano (gerados por scripts/3d/sons.py)
   productions/<slug>/           Mídia baixada e narração de cada vídeo (gerado pelo pipeline)
 
 productions/<slug>/             Texto e dados de cada vídeo

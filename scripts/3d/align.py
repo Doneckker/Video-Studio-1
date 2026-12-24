@@ -41,14 +41,14 @@ for i,j,a,b in seg:
 print('custo',round(best[K-1,N],1),'pausas',K,'segs',len(seg))
 for i,j,a,b in seg: print(f"{a:7.2f}-{b:7.2f} x{(b-a)/((cum[j]-cum[i])/rate):.2f} {' '.join(W[i:j])}")
 # respiros extras (cena: segundos) para a acao respirar
-EX={'quarenta-e-oito':1.9,'parado':.7,'final':1.3};starts=[0]
+EX={'quarenta-e-oito':1.9,'parado':.7,'final':1.3,'fogo-ou-escuro':.5};INI={'lenha':.22};starts=[0]   # INI: silencio antes da primeira palavra
 for k in range(1,len(cs)): f=sc.index(k);starts.append(max((ws[f-1][2]+ws[f][1])/2,ws[f][1]-.16))
-out=[];sh=0;scenes=[];tot=len(x)/SR
+ini=INI.get(cs[0],0);out=[np.zeros(int(ini*SR),np.float32)];sh=ini;scenes=[];tot=len(x)/SR
 for k,c in enumerate(cs):
     a=starts[k];b=starts[k+1] if k+1<len(cs) else tot;out.append(x[int(a*SR):int(b*SR)]);
     for m in range(N):
         if sc[m]==k: ws[m][1]+=sh;ws[m][2]+=sh
-    e=EX.get(c,0);out.append(np.zeros(int(e*SR),np.float32));scenes.append(dict(id=plan[k]['id'],start=round(a+sh,3),duration=round(b-a+e,3),text=plan[k]['text']));sh+=e
+    e=EX.get(c,0);out.append(np.zeros(int(e*SR),np.float32));z=ini if k==0 else 0;scenes.append(dict(id=plan[k]['id'],start=round(a+sh-z,3),duration=round(b-a+e+z,3),text=plan[k]['text']));sh+=e
 y=np.concatenate(out);V=f'{ROOT}/public/productions/{slug}/voice';os.makedirs(V,exist_ok=True)
 subprocess.run(['ffmpeg','-y','-loglevel','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-',V+'/narracao.wav'],input=y.tobytes(),check=True)
 # abertura da boca a 60/s: energia 200-3500 Hz

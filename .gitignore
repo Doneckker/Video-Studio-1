@@ -10,3 +10,5 @@ build
 out
 
 build
+# WAV gerado por scripts/3d/align.py a partir do narracao.mp3
+public/productions/*/voice/narracao.wav
