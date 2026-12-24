@@ -1,0 +1,59 @@
+"""Alinha a narracao ao roteiro pelas pausas. uso: align.py <slug> audio.mp3
+Gera productions/<slug>/video.json (cenas, palavras, abertura da boca) e public/productions/<slug>/voice/narracao.wav"""
+import sys,os,re,json,subprocess,numpy as np
+ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..'));slug,aud=sys.argv[1:3];SR=24000;HOP=240
+def dec(f,af=None): return np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',f]+(['-af',af] if af else [])+['-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
+x=dec(aud,'loudnorm=I=-16:TP=-1.5:LRA=8,aresample=24000');n=len(x)//HOP;db=20*np.log10(np.sqrt((x[:n*HOP].reshape(n,HOP)**2).mean(1))+1e-6)
+db=np.convolve(db,np.ones(3)/3,'same');th=np.percentile(db,90)-27
+q=db<th;S=[];i=0
+while i<n:
+    if q[i]:
+        j=i
+        while j<n and q[j]: j+=1
+        if j-i>=7: S.append((i/100,j/100))
+        i=j
+    else: i+=1
+cs=re.findall(r'cena3d:\s*([\w-]+)',re.sub(r'<!--.*?-->','',open(f'{ROOT}/productions/{slug}/roteiro.md').read(),flags=re.S))
+plan=json.load(open(f'{ROOT}/productions/{slug}/plan.json'))['scenes'];W=[];sc=[]
+for k,s in enumerate(plan):
+    for w in s['text'].split(): W.append(w);sc.append(k)
+N=len(W);wt=np.array([.6+len(re.sub(r'\W','',w)) for w in W],float);cum=np.concatenate([[0],np.cumsum(wt)])
+beg=S[0][1] if S[0][0]<.05 else 0;end=S[-1][0] if S[-1][1]>n/100-.1 else n/100;G=[(0,beg)]+[s for s in S if s[0]>beg+.05 and s[1]<end-.05]+[(end,n/100)]
+speech=(end-beg)-sum(b-a for a,b in G[1:-1]);rate=cum[-1]/speech
+def pen(w,d):   # custo de uma pausa d depois da palavra w
+    p=0 if re.search(r'[.!?…]$',w) else .12 if re.search(r'[,:;]$',w) else 1.1+3*max(0,d-.12);return p
+skip=lambda i,j:sum(1.4 if re.search(r'[.!?…]$',w) else .35 if re.search(r'[,:;]$',w) else 0 for w in W[i:j-1])
+K=len(G);best=np.full((K,N+1),1e9);bk={};best[0,0]=0
+for g in range(1,K):
+    for g0 in range(max(0,g-5),g):
+        ign=sum(.5+6*max(0,G[m][1]-G[m][0]-.12) for m in range(g0+1,g));dur=G[g][0]-G[g0][1]
+        for j in range(1,N+1):
+            if g==K-1 and j<N: continue
+            for i in range(max(0,j-22),j):
+                if best[g0,i]>1e8: continue
+                est=(cum[j]-cum[i])/rate;c=best[g0,i]+ign+((dur-est)/(.09+.11*est))**2*.5+skip(i,j)+(0 if j==N else pen(W[j-1],G[g][1]-G[g][0]))
+                if c<best[g,j]: best[g,j]=c;bk[g,j]=(g0,i)
+g,j=K-1,N;seg=[]
+while g>0: g0,i=bk[g,j];seg.append((i,j,G[g0][1],G[g][0]));g,j=g0,i
+seg=seg[::-1];ws=[]
+for i,j,a,b in seg:
+    for k in range(i,j): ws.append([W[k],a+(b-a)*(cum[k]-cum[i])/(cum[j]-cum[i]),a+(b-a)*(cum[k+1]-cum[i])/(cum[j]-cum[i])])
+print('custo',round(best[K-1,N],1),'pausas',K,'segs',len(seg))
+for i,j,a,b in seg: print(f"{a:7.2f}-{b:7.2f} x{(b-a)/((cum[j]-cum[i])/rate):.2f} {' '.join(W[i:j])}")
+# respiros extras (cena: segundos) para a acao respirar
+EX={'quarenta-e-oito':1.9,'parado':.7,'final':1.3};starts=[0]
+for k in range(1,len(cs)): f=sc.index(k);starts.append(max((ws[f-1][2]+ws[f][1])/2,ws[f][1]-.16))
+out=[];sh=0;scenes=[];tot=len(x)/SR
+for k,c in enumerate(cs):
+    a=starts[k];b=starts[k+1] if k+1<len(cs) else tot;out.append(x[int(a*SR):int(b*SR)]);
+    for m in range(N):
+        if sc[m]==k: ws[m][1]+=sh;ws[m][2]+=sh
+    e=EX.get(c,0);out.append(np.zeros(int(e*SR),np.float32));scenes.append(dict(id=plan[k]['id'],start=round(a+sh,3),duration=round(b-a+e,3),text=plan[k]['text']));sh+=e
+y=np.concatenate(out);V=f'{ROOT}/public/productions/{slug}/voice';os.makedirs(V,exist_ok=True)
+subprocess.run(['ffmpeg','-y','-loglevel','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-',V+'/narracao.wav'],input=y.tobytes(),check=True)
+# abertura da boca a 60/s: energia 200-3500 Hz
+from scipy.signal import butter,sosfiltfilt
+v=sosfiltfilt(butter(3,[220,3500],'band',fs=SR,output='sos'),y);H=SR//60;m=len(v)//H;r=np.sqrt((v[:m*H].reshape(m,H)**2).mean(1));r=np.convolve(r,[.25,.5,.25],'same')
+lo,hi=np.percentile(r[r>1e-4],12),np.percentile(r,94);mo=np.clip((r-lo)/(hi-lo),0,1)**.7
+json.dump(dict(cena3d=True,durationInSeconds=round(len(y)/SR,3),scenes=scenes,words=[dict(text=w,start=round(a,3),end=round(b,3)) for w,a,b in ws],mouth=[round(float(q),2) for q in mo]),open(f'{ROOT}/productions/{slug}/video.json','w'),ensure_ascii=False)
+print('total',len(y)/SR)
