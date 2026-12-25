@@ -67,7 +67,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
    o histórico do git guarda. Se a antiga for melhor, é a nova que sai.
 4. **Medir, não achar.** `estudio.py compara` (cerca de 1 minuto) desenha todas as cenas prontas com o código do GitHub e
    com o seu, e mostra tempo, diferença de imagem e o que quebrou. Com nomes, `compara escolha soma` mede só elas, com
-   mais precisão. Só fica a troca que:
+   mais precisão. Rodar sozinho, sem render, lint ou build ao mesmo tempo: junto, já acusou 47% a mais onde não havia nada. Só fica a troca que:
    - faz a mesma ação e aceita os mesmos momentos e ajustes;
    - tem imagem igual ou melhor (olhar `out/compara.png`): nunca trocar qualidade por velocidade;
    - é mais rápida ou, com o mesmo tempo, mais curta e simples. Numa cena só, menos de 25% costuma ser oscilação da máquina;
@@ -84,7 +84,9 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `estudio.py` | Atalhos: rascunho das cenas, prévia, final, folhas de quadros, conferência, catálogo e comparação com o GitHub |
 | `cenas/<slug>.py` | Tudo que é de um vídeo só: cenas (`SC`), emoções (`EMO`), textos (`titulos`) e som (`EV`, `curvas`, `CORTE`) |
 | `planos/` | Catálogo das cenas prontas de cada vídeo, com fotos, momentos e som (gerado por `estudio.py planos`) |
-| `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão e corpo virando fera |
+| `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão, corpo virando fera e 8 trajes de aventureiro (`TRAJES`) |
+| `bichos.py` | A raposinha do Donecker, cachorro e gato: poses, caras, rabo e cachecol. Também a praga (`doente`, `praga`) e quem cai em ossinhos (`cai`, `ergue`) |
+| `lugares.py` | Praça de feira, cidade vista de cima, templo na selva, estrada com cidade murada, rua e prédio de hoje, e os climas deles |
 | `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes |
 | `don.py` | O boneco: corpo, juntas, dedos (`MAOS`), olhos acesos, capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
 | `film.py` | Motor: fala, piscar, gestos, legendas e render |
@@ -136,6 +138,29 @@ Parado, o Donecker mexe os dedos sozinho, e a mão abre nos gestos da fala. Para
 - Em cena pronta, `usa('cena',ator=f)` troca quem aparece, `com=f` acrescenta malha e luz, `clima='nome'` troca o clima e
   `alto=(a,b)` sobe a câmera. Exemplos em `cenas/bloodborne_monstro.py` (`ator_fila`, `ator_cacadores`, `com_pedra`).
 
+- Com roupa de aventura: `aventureiro('jovem','cacador',...)` recebe o mesmo que `morador()`. Trajes: `guerreiro`, `paladino`, `mago`,
+  `cacador`, `ladino`, `sacerdote`, `xama` e `novato`.
+
+- Multidão: `faz('conversa',nome,t,i)` dá a pose no ritmo de cada um (`conversa`, `ri`, `danca`, `acena`, `medo`, `fraco`); `corre(fase)` e
+  `agachado(t)` são as outras. `rumo(a,b)` é o giro para um ponto olhar o outro.
+
+### Bichinhos
+
+    b,I_=bicho('raposa',b_senta(t),'curioso',(2,0,3),-30,t,1.)      # também 'cachorro' e 'gato'
+
+- Poses: `b_pe`, `b_corre(fase)`, `b_salto(k)`, `b_senta`, `b_dorme`, `b_colo`; `pmb(a,b,k)` mistura duas. Uma pose é um dict de juntas: dá para
+  mudar só a cabeça com `p['cab']=(cima/baixo, lado, inclina)`.
+- `eb('alegre',lin=.8)` ajusta uma cara pronta. `I_` traz `dorso`, `cab` e `topo`, para pôr luz ou encostar a mão.
+- A raposinha é criação do canal e usa o cachecol do Donecker: manter igual se ela voltar.
+
+### Cair em ossinhos e levantar
+
+    L.append(cai(malha,u-hora,(x,0,z),t,rumo,i))       # tomba e vira um montinho de ossos de brinquedo
+    L.append(ergue(malha,u-hora,(x,0,z),i))            # o contrário
+
+- Serve para qualquer jogo em que o personagem cai e volta, sem mostrar ferimento. Para multidão ao longe, `ossinhos` e `leve=True`.
+- `doente(malha,k,t,de=ponto,raio=r)` tinge a partir de um ponto. Acima de `k=.6` some a expressão do rosto.
+
 ### Olhos acesos
 
 Pedido do dono do canal: olho que brilha tem o mesmo tamanho e formato do olho normal do personagem. **Nunca usar caixinha ou
@@ -184,6 +209,12 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Legenda fica a 72% da altura.** O que importa na cena precisa estar acima disso.
 - **Passagem escura não apaga tudo.** Escurecer a até 45% da luz; quadro preto no meio do vídeo parece defeito e o `confere` acusa.
 - **Não mexer nos `.py` com o `final` rodando.** Cada cena lê o código de novo e a conferência do fim usa os volumes antigos. Se mexer, rodar `confere` outra vez.
+- **Vizinho colado esconde a mão.** Com gente em volta, abrir uns 2 de espaço de cada lado antes de um gesto com os dedos.
+- **Objeto brilhante em close estoura.** Luz vermelha perto da câmera: força até .5; deixar escuro em volta e só o detalhe aceso.
+- **Pulo para a câmera no laço:** quem está atrás precisa sair do quadro (abaixar e afundar), senão tapa quem pula. O último quadro tem que
+  chegar à pose final antes de acabar, com uma folga de uns 0,05s.
+- **Tela preta contando história** (jogo desligando): manter uma luzinha, poeira e a câmera andando. Mais de meio segundo igual parece travado.
+- **Sumir com alguém no meio da ação** (`None` depois que cai) pede a mesma folga da função: a figurante sumiu 2 quadros antes e parou o render.
 - **Música do jogo não entra.** Compor uma melodia própria em `sons.py` com a mesma emoção.
 
 ## Regras

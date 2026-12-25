@@ -184,8 +184,66 @@ def lampiao():
     for i in range(6): a=2*math.pi*(i+.5)/6;box(m,(.31*math.sin(a),-1.05,.31*math.cos(a)),(.05,.85,.05),'x',k)
     l=M();lathe(l,[(-1.42,.2),(-1.0,.24),(-.66,.14)],'x',srgb('#ffb850'),seg=6);return join(static(m),lum(static(l),2.2)),(0,-1.05,0)
 OBJ=dict(tocha=tocha,forcado=forcado,machado=machado,bengala=bengala,lampiao=lampiao)
+# ---------- aventureiros: a mesma gente com armadura, manto, chapeu e arma nas costas (desenho original)
+TRAJES=dict(guerreiro=('#7c7f88','#5a4038','#8f2f28'),paladino=('#b8954a','#8a8074','#3d5a78'),mago=('#4a3f66','#a98a4a','#5f4d86'),cacador=('#4d5a3c','#6a4a30','#3f4a34'),ladino=('#3a3238','#6b2f2c','#2f2a32'),sacerdote=('#cfc4ac','#b8954a','#d8d0bc'),xama=('#6a4a36','#4f8a86','#7a3f2c'),novato=('#8a6a48','#6a5236','#7a5a3c'))
+@unico
+def _traje(nome,larg):
+    c1,c2,c3=[srgb(c) for c in TRAJES[nome]];m=M();w=larg;om=lambda k,c,pt=0,sz=1.:[(lathe(m,[(-.52*sz,.70*sz),(-.42*sz,.80*sz),(.05*sz,.66*sz),(.38*sz,.2*sz)],'arm'+n,c,(s*1.24*w,6.22,0),rot('z',s*(16+k)),seg=8,cols=[c2,c,c]),spike(m,(s*1.35*w,6.45,0),(s*(1.75+.25*pt)*w,6.7+.75*pt,0),.26,'arm'+n,c2,4,.8) if pt else None) for s,n in((1,'L'),(-1,'R'))]
+    def capa(c,l=4.6):
+        for i in range(6): x0,x1=-1+i/3,-1+(i+1)/3;f=lambda x,k:np.array([x*(1.05+.45*k)*w,6.6-l*k,-.86-.55*k+.16*(i%2)*k]);m.quad(f(x0,0),f(x1,0),f(x1,1),f(x0,1),c*(1 if i%2 else .84),'spine',v=.05)
+    def espada(R,o,l=3.6,larg_=.30):
+        f=lambda x,y,z:np.array(o)+R@np.array([x,y,z]);lathe(m,[(l*.55,.10),(l*.55+1.1,.10)],'spine','wood',o,R,seg=5);box(m,f(0,l*.55,0),(1.1,.2,.26),'spine',srgb('#a8874a'),R)
+        for z in(-1,1): m.quad(f(-larg_,-l*.45,z*.07),f(larg_,-l*.45,z*.07),f(larg_,l*.55,z*.07),f(-larg_,l*.55,z*.07),srgb('#8b8a96'),'spine');m.tri(f(-larg_,-l*.45,z*.07),f(larg_,-l*.45,z*.07),f(0,-l*.62,0),srgb('#a3a2ae'),'spine')
+    if nome in('guerreiro','paladino'):
+        om(0,c1,1 if nome=='guerreiro' else 0,1.08);lathe(m,[(4.7,.98*w),(5.6,1.14*w),(6.4,1.16*w),(6.7,.7)],'spine',c1,seg=9,sz=.82,cap=(0,0));lathe(m,[(5.0,1.02*w),(5.25,1.08*w)],'spine',c2,seg=9,sz=.84,cap=(0,0))
+        o=(0,8.42,-.04);lathe(m,[(-.05,1.34),(.45,1.36),(.95,1.0),(1.28,.2)],'hat',c1,o,rot('x',-6),seg=9);lathe(m,[(-.12,1.38),(.10,1.40)],'hat',c2,o,rot('x',-6),seg=9,cap=(0,0));spike(m,(0,9.3,-.2),(0,10.35,-.7),.30,'hat',c3,4,.4)
+        if nome=='guerreiro': espada(rot('z',-36),(0,5.3,-1.15),4.2,.36);capa(c3,3.6)
+        else: capa(c3);lathe(m,[(-.10,1.25),(.05,1.15),(.16,.3)],'spine',c1,(0,5.3,-1.45),rot('x',-90),seg=8);box(m,(0,5.3,-1.66),(.28,1.5,.1),'spine',c2);box(m,(0,5.3,-1.66),(1.5,.28,.1),'spine',c2)
+    if nome=='mago':
+        R=rot('x',-12);o=(0,8.72,-.02);lathe(m,[(-.10,1.95),(.02,2.0),(.10,1.2),(.9,.85),(1.9,.42),(2.7,.03)],'hat',c1,o,R,seg=10,cols=[c1,c1,c1,c1,c1*1.1]);lathe(m,[(.10,1.23),(.42,1.12)],'hat',c2,o,R,seg=10,cap=(0,0));om(4,c1,0,.92);capa(c1,5.2)
+    if nome=='cacador':
+        for i in range(8): a,b=math.radians(56+i*31),math.radians(87+i*31);P_=lambda r,h,a:np.array([r*math.sin(a),h,r*math.cos(a)-.08]);m.quad(P_(1.52,6.7,a),P_(1.52,6.7,b),P_(1.44,8.4,b),P_(1.44,8.4,a),c1*(.9+.1*(i%2)),'head');m.quad(P_(1.44,8.4,a),P_(1.44,8.4,b),np.array([0,9.7,-.45]),np.array([0,9.7,-.45]),c1,'head')
+        m.tri(P_(1.44,8.4,math.radians(56)),P_(1.44,8.4,math.radians(-56)),np.array([0,9.7,-.45]),c1,'head');lathe(m,[(-1.4,.34),(1.1,.38)],'spine',c2,(.35,5.6,-1.2),rot('z',-24),seg=7);[box(m,(.35+.75+.12*i,7.0+.05*i,-1.2+.1*(i%2)),(.10,.5,.10),'spine',srgb('#c9b48a'),rot('z',-24)) for i in range(3)];capa(c3,4.0)
+    if nome=='ladino': lathe(m,[(7.05,1.20),(7.62,1.27)],'head',c2,(0,0,.04),seg=12,cap=(0,0));om(6,c1,0,.86);[espada(rot('z',s*140),(s*.3,5.2,-1.05),1.9,.15) for s in(-1,1)]
+    if nome=='sacerdote': om(2,c2,0,.86);capa(c1,5.2);lathe(m,[(-.05,1.33),(.18,1.36)],'hat',c2,(0,8.5,-.05),rot('x',-6),seg=10,cap=(0,0));lathe(m,[(-.12,.22),(.12,.22)],'hat',srgb('#e8b23a'),(0,8.62,1.26),rot('x',90),seg=6)
+    if nome=='xama': om(8,c1,1,1.);lathe(m,[(-.05,1.32),(.22,1.34)],'hat',c2,(0,8.45,-.05),rot('x',-6),seg=10,cap=(0,0));[spike(m,(x,8.6,-.9),(x*1.9,10.5-abs(x),-1.5),.22,'hat',c,4,.4) for x,c in((-.5,c3),(0,c2),(.5,c3))];capa(c3,3.4)
+    if nome=='novato': espada(rot('z',-30),(0,5.5,-1.0),2.2,.16);box(m,(0,5.4,.92*w),(.24,2.4,.06),'spine',c2,rot('z',34))
+    T=np.array(m.t);j=np.array(m.j);k=np.isin(j,['head','hat']);pv=np.array([0,6.95,0]);T[k]=(T[k]-pv)*1.14+pv;return T,np.array(m.c),j
+def aventureiro(nome,traje=None,*a,**k):
+    """morador() com um traje de TRAJES por cima. Bone, touca e chapeu do morador somem quando o traje cobre a cabeca"""
+    q,I_=morador(nome,*a,**k)
+    if traje is None: return q,I_
+    T,C,Jn=_traje(traje,TIPOS[nome]['larg']);o=np.empty_like(T);W=I_['W']
+    for j in set(Jn): i=Jn==j;o[i]=T[i]@W[j][0].T+W[j][1]
+    return join(q,(I_['g'](o),C,np.zeros(len(o)))),I_
 def chama(o,t,s=1.,seed=0):
     """fogo de tocha no ponto o"""
     if s<.05: return None
     r=np.random.default_rng(seed);return fogo(np.array(o)+r.normal(0,.10,(13,3))*[1,.6,1]*s,t+seed*.37,.46*s,1.25*s,1.6,seed)
 def luzt(o,t,k=1.,seed=0,r=6.): f=k*(1+.12*math.sin(t*11+seed)+.08*math.sin(t*23+seed*2));return (o[0],o[1]+.5,o[2],1.7*f,.74*f,.23*f,r)
+# ---- o que a multidao faz: conversar, rir, dancar, correr, agachar; objeto e luz na mao
+def rumo(a,b): return math.degrees(math.atan2(b[0]-a[0],b[2]-a[2]))
+def faz(acao,nome,t,k=0):
+    """pose de quem esta na praca, no ritmo de cada um"""
+    v,f=ritmo(nome,k);a=t*v+f;p=vive(nome,t,k)
+    if acao=='conversa': g=sm(.5+.9*math.sin(a*1.1));p.update(armR=(-26*g-4,0,-8-6*g),foreR=(-30-52*g+10*math.sin(a*5)*g,0,0),armL=(-12,0,8),foreL=(-30-26*(1-g),0,0),head=(-2+4*math.sin(a*2.2),8*math.sin(a*.8),3*math.sin(a*1.5)))
+    elif acao=='ri': b=abs(math.sin(a*6));p.update(spine=(-7+5*b,0,0),head=(-12+7*b,0,0),armL=(-20,0,10),foreL=(-62,0,0),armR=(-20,0,-10),foreR=(-62,0,0))
+    elif acao=='danca':
+        b=a*4.6;s,c=math.sin(b),math.cos(b);p.update(bob=-.32*abs(s),hips=(0,16*s,7*s),spine=(3,-14*s,-9*s),head=(-6,8*s,8*s),armL=(-138-30*s,0,-22),armR=(-138+30*s,0,22),foreL=(-26,0,0),foreR=(-26,0,0),thighL=(-34*max(0,c),0,6),shinL=(48*max(0,c),0,0),thighR=(-34*max(0,-c),0,-6),shinR=(48*max(0,-c),0,0))
+    elif acao=='acena': p.update(armR=(-150,0,-24+10*math.sin(a*7)),foreR=(-22,0,-14*math.sin(a*7)),head=(-6,6*math.sin(a),0))
+    elif acao=='medo': p.update(spine=(-10,0,0),armL=(-62,0,16),armR=(-62,0,-16),foreL=(-70,0,0),foreR=(-70,0,0),head=(-4,14*math.sin(a*2.4),0),thighL=(-10,0,4),thighR=(12,0,-4))
+    elif acao=='fraco': p.update(spine=(24+4*math.sin(a*3),0,5*math.sin(a*2)),head=(16,6*math.sin(a*2),0),armL=(-18,0,12),armR=(-44,0,10),foreR=(-86,0,0),bob=-.35,thighL=(-20,0,4),shinL=(30,0,0),thighR=(-8,0,-4),shinR=(22,0,0))
+    return p
+def corre(ph,am=1.,**k):
+    s,c=math.sin(ph),math.cos(ph);d={'bob':.28*abs(c)*am,'hips':(0,8*s*am,0),'spine':(17*am,-10*s*am,0),'head':(-13*am,4*s,0),'thighL':(-50*s*am-6,0,2),'thighR':(50*s*am-6,0,-2),'shinL':(am*(26+44*max(0,c)),0,0),'shinR':(am*(26+44*max(0,-c)),0,0),'armL':(50*s*am,0,10),'armR':(-50*s*am,0,-10),'foreL':(-78*am-10,0,0),'foreR':(-78*am-10,0,0)};d.update(k);return d
+def agachado(t,k=1.,**a):
+    """um joelho no chao, corpo inclinado para a frente"""
+    d=pm(idle(t),{'bob':-1.95,'spine':(16,0,0),'head':(6,0,0),'thighL':(-84,0,10),'shinL':(84,0,0),'thighR':(-8,0,-6),'shinR':(98,0,0),'footR':(20,0,0),'armL':(-30,0,10),'armR':(-20,0,-10),'foreL':(-50,0,0),'foreR':(-40,0,0)},k);d.update(a);return d
+def na_mao(I_,n,q,eixo,sobe=0,s=1.):
+    """prende uma peca (cabo na origem, ponta para +y) na mao n do morador; eixo no espaco do personagem"""
+    W=I_['W'];c,B=palma(W,n,.12);R=align(V(0,1,0),W['root'][0]@(np.array(eixo,float)/np.linalg.norm(eixo)));return I_['g'](q[0]*s@R.T+c+R@V(0,sobe,0)),q[1],q[2]
+def brilho_mao(I_,t,k=1.,n='LR'):
+    """luz dourada nas maos de quem cura: (malha, luzes)"""
+    L,F=[],[]
+    for j,h in enumerate(n): c=I_['g'](palma(I_['W'],h,.35,.25)[0]);r=np.random.default_rng(3+j);L.append(fogo(c+r.normal(0,.10,(9,3)),t,.34*k,.9,1.5,j));L.append(motes(t+j,int(14*k),c+[0,1,0],(1.6,3,1.6),j,'#ffe08a',.055,2.,3.,.3));F.append((*(c+[0,.4,.6]),1.05*k,.76*k,.32*k,5.))
+    L=[(q[0],np.maximum(q[1],srgb('#ffc84a')*.9),q[2]) for q in L if q is not None];return join(*L) if L else None,F

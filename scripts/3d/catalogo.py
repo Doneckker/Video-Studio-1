@@ -28,4 +28,19 @@ for i in range(0,len(NOMES),3):
 foto('bb.fera_som(...) em sombra',join(ds.paredao(),sombra(put(bb.fera_som(idle(t,armL=(-14,0,60),armR=(-14,0,-58),foreL=(-10,0,52),foreR=(-10,0,-44),head=(-14,-62,0)),1,t),(0,0,-2)),(0,4,18),(0,0,1),-9.7)),(0,8,24),(0,8,-6),50,'salao',[(3,6,18,2.2,1.4,.8,30)])
 for n,q,e,a,f_,m,l in(('bb.rua()',join(*bb.rua()),(0,6,24),(0,8,0),52,'noite',[(0,9,10,1.6,1.0,.5,12)]),('bb.paredes_janela(x,acesa)',bb.paredes_janela(0,1),(-3,7,18),(0,7,0),42,'noite',[(0,7,3,2.4,1.4,.6,7)]),('bb.cemiterio()',bb.cemiterio(),(5,9,22),(0,6,-4),48,'tumba',[(5,9,14,.6,.6,.8,12)]),('bb.telhado()',join(bb.cemiterio(),bb.telhado()),(-6,19,18),(7,12,0),46,'tumba',[(0,20,10,.6,.6,.8,14)]),('bb.escadaria()',join(*(lambda x:x if isinstance(x[0],tuple) else (x,))(bb.escadaria())),(-3,8,30),(0,9,-4),50,'festa',[]),
     ('bb.caixinha(giro,man)',put(bb.caixinha(20,60),(0,0,0),-20,2.4),(0,8,13),(0,4.4,0),44,'macro',[(4,9,8,2.4,1.6,.9,12)]),('bb.frasco()',bb.frasco(),(0,1.8,5),(0,1.0,0),32,'macro',[(1,2,2,1.4,.3,.3,3)]),('bb.broche()',bb.broche((0,0,0)),(.6,.4,3),(0,0,0),30,'macro',[(1,1,2,1.2,.7,.5,3)])): foto(n,q,e,a,f_,m,l,t=t)
+from bichos import *
+import lugares as lg
+from povo import aventureiro,TRAJES
+SOL=[(5,9,12,1.2,.9,.6,14)]
+for n,po,fc in(('b_pe',b_pe(t),'alegre'),('b_senta',b_senta(t),'curioso'),('b_corre',b_corre(2.2,1.,t),'alegre'),('b_salto',b_salto(.4,t),'atento'),('b_dorme',b_dorme(t),'dormindo'),('b_colo',b_colo(t),'carinho')): foto(f"bicho('raposa',{n})",join(chao(),bicho('raposa',po,fc,(0,.0 if n!='b_salto' else 1.,0),-32,t)[0]),(1.5,5.5,14),(0,2.4,0),36,'dia',SOL)
+foto("bicho('cachorro') ('gato')",join(chao(),bicho('cachorro',b_pe(t),'alegre',(-2.2,0,0),-20,t)[0],bicho('gato',b_senta(t),'curioso',(2.2,0,0),20,t)[0]),(0,5.5,17),(0,2.4,0),38,'dia',SOL)
+foto('ossos() ossinhos() doente()',join(chao(),put(ossos(1),(-2.6,0,1)),put(ossinhos(2),(0,0,3)),doente(aventureiro('jovem','novato',None,'medo',(2.2,0,0),-12,t)[0],.55,t)),(0,6,22),(0,3.8,0),40,'dia',SOL)
+TR=list(TRAJES)
+for i in range(0,len(TR),2): foto('aventureiro: '+' '.join(TR[i:i+2]),join(chao(),*[aventureiro(('jovem','loiro','velho','moca','aba','curandeira','mae','bone')[i+j],n,None,'feliz',(-2.4+4.8*j,0,0),0,t,k=i+j)[0] for j,n in enumerate(TR[i:i+2])]),(0,6.4,21),(0,5.0,0),36,'dia',SOL)
+for n,q,e,a,f_,m in(('lg.praca()',lg.praca(),(0,9,24),(0,6,-6),54,'dia'),('lg.cidade_alta()',(lg.cidade_alta(),),(4,84,50),(0,0,1),46,'tarde'),('lg.templo()',lg.templo(),(2,6,26),(0,9,0),52,'selva'),('lg.estrada()',lg.estrada(),(0,5,26),(0,9,-20),52,'tarde'),('lg.rua_hoje() + predio()',(*lg.rua_hoje(),*[put(x,(0,0,-14)) for x in lg.predio(5,4,5,'#6a5450')[:2]]),(6,8,29),(0,13,-14),54,'hoje')): foto(n,join(*q),e,a,f_,m,SOL)
+foto('mao_do_ceu(o,t)',join(chao(),mao_do_ceu((0,5,0),t)),(0,10,38),(0,12,0),46,'dia',SOL);foto("some(q,k,t)",join(chao(),some(aventureiro('loiro','cacador',None,'medo',(0,0,0),0,t)[0],.45,t)),(0,6.4,21),(0,6.0,0),42,'tarde',SOL)
+foto('corda(a,b,k,t)',join(chao(),corda((-5,5,0),(5,5,0),1,t),corda((-5,3,0),(5,3,0),.6,t)),(1,5,20),(0,3.6,0),40,'dia',SOL)
+foto('lg.gabinete() lg.tampo()',join(lg.gabinete(),lg.tampo((0,0,0),12,8,4.,'#6a4630'),vela((-3,4,0),t,.7)),(2,10,20),(0,5,-2),46,'salao',[(-2.6,7,1.2,1.6,1.0,.5,12)])
+foto('lg.comodo() abajur() pano_janela()',join(lg.comodo('#b8794a',1),lg.abajur((-2.2,-3.5,-4.6)),lg.pano_janela(-1.75,-.8,t),lg.pano_janela(1.75,.8,t)),(.4,.4,11),(0,-.2,-2),40,'salao',[(-1,1.6,-2.4,2.6,1.7,.8,7)])
+q_,I_=aventureiro('curandeira','sacerdote',corre(2.2),'determinado',(0,0,0),0,t,maos='aberta');g_,f_=brilho_mao(I_,t);foto("corre() + brilho_mao(I_,t)",join(chao(),q_,g_),(2,6,22),(0,5.2,0),40,'tarde',[*SOL,*f_])
 n=8;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalogo.png'),np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1])
