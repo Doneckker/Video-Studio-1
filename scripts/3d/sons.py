@@ -1,6 +1,6 @@
-"""Sons proprios dos videos 3D, sintetizados aqui (nenhuma amostra de terceiros). uso: sons.py
+"""Sons proprios dos videos 3D, sintetizados aqui (nenhuma amostra de terceiros). uso: sons.py [nomes]
 Efeitos em public/audio/sfx/3d/ e o piano original em public/audio/music/piano-das-cinzas.mp3."""
-import os,subprocess,wave,numpy as np
+import os,sys,subprocess,wave,numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve
 R=44100;AUD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../public/audio/');rng=np.random.default_rng(7)
 T=lambda d:np.arange(int(d*R))/R
@@ -72,8 +72,56 @@ def piano():
         for i,m in enumerate(ba): L.append((o+i*b+.012*i,nota(m,3.4,(.42,.24,.22)[i])))
         for q,m,v in mel: L.append((o+q*b+rng.uniform(0,.018),nota(m,3.0,v)))
     x=eco(soma(5*3*b+2.4,*L),2.6,.5,3000);return x
+# ---- noite de caca: porta, multidao, fera e a caixinha
+def arromba():   # porta escancarada com violencia
+    L=[(0,np.sin(2*np.pi*(38*T(.7)+50*(1-np.exp(-T(.7)*22))/22))*np.exp(-T(.7)*8)*2.2),(0,fil(ru(.5),180,2600)*np.exp(-T(.5)*20)*2.2),(.015,fil(ru(.30),1500,6500)*np.exp(-T(.30)*38)*.9),(.33,fil(ru(.4),90,1100)*np.exp(-T(.4)*20)*1.5),(.52,fil(ru(.3),90,900)*np.exp(-T(.3)*26)*.7)]
+    return eco(np.tanh(soma(1.1,*L)),1.6,.32)
+def toc():       # um no de dedo na madeira
+    d=.35;t=T(d);return eco(np.sin(2*np.pi*182*t)*np.exp(-t*34)+.6*np.sin(2*np.pi*331*t)*np.exp(-t*52)+fil(ru(d),300,2600)*np.exp(-t*120)*.9,.5,.18)
+def voz_(d,f0,vog,asp=.25):
+    """garganta: dente de serra tremido passando por formantes. vog: [(t,(f1,f2,f3))]"""
+    t=T(d);f=f0*(1+.05*np.sin(2*np.pi*rng.uniform(4,7)*t+rng.uniform(0,6))+.03*fil(ru(d),None,12)*8);p=np.cumsum(f)/R;g=(p%1)*2-1+asp*ru(d);x=np.zeros(len(t))
+    for i in range(len(vog)):
+        a,F=vog[i];b=vog[i+1][0] if i+1<len(vog) else d;w=np.interp(t,[a-.05,a+.03,b-.03,b+.05],[0,1,1,0]);y=sum(fil(g,q*.90,q*1.11)*v for q,v in zip(F,(1,.7,.35)));x+=y*w
+    return x
+def turba():     # gente gritando ao longe, sem palavra que se entenda
+    d=5.;V=((730,1090,2440),(530,1840,2480),(570,840,2410),(300,870,2240));L=[]
+    for i in range(34):
+        k=rng.uniform(.35,.9);f=rng.choice((105,125,150,190,235));n=int(rng.integers(1,4));vg=[(k*j/n,V[int(rng.integers(4))]) for j in range(n)];y=voz_(k,f*np.interp(T(k),(0,.12,k),(1.,1.35,.8)),vg,.35)*env(k,(0,0),(.06,1),(k*.6,.8),(k,0));L.append((rng.uniform(0,d-1),y/np.abs(y).max()*rng.uniform(.25,1)))
+    x=soma(d,*L)+.35*fil(ru(d),200,900);return fil(eco(x*env(d,(0,0),(.35,1),(4.1,.9),(5.,0)),1.4,.5),120,2600)
+def rosnado():   # fera: garganta grave e umida
+    d=2.4;t=T(d);r=.55+.45*np.sign(np.sin(2*np.pi*(23*t+3*np.sin(2*np.pi*1.1*t))))*np.abs(np.sin(2*np.pi*(23*t+3*np.sin(2*np.pi*1.1*t))))**.4;x=voz_(d,62*np.interp(t,(0,.7,2.4),(.85,1.25,.7)),[(0,(330,700,1500)),(.6,(520,1050,2100)),(1.6,(300,650,1400))],.55)
+    return eco(np.tanh(3*x/np.abs(x).max()*r)*env(d,(0,0),(.25,.7),(.75,1),(1.6,.6),(2.4,0)),1.2,.3,2200)
+def arranha():   # garras
+    d=.55;x=sum(fil(ru(d),a,a*1.5)*np.where(T(d)>o,np.exp(-(T(d)-o)*13),0)*(1+.8*np.sin(2*np.pi*(90+40*i)*T(d))) for i,(a,o) in enumerate(((900,0),(1500,.03),(2300,.06),(3400,.09))));return eco(x,.7,.2,6000)
+def vidro():     # frasco
+    return eco(sum(a*np.sin(2*np.pi*f*T(.9))*np.exp(-T(.9)*q) for f,a,q in((2093,1,9),(3140,.6,13),(4970,.5,18),(7420,.25,26))),.8,.2,8000)
+def catraca():   # manivela girando
+    L=[(a+rng.uniform(0,.012),fil(ru(.03),1800,7000)*np.exp(-T(.03)*220)*rng.uniform(.5,1)) for a in np.arange(0,1.5,.085)];return soma(1.6,*L)
+def arrasta():   # machado raspando na pedra
+    d=1.5;return eco(fil(ru(d),1400,5200)*(.5+.5*np.abs(fil(ru(d),None,18)*20).clip(0,1))*env(d,(0,0),(.1,.8),(.8,1),(1.5,0))+.35*sino(1240,d,((1,1),(1.47,.6),(2.09,.5)),2.),1.2,.3,5000)
+def sino_longe():# sino da cidade
+    return fil(eco(sino(98,5.5,((1,.8),(2.0,.9),(2.4,.55),(3.01,.4),(4.2,.25),(5.4,.15)),.62),2.6,.6,1500),None,1500)
+def palheta(m,d=2.6,v=1.):
+    """dente de aco da caixinha de musica"""
+    f=440*2**((m-69)/12);t=T(d);x=sum(a*np.sin(2*np.pi*f*k*t+.4*k)*np.exp(-t*q) for k,a,q in((1,1,1.9),(2.0,.16,3.4),(3.01,.10,6.),(6.27,.20,11.),(11.2,.05,20.)));return (x+fil(ru(d),3000,9000)*np.exp(-t*260)*.35)*v*np.minimum(1,t/.001)
+# melodia original: valsa em la menor que sobe procurando e sempre volta para a mesma nota
+MELODIA=((0,76,1),(1,81,.8),(2,83,.8),(3,84,1),(5,83,.7),(6,81,.9),(7,79,.7),(8,76,.8),(9,77,1),(11,76,.6),(12,74,.9),(13,77,.7),(14,81,.8),(15,80,1),(17,76,.6),(18,81,1),(19,84,.8),(20,88,.9),(21,86,1),(23,84,.6),(24,83,.9),(25,81,.8),(26,80,.8),(27,81,1))
+BAIXO=((0,57,64),(3,53,60),(6,50,57),(9,52,59),(12,50,57),(15,52,56),(18,57,60),(21,50,57),(24,52,56),(27,45,57))
+def _toca(b,ate=99,freia=0.):
+    """b: segundos por tempo; ate: ultimo tempo tocado; freia: a corda acabando"""
+    q=lambda n:b*(n+freia*n*n/max(1,ate));L=[(q(n)+rng.uniform(0,.012),palheta(m,2.6,v)) for n,m,v in MELODIA if n<=ate]
+    for n,a,c in BAIXO:
+        if n<=ate: L+=[(q(n),palheta(a,3.,.55)),(q(n+1),palheta(c,2.4,.32)),(q(n+2),palheta(c,2.4,.28))]
+    return eco(soma(max(o for o,_ in L)+3.2,*L),1.5,.22,7000)
+def musica(): return _toca(.27)          # a melodia inteira (28 tempos)
+def musica_fim(): return _toca(.27,13,.9)  # a corda acaba no meio da frase
 def grava(nome,x,pico=.7):
     x=x/np.abs(x).max()*pico;n=int(.008*R);x[-n:]*=np.linspace(1,0,n);os.makedirs(os.path.dirname(nome),exist_ok=True);w=wave.open(nome,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
 if __name__=='__main__':
-    for f in(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao): grava(f'{AUD}sfx/3d/{f.__name__}.wav',f())
+    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
+    so=sys.argv[1:]   # nomes: refaz so esses efeitos
+    for f in todos:
+        if not so or f.__name__ in so: rng=np.random.default_rng(7 if not so else 11);grava(f'{AUD}sfx/3d/{f.__name__}.wav',f())
+    if so: sys.exit()
     p=AUD+'music/piano-das-cinzas';grava(p+'.wav',piano());subprocess.run(['ffmpeg','-y','-loglevel','error','-i',p+'.wav','-b:a','160k',p+'.mp3'],check=True);os.remove(p+'.wav')

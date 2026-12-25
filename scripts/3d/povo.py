@@ -1,0 +1,191 @@
+"""Gente dos videos 3D: moradores com rosto vivo, dedos, pernas, roupa e ritmo proprios; objetos de mao; e a fera das sombras.
+Usam as mesmas juntas, poses e expressoes do Donecker (mats, idle, walk, stance, EX, MAOS). Desenho original."""
+from pecas import *
+_t=lambda pele,cabelo,cor,cab=None,chap=None,barba=None,roupa='casaco',larg=1.,alt=1.,iris='#5a4030',olho=.84,nariz=.26:dict(pele=pele,cabelo=cabelo,cor=cor,cab=cab,chap=chap,barba=barba,roupa=roupa,larg=larg,alt=alt,iris=iris,olho=olho,nariz=nariz)
+# pele, cabelo, (roupa, camisa, calca/saia, detalhe)
+TIPOS=dict(
+ bone=_t('#c08e6c','#3b2a22',('#5a4a3c','#8f8470','#3a3430','#6b3f2c'),'curto','bone','bigode','colete',1.08,1.05),
+ velho=_t('#c79c80','#a9a196',('#4d4a44','#7e7464','#38332f','#5d5140'),'careca',None,'longa','casaco',.96,1.0,'#5f6a70',.76,.36),
+ mulher=_t('#cfa184','#5a3626',('#5e3f3a','#a3937c','#4a3a38','#7a6a58'),'coque',None,None,'vestido',.94,1.0,'#4f5a3c',.92,.18),
+ jovem=_t('#b98260','#6a3f22',('#4b5048','#8a7f6c','#40382f','#55402e'),'baguncado',None,None,'colete',.92,1.0,'#6b4a26',.95,.2),
+ aba=_t('#b98a6a','#2c2320',('#3f3d48','#77706a','#2e2b30','#5a3a30'),'curto','aba','costeleta','casaco',1.04,1.1,'#4a4a52',.78,.32),
+ touca=_t('#d3a88c','#7b5a3c',('#4e5358','#a59a86','#454046','#8b8272'),'curto','touca',None,'vestido',1.02,.96,'#4a5a68',.9,.2),
+ ferreiro=_t('#a87450','#241a17',('#6a5340','#5e5348','#35302e','#3f2f26'),'curto','faixa','cheia','avental',1.25,1.08,'#4a2f1c',.76,.34),
+ avo=_t('#c9a48c','#c2bbb0',('#54424c','#8c8078','#3f363c','#6f6470'),'coque','xale',None,'vestido',1.0,.9,'#6a7078',.74,.32),
+ loiro=_t('#cf9f7e','#9c7a48',('#54503c','#8a8068','#3a342c','#6a4a30'),'baguncado','bone',None,'casaco',.98,1.04,'#4c6070',.88,.24),
+ moca=_t('#8e5d42','#1f1715',('#6a5638','#a08c70','#4c4030','#7c4a34'),'longo',None,None,'vestido',.94,.98,'#3a2418',.95,.18),
+ menina=_t('#dcae90','#8a6238',('#8a7f86','#c8bdb0','#77706c','#a88f7c'),'trancas',None,None,'vestido',.9,.62,'#5a4630',1.02,.13),
+ pai=_t('#b4907a','#4a4340',('#2f2b30','#4a4348','#26232a','#4b3a2c'),'longo',None,'cheia','gola',1.2,1.22,'#6a5a3a',.80,.30),
+ curandeira=_t('#d8b096','#6a5a48',('#b9ab92','#d8cbb0','#a89a82','#8a3a34'),'coque','xale',None,'vestido',.96,1.06,'#5a5a4a',.88,.2),
+ mae=_t('#d6a88c','#4c3024',('#6b4650','#b5a596','#5a3c46','#8a7468'),'coque',None,None,'vestido',.92,1.0,'#5a4a38',.92,.18))
+NOMES=list(TIPOS)
+FONTE=dict(hp=lambda az,el,r=1.02:HC+HR*r*np.array([math.cos(math.radians(el))*math.sin(math.radians(az)),math.sin(math.radians(el)),math.cos(math.radians(el))*math.cos(math.radians(az))]))
+@unico
+def _corpo(nome):
+    q=TIPOS[nome];m=M();c1,c2,c3,c4=[srgb(c) for c in q['cor']];pe,ca=srgb(q['pele']),srgb(q['cabelo']);w=q['larg'];bt=srgb('#2a211e');hp=FONTE['hp'];rp=q['roupa'];g=don.rng;sp=lambda v,p:math.copysign(abs(v)**p,v)
+    # cabeca
+    n,ns=8,14;G_=[[HC+HR*np.array([sp(math.cos(a),.87)*sp(math.sin(b),.87),sp(math.sin(a),.87),sp(math.cos(a),.87)*sp(math.cos(b),.87)]) for b in(2*math.pi*i/ns for i in range(ns))] for a in(-math.pi/2+math.pi*k/n for k in range(n+1))]
+    for k in range(n):
+        for i in range(ns): j=(i+1)%ns;m.quad(G_[k][i],G_[k][j],G_[k+1][j],G_[k+1][i],ca if q['cab']!='careca' and (G_[k][i][2]+G_[k+1][j][2])/2<-.25 and (G_[k][i][1]+G_[k+1][j][1])/2>7.15 else pe,'head',v=.012)
+    lathe(m,[(6.3,.46),(7.2,.46)],'head',pe,seg=8)
+    for s in(-1,1): lathe(m,[(-.09,.2),(0,.3),(.1,.2)],'head',pe,(s*1.27,7.82,0),rot('z',90),seg=7,sx=1.15)
+    nz=q['nariz'];z0=fz(0,7.76)-.04;A,B,Cc,D_=np.array([0,7.98,z0+.02]),np.array([-.5*nz,7.62,z0]),np.array([.5*nz,7.62,z0]),np.array([0,7.64,z0+nz]);m.tri(A,B,D_,pe*.93,'head');m.tri(A,Cc,D_,pe*1.05,'head');m.tri(B,Cc,D_,pe*.72,'head')
+    fio=lambda az,el,le,dr=0,ww=.33,r=1.12,cc=ca:spike(m,hp(az,el,1.03),hp(az+dr,el-le*52,r),ww,'head',cc,4,.45);cb=q['cab']
+    if cb!='careca':
+        lathe(m,[(-.25,1.25),(.45,1.2),(.85,.85),(1.12,.2)],'head',ca,(0,8.3,-.14),seg=12,cap=(0,1))
+        for az in range(80,285,22): la=abs(math.sin(math.radians(az)))>.8;fio(az,30,1.0,0,.36,1.05 if la else 1.12);fio(az+8,0,.8 if cb!='longo' else 1.5,0,.36,1.03 if la else 1.14)
+    else:
+        for az in range(94,270,20): fio(az,2,.7,0,.30,1.05)
+    if cb in('curto','baguncado','longo'):
+        for az,el,le,dr in((-46,48,.62,-12),(-20,54,.55,-8),(8,54,.6,10),(34,50,.6,10),(58,40,.9,8),(-64,38,.9,-8)): fio(az,el,le*(1.15 if cb=='baguncado' else .9),dr*(1.6 if cb=='baguncado' else 1),.36)
+    if cb=='baguncado' and not q['chap']:
+        for i in range(11): a=g.uniform(0,360);b=hp(a,60,1.05);spike(m,b,b+np.array([.55*math.sin(math.radians(a)),g.uniform(.3,.8),.55*math.cos(math.radians(a))]),.3,'head',ca,4,.5)
+    if cb in('coque','trancas'):
+        for az,dr in((-30,-40),(30,40),(-8,-46),(8,46)): fio(az,60,.55,dr,.42,1.08)
+    if cb=='coque': lathe(m,[(-.5,.2),(-.2,.55),(.2,.55),(.5,.2)],'head',ca,(0,9.25,-.62),rot('x',-30),seg=8)
+    if cb=='trancas':
+        for s in(-1,1):
+            for k in range(4): lathe(m,[(-.24,.10),(0,.25),(.2,.12)],'head',ca if k<3 else srgb('#b9a98f'),(s*(1.22+.05*k),7.5-.42*k,-.05+.10*k),seg=6)
+    if cb=='longo' and q['roupa']=='vestido':
+        for s in(-1,1):
+            for k in range(3): spike(m,(s*(1.05-.05*k),7.9,-.1-.35*k),(s*(1.25-.2*k),5.9,.1-.5*k),.4,'head',ca,4,.5)
+    bb=q['barba']
+    if bb in('cheia','longa'):
+        L=1.0 if bb=='longa' else .5
+        for x in np.linspace(-1,1,9): x_=x*.96;y=7.02+.42*abs(x)**2;z=fz(x_,max(7.05,y));spike(m,(x_,y+.10,z-.04),(x_*(.55 if bb=='longa' else .9),y-L*(1.15-.5*abs(x)),z+.12),.25,'head',ca*(1+.1*(-1)**int(4*x)),4,.6)
+    if bb in('bigode','longa','cheia'):
+        for s in(-1,1): spike(m,(s*.03,7.60,fz(0,7.6)+.07),(s*.56,7.44,fz(.5,7.44)+.10),.10,'head',ca,4,.7)
+    if bb in('costeleta','cheia'):
+        for s in(-1,1): spike(m,(s*1.08,7.95,.42),(s*.92,7.12,.72),.24,'head',ca,4,.6)
+    ch=q['chap'];o=(0,8.62,-.03);R=rot('x',-8);cc=c4
+    if ch=='bone': lathe(m,[(-.12,1.24),(.08,1.46),(.38,1.36),(.62,.7),(.66,.05)],'hat',cc,o,R,seg=11);box(m,np.array(o)+R@np.array([0,-.02,1.42]),(1.5,.10,.75),'hat',cc*.75,R@rot('x',14),(.72,1))
+    if ch=='aba': lathe(m,[(-.10,1.78),(.02,1.86),(.09,1.74),(.13,1.14),(.75,1.02),(.98,.8),(.88,.05)],'hat',cc*.8,o,R@rot('z',4),seg=12);lathe(m,[(.12,1.17),(.34,1.15)],'hat',cc*.45,o,R@rot('z',4),seg=12,cap=(0,0))
+    if ch=='touca':
+        lathe(m,[(-.05,1.34),(.45,1.38),(.85,1.1),(1.05,.3)],'hat',c2,(0,8.3,-.16),rot('x',-10),seg=12)
+        for i in range(13): a=-78+13*i;p0,p1=hp(a,46,1.05),hp(a+13,46,1.05);m.quad(p0,p1,p1*[1.12,1,1]+[0,.32,.18],p0*[1.12,1,1]+[0,.32,.18],c2*(1.08 if i%2 else .92),'hat')
+    if ch=='faixa': lathe(m,[(-.12,1.26),(.18,1.24)],'hat',c4*1.6,(0,8.45,-.05),rot('x',-6),seg=12,cap=(0,0));spike(m,(.3,8.5,-1.2),(.7,7.5,-1.7),.2,'hat',c4*1.6)
+    if ch=='xale':
+        for i in range(8):
+            a,b=math.radians(52+i*32),math.radians(84+i*32);P_=lambda r,h,a:np.array([r*math.sin(a),h,r*math.cos(a)-.08]);V=[(1.55,6.7),(1.50,8.5),(1.22,9.35)]
+            for (r0,h0),(r1,h1) in zip(V,V[1:]): m.quad(P_(r0,h0,a),P_(r0,h0,b),P_(r1,h1,b),P_(r1,h1,a),c1*.95,'head')
+            m.tri(P_(1.22,9.35,a),P_(1.22,9.35,b),np.array([0,9.85,-.3]),c1*1.0,'head')
+        P_=lambda r,h,a:np.array([r*math.sin(a),h,r*math.cos(a)-.08]);A,B=math.radians(52),math.radians(-52);m.tri(P_(1.22,9.35,A),P_(1.22,9.35,B),np.array([0,9.85,-.3]),c1,'head');m.quad(P_(1.5,8.5,A),np.array([.55,9.0,1.28]),np.array([.3,9.45,.9]),P_(1.22,9.35,A),c1*1.08,'head');m.quad(P_(1.5,8.5,B),np.array([-.55,9.0,1.28]),np.array([-.3,9.45,.9]),P_(1.22,9.35,B),c1*1.08,'head');m.quad(np.array([-.55,9.0,1.28]),np.array([.55,9.0,1.28]),np.array([.3,9.45,.9]),np.array([-.3,9.45,.9]),c1*1.12,'head')
+    # tronco
+    ve=rp=='vestido';lathe(m,[(4.45,.86*w),(5.0,.88*w),(5.8,1.05*w),(6.35,1.08*w),(6.78,.6)],'spine',c1,seg=10,sz=.78)
+    f=lambda x,y,z=0:np.array([x*w,y,(.86-.10*abs(x))*w*(.92 if y<5.2 else 1.0)+z])
+    if rp in('casaco','colete','avental'):
+        m.quad(f(-.30,6.6,-.05),f(.30,6.6,-.05),f(.12,5.0,.05),f(-.12,5.0,.05),c2,'spine')
+        for s in(-1,1): m.quad(f(s*.12,6.72,-.02),f(s*.62,6.62,-.10),f(s*.52,5.7,.03),f(s*.10,5.0,.10),c1*1.25,'spine')
+        for k in range(3): box(m,f(.24,4.75+.34*k,.10),(.10,.10,.06),'spine',c4*1.4)
+    lathe(m,[(4.42,.92*w),(4.68,.92*w)],'spine',c4*.8,seg=10,sz=.80)
+    if rp=='avental':
+        ap=srgb('#5d4c3e');m.quad(f(-.62,6.0,.03),f(.62,6.0,.03),f(.75,4.6,.12),f(-.75,4.6,.12),ap,'spine');m.quad(np.array([-.78*w,4.55,.92*w]),np.array([.78*w,4.55,.92*w]),np.array([.9*w,2.3,1.02*w]),np.array([-.9*w,2.3,1.02*w]),ap,'hips')
+    if rp=='gola':   # gola alta que esconde o rosto abaixo dos olhos
+        for i in range(11):
+            a,b=math.radians(-150+i*30),math.radians(-120+i*30)
+            if i==5: continue
+            P_=lambda r,h,a:np.array([r*math.sin(a),h,.95*r*math.cos(a)]);hh=8.0-.35*(abs(math.cos((a+b)/2)-1)>1.2);m.quad(P_(1.05*w,6.35,a),P_(1.05*w,6.35,b),P_(1.52*w,hh,b),P_(1.52*w,hh,a),c1*(1.25 if i%2 else 1.05),'spine')
+        for z,y0,k in((1.78,7.92,1.15),): m.quad(np.array([-.98,y0-.10,z]),np.array([.98,y0,z]),np.array([.62,6.3,1.30]),np.array([-.62,6.3,1.30]),c1*k,'spine')
+        for s in(-1,1): lathe(m,[(-.35,.85),(.1,.95),(.45,.5),(.5,.1)],'spine',c1*1.15,(s*1.25*w,6.35,-.05),rot('z',-s*20),seg=7)
+        box(m,f(0,5.5,.1),(.16,1.9,.06),'spine',c4);box(m,f(0,4.55,.06),(.42,.36,.10),'spine',srgb('#8a7a58'))
+    if ve:   # xale ou gola clara
+        lathe(m,[(6.25,1.2*w),(6.5,1.18*w),(6.9,.72)],'spine',c4 if q['chap']!='xale' else c1*.9,seg=10,sz=.84,cap=(0,0));m.tri(f(-.5,6.3,.18),f(.5,6.3,.18),f(0,5.5,.22),c4,'spine')
+    # saia, casaco comprido ou calca
+    if ve:
+        lathe(m,[(.12,1.72*w),(1.4,1.52*w),(3.2,1.16*w),(4.55,.86*w)],'hips',c3,seg=11,sz=.88);m.quad(np.array([-.55,4.5,.80*w]),np.array([.55,4.5,.80*w]),np.array([.85,1.0,1.42*w]),np.array([-.85,1.0,1.42*w]),c2*.95,'hips')
+    elif rp in('casaco','gola'):
+        y0=1.1 if rp=='gola' else 2.2
+        for i in range(12):
+            a,b=2*math.pi*(i+.5)/12,2*math.pi*(i+1.5)/12
+            if abs(math.sin((a+b)/2))<.2 and math.cos((a+b)/2)>0: continue
+            P_=lambda r,h,a:np.array([r*w*math.sin(a),h,.84*r*w*math.cos(a)]);dy=.28*((i%2)-.5) if rp=='gola' else 0;m.quad(P_(1.42,y0+dy,a),P_(1.42,y0-dy,b),P_(.94,4.6,b),P_(.94,4.6,a),c1*(.95 if i%2 else 1.05),'hips')
+    else: lathe(m,[(3.75,.98*w),(4.55,.90*w)],'hips',c3,seg=10,sz=.82)
+    lathe(m,[(3.9,.80*w),(4.5,.82*w)],'hips',c3*.8,seg=9,sz=.8)
+    for s,N in((-1,'R'),(1,'L')):
+        x=s*.56*w;k=s*.62*w;lathe(m,[(2.5,.44),(3.2,.56),(4.35,.52)],'thigh'+N,c3,(x,0,0),seg=7);lathe(m,[(.75,.36),(2.0,.46),(2.62,.46)],'shin'+N,c3,(k,0,0),seg=7);lathe(m,[(.2,.44),(1.5,.47)],'shin'+N,bt,(k,0,0),seg=7);box(m,(k,.24,.30),(.78,.46,1.5),'foot'+N,bt,tap=(.8,.72),shift=(0,-.14))
+        Rz=rot('z',s*13);S=np.array([s*1.12,6.3,0]);at=lambda t:S+Rz@np.array([0,-t,0]);mg=c2 if rp in('colete','avental') else c1
+        lathe(m,[(-1.3,.36*w),(-.1,.44*w),(.18,.22)],'arm'+N,mg,S,Rz,seg=7);lathe(m,[(-1.04,.33),(-.2,.40*w),(.05,.36*w)],'fore'+N,mg if rp!='avental' else pe,at(1.16),Rz,seg=7);lathe(m,[(-1.10,.37),(-.84,.39)],'fore'+N,c4 if rp!='avental' else srgb('#4a3528'),at(1.16),Rz,seg=7)
+    for s,N in((-1,'R'),(1,'L')):
+        k=pe if rp!='gola' else srgb('#3a2e28')
+        for _ in range(12): box(m,(0,0,0),(1,1,1),'hand'+N,k)
+    T=np.array(m.t);j=np.array(m.j);k=np.isin(j,['head','hat']);pv=np.array([0,6.95,0]);T[k]=(T[k]-pv)*1.14+pv;return T,np.array(m.c),j,np.array(m.e,float)
+def ritmo(nome,k=0): r=np.random.default_rng(crc32(f'{nome}{k}'.encode()));return r.uniform(.8,1.25),r.uniform(0,6.28)
+def vive(nome,t,k=0,**p):
+    """parado, mas vivo: respiracao, peso do corpo e cabeca no ritmo de cada um"""
+    v,f=ritmo(nome,k);a=t*v+f;d=idle(a,hips=(0,4*math.sin(a*.6),2.2*math.sin(a*.9)),spine=(2+1.5*math.sin(a*1.3),-3*math.sin(a*.6),-2*math.sin(a*.9)));d.update(p);return d
+def morador(nome,pose=None,face='neutro',move=(0,0,0),yaw=0,t=0,s=1.,k=0,maos=None,hand=None,pulso=None,obj=None,voz=0,fera=0,corpo=0,cor=None):
+    """uma pessoa de TIPOS. k separa o ritmo de duas iguais; voz = boca aberta; fera 0..1 acende os olhos; corpo 0..1 faz crescer pelo, orelhas e garras
+    obj=(objeto, mao, direcao do cabo[, deslize]) usa um item de OBJ. Devolve a malha e dict(W, g, ponta): g leva um ponto do boneco para o mundo"""
+    q=TIPOS[nome];T,C,Jn,E=_corpo(nome);v,f=ritmo(nome,k);W=mats(vive(nome,t,k) if pose is None else pose,(0,0,0),yaw);S=s*q['alt'];I_={'W':W}
+    for h in(() if not hand else (hand,) if isinstance(hand[0],str) else hand): reach(W,h[0],W['spine'][0]@np.array(h[1],float)+W['spine'][1])
+    for n,x in(pulso or {}).items(): vira(W,n,*x)
+    mp={n:dedos((maos.get(n) if isinstance(maos,dict) else maos) or 'solta',t*v,.55,f+i*2) for i,n in enumerate('LR')};L=[]
+    if obj:
+        for ob in((obj,) if isinstance(obj[0],str) else obj):
+            n=ob[1];empunha(W,n,ob[2]);mp[n]=dedos('punho');c,B=palma(W,n,.12);R=align(np.array([0,1.,0]),W['root'][0]@(np.array(ob[2],float)/np.linalg.norm(ob[2])));o=c+R@np.array([0,ob[3] if len(ob)>3 else 0,0]);M_,pt=OBJ[ob[0]]();L.append(put(M_,o,R=R));I_['ponta']=o+R@np.array(pt,float)
+    e=expr(face) if isinstance(face,str) else dict(face);e['olho']*=q['olho'];c=(t*v+f)%(2.1+1.3*v);pk=max(0,1-abs(c-.3)/.09)
+    if e['pal']<.9: e['pal']+=(1-e['pal'])*pk
+    if fera: e['iris']*=1-.3*fera
+    ir=srgb(q['iris'])*(1-fera)+srgb('#ffae1c')*fera;ft,fc=rosto(e,voz,.2,srgb(q['pele']),ir,srgb(q['cabelo'])*.8);fe=np.zeros(len(ft))
+    if fera>.3: fe[np.abs(fc-ir).max(1)<1e-4]=2.4*fera
+    o=np.empty_like(T)
+    for j in J:
+        i=Jn==j
+        if i.any(): o[i]=(mao(1 if j=='handL' else -1,mp[j[-1]])[0] if j[:4]=='hand' else T[i])@W[j][0].T+W[j][1]
+    W['maos']=mp;L=[(o,C,E),(ft@W['head'][0].T+W['head'][1],fc,fe)]+L
+    if corpo>0: x=pelo(W,corpo,srgb(q['cabelo'])*.8);L.append(x)
+    r=join(*L);mv=np.array(move,float);r=(r[0]*S+mv,r[1],r[2]);g=lambda p:np.array(p)*S+mv;I_['g']=g
+    if 'ponta' in I_: I_['ponta']=g(I_['ponta'])
+    if cor is not None: r=tint(r,cor[0],cor[1])
+    return r,I_
+# ---------- fera (desenho original): partes que crescem no corpo de qualquer um. Feita para ser vista em sombra
+@unico
+def _pelo():
+    """espinhos (junta, base, ponta, grossura)"""
+    L=[('head',(s*.80,8.95,-.25),(s*1.45,10.75,-.5),.66) for s in(-1,1)]+[('head',(0,7.75,.7),(0,7.35,3.0),.95),('head',(0,7.25,.6),(0,6.75,2.35),.52),('head',(-.2,7.45,2.3),(-.2,6.95,2.45),.13),('head',(.2,7.45,2.3),(.2,6.95,2.45),.13),('head',(0,7.1,1.8),(0,7.5,2.0),.12)]
+    for i in range(9): a=math.radians(100+i*20);L.append(('head',(1.0*math.sin(a),8.4-.2*(i%2),1.0*math.cos(a)),(2.0*math.sin(a),7.0-.5*(i%2),2.1*math.cos(a)-.2),.5))
+    for i in range(7): x=-1.05+.35*i;L.append(('spine',(x,6.7-.2*abs(x),-.55),(x*1.7,8.1-.9*abs(x),-2.0),.55))
+    for i in range(6): L.append(('spine',((-1)**i*.45,6.2-.32*i,-.6),((-1)**i*.7,6.0-.32*i,-1.9),.42))
+    for s,n in((1,'L'),(-1,'R')):
+        Rz=rot('z',s*13)
+        for i in range(4): b=np.array([s*1.12,6.3,0])+Rz@np.array([s*.2,-.1-.36*i,-.1]);L.append(('arm'+n,b,b+Rz@np.array([s*.85,-.55,-.3]),.46))
+        for i in range(4): b=np.array([s*1.12,6.3,0])+Rz@np.array([s*.15,-1.2-.28*i,-.15]);L.append(('fore'+n,b,b+Rz@np.array([s*.75,-.75,-.45]),.42))
+        for i in range(3): L.append(('shin'+n,(s*.75,2.5-.5*i,-.1),(s*1.4,1.7-.5*i,-.7),.45));L.append(('thigh'+n,(s*.8,4.1-.5*i,-.1),(s*1.5,3.4-.5*i,-.5),.45))
+    return L
+def pelo(W,k,cor=None,garra=1.):
+    """malha das partes de fera no corpo W, crescidas k (0..1)"""
+    m=M();c=srgb('#1a1310') if cor is None else cor;v=don.rng;don.rng=np.random.default_rng(3)
+    for j,b,t,w in _pelo():
+        R,o=W[j];b,t=np.array(b,float),np.array(t,float)
+        if j=='head': pv=np.array([0,6.95,0]);b,t=(b-pv)*1.14+pv,(t-pv)*1.14+pv
+        spike(m,R@b+o,R@(b+(t-b)*max(.02,k))+o,w*min(1,k*1.4),'x',c,5,.8)
+    for n,s in(('L',1),('R',-1)):
+        R,o=W['hand'+n]
+        for p,d in mao(s,W['maos'][n])[1]: p,d=R@p+o,R@d;spike(m,p-d*.15,p+d*1.05*k*garra,.13*min(1,k*2),'x',c,4,1)
+    don.rng=v;return static(m)
+# ---------- objetos de mao: funcao -> (malha com o cabo em +y e a mao na origem, ponto util)
+@unico
+def tocha(): m=M();lathe(m,[(-1.5,.10),(1.3,.15)],'x','wood',seg=6);lathe(m,[(1.15,.18),(1.35,.32),(1.85,.34),(2.0,.2)],'x',srgb('#4a3426'),seg=7);return static(m),(0,1.95,0)
+@unico
+def forcado():
+    m=M();lathe(m,[(-3.6,.10),(3.0,.10)],'x','wood',seg=6);k=srgb('#6f6a70');box(m,(0,3.05,0),(1.5,.16,.16),'x',k)
+    for x in(-.68,0,.68): spike(m,(x,3.05,0),(x*1.08,5.0,.12),.10,'x',k,4,1)
+    return static(m),(0,4.4,0)
+@unico
+def machado():
+    m=M();lathe(m,[(-2.4,.13),(3.0,.13)],'x','wood',seg=6);k=srgb('#77737c');lathe(m,[(-2.6,.18),(-2.4,.18)],'x',k,seg=6)
+    for z in(-1,1): P_=[(.10,1.75),(.55,1.7),(1.75,1.05),(1.95,2.35),(1.6,3.35),(.5,2.75),(.10,2.75)];c=np.array([.9,2.2,z*.16]);[m.tri(c,np.array([*P_[i],z*.02 if 1<i<5 else z*.13]),np.array([*P_[(i+1)%7],z*.02 if 1<(i+1)%7<5 else z*.13]),k*(1.25 if i in(2,3) else .85),'x') for i in range(7)]
+    box(m,(-.35,2.25,0),(.5,.7,.34),'x',k*.7);return static(m),(1.6,2.2,0)
+@unico
+def bengala(): m=M();lathe(m,[(-3.4,.09),(.2,.12)],'x','wood',seg=6);lathe(m,[(.1,.12),(.3,.22),(.5,.1)],'x',srgb('#6a5a44'),seg=6);return static(m),(0,-3.4,0)
+@unico
+def lampiao():
+    m=M();k=srgb('#3a3230');lathe(m,[(-.35,.03),(.1,.03)],'x',k,seg=4);lathe(m,[(-.62,.36),(-.35,.08)],'x',k,seg=6);lathe(m,[(-1.6,.34),(-1.45,.36)],'x',k,seg=6)
+    for i in range(6): a=2*math.pi*(i+.5)/6;box(m,(.31*math.sin(a),-1.05,.31*math.cos(a)),(.05,.85,.05),'x',k)
+    l=M();lathe(l,[(-1.42,.2),(-1.0,.24),(-.66,.14)],'x',srgb('#ffb850'),seg=6);return join(static(m),lum(static(l),2.2)),(0,-1.05,0)
+OBJ=dict(tocha=tocha,forcado=forcado,machado=machado,bengala=bengala,lampiao=lampiao)
+def chama(o,t,s=1.,seed=0):
+    """fogo de tocha no ponto o"""
+    if s<.05: return None
+    r=np.random.default_rng(seed);return fogo(np.array(o)+r.normal(0,.10,(13,3))*[1,.6,1]*s,t+seed*.37,.46*s,1.25*s,1.6,seed)
+def luzt(o,t,k=1.,seed=0,r=6.): f=k*(1+.12*math.sin(t*11+seed)+.08*math.sin(t*23+seed*2));return (o[0],o[1]+.5,o[2],1.7*f,.74*f,.23*f,r)

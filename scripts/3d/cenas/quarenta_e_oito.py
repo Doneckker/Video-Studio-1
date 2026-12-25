@@ -37,7 +37,7 @@ def s_vazios(u,D,t):
     for i in range(17):
         r=np.random.default_rng(i+40);a,R=r.uniform(0,6.28),r.uniform(6,24);v=r.uniform(.5,1.1);h=r.uniform(0,360);x=R*math.cos(a)+math.sin(math.radians(h))*v*(u-D/2);z=R*math.sin(a)-4+math.cos(math.radians(h))*v*(u-D/2)
         if math.hypot(x,z)<3.2 or (z>8 and abs(x)<5): continue
-        L.append(put(VAZ[i%4],(x,.12*abs(math.sin(t*2.2+i)),z),0,R=rot('y',h)@rot('z',5*math.sin(t*2.2+i))))
+        L.append(figurante(i,VAZ[i%4],(x,.12*abs(math.sin(t*2.2+i)),z),0,R=rot('y',h)@rot('z',5*math.sin(t*2.2+i))))
     q=join(GREY,DN(idle(t,head=(-2,50*math.sin(u*.9),0)),None,t=t,wind=.25),*L,motes(t,80,(0,6,2),(26,14,20),5,'#a8a4a8',.06,-.7,.9));return cam(q,(-3+4*k,4.2+4.5*k,13+9*k),(0,4.8,0),46,'cinza',[(2,6,6,1.0,.55,.25,6)],ext=26)
 def s_nome(u,D,t):
     k=sm((u-D*.42)/(D*.14))*(1-sm((u-D*.90)/(D*.08)));z=sm(u/D);n=put(DEAD if k<.5 else LIVE,(0,.03*math.sin(t*2),0),-14+5*math.sin(t*.7));n=(n[0],n[1],n[2])
@@ -46,7 +46,7 @@ def s_nome(u,D,t):
     fl=max(0,1-abs(k-.5)*3) if 0<k<1 else 0
     return cam(q,(2.2-1.2*z,7.4,11-2.8*z),(0,6.7,0),40,'fogo' if k>.5 else 'cinza',[(4,6,6,3.2,1.6,.6,7)] if k>.5 else [],expo=1.3+3*fl)
 def s_pergunta(u,D,t):
-    k=sm(u/D);q=join(GREY,DN(idle(t,head=(0,-34+38*sm(u/(D*.5)),0),**gesto(t,1)),None,t=t,wind=.25),*[put(VAZ[i%4],(-12+i*4.6,.1*abs(math.sin(t*2+i)),-10-4*(i%2)),40*i+t*6) for i in range(6)],motes(t,60,(0,7,2),(14,12,10),5,'#a8a4a8',.05,-.7,.9))
+    k=sm(u/D);q=join(GREY,DN(idle(t,head=(0,-34+38*sm(u/(D*.5)),0),**gesto(t,1)),None,t=t,wind=.25),*[figurante(i,VAZ[i%4],(-12+i*4.6,.1*abs(math.sin(t*2+i)),-10-4*(i%2)),40*i+t*6) for i in range(6)],motes(t,60,(0,7,2),(14,12,10),5,'#a8a4a8',.05,-.7,.9))
     return cam(q,(1.6-1.4*k,7.2,11.5-3*k),(0,7.5,0),42,'cinza',[(4,8,7,1.7,.85,.35,7)])
 def s_motivo(u,D,t):
     k=sm((u-D*.5)/(D*.4));s=.16+.95*k;up=sm((u-D*.72)/(D*.24))

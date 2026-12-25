@@ -25,7 +25,10 @@ def mistura(slug,camadas=None):
     for i,(c,(a,d)) in enumerate(S.items()):
         f=film.SC[c];L=(f.som if isinstance(f,film.usa) and c not in getattr(M,'EV',{}) else getattr(film.MOD[c],'EV',{}).get(c,lambda d:[]))(d);v=getattr(M,'CORTE',0)
         if i and v: L=L+[('whoosh',0,v)]
-        for s,t,v in L: poe(efe,le(f'{A}sfx/{s}.wav'),a+t,v*(.55 if nv else 1))
+        for s,t,v,*k in L:   # 4o valor opcional: corta o som depois de tantos segundos, com saida suave
+            x=le(f'{A}sfx/{s}.wav')
+            if k: x=x[:int(k[0]*R)].copy();q=min(len(x),int(.25*R));x[-q:]*=np.linspace(1,0,q)[:,None]
+            poe(efe,x,a+t,v*(.55 if nv else 1))
     if nv:   # fundo e efeitos abaixam um pouco enquanto ele fala
         e=np.abs(voz).max(1);j=int(.02*R);e=np.array([e[k:k+j].max() for k in range(0,n,j)])>.03;e=np.convolve(e,np.ones(9)/9,'same');g=1-.38*np.repeat(e,j)[:n,None];fun*=g;efe*=1-.6*(1-g)
     if camadas is not None: camadas.update(voz=voz,fundo=fun,efeitos=efe)

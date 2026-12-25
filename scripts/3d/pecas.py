@@ -161,7 +161,9 @@ G=dict(
  neve=dict(sun=(-.5,.7,-.3),sunc=(.45,.55,.85,.4),amb=((.14,.16,.22),(.22,.26,.38)),fog=((.20,.25,.36),.021,(.07,.09,.16),.9),expo=1.25,bloom=.55))
 W=H=SS=0
 def cam(q,eye,at,fov,mood,fires=(),cen=(0,4,0),ext=20,shake=0,t=0,**k):
-    eye=olhar(eye,at);a=dict(G[mood]);a.update(k);s=np.array([math.sin(t*61),math.cos(t*53),math.sin(t*47)])*shake
+    eye=olhar(eye,at);z=USO[-1] if USO else None;a=dict(G[z.clima if z and z.clima else mood]);a.update(k);
+    if z and z.com: q,fires=z.com(z,q,fires)
+    s=np.array([math.sin(t*61),math.cos(t*53),math.sin(t*47)])*shake
     return render(*q,W,H,np.array(eye,float)+s,np.array(at,float)+s*.7,fov,fires=fires,ext=ext,cen=cen,ss=SS,**a)
 FIRE=lambda t,k=1:[(2.9,2.2,2.6,3.1*k*(1+.13*math.sin(t*11)+.08*math.sin(t*23+1)),1.35*k,.42*k,5.2)]
 def idle(t,**k):
@@ -174,7 +176,18 @@ def stance(am=1,low=0,**k):
 def sitp(t,**k):
     d={'bob':-3.05+.03*math.sin(t*2),'spine':(10,0,0),'head':(6+2*math.sin(t*.8),14,0),'thighL':(-78,0,7),'thighR':(-78,0,-7),'shinL':(74,0,0),'shinR':(74,0,0),'armL':(-28,0,3),'armR':(-28,0,-3),'foreL':(-42,0,0),'foreR':(-42,0,0)};d.update(k);return d
 GUARD=((-.05,4.75,1.55),(-.12,.80,.55))
-DN=lambda *a,**k:posed(*a,**k)[:3]
+def DN(*a,**k):
+    """malha do Donecker. Numa cena emprestada com usa(ator=...), quem entra no lugar dele vem de la"""
+    if USO and USO[-1].ator:
+        s=USO[-1];s.n+=1;q=s.ator(s,s.n-1,*a,**k)
+        if q is not None: return q
+    return posed(*a,**k)[:3]
+def figurante(i,q,*a,**k):
+    """put() de um figurante que usa(ator=...) pode trocar; no ator, o numero dele chega como 'f0', 'f1'..."""
+    if USO and USO[-1].ator:
+        s=USO[-1];x=s.ator(s,f'f{i}',q,*a,**k)
+        if x is not None: return x
+    return put(q,*a,**k)
 def fallpose(k): return {'root':(-86*k,0,0),'armL':(-60*k,0,50*k),'armR':(-60*k,0,-50*k),'thighL':(-20*k,0,0),'shinL':(35*k,0,0),'head':(-14*k,0,0)}
 # ---- tempo da fala, luz e fogo
 FALAS={}   # cena -> [(palavra sem pontuacao, inicio, fim)], preenchido por timeline()
@@ -186,6 +199,9 @@ def _em(cena,pref,n=0,fim=False):
     q=[w for w in FALAS.get(cena,[]) if w[0].startswith(pref)]
     if not q and cena in FALAS: raise ValueError(f'cena "{cena}": nenhuma palavra da fala comeca com "{pref}"')
     return q[min(n,len(q)-1)][2 if fim else 1] if q else 0
+def em_(c):
+    """atalho: e=em_('cena'); e('fogo'), e('fogo',1), e('fogo',fim=True)"""
+    return lambda p,n=0,fim=False:em(c,p,n,fim)
 # ---- cenas prontas: reaproveitar em outro video uma cena que ja existe
 PLANOS={}  # cena -> f, som, titulos, emo, video de origem, dur e fr (momento -> fracao da duracao); preenchido por film.carrega
 USO=[]     # cena emprestada que esta sendo desenhada
@@ -194,8 +210,10 @@ class usa:
       'caminhos':usa('escolha',acender='ficar',ou='partir',jogo=.8,textos={'ACENDER':'FICAR','DEIXAR APAGAR':'PARTIR'},giro=12,perto=1.1)
     Cada momento (lista em planos/README.md) recebe o comeco da palavra nova que dispara a acao, (palavra, repeticao, fim)
     ou uma fracao da cena, de 0 a 1. O que nao for dito fica na mesma proporcao da cena original.
-    textos: troca os textos grandes; {} mantem os originais e None (padrao) nao mostra nenhum. giro (graus) e perto mudam a camera."""
-    def __init__(s,cena,textos=None,giro=0,perto=1,**m): s.chave,s.cena,s.textos,s.giro,s.perto,s.m,s.nome,s.D=cena,cena.split('/')[-1],textos,giro,perto,m,None,1   # 'video/cena' quando o nome se repete
+    textos: troca os textos grandes; {} mantem os originais e None (padrao) nao mostra nenhum. giro (graus) e perto mudam a camera.
+    ator(s,n,pose,rosto,lugar,giro,**k): poe outra malha no lugar do n-esimo Donecker da cena (com a mesma pose, por exemplo um morador()) ou do
+    figurante 'f0', 'f1'...; None deixa como esta. com(s,malha,luzes): acrescenta coisas e luzes a cena pronta. clima: troca o clima. alto=(a,b): sobe a camera, de a no comeco ate b no fim. Em s: u, D e t."""
+    def __init__(s,cena,textos=None,giro=0,perto=1,ator=None,com=None,clima=None,alto=(0,0),**m): s.ator,s.com,s.clima,s.alto,s.n,s.u,s.t=ator,com,clima,alto,0,0,0;s.chave,s.cena,s.textos,s.giro,s.perto,s.m,s.nome,s.D=cena,cena.split('/')[-1],textos,giro,perto,m,None,1   # 'video/cena' quando o nome se repete
     def liga(s,nome):
         if s.chave not in PLANOS: raise ValueError(f'"{nome}" usa a cena "{s.chave}", que nao existe (ver planos/README.md)')
         s.nome,s.p=nome,PLANOS[s.chave];x=set(s.m)-set(s.p['fr'])
@@ -213,13 +231,13 @@ class usa:
         s.D=D;USO.append(s)
         try: return f(*a)
         finally: USO.pop()
-    def __call__(s,u,D,t): return s._faz(s.p['f'],D,u,D,t)
+    def __call__(s,u,D,t): s.n,s.u,s.t=0,u,t;return s._faz(s.p['f'],D,u,D,t)
     def som(s,d): return s._faz(s.p['som'],d,d) if s.p['som'] else []
     def titulos(s,a,name,u,D,t): return a if s.textos is None or not s.p['titulos'] else s._faz(s.p['titulos'],D,a,s.cena,u,D,t)
 def olhar(eye,at):
     """camera da cena emprestada: gira em volta do alvo e chega perto"""
-    if not USO or (USO[-1].giro==0 and USO[-1].perto==1): return eye
-    a=np.array(at,float);e=a+(np.array(eye,float)-a)@rot('y',USO[-1].giro).T/USO[-1].perto;e[1]=max(e[1],.6);return e
+    if not USO or (USO[-1].giro==0 and USO[-1].perto==1 and USO[-1].alto==(0,0)): return eye
+    a=np.array(at,float);e=a+(np.array(eye,float)-a)@rot('y',USO[-1].giro).T/USO[-1].perto;a_,b_=USO[-1].alto;e[1]=max(e[1]+a_+(b_-a_)*sm(USO[-1].u/USO[-1].D),.6);return e
 def rampa(u,a,b): return sm((u-a)/(b-a)) if a!=b else float(u>=a)
 def pm(a,b,k): return {j:(a.get(j,0)*(1-k)+b.get(j,0)*k if j=='bob' else tuple(mix(a.get(j,(0,0,0)),b.get(j,(0,0,0)),k))) for j in set(a)|set(b)}
 def clima(a,b,k):
@@ -316,9 +334,13 @@ def _rei():
     for i in range(9): x=-.6+.15*i;spike(m,F(x,-.38,.86-.4*x*x),F(x*.8,-1.3-.25*(i%2),1.06-.3*x*x),.17,'x',cb*1.06,4,.7)
     for a in range(70,291,17): q=math.radians(a);spike(m,F(.86*math.sin(q),.55,.86*math.cos(q)),F(1.12*math.sin(q),-1.75-.3*(a%2),1.05*math.cos(q)-.15),.36,'x',cb*.93,4,.5)
     lathe(m,[(.35,.96),(.95,.80),(1.2,.3)],'x',cb*.9,(0,10.7,.02),seg=12,cap=(0,1));K['cabeca']=static(m)
-    m=M()
-    for s in(-1,1): box(m,F(s*.35,.14,.90),(.13,.12,.06),'x',srgb('#ffe2a8'),rot('y',s*14))
-    K['olhos']=lum(static(m),1.4)
+    m=M()   # olhos em brasa: enchem a cavidade, em amendoa, com a pupila apagada
+    for s in(-1,1):
+        G=lambda a,b,d:F(s*(.35+a),.135+b+.10*a,.905-.33*a+d);am=[(-.205,-.01),(-.12,.075),(.0,.108),(.12,.085),(.205,.02),(.11,-.075),(.0,-.098),(-.12,-.075)]
+        for ka,kb,d,c,b_ in((1,1,0,'#ffe2a8',1.4),(.36,.50,.022,'#1a0a06',0)):
+            P=[G(a*ka,b*kb,d) for a,b in am];ce=G(0,0,d)
+            for i in range(8): m.tri(ce,P[i],P[(i+1)%8],srgb(c),'x',b_)
+    K['olhos']=static(m)
     for n,a,b in(('bravo',.30,.46),('medo',.60,.36)):
         m=M();[spike(m,F(s*.10,a,.97),F(s*.76,b,.74),.15,'x',cb,4,.6) for s in(-1,1)];K[n]=static(m)
     m=M();lathe(m,[(.52,1.0),(.86,1.04)],'x',ou,(0,10.7,.08),seg=14,cap=(0,0));lathe(m,[(.58,.94),(.86,.98)],'x',ou*.5,(0,10.7,.08),seg=14,cap=(0,0))
@@ -505,7 +527,7 @@ def dirR(d,giro=0): d=np.array(d,float);return align(np.array([0,1.,0]),d)@rot('
 def velho(t,curva=30,cab=(-6,0,0),k=.9,**a):
     """o rei no fim: curvado, em brasa, espada quase caindo da mao"""
     b=1.2*math.sin(t*1.1);q,I_=rei(t,(curva+b,0,-3),cab,(-30-b,0,10),(-34-b,0,-14),(-20,0,0),(-14,0,0),vento=.10,espada=dirR((-.30+.03*math.sin(t*1.3),-.88,.42)),medo=1,**a);T,C,E=q;T[...,1]=np.maximum(T[...,1],.03);K=_rei();n0=sum(len(K[j][2]) for j in('saia','capa','tronco','gema'));n1=n0+sum(len(K[j][2]) for j in('cabeca','medo','olhos'));f=lambda i,j,*r:carvao((T[i:j],C[i:j],E[i:j]),*r)
-    h=f(n0,n1,.80,t,18,.030,False,'#7d6b66');m=len(K['olhos'][2]);h[1][-m:]=srgb('#ffa23a');h[2][-m:]=2.0+.4*math.sin(t*2.1)
+    h=f(n0,n1,.80,t,18,.030,False,'#7d6b66');m=len(K['olhos'][2]);ac=K['olhos'][2]>0;h[1][-m:]=np.where(ac[:,None],srgb('#ffa23a'),K['olhos'][1]);h[2][-m:]=ac*(2.0+.4*math.sin(t*2.1))
     return join(f(0,n0,k,t,17,.13,False,'#31272a'),h,f(n1,len(E),k,t,19,.10,False,'#3b2d28')),I_
 def cortina(eye,at,x,t,larg=.8,d=3.0,n=210,s=.42):
     """parede de fogo passando rente a camera; x = posicao na tela (-1..1)"""
