@@ -579,10 +579,10 @@ def s_vazia(u,D,t):
         # o montante da janela no meio da tela
         k=pecas.W/1080;x0=int(pecas.W/2-20*k);x1=int(pecas.W/2+20*k);im[:,x0:x1]=(26,20,24);im[:,x0:x0+max(1,int(6*k))]=(74,56,50);im[:,x1-max(1,int(5*k)):x1]=(10,8,12)
         for y in(.30,.62): yy=int(pecas.H*y);h=max(1,int(15*k));im[yy-h:yy+h,x0-int(14*k):x1+int(14*k)]=(40,31,34)
-        return (im*(1-tr)).astype(np.uint8) if tr>0 else im
+        return (im*(1-.55*tr)).astype(np.uint8) if tr>0 else im   # escurece sem apagar de todo
     v=u-ju;d=D-ju;z=sm(v/d);X=[paredes_janela(0,0)];X.append(put(caixinha(35,40,1.,('pai','mae','menina')),(-.1,3.92,.62),-10,.42));ba=rampa(u,e('volta')-.3,e('volta')+.3);z2=rampa(u,e('não')+.45,D-.05);DP=(3.5+2.6*(1-ba)+1.9*z2,0,2.6+.6*z2);gy=-112;lo=rampa(u,e('não')-.1,e('não')+.5)
     q=posed(pm(idle(t,spine=(4+4*lo,0,0),head=(6+12*lo,18,0)),walk(u*5.5,.6),1-ba),mixe(expr('curioso'),expr('triste'),lo),DP,gy,t=t,wind=.25);X.append(q[:3]);en=rampa(u,ju,ju+.35)
-    im=tela(join(*X,motes(t,40,(0,6,5),(14,12,10),5,'#aab4cc',.05,-.25,.8)),mix(mix((-3.4,7.2,19.0),(-1.3,6.6,16.2),z),(-1.3,5.9,11.6),z2),mix(mix((1.1,6.4,.8),(1.6,6.2,.8),z),(.35,5.3,.8),z2),40,'noite',[(-2.5,8.5,7,.62,.72,1.15,9),(-.4,6.6,3.0,.50,.52,.72,4)],cen=(1,5,2),ext=16,t=t,v=.55);return (im*en).astype(np.uint8) if en<1 else im
+    im=tela(join(*X,motes(t,40,(0,6,5),(14,12,10),5,'#aab4cc',.05,-.25,.8)),mix(mix((-3.4,7.2,19.0),(-1.3,6.6,16.2),z),(-1.3,5.9,11.6),z2),mix(mix((1.1,6.4,.8),(1.6,6.2,.8),z),(.35,5.3,.8),z2),40,'noite',[(-2.5,8.5,7,.62,.72,1.15,9),(-.4,6.6,3.0,.50,.52,.72,4)],cen=(1,5,2),ext=16,t=t,v=.55);return (im*(.45+.55*en)).astype(np.uint8) if en<1 else im
 # ---- 16 e 17. mais duas cenas prontas
 def ator_suspeitos(s,n,pose,rosto=None,lugar=(0,0,0),giro=0,t=0,**k):
     e=em_(s.nome);pa=e('pai')-.12;ci=e('cidade')-.12;eu=e('eu')-.12;aj=e('tentei')-.1
@@ -643,7 +643,7 @@ EV={
  'janela':lambda d:[('3d/vento',.1,.22,5.)]+[('3d/toc',em('janela','do')-.62+.10+.20*i,1.1) for i in range(3)]+[('parchment',em('janela','menina')-.45,.6),('parchment',em('janela','entrega')-.1,.4),('3d/musica',em('janela','caixinha')+.12,.5,.95)],
  'caixinha':lambda d:[('3d/catraca',.05,.35),('3d/olho',em('caixinha','esquece')-.2,.4),('3d/catraca',em('caixinha','elas')-.2,.6),('3d/musica',em('caixinha','tocam')-.10,.72,2.55),('3d/porta',em('caixinha','saiu')-.25,.35,1.7),('3d/vento',em('caixinha','saiu')-.2,.35,2.6),('3d/apaga',em('caixinha','esqueceu')+.05,.55)],
  'cemiterio':lambda d:[('3d/vento',0,.40,6.),('3d/arrasta',em('cemiterio','machado')-.25,.55),('3d/coracao',em('cemiterio','quase'),.7),('3d/rosnado',em('cemiterio','ninguém')-.05,.55,1.0)],
- 'lembrou':lambda d:[('3d/catraca',0,.7),('3d/musica',.12,.60,em('lembrou','depois')-.05),('3d/queda',em('lembrou','parou')+.35,.55),('impact',em('lembrou','parou')+.35,.45),('3d/olho',em('lembrou','depois'),.5),('3d/rosnado',em('lembrou','fera')-.05,.75),('impact',em('lembrou','fera')+.02,.6)],
+ 'lembrou':lambda d:[('3d/catraca',0,.5),('3d/musica',.12,.38,em('lembrou','depois')-.05),('3d/queda',em('lembrou','parou')+.35,.55),('impact',em('lembrou','parou')+.35,.45),('3d/olho',em('lembrou','depois'),.5),('3d/rosnado',em('lembrou','fera')-.05,.58),('impact',em('lembrou','fera')+.02,.6)],
  'broche':lambda d:[('3d/vento',0,.38,8.),('3d/coroa',.35,.28),('whoosh',em('broche','telhado')-.55,.5),('3d/coroa',em('broche','vermelho')-.1,.40),('3d/coracao',em('broche','mas')-.02,.9),('impact',em('broche','sabe')-.05,.5)],
  'mentira':lambda d:[('3d/toc',.10,.5),('whoosh',em('mentira','aí')-.45,.6),('3d/coracao',em('mentira','aí'),1.1),('3d/coracao',em('mentira','você',1)-.1,1.2)],
  'vazia':lambda d:[('3d/coroa',em('vazia','broche')-.1,.22),('whoosh',em('vazia','manda')-.55,.45),('3d/apaga',em('vazia','dois')-.05,1.0),('impact',em('vazia','dois')-.03,.8),('3d/vento',em('vazia','dia')-.2,.42,3.),('3d/musica_fim',em('vazia','ela',3)-.05,.45,d-em('vazia','ela',3))],

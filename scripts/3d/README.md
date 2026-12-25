@@ -148,6 +148,8 @@ Parado, o Donecker mexe os dedos sozinho, e a mão abre nos gestos da fala. Para
 - **Primeira pessoa:** `sem` com `head` e `cape` deixa só os braços. Foi assim que ele tocou a caixinha.
 - **Neblina e câmera longe não combinam.** Quando `perto` ou `alto` afastam a câmera, usar um clima com menos neblina.
 - **Legenda fica a 72% da altura.** O que importa na cena precisa estar acima disso.
+- **Passagem escura não apaga tudo.** Escurecer a até 45% da luz; quadro preto no meio do vídeo parece defeito e o `confere` acusa.
+- **Não mexer nos `.py` com o `final` rodando.** Cada cena lê o código de novo e a conferência do fim usa os volumes antigos. Se mexer, rodar `confere` outra vez.
 - **Música do jogo não entra.** Compor uma melodia própria em `sons.py` com a mesma emoção.
 
 ## Regras
