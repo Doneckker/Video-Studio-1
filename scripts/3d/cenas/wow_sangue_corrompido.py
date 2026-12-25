@@ -256,7 +256,6 @@ def cripta():
     for x in(-24,24): blocos(m,x-14,x+14,0,30,-34,srgb('#4a434e'),4)
     return static(m)
 def olhos_chefe(t,ab,o=(0,15.5,-27),w=4.6,lk=0): return [olho((o[0]+s*w*1.24,o[1]+.3*math.sin(t*1.1),o[2]),w,ab,-s*.16+lk,-.35,s,t) for s in(-1,1)]
-def guarda(q3,t,k): return None
 def s_bolsa(u,D,t):
     e=em_('bolsa');b1=e('bichinhos')-.35;b2=e('muita')-.30;b3=e('eu')-.22;b4=e('guardado')-.10;L=[cripta()];F=[];pu=.5+.5*math.sin(t*4.4);cl=dict(G['breu'],fog=((.055,.018,.020),.016,(.014,.006,.010),.9),expo=1.45,amb=((.045,.03,.04),(.09,.075,.10)),sunc=(.42,.36,.46,.9))
     E=lambda ab=1,**k:olhos_chefe(t,ab*(1-.92*(abs((t%3.1)-1.6)<.06)),**k)

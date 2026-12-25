@@ -163,7 +163,6 @@ def estrada():
     b=static(l);b[2][:]=1.4;return join(static(g),static(m),*H_),b
 # ---- rua de hoje, a noite, vazia
 JX,JY=7.0,8.4      # espacamento das janelas
-def janela_hoje(ix,iy): return np.array([(ix-.5)*JX if 0 else ix*JX,6.6+iy*JY,-14.0])
 @unico
 def predio(nx=5,ny=4,seed=0,cor='#5a4a4c',furos=()):
     """fachada de predio comum no plano z=0, centrada em x=0: nx por ny janelas (3.4 x 4.6). furos: janelas (ix,iy) abertas para um comodo montado atras. Devolve (parede, vidros acesos, lista de centros)"""
