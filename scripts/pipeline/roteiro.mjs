@@ -21,11 +21,17 @@
 // Intensidade: [tag-] suave, [tag+] forte. Ênfase em palavra: *palavra*.
 // Também valem `emocao: dramatic` na cena e "(surpreso)" no começo de uma frase.
 // Opções: titulo, imagem, midia, pose, emocao, fundo (quadro|aberto), destaque (palavras),
-//         fonte, data, url (manchete), rotulo (numero), autor (citacao), ilustrativa (sim).
+//         fonte, data, url (manchete), rotulo (numero), autor (citacao), ilustrativa (sim),
+//         nota (fonte de um dado, em letra pequena), legendas (nao), troca (pose @ palavra).
+// Animações (ver scripts/pipeline/effects.mjs e docs/PRODUCAO.md): enxurrada, pilha, contador,
+// carimbo, selo, faixa, estandes, barras, mesa, pergaminho, esteira, calendario, dev, faiscas.
+// "@ palavra" marca o momento da animação pela fala (ex.: `carimbo: CANCELADO @ cancelou`).
+// Uma cena de apresentador/quadro/destaque com animação vira o layout "effects".
 // Texto sem marcação vira cenas automáticas (um parágrafo por cena).
 import { readFileSync } from "node:fs";
 import { norm } from "../lib/common.mjs";
 import { cleanScript, parseTag } from "./emotion.mjs";
+import { parseCue, parseEffects } from "./effects.mjs";
 
 const TYPES = {
   gancho: "host", abertura: "host", apresentador: "host", comentario: "host", host: "host",
@@ -35,6 +41,7 @@ const TYPES = {
   numero: "fact", dado: "fact", fact: "fact",
   citacao: "quote", declaracao: "quote", quote: "quote",
   pergunta: "outro", final: "outro", encerramento: "outro", outro: "outro",
+  animacao: "effects", effects: "effects",
 };
 
 const splitList = (v) => (v ?? "").split(";").map((s) => s.trim()).filter(Boolean);
@@ -69,6 +76,8 @@ export function parseRoteiro(file) {
     }
     body = raw.slice(fm[0].length);
   }
+  // Comentários HTML (fontes da apuração) podem ocupar várias linhas.
+  body = body.replace(/<!--[\s\S]*?-->/g, "");
 
   const scenes = [];
   let current = null;
@@ -112,8 +121,16 @@ export function parseRoteiro(file) {
       const scene = { layout: s.layout, text: cleanScript(s.text), kind: s.kind ?? "auto" };
       if (scene.text !== s.text) scene.script = s.text;
       const value = s.value ?? "";
+      const fx = parseEffects(o);
+      if (fx.length) {
+        scene.fx = fx;
+        if (["host", "frame", "showcase"].includes(s.layout)) {
+          scene.layout = "effects";
+          if (s.kind === "gancho" || s.kind === "abertura") scene.titleStyle = "hook";
+        }
+      }
       if (o.titulo) scene.title = o.titulo;
-      if (["host", "frame", "showcase"].includes(s.layout) && value) scene.title = value;
+      if (["host", "frame", "showcase", "effects"].includes(scene.layout) && value) scene.title = value;
       if (s.layout === "outro") scene.title = value || o.titulo || undefined;
       if (s.layout === "headline") {
         scene.headline = { title: value || o.titulo || "", source: o.fonte ?? "", date: o.data ?? "", url: o.url ?? "" };
@@ -127,6 +144,9 @@ export function parseRoteiro(file) {
       if (o.fundo) scene.background = norm(o.fundo).startsWith("q") ? "frame" : "open";
       if (o.destaque) scene.keywords = splitList(o.destaque.replace(/,/g, ";"));
       if (o.ilustrativa) scene.illustrative = o.ilustrativa === "sim";
+      if (o.nota) scene.note = o.nota;
+      if (o.legendas && /^n(a|ã)o$/.test(norm(o.legendas))) scene.hideCaptions = true;
+      if (o.troca) scene.poseCues = splitList(o.troca).map((t) => { const c = parseCue(t); return { pose: c.value, cue: c.cue }; });
       return scene;
     });
 

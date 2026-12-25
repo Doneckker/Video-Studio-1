@@ -10,8 +10,11 @@ import type { SceneProps } from "./common";
 import { useSceneMotion } from "./common";
 
 /** Declaração com autoria (texto real, citado da fonte). */
-export const QuoteScene: React.FC<SceneProps> = (props) =>
-  showsTextInFrame(props.scene) ? <QuoteInFrame {...props} /> : <QuotePanel {...props} />;
+export const QuoteScene: React.FC<SceneProps> = (props) => {
+  // Com o pergaminho (fx "scroll"), a citação é desenhada pela animação.
+  if (props.scene.fx?.some((fx) => fx.kind === "scroll")) return null;
+  return showsTextInFrame(props.scene) ? <QuoteInFrame {...props} /> : <QuotePanel {...props} />;
+};
 
 /** No cenário com quadro: a declaração ocupa a janela e a faixa diz "Declaração". */
 const QuoteInFrame: React.FC<SceneProps> = ({ scene, durationInFrames }) => {

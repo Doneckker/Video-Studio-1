@@ -53,12 +53,13 @@ export const showsTextInFrame = (scene: Scene) =>
 
 /**
  * Decide o cenário de cada cena: manchete sem imagem e citação vão para o cenário com quadro
- * quando o texto cabe na janela, a não ser que o roteiro tenha fixado o fundo (`fundo:`).
+ * quando o texto cabe na janela, a não ser que o roteiro tenha fixado o fundo (`fundo:`) ou que
+ * a cena tenha animações (elas são desenhadas para o cenário aberto).
  * Precisa das fontes do canal carregadas (useChannelFontsReady).
  */
 export const placeScenes = (scenes: Scene[]): Scene[] =>
   scenes.map((s) => {
-    if (s.backgroundLocked || s.background === "frame") return s;
+    if (s.backgroundLocked || s.background === "frame" || s.fx?.length) return s;
     const fits =
       (s.layout === "headline" && !s.media?.length && headlineInFrameFit(s).fits) ||
       (s.layout === "quote" && quoteInFrameFit(s).fits);

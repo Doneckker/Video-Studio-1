@@ -5,7 +5,7 @@
 // - Gera checagem.md: afirmações do roteiro (números, datas, nomes) ao lado das fontes,
 //   para conferência antes de publicar. Com --ai, a checagem é feita pelo Claude com
 //   busca na web (ver ai-check.mjs).
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { formatDateBR, httpGet, log, norm, paths, readJson, warn, writeJson } from "../lib/common.mjs";
 import { imageSize } from "../lib/image-size.mjs";
@@ -152,7 +152,8 @@ function writeChecagem(plan, research, file) {
   ];
   const claimRe = /\d|\b(anunciou|confirmou|segundo|lançamento|lança|vendeu|demitiu|processo|rumor|vazou|oficial)\b/i;
   for (const s of plan.scenes) {
-    const sentences = s.text.match(/[^.!?…]+[.!?…]?/g) ?? [];
+    // frases (sem quebrar números como "29.555" ou "2,5")
+    const sentences = s.text.match(/(?:\d[.,]\d|[^.!?…])+[.!?…]?/g) ?? [];
     for (const sentence of sentences.filter((x) => claimRe.test(x))) {
       const related = (research.news ?? [])
         .map((n) => ({ n, score: overlapScore(sentence, n.title) }))
@@ -173,6 +174,10 @@ function writeChecagem(plan, research, file) {
     lines.push("", "## Contexto (Wikipédia)", "");
     for (const c of research.context) lines.push(`- **${c.title}** (${c.lang}): ${c.extract.slice(0, 280)}… ${c.url}`);
   }
+  // Apuração registrada no roteiro (comentários <!-- … -->), como pede o CLAUDE.md.
+  const roteiro = plan.slug ? paths(plan.slug).roteiro : null;
+  const notes = roteiro && existsSync(roteiro) ? [...readFileSync(roteiro, "utf8").matchAll(/<!--([\s\S]*?)-->/g)].map((m) => m[1].trim()) : [];
+  if (notes.length) lines.push("", "## Apuração registrada no roteiro", "", ...notes.flatMap((n) => [n, ""]));
   if (research.aiCheck) lines.push("", research.aiCheck);
   writeFileSync(file, lines.join("\n") + "\n");
   log(`Checagem → ${file}`);

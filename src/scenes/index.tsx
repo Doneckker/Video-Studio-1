@@ -1,3 +1,4 @@
+import { Effects } from "../effects";
 import type { Layout } from "../types";
 import type { SceneProps } from "./common";
 import { FactScene } from "./FactScene";
@@ -7,6 +8,7 @@ import { HostScene } from "./HostScene";
 import { OutroScene } from "./OutroScene";
 import { QuoteScene } from "./QuoteScene";
 import { ShowcaseScene } from "./ShowcaseScene";
+import { EffectsScene } from "./EffectsScene";
 
 const SCENES: Record<Layout, React.FC<SceneProps>> = {
   host: HostScene,
@@ -16,9 +18,17 @@ const SCENES: Record<Layout, React.FC<SceneProps>> = {
   fact: FactScene,
   quote: QuoteScene,
   outro: OutroScene,
+  effects: EffectsScene,
 };
 
 export const SceneRenderer: React.FC<SceneProps> = (props) => {
   const Component = SCENES[props.scene.layout] ?? HostScene;
-  return <Component {...props} />;
+  // O layout effects desenha as próprias animações; nos outros layouts elas vêm por cima.
+  const overlay = props.scene.layout !== "effects" && props.scene.fx?.length;
+  return (
+    <>
+      <Component {...props} />
+      {overlay ? <Effects scene={props.scene} durationInFrames={props.durationInFrames} /> : null}
+    </>
+  );
 };

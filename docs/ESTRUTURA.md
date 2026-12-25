@@ -38,8 +38,9 @@ references/estilo-visual/       Capturas de referência anteriores
 scripts/
   studio.mjs                    CLI da linha de produção (npm run studio -- …)
   catalog.mjs                   atualiza o catálogo de poses (npm run catalog)
-  pipeline/                     roteiro, plan, sources, research, ai-check, emotion (interpretação
-                                da voz), ai-emotion, elevenlabs, voice, build, render
+  pipeline/                     roteiro, plan, sources, research, ai-check, effects (animações),
+                                emotion (interpretação da voz), ai-emotion, elevenlabs, voice,
+                                build, render
   3d/                           Donecker em 3D low poly: modelo, peças prontas, sincronia da boca, mixagem
     cenas/                      um arquivo por vídeo 3D: cenas, emoções, textos e som
     planos/                     catálogo das cenas prontas, para usar em outros vídeos
@@ -54,9 +55,11 @@ src/                            Motor de vídeo (Remotion + React)
   components/                   Scenery, Embers, Presenter, Captions, MediaView, Panel, Plaque,
                                 AudioTrack, SceneFlash, SafeZones, FontLoader, FrameParts
   scenes/                       um componente por layout (Host, Frame, Showcase, Headline,
-                                Fact, Quote, Outro)
-  lib/                          catálogo, linha do tempo, movimento, assets, ajuste de texto,
-                                texto no quadro (frame-text)
+                                Fact, Quote, Outro, Effects)
+  effects/                      animações com placa de título (Flood, Pile, Counter, Stamp, Seal, Banner,
+                                Booths, Bars, Desk, Scroll, Conveyor, Calendar, PixelDev, Sparks)
+  lib/                          catálogo, linha do tempo, movimento, contagem, tremor, assets,
+                                ajuste de texto, texto no quadro (frame-text)
   Video.tsx                     ordem das camadas
   Root.tsx, productions.ts      registra uma composição por productions/<slug>/video.json
   preview.ts                    composição "preview-layouts" com todos os layouts

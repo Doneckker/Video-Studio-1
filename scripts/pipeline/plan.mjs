@@ -176,6 +176,11 @@ export function planProduction(slug, { force = false } = {}) {
       delete scene.pose;
     }
     scene.poseLocked = Boolean(scene.pose);
+    // Trocas marcadas no roteiro (`troca: pose @ palavra`) só com poses do catálogo.
+    if (scene.poseCues?.length) {
+      for (const pc of scene.poseCues) if (!poseIds.has(pc.pose)) warn(`Cena ${scene.id}: troca para a pose "${pc.pose}", que não existe no catálogo; ignorada.`);
+      scene.poseCues = scene.poseCues.filter((pc) => poseIds.has(pc.pose));
+    }
     // Evita repetir a pose vizinha, inclusive a pose fixada na cena seguinte.
     const nextPose = raw[i + 1]?.pose && poseIds.has(raw[i + 1].pose) ? raw[i + 1].pose : null;
     if (!scene.pose) scene.pose = scorePoses(catalog, scene, role, usage, prevPose, nextPose, sceneEmotion(scene, i, raw.length))[0].id;

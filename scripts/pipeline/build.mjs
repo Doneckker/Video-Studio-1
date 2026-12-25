@@ -1,10 +1,11 @@
 // Etapa 4 — montagem: combina plano + narração em productions/<slug>/video.json
 // (lido pelo Remotion), com trocas de pose sincronizadas à fala, efeitos sonoros,
 // trilha e créditos (CREDITOS.md para a descrição do vídeo).
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, log, norm, paths, readJson, warn, writeJson } from "../lib/common.mjs";
 import { fitForMedia } from "../lib/media-fit.mjs";
+import { cuedPoseBeats, timeEffects, titleCues } from "./effects.mjs";
 
 const SFX = {
   whoosh: "audio/sfx/whoosh.wav",
@@ -112,7 +113,20 @@ export function buildProduction(slug, { safeZones = false } = {}) {
     }
     const sceneWords = voice.words.filter((w) => w.start >= t.start && w.start < t.start + t.duration);
     const sceneSegments = (voice.segments ?? []).filter((g) => g.scene === s.id);
-    scene.poseBeats = poseBeats({ ...scene, poseLocked: s.poseLocked, poseBeats: s.poseBeats }, sceneWords, catalog, sceneSegments);
+    // Animações (src/effects): marcas da fala → tempos, impactos e efeitos sonoros.
+    if (s.fx?.length) {
+      const timed = timeEffects(s.fx, scene, sceneWords);
+      scene.fx = timed.fx;
+      sfx.push(...timed.sfx);
+    }
+    if (s.titleStyle) scene.titleStyle = s.titleStyle;
+    if (s.titleStyle === "hook") scene.titleCues = titleCues(s.title, scene, sceneWords);
+    if (s.note) scene.note = s.note;
+    if (s.hideCaptions) scene.hideCaptions = true;
+    const cued = cuedPoseBeats(s.poseCues, scene, sceneWords);
+    if (s.poseCues?.length && cued.length < s.poseCues.length) warn(`Cena ${s.id}: troca de pose sem marca encontrada na fala.`);
+    const planned = cued.length ? cued : s.poseBeats;
+    scene.poseBeats = poseBeats({ ...scene, poseLocked: s.poseLocked || cued.length > 0, poseBeats: planned }, sceneWords, catalog, sceneSegments);
 
     if (i > 0) sfx.push({ src: SFX.whoosh, at: Math.max(0, t.start - 0.12), volume: 0.28 });
     if (scene.layout === "headline") sfx.push({ src: SFX.parchment, at: t.start + 0.15, volume: 0.45 });
@@ -137,19 +151,30 @@ export function buildProduction(slug, { safeZones = false } = {}) {
     showSafeZones: safeZones,
   };
   writeJson(P.video, video);
-  writeCredits(plan, readJson(P.research, {}), P.credits);
+  writeCredits(plan, readJson(P.research, {}), P.credits, P.roteiro);
   log(`Montagem: ${scenes.length} cenas, ${video.durationInSeconds.toFixed(1)}s → ${P.video}`);
   return video;
 }
 
-function writeCredits(plan, research, file) {
+function writeCredits(plan, research, file, roteiro) {
   const media = plan.scenes.flatMap((s) => (s.media ?? []).map((m) => ({ scene: s.id, ...m })));
   const news = plan.scenes.filter((s) => s.headline?.title);
   const lines = [`# Créditos e fontes — ${plan.title}`, "", "Texto pronto para a descrição do vídeo.", "", "Fontes:"];
   for (const s of news) lines.push(`- ${s.headline.source}: "${s.headline.title}"${s.headline.date ? ` (${s.headline.date})` : ""}${s.headline.url ? ` ${s.headline.url}` : ""}`);
   for (const c of research.claims ?? []) for (const src of c.sources ?? []) lines.push(`- ${src.title} ${src.url}`);
-  lines.push("", "Imagens:");
+  // Fontes registradas nos comentários do roteiro (linhas "Veículo: título — URL" ou só a URL).
+  const notes = roteiro && existsSync(roteiro) ? [...readFileSync(roteiro, "utf8").matchAll(/<!--([\s\S]*?)-->/g)].map((m) => m[1]).join("\n") : "";
+  for (const line of notes.split("\n")) {
+    const url = line.match(/https?:\/\/\S+/)?.[0];
+    if (!url) continue;
+    const label = line.replace(url, "").replace(/^[\s-]+|[\s—-]+$/g, "");
+    lines.push(label ? `- ${label} ${url}` : `- ${url}`);
+  }
+  if (media.length) lines.push("", "Imagens:");
   for (const m of media) lines.push(`- ${m.credit || m.src}${m.license ? ` — ${m.license}` : ""}${m.sourceUrl ? ` — ${m.sourceUrl}` : ""}${m.illustrative ? " (ilustrativa)" : ""}`);
+  if (plan.scenes.some((s) => s.fx?.length)) lines.push("", "Animações: produção própria do canal (ilustrações, não registros dos fatos).");
   lines.push("", "Trilha e efeitos sonoros: produção própria do canal. Narração: voz sintética.");
-  writeFileSync(file, [...new Set(lines)].join("\n") + "\n");
+  // sem linhas repetidas (mantém as linhas em branco entre as seções)
+  const seen = new Set();
+  writeFileSync(file, lines.filter((l) => !l || (!seen.has(l) && seen.add(l))).join("\n") + "\n");
 }

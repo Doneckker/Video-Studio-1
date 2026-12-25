@@ -53,10 +53,45 @@ O preço *dobrou*.                                 (ênfase numa palavra)
 As tags de emoção nunca são faladas nem aparecem nas legendas (ver seção 4).
 
 Opções em qualquer cena: `pose`, `fundo: quadro|aberto`, `destaque: palavra, palavra`,
-`imagem: consulta; outra consulta`, `midia`, `ilustrativa: sim`. Texto sem marcação vira cenas
-automáticas (um parágrafo por cena; parágrafos longos são divididos em frases).
+`imagem: consulta; outra consulta`, `midia`, `ilustrativa: sim`, `nota: Fonte: …` (rodapé
+das animações), `legendas: nao`, `troca: pose @ palavra` (troca de pose quando a palavra é falada;
+`@ fim` = depois da última palavra). Texto sem marcação vira cenas automáticas (um parágrafo
+por cena; parágrafos longos são divididos em frases). Comentários `<!-- … -->` (inclusive de
+várias linhas) são ignorados: use-os para registrar as fontes da apuração.
 `fundo:` fixa o cenário; sem ele, manchete sem imagem e citação vão para o quadro quando cabem
 (seção 5).
+
+### Animações com placa de título
+
+Para roteiros com storyboard, a cena recebe animações desenhadas em código (`src/effects/`,
+no estilo do Style Guide, sem imagens de terceiros). Uma cena `gancho`/`apresentador`/`quadro`/
+`destaque` com animação vira o layout `effects`: animação na área central, placa de
+título no topo e apresentador menor à esquerda; `[animacao: Título | …]` cria a cena direto.
+No gancho, o título vira letreiro grande que entra palavra por palavra junto com a fala.
+
+`@ palavra` amarra o momento principal à primeira palavra da cena que começa assim
+(`@ 1.5s` = tempo fixo; `@ fim` = fim da fala da cena). O build converte as marcas em
+segundos, gera os efeitos sonoros e os impactos que tremem a tela.
+
+| Opção | Animação | Momento (`@`) |
+| --- | --- | --- |
+| `enxurrada: STEAM` | capinhas caindo do céu e se amontoando; a placa da loja afunda | — |
+| `pilha: @ palavra` | caixas empilhando até estourar a viga do teto | estouro |
+| `contador: 29.555 rótulo @ palavra` | número dispara de 0 e trava com estalo (topo da tela) | início da contagem |
+| `carimbo: TEXTO @ palavra` | carimbo vermelho batendo, a tela treme | batida |
+| `selo: TEXTO @ palavra` | selo de cera caindo com impacto | impacto |
+| `faixa: TEXTO / rótulo @ palavra` | faixa de tecido pegando fogo, letras derretendo | início do fogo |
+| `estandes: 6 @ palavra` | estandes de demo com lanternas apagando uma a uma | primeira a apagar |
+| `barras: 2025 = 21.170 @ a .. b; 2026 = 29.555 @ a .. b` | barras proporcionais; a maior rasga o topo | sobe em `a`, chega ao valor (ou rasga) em `b` |
+| `mesa: APROVADO @ palavra` | mesa soterrada por papéis; o carimbo escorrega | escorregão |
+| `pergaminho: origem` (em `citacao`) | a citação num pergaminho descendo | — |
+| `esteira: TEXTO @ palavra` | forja cuspindo jogos genéricos; balão de fala | balão |
+| `calendario: FEV 2027 > … > JUN 2027 @ palavra` | 1ª página riscada, páginas voando até a última | última página |
+| `dev` | dev em pixel art sozinho num estande vazio (divide a área com o calendário) | — |
+| `faiscas` | faíscas fortes subindo da fogueira | — |
+
+Exemplo completo: `productions/steam-next-fest-cancelada/roteiro.md`. Dados (barras, contador)
+levam a fonte em `nota:`; animações são ilustrações e entram no `CREDITOS.md` como produção própria.
 
 ## 2. Plano (`plan.json`)
 
@@ -220,6 +255,9 @@ Demonstrações: `productions/demo-emocoes` (história fictícia com várias emo
   caber; citação curta cresce até `TYPE.quoteFrameMax`. Manchete com imagem, texto longo demais
   ou `fundo: aberto` ficam no painel do cenário aberto, centrado na altura do quadro. O
   `plan.json` mostra o fundo pedido; a troca para o quadro acontece no render.
+- Animações (`scripts/pipeline/effects.mjs`): marcas `@ palavra` viram tempos (`at`, `marks`),
+  impactos (`hits`, tremor de tela) e efeitos sonoros (impacto, whoosh, riser, pergaminho, estalo).
+- `troca: pose @ palavra` fixa as trocas de pose da cena (substitui as automáticas).
 
 ## 6. Render
 

@@ -20,7 +20,7 @@ export const OutroScene: React.FC<SceneProps> = ({ scene, durationInFrames }) =>
         <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: 64, color: COLORS.emberSoft, textAlign: "center", letterSpacing: 3 }}>
           E VOCÊ?
         </div>
-        <div style={{ marginTop: 14, fontFamily: FONTS.body, fontWeight: 800, fontSize: TYPE.headline, lineHeight: 1.15, color: COLORS.text, textAlign: "center", opacity: inAt(6) }}>
+        <div style={{ marginTop: 14, fontFamily: FONTS.body, fontWeight: 800, fontSize: TYPE.outroQuestion, lineHeight: 1.12, color: COLORS.text, textAlign: "center", opacity: inAt(6) }}>
           {scene.title ?? scene.text}
         </div>
         <div style={{ display: "flex", justifyContent: "center", marginTop: 26 }}>
