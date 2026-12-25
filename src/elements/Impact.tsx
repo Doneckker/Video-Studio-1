@@ -9,7 +9,7 @@ const InkFilter: React.FC<{ id: string; seed?: number }> = ({ id, seed = 3 }) =>
   <svg width={0} height={0} style={{ position: "absolute" }}>
     <filter id={id}>
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={seed} result="noise" />
-      <feDisplacementMap in="SourceElement" in2="noise" scale={6} xChannelSelector="R" yChannelSelector="G" result="d" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale={6} xChannelSelector="R" yChannelSelector="G" result="d" />
       <feComponentTransfer in="noise" result="holes">
         <feFuncA type="discrete" tableValues="1 1 1 0.55 1 1 1 1" />
       </feComponentTransfer>
@@ -232,13 +232,13 @@ export const SealElement: React.FC<ElementProps> = ({ g, x, y, scale, t, sceneT,
         >
           <svg width={R * 2} height={R * 2} viewBox={`${-R} ${-R} ${R * 2} ${R * 2}`} style={{ overflow: "visible" }}>
             <defs>
-              <radialGradient id="wax" cx="40%" cy="35%" r="70%">
+              <radialGradient id="wax-solto" cx="40%" cy="35%" r="70%">
                 <stop offset="0" stopColor={PROP_COLORS.waxLight} />
                 <stop offset="0.6" stopColor={PROP_COLORS.wax} />
                 <stop offset="1" stopColor="#5a070c" />
               </radialGradient>
             </defs>
-            <path d={sealPath(R * 0.96, 9)} fill="url(#wax)" />
+            <path d={sealPath(R * 0.96, 9)} fill="url(#wax-solto)" />
             <circle r={R * 0.72} fill="none" stroke="rgba(255,200,180,0.55)" strokeWidth={5} />
             <circle r={R * 0.64} fill="none" stroke="rgba(60,0,0,0.5)" strokeWidth={3} />
             <path d="M-46 -32 L-14 0 L48 -62" fill="none" stroke="#ffd9c8" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" transform="translate(0 -6)" />
