@@ -903,7 +903,7 @@ def campo():
     return static(m)
 PIRAS=[(0,0),(-9.5,-11),(9,-14),(-2.5,-25),(16,-27),(-17,-26)]
 def s_todomundo(u,D,t):
-    b=em('todo-mundo','tentando')-.2;L=[campo()];r=np.random.default_rng(8);cs=('#8a5146','#4f6482','#8a7440','#557a5e','#7a5884');mood=dict(G['vigilia'],fog=((.070,.058,.078),.0105,(.014,.013,.028),.95),expo=1.62)
+    b=em('todo-mundo','tentando')-.2;L=[campo()];r=np.random.default_rng(8);cs=('#5c4640','#464b58','#5f5344','#4a4d47','#4d4650');mood=dict(G['vigilia'],fog=((.084,.066,.074),.0125,(.018,.015,.026),.95),expo=1.72)
     if u<b:
         z=sm(u/b)
         for j,(x,zz) in enumerate(PIRAS):
