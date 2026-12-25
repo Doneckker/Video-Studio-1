@@ -6,6 +6,8 @@
   python3 scripts/3d/estudio.py folhas <slug> [video.mp4]     folhas de quadros de um video pronto
   python3 scripts/3d/estudio.py confere <slug> [--fala] [video.mp4]   confere quadros, laco e volume; --fala transcreve e compara com o roteiro
   python3 scripts/3d/estudio.py planos <slug>                 depois do video pronto: poe as cenas dele no catalogo planos/
+  python3 scripts/3d/estudio.py compara [cena ...]            antes de trocar codigo antigo por um melhor: desenha as cenas prontas com a
+                                                              versao do GitHub e com a sua, e mostra tempo e diferenca de imagem de cada uma
 Os arquivos saem em out/<slug>/."""
 import sys,os,re,subprocess,time,json,numpy as np
 from concurrent.futures import ThreadPoolExecutor
@@ -97,20 +99,27 @@ def transcreve(slug,v):
         a=s['start'];st=R.create_stream();st.accept_waveform(16000,x[int(a*16000):int((a+s['duration'])*16000)]);R.decode_stream(st);A,B=lim(s['text']),lim(st.result.text);k=difflib.SequenceMatcher(None,A,B);bom=k.ratio()>.8;ok&=bom
         print(('ok    ' if bom else 'VER   ')+f"fala {s['id']} {k.ratio():.2f}",[(' '.join(A[i:j]),' '.join(B[p:q])) for o,i,j,p,q in k.get_opcodes() if o!='equal'] or '',flush=True)
     return ok
+def desenhista(film,slug):
+    """cenas feitas para o video (as emprestadas ficam de fora) e a funcao que desenha a cena c no ponto x (0 a 1)"""
+    from pecas import semente,usa,VOZ;M=__import__('cenas.'+slug.replace('-','_'),fromlist=['x']);cs=[c for c,f in M.SC.items() if not isinstance(f,usa)];T={}
+    tem=os.path.exists(f'{os.path.dirname(film.__file__)}/../../productions/{slug}/roteiro.md')
+    if tem: ordem,sc,ws=film.timeline(slug);T=dict(zip(ordem,sc));cs=[c for c in ordem if c in cs]
+    def quadro(c,x):
+        a,d=T.get(c,(3,5.));t=a+x*d
+        if tem: film.voz(t,sc,ordem,ws,film.MOUTH)
+        else: VOZ.update(expr=film.expr((film.EMO.get(c) or 'curioso').split()[0]),ab=.3)
+        semente(7);return film.overlay(film.SC[c](x*d,d,t),c,x*d,d,t,[])
+    return cs,quadro
 def planos(slug):
     """fotos e tabela das cenas do video em planos/, para reaproveitar depois"""
-    import film,cv2;from pecas import semente,usa,PLANOS,VOZ;P=film.pecas;P.W,P.H,P.SS=150,267,1.5;D=AQUI+'/planos';os.makedirs(D,exist_ok=True);film.carrega();M=__import__('cenas.'+slug.replace('-','_'),fromlist=['x']);cs=[c for c,f in M.SC.items() if not isinstance(f,usa)];tem=os.path.exists(f'{ROOT}/productions/{slug}/roteiro.md');T={};K=[]
-    if tem:
-        ordem,sc,ws=film.timeline(slug);T=dict(zip(ordem,sc));cs=[c for c in ordem if c in cs];txt=open(f'{ROOT}/productions/{slug}/roteiro.md').read();DE={m[2]:re.sub(r'\s+',' ',m[1]) for m in re.finditer(r'<!--\s*3D:\s*([^>]*?)\s*-->\s*\[[^\]]*cena3d:\s*([\w-]+)',txt)}
+    import film,cv2;from pecas import PLANOS;P=film.pecas;P.W,P.H,P.SS=150,267,1.5;D=AQUI+'/planos';os.makedirs(D,exist_ok=True);film.carrega();cs,quadro=desenhista(film,slug);M=film.sys.modules['cenas.'+slug.replace('-','_')];K=[]
+    if os.path.exists(f'{ROOT}/productions/{slug}/roteiro.md'):
+        txt=open(f'{ROOT}/productions/{slug}/roteiro.md').read();DE={m[2]:re.sub(r'\s+',' ',m[1]) for m in re.finditer(r'<!--\s*3D:\s*([^>]*?)\s*-->\s*\[[^\]]*cena3d:\s*([\w-]+)',txt)}
     else: DE={}
     DE={c:d[:1].upper()+d[1:] for c,d in {**DE,**getattr(M,'DESC',{})}.items()};MO=getattr(M,'MOMENTO',{});nome=film.pecas.ImageFont.truetype(ROOT+'/public/fonts/AlegreyaSans-Black.ttf',17)
     for c in cs:
-        a,d=T.get(c,(3,5.))
         for x in(.2,.55,.9):
-            t=a+x*d
-            if tem: film.voz(t,sc,ordem,ws,film.MOUTH)
-            else: VOZ.update(expr=film.expr((film.EMO.get(c) or 'curioso').split()[0]),ab=.3)
-            semente(7);im=film.Image.fromarray(film.overlay(film.SC[c](x*d,d,t),c,x*d,d,t,[]))
+            im=film.Image.fromarray(quadro(c,x))
             if x==.2: film.ImageDraw.Draw(im).text((6,5),c,font=nome,fill=(255,255,255),stroke_width=2,stroke_fill=(0,0,0))
             K.append(np.array(im))
     n=12;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(f'{D}/{slug}.png',np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1])
@@ -119,7 +128,49 @@ def planos(slug):
     falta=[f'{c}: {k}' for c in cs for k in PLANOS[f'{slug}/{c}']['fr'] if k not in MO.get(c,{})]
     if falta: print('falta dizer em MOMENTO, no arquivo do video, o que cada um dispara: '+', '.join(falta))
     F=D+'/README.md';v=open(F).read() if os.path.exists(F) else '';v=re.sub(rf'(?ms)^## {re.escape(slug)}\n.*?(?=^## |\Z)','',v).rstrip()+'\n\n'+s;open(F,'w').write(v);print(f'{len(cs)} cenas de {slug} em scripts/3d/planos/')
+def mede(d,saida,pedidas):
+    """(processo separado) desenha tres momentos de cada cena pronta com o codigo da pasta d e grava imagens e tempo por quadro"""
+    sys.path[:]=[d]+[p for p in sys.path if os.path.abspath(p or '.')!=AQUI];import glob,film;P=film.pecas;P.W,P.H,P.SS=540,960,1.5;R={}
+    for v in sorted(os.path.basename(f)[:-3].replace('_','-') for f in glob.glob(d+'/cenas/[a-z]*.py')):
+        film.carrega(v if os.path.exists(f'{d}/../../productions/{v}/roteiro.md') else '');cs,quadro=desenhista(film,v)
+        for c in cs:
+            if pedidas and c not in pedidas and f'{v}/{c}' not in pedidas: continue
+            try:
+                quadro(c,.5);im=[];ms=0   # o primeiro quadro monta o cenario e nao conta
+                for x in(.2,.55,.9):
+                    q=[]
+                    for _ in range(5 if pedidas else 2): t0=time.perf_counter();i=quadro(c,x);q.append(time.perf_counter()-t0)
+                    im.append(i);ms+=min(q)/3*1000
+                R[f'{v}/{c}']=np.array(im);R[f'{v}/{c}|ms']=ms
+            except Exception as e: R[f'{v}/{c}|erro']=f'{type(e).__name__}: {e}'
+    np.savez(saida,**R)
+def compara(pedidas):
+    """a versao do GitHub contra a desta pasta: o que ficou mais rapido, o que mudou na imagem e o que quebrou"""
+    import tempfile,cv2;ref=next((r for r in('origin/main','main') if subprocess.run(['git','-C',ROOT,'rev-parse','-q','--verify',r],capture_output=True).returncode==0),None)
+    if not ref: sys.exit('nao achei a versao do GitHub (origin/main): git fetch origin main')
+    with tempfile.TemporaryDirectory() as tmp:
+        z=subprocess.run(['git','-C',ROOT,'archive',ref,'scripts/3d','productions','public/fonts'],capture_output=True,check=True).stdout;roda('tar','x','-C',tmp,input=z);L=[]
+        for nome,d in(('antes',tmp+'/scripts/3d'),('agora',AQUI)): roda(sys.executable,AQUI+'/estudio.py','_mede',d,f'{tmp}/{nome}.npz',*pedidas);L.append(dict(np.load(f'{tmp}/{nome}.npz')))
+    A,B=L;ks=sorted({k.split('|')[0] for k in(*A,*B)});F=[];ruim=[];ta=tb=0
+    if not ks: sys.exit('nenhuma cena com esse nome. Ver scripts/3d/planos/README.md')
+    print(f'{"cena":44s} {"antes":>7s} {"agora":>7s}   imagem  (ms por quadro em 540x960, contra {ref})')
+    for k in ks:
+        if k+'|erro' in B: ruim.append(k);print(f'{k:44s} QUEBROU: {B[k+"|erro"]}');continue
+        if k not in B: ruim.append(k);print(f'{k:44s} saiu do catalogo: conferir se a cena que entrou no lugar cobre a mesma acao e quem usava esta');continue
+        if k not in A: print(f'{k:44s} {"nova":>7s} {float(B[k+"|ms"]):7.0f}');continue
+        a,b=float(A[k+'|ms']),float(B[k+'|ms']);ta+=a;tb+=b;df=float(np.abs(A[k].astype(np.int16)-B[k]).mean())
+        print(f'{k:44s} {a:7.0f} {b:7.0f}   {"igual" if df<.05 else f"muda {df:.1f} de 255"}')
+        if df>=.05: F.append((df,k))
+    if ta: print(f'{"total das cenas que existem nas duas":44s} {ta:7.0f} {tb:7.0f}   {"mais rapido" if tb<ta*.95 else "mais lento" if tb>ta*1.05 else "empate"} ({(tb/ta-1)*100:+.0f}%)')
+    if F:
+        S=[]
+        for df,k in sorted(F)[::-1][:12]:
+            l=np.hstack([cv2.resize(q,(202,360),interpolation=cv2.INTER_AREA) for p in zip(A[k],B[k]) for q in p]);cv2.putText(l,f'{k}  antes | agora',(8,20),0,.55,(255,255,255),1,cv2.LINE_AA);S.append(l)
+        os.makedirs(ROOT+'/out',exist_ok=True);cv2.imwrite(ROOT+'/out/compara.png',np.vstack(S)[:,:,::-1]);print(f'{len(F)} cenas mudaram na imagem: ver out/compara.png (antes | agora, em tres momentos)')
+    print('ha cenas para resolver acima' if ruim else 'todas as cenas prontas continuam funcionando');return not ruim
 if __name__=='__main__':
+    if sys.argv[1:2]==['compara']: sys.exit(0 if compara(sys.argv[2:]) else 1)
+    if sys.argv[1:2]==['_mede']: mede(sys.argv[2],sys.argv[3],sys.argv[4:]);sys.exit()
     if len(sys.argv)<3: sys.exit(__doc__)
     cmd,slug,*r=sys.argv[1:];fim=f'{ROOT}/out/{slug}/{slug}.mp4';vid=next((a for a in r if a.endswith('.mp4')),fim)
     if cmd=='nova': nova(slug)

@@ -1,6 +1,6 @@
 import numpy as np,ctypes,cv2,math,os
 _d=os.path.dirname(os.path.abspath(__file__))
-if not os.path.exists(_d+'/r.so'):
+if not os.path.exists(_d+'/r.so') or os.path.getmtime(_d+'/r.c')>os.path.getmtime(_d+'/r.so'):   # tambem recompila quando r.c muda
     import subprocess;subprocess.run(['gcc','-O3','-march=native','-ffast-math','-fopenmp','-shared','-fPIC',_d+'/r.c','-o',_d+'/r.so','-lm'],check=True)
 lib=ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)),'r.so'))
 def fp(a): return a.ctypes.data_as(ctypes.POINTER(ctypes.c_float))
