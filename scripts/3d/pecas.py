@@ -585,3 +585,77 @@ def zoom(f,im,e,cy):
 GS=[0,0,0]   # [esquerda, direita, cabeca] do gesto da frase atual
 def gesto(t,am,fore=-16,arm=-4):
     l,r_,_=[g*am for g in GS];return {'foreL':(fore-58*l,0,0),'foreR':(fore-58*r_,0,0),'armL':(arm-16*l,0,5+13*l),'armR':(arm-16*r_,0,-5-13*r_)}
+# ---- casas, rua, mesa e sala (nasceram nos videos do Bloodborne e do jogador das 48 mortes)
+def blocos(m,x0,x1,y0,y1,z,cor,seed=1,furo=None,h=(1.5,2.1),w=(2.4,4.2),junta=.05):
+    """parede de pedra no plano z, virada para +z. furo=(x0,x1,y0,y1) fica aberto"""
+    r=np.random.default_rng(seed);c=srgb(cor) if isinstance(cor,str) else cor;y=y0
+    while y<y1-.05:
+        H_=min(y1-y,r.uniform(*h));x=x0-r.uniform(0,1.5)
+        while x<x1:
+            W_=r.uniform(*w);a,b=max(x0,x),min(x1,x+W_);x+=W_
+            P_=[(a,b,y,y+H_)]
+            if furo and b>furo[0] and a<furo[1] and y+H_>furo[2] and y<furo[3]:
+                P_=[(a,min(b,furo[0]),y,y+H_),(max(a,furo[1]),b,y,y+H_)]
+                if y<furo[2]: P_.append((max(a,furo[0]),min(b,furo[1]),y,furo[2]))
+                if y+H_>furo[3]: P_.append((max(a,furo[0]),min(b,furo[1]),furo[3],y+H_))
+            k=c*r.uniform(.82,1.14);d=r.uniform(-.07,.05)
+            for a_,b_,c_,d_ in P_:
+                if b_-a_>.12 and d_-c_>.06: j=junta;m.quad(np.array([a_+j,c_+j,z+d]),np.array([b_-j,c_+j,z+d]),np.array([b_-j,d_-j,z+d]),np.array([a_+j,d_-j,z+d]),k,'x',v=.04)
+        y+=H_
+def janela_(m,l,x,y,w,h,z,acesa,cor='#ffb455',seed=0):
+    """janela de casa: moldura, vidro e cruzeta"""
+    mo=srgb('#2b2124');box(m,(x,y,z),(w+.4,h+.4,.22),'x',mo);v=l if acesa else m;box(v,(x,y,z+.10),(w,h,.08),'x',srgb(cor) if acesa else srgb('#20232f'))
+    box(m,(x,y,z+.17),(.10,h,.08),'x',mo)
+    for k in(-1,1): box(m,(x,y+k*h/6,z+.17),(w,.09,.08),'x',mo)
+    box(m,(x,y-h/2-.28,z+.18),(w+.7,.18,.5),'x',mo*1.6)
+@unico
+def casa(w,h,seed,porta=0,cores=None,luz=.62):
+    """sobrado com vigas, telhado em bico e chamine, virado para +z. porta: 1 fechada, 2 vao para folha() abrir. Devolve parede e janelas acesas
+    cores=(pedra, reboco, viga, telhado): outras cores; luz: fracao de janelas acesas"""
+    r=np.random.default_rng(seed);m,l=M(),M();pe=srgb(('#5d5862','#655c5c','#565a66')[seed%3]);pl=srgb(('#6b5f55','#5f5a60','#6e6350','#5a5355')[seed%4]);vi=srgb('#30262a');g=5.6;t_=srgb('#35333f')
+    if cores: pe,pl,vi,t_=[srgb(c) for c in cores]
+    box(m,(0,g/2,-2.2),(w,g,4),'x',pe*.45);blocos(m,-w/2,w/2,0,g,-.12,pe,seed,(porta*0-1.35,1.35,0,4.9) if porta else None)
+    box(m,(0,(g+h)/2,-1.7),(w,h-g,4.6),'x',pl)
+    for y in np.arange(g,h+.1,(h-g)/max(1,round((h-g)/4.2))): box(m,(0,y,.66),(w+.2,.36,.3),'x',vi)
+    for x in(-w/2+.15,-w/6,w/6,w/2-.15): box(m,(x,(g+h)/2,.66),(.30,h-g,.24),'x',vi)
+    n=max(1,round((h-g)/4.2));dy=(h-g)/n
+    for i in range(n):
+        for x in((-w/3,w/3) if r.random()<.6 else (0,)): janela_(m,l,x,g+dy*(i+.52),1.35,2.2,.62,r.random()<luz,('#ffb455','#ff9c40','#ffc878')[r.integers(3)])
+        s=1 if r.random()<.5 else -1
+        if n>1: a,b=np.array([-s*w/6,g+dy*i,.68]),np.array([s*w/6,g+dy*(i+1),.68]);d=b-a;box(m,(a+b)/2,(.24,np.linalg.norm(d),.16),'x',vi,align(np.array([0,1.,0]),d))
+    H_=h+w*.85
+    for s in(-1,1):
+        for k in range(4): a,b=k/4,(k+1)/4;P_=lambda q,z:np.array([s*(w/2+.6)*(1-q),h-.5+(H_-h+.5)*q,z]);m.quad(P_(a,1.1+.12*(k%2)),P_(b,1.1),P_(b,-4.4),P_(a,-4.4),t_*r.uniform(.85,1.2),'x',v=.10)
+    m.tri(np.array([-w/2,h-.1,.62]),np.array([w/2,h-.1,.62]),np.array([0,H_-.5,.62]),pl*.9,'x');janela_(m,l,0,h+w*.22,.9,1.4,.60,r.random()<.5)
+    x=w*r.uniform(-.3,.3);box(m,(x,h+w*.6,-2.6),(1.1,w*.75,1.1),'x',pe*.8);box(m,(x,h+w*.98,-2.6),(1.4,.3,1.4),'x',pe)
+    if porta:
+        for s in(-1,1): box(m,(s*1.55,2.5,.05),(.42,5.0,.6),'x',pe*1.25)
+        box(m,(0,5.15,.05),(3.6,.5,.7),'x',pe*1.3);box(m,(0,.1,.5),(3.4,.3,1.4),'x',pe*1.1)
+        if porta==1: q=folha()[0:2];m.t+=[list(x+[-1.3,0,-.05]) for x in q[0]];m.c+=list(q[1]);m.j+=['x']*len(q[1]);m.e+=[0]*len(q[1])
+    a,b=static(m),static(l);b[2][:]=1.7;return a,b
+@unico
+def folha(w=2.6,h=4.85):
+    """folha de porta de madeira, dobradica em x=0"""
+    m=M();c=srgb('#5a3a28')
+    for i in range(4): box(m,(w*(i+.5)/4,h/2,0),(w/4-.05,h,.22),'x',c*don.rng.uniform(.8,1.15))
+    for y in(.2,.78): box(m,(w/2,h*y,.0),(w,.22,.32),'x',srgb('#33292a'))
+    lathe(m,[(-.05,.14),(.05,.14)],'x',srgb('#9a8455'),(w*.86,h*.48,.18),rot('x',90),seg=7);return static(m)
+@unico
+def mesa():
+    m=M();c=srgb('#4a2f24')
+    for i in range(-9,9): box(m,(i*1.6,-.25,0),(1.54,.5,16),'x',c*don.rng.uniform(.75,1.15))
+    box(m,(0,-.9,8.1),(29,1.0,.4),'x',c*.8);return static(m)
+def vela(o,t,s=1.,k=1.):
+    m=M();lathe(m,[(0,.9),(.18,.95),(.26,.5)],'x',srgb('#8a6a34'),o,seg=9);lathe(m,[(.2,.36),(2.0,.34)],'x',srgb('#d9c9a6'),o,seg=8);p=np.array(o)+[0,2.1,0];return join(static(m),fogo(p+np.random.default_rng(1).normal(0,.03,(7,3)),t,.30*k,.95,1.5,1) if k>.05 else None)
+def mao_acena(t,k=1):
+    """dedos ondulando num tchau"""
+    p=MAOS['aberta'].copy();q=np.arange(8)//2;p[:8]+=k*34*np.clip(np.sin(t*10.5-q*.95),0,1);return p
+def sala_tv(m):
+    """sala com a TV de tubo na mesa: a tela fica em (0,6.6,-3.35), 7.8 x 5.2, e o que aparece nela e montado na frente, em z -3.3 a -1.9"""
+    box(m,(0,-.3,0),(40,.6,40),'x',srgb('#3a2c2a'));box(m,(0,9,-6),(40,20,.5),'x',srgb('#2c2734'));box(m,(0,3,-2.2),(11,.4,5),'x',srgb('#6a4630'))
+    for x in(-5,5): box(m,(x,1.4,-2.2),(.4,2.8,4.4),'x',srgb('#4c3222'))
+    box(m,(0,3.5,-2.6),(2.4,.6,1.2),'x',srgb('#17161b'));
+    for x in(-4.05,4.05): box(m,(x,6.6,-2.6),(.4,5.4,1.6),'x',srgb('#17161b'))
+    for y in(3.95,9.25): box(m,(0,y,-2.6),(8.5,.4,1.6),'x',srgb('#17161b'))
+    for x,y,c in((-7.5,9.5,'#7a2c22'),(7.4,10,'#2d4c60')): box(m,(x,y,-5.6),(2.6,3.6,.1),'x',srgb(c))
+    box(m,(1.4,3.35,-.6),(1.5,.28,.7),'x',srgb('#26242c'));box(m,(-4.4,3.7,-.9),(.7,1,.7),'x',srgb('#a4452c'))

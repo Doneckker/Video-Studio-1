@@ -116,10 +116,48 @@ def _toca(b,ate=99,freia=0.):
     return eco(soma(max(o for o,_ in L)+3.2,*L),1.5,.22,7000)
 def musica(): return _toca(.27)          # a melodia inteira (28 tempos)
 def musica_fim(): return _toca(.27,13,.9)  # a corda acaba no meio da frase
+def _osso(f=None):
+    """um ossinho batendo no outro: madeira oca, seca"""
+    f=f or rng.uniform(620,1750);d=.14;t=T(d);return (np.sin(2*np.pi*f*t)+.55*np.sin(2*np.pi*f*2.71*t+1)+.25*np.sin(2*np.pi*f*4.9*t))*np.exp(-t*rng.uniform(42,70))+.5*fil(ru(d),1500,7000)*np.exp(-t*260)
+def ossos():     # uma pessoa vira um montinho de ossos de brinquedo
+    return eco(soma(1.0,*[(.02+.55*k**1.6+rng.uniform(0,.02),_osso()*(1-.75*k)*rng.uniform(.5,1)) for k in np.linspace(0,1,17)]),.7,.16,5000)
+def chuva_ossos():# a cidade inteira caindo, de perto para longe
+    d=3.2;a=np.sort(rng.uniform(0,1,210)**1.25)*2.7;return fil(eco(soma(d,*[(x,_osso()*rng.uniform(.25,1)*(1-.28*x)) for x in a]),1.5,.35,4200),200,7000)
+def monta():     # os ossos se juntam de novo (o contrario de cair)
+    x=soma(.75,*[(.62*k**.6,_osso(500+1100*k)*(.35+.65*k)) for k in np.linspace(0,1,13)]);return soma(1.4,(0,x),(.60,.5*sino(1046,.7,((1,1),(2.0,.5),(3.0,.3)),7)))
+def _ganido(d,a,b,c,v=1):
+    t=T(d);f=np.interp(t,(0,d*.35,d),(a,b,c));p=2*np.pi*np.cumsum(f)/R;return v*(np.sin(p)+.5*np.sin(2*p)+.28*np.sin(3*p)+.12*fil(ru(d),1800,6000))*env(d,(0,0),(.018,1),(d*.55,.7),(d,0))
+def raposinha(): # latidinho alegre
+    return eco(soma(.62,(0,_ganido(.11,620,1180,760)),(.17,_ganido(.17,700,1420,820))),.5,.14,6000)
+def duvida():    # "hm?" de bicho: um gemidinho que sobe no fim
+    return eco(_ganido(.46,560,520,980,.8),.6,.18,5000)
+def onda():      # a praga se espalhando pelo chao
+    d=2.2;t=T(d);g=np.sin(2*np.pi*(40*t+58*(1-np.exp(-t*6))/6*2))*np.exp(-t*2.1)*1.5;x=fil(ru(d),60,700)*env(d,(0,0),(.02,1.9),(.5,.9),(2.2,0))+.5*fil(ru(d),700,3200)*env(d,(0,0),(.05,.8),(.7,.35),(2.2,0))*(1+.5*np.sin(2*np.pi*(17*t-3*t*t)));return np.tanh(1.2*(g+x))
+def contagio():  # o vermelho passando de um para outro: chiado curto e grave
+    d=.75;t=T(d);return eco(np.tanh(2*np.sin(2*np.pi*(150*t-70*t*t)))*np.exp(-t*7)*.8+fil(ru(d),900,4200)*env(d,(0,0),(.03,.8),(.2,.3),(.75,0)),.8,.22,3000)
+def cura():      # luz dourada: sinos subindo
+    N=(523.25,659.25,784,1046.5,1318.5,1568);return eco(soma(2.2,*[(.085*i,sino(f,1.7,((1,1),(2.0,.35),(3.01,.18)),3.2)*(.5+.1*i)) for i,f in enumerate(N)]),1.8,.4,7000)
+def sai_do_jogo():# a pessoa vira pontinhos de luz
+    r=np.random.default_rng(5);return eco(soma(1.5,*[(1.1*k+r.uniform(0,.03),sino(900+1900*k+r.uniform(-120,120),.35,((1,1),(2.4,.3)),14)*(1-.7*k)*.6) for k in np.linspace(0,1,24)],(0,fil(ru(1.2),1200,6000)*env(1.2,(0,0),(.25,.35),(1.2,0)))),1.2,.35,8000)
+def desliga():   # a tela apaga: estalo, agudo que cai, silencio
+    d=1.0;t=T(d);f=np.interp(t,(0,.42,1),(2600,180,60));return np.sin(2*np.pi*np.cumsum(f)/R)*env(d,(0,.7),(.35,.35),(.5,0),(1,0))+np.sin(2*np.pi*70*t)*np.exp(-t*11)*1.6+fil(ru(d),900,6000)*np.exp(-t*90)*1.6
+def liga():      # a tela acende: estalo e um acorde que abre
+    d=1.5;t=T(d);x=np.sin(2*np.pi*88*t)*np.exp(-t*12)*1.2+fil(ru(d),900,6000)*np.exp(-t*110);return eco(x+soma(d,*[(.10+.03*i,.5*sino(f,1.3,((1,1),(2,.4)),2.6)) for i,f in enumerate((392,523.25,659.25,784))]),1.0,.25,7000)
+def corrida():   # gente correndo na pedra
+    d=4.;L=[]
+    for i in range(9):
+        a=rng.uniform(0,.3);p_=rng.uniform(.27,.34);v=rng.uniform(.4,1);f=rng.uniform(70,120)
+        while a<d-.2: L.append((a,(np.sin(2*np.pi*f*T(.12))*np.exp(-T(.12)*45)+.55*fil(ru(.12),500,3000)*np.exp(-T(.12)*80))*v*rng.uniform(.7,1)));a+=p_*rng.uniform(.94,1.06)
+    return fil(eco(soma(d,*L)*env(d,(0,.6),(.3,1),(3.2,.8),(4.,0)),.7,.2,3000),60,5000)
+def feira():     # povo contente na praca, sem palavra que se entenda
+    d=6.;V=((730,1090,2440),(530,1840,2480),(570,840,2410),(400,1900,2550));L=[]
+    for i in range(46):
+        k=rng.uniform(.25,.7);f=rng.choice((110,130,165,210,250));n=int(rng.integers(2,5));vg=[(k*j/n,V[int(rng.integers(4))]) for j in range(n)];y=voz_(k,f*np.interp(T(k),(0,k*.5,k),(1.,1.12,.92)),vg,.2)*env(k,(0,0),(.05,1),(k*.7,.8),(k,0));L.append((rng.uniform(0,d-.9),y/np.abs(y).max()*rng.uniform(.2,.8)))
+    L+=[(x,.35*_osso(rng.uniform(1800,2600))) for x in rng.uniform(0,d-.5,14)];return fil(eco(soma(d,*L)*env(d,(0,0),(.4,1),(5.,.9),(6.,0)),1.1,.4),160,3600)
 def grava(nome,x,pico=.7):
     x=x/np.abs(x).max()*pico;n=int(.008*R);x[-n:]*=np.linspace(1,0,n);os.makedirs(os.path.dirname(nome),exist_ok=True);w=wave.open(nome,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
 if __name__=='__main__':
-    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
+    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
     so=sys.argv[1:]   # nomes: refaz so esses efeitos
     for f in todos:
         if not so or f.__name__ in so: rng=np.random.default_rng(7 if not so else 11);grava(f'{AUD}sfx/3d/{f.__name__}.wav',f())

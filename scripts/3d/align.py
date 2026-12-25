@@ -17,7 +17,13 @@ cs=re.findall(r'cena3d:\s*([\w-]+)',re.sub(r'<!--.*?-->','',open(f'{ROOT}/produc
 plan=json.load(open(f'{ROOT}/productions/{slug}/plan.json'))['scenes'];W=[];sc=[]
 for k,s in enumerate(plan):
     for w in s['text'].split(): W.append(w);sc.append(k)
-N=len(W);wt=np.array([.6+len(re.sub(r'\W','',w)) for w in W],float);cum=np.concatenate([[0],np.cumsum(wt)])
+def falado(w):
+    """letras que a voz diz: numero conta por extenso (2005 = dois mil e cinco)"""
+    q=re.sub(r'\W','',w)
+    if not q.isdigit() or len(q)>4: return len(q)
+    n=int(q);U='zero um dois tres quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove'.split();D='vinte trinta quarenta cinquenta sessenta setenta oitenta noventa'.split();C='cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitocentos novecentos'.split()
+    f=lambda n:U[n] if n<20 else D[n//10-2]+('e'+U[n%10] if n%10 else '') if n<100 else ('cem' if n==100 else C[n//100-1]+('e'+f(n%100) if n%100 else '')) if n<1000 else ('mil' if n<2000 else U[n//1000]+'mil')+('e'+f(n%1000) if n%1000 else '');return len(f(n))
+N=len(W);wt=np.array([.6+falado(w) for w in W],float);cum=np.concatenate([[0],np.cumsum(wt)])
 beg=S[0][1] if S[0][0]<.05 else 0;end=S[-1][0] if S[-1][1]>n/100-.1 else n/100;G=[(0,beg)]+[s for s in S if s[0]>beg+.05 and s[1]<end-.05]+[(end,n/100)]
 speech=(end-beg)-sum(b-a for a,b in G[1:-1]);rate=cum[-1]/speech
 def pen(w,d):   # custo de uma pausa d depois da palavra w
@@ -41,7 +47,7 @@ for i,j,a,b in seg:
 print('custo',round(best[K-1,N],1),'pausas',K,'segs',len(seg))
 for i,j,a,b in seg: print(f"{a:7.2f}-{b:7.2f} x{(b-a)/((cum[j]-cum[i])/rate):.2f} {' '.join(W[i:j])}")
 # respiros extras (cena: segundos) para a acao respirar
-EX={'quarenta-e-oito':1.9,'parado':.7,'final':1.3,'fogo-ou-escuro':.5,'frasco':.4,'lembrou':.3,'broche':.35,'vazia':.7,'verdade-ou-mentira':.75};INI={'lenha':.22,'monstro':.22};starts=[0]   # INI: silencio antes da primeira palavra
+EX={'quarenta-e-oito':1.9,'parado':.7,'final':1.3,'fogo-ou-escuro':.5,'frasco':.4,'lembrou':.3,'broche':.35,'vazia':.7,'verdade-ou-mentira':.75,'raposa':.35,'bolsa':.35,'colo':.8};INI={'lenha':.22,'monstro':.22,'raposa':.22};starts=[0]   # INI: silencio antes da primeira palavra
 for k in range(1,len(cs)): f=sc.index(k);starts.append(max((ws[f-1][2]+ws[f][1])/2,ws[f][1]-.16))
 ini=INI.get(cs[0],0);out=[np.zeros(int(ini*SR),np.float32)];sh=ini;scenes=[];tot=len(x)/SR
 for k,c in enumerate(cs):

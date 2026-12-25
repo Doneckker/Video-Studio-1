@@ -184,6 +184,38 @@ def lampiao():
     for i in range(6): a=2*math.pi*(i+.5)/6;box(m,(.31*math.sin(a),-1.05,.31*math.cos(a)),(.05,.85,.05),'x',k)
     l=M();lathe(l,[(-1.42,.2),(-1.0,.24),(-.66,.14)],'x',srgb('#ffb850'),seg=6);return join(static(m),lum(static(l),2.2)),(0,-1.05,0)
 OBJ=dict(tocha=tocha,forcado=forcado,machado=machado,bengala=bengala,lampiao=lampiao)
+# ---------- aventureiros: a mesma gente com armadura, manto, chapeu e arma nas costas (desenho original)
+TRAJES=dict(guerreiro=('#7c7f88','#5a4038','#8f2f28'),paladino=('#b8954a','#8a8074','#3d5a78'),mago=('#4a3f66','#a98a4a','#5f4d86'),cacador=('#4d5a3c','#6a4a30','#3f4a34'),ladino=('#3a3238','#6b2f2c','#2f2a32'),sacerdote=('#cfc4ac','#b8954a','#d8d0bc'),xama=('#6a4a36','#4f8a86','#7a3f2c'),novato=('#8a6a48','#6a5236','#7a5a3c'))
+@unico
+def _traje(nome,larg):
+    c1,c2,c3=[srgb(c) for c in TRAJES[nome]];m=M();w=larg;om=lambda k,c,pt=0,sz=1.:[(lathe(m,[(-.52*sz,.70*sz),(-.42*sz,.80*sz),(.05*sz,.66*sz),(.38*sz,.2*sz)],'arm'+n,c,(s*1.24*w,6.22,0),rot('z',s*(16+k)),seg=8,cols=[c2,c,c]),spike(m,(s*1.35*w,6.45,0),(s*(1.75+.25*pt)*w,6.7+.75*pt,0),.26,'arm'+n,c2,4,.8) if pt else None) for s,n in((1,'L'),(-1,'R'))]
+    def capa(c,l=4.6):
+        for i in range(6): x0,x1=-1+i/3,-1+(i+1)/3;f=lambda x,k:np.array([x*(1.05+.45*k)*w,6.6-l*k,-.86-.55*k+.16*(i%2)*k]);m.quad(f(x0,0),f(x1,0),f(x1,1),f(x0,1),c*(1 if i%2 else .84),'spine',v=.05)
+    def espada(R,o,l=3.6,larg_=.30):
+        f=lambda x,y,z:np.array(o)+R@np.array([x,y,z]);lathe(m,[(l*.55,.10),(l*.55+1.1,.10)],'spine','wood',o,R,seg=5);box(m,f(0,l*.55,0),(1.1,.2,.26),'spine',srgb('#a8874a'),R)
+        for z in(-1,1): m.quad(f(-larg_,-l*.45,z*.07),f(larg_,-l*.45,z*.07),f(larg_,l*.55,z*.07),f(-larg_,l*.55,z*.07),srgb('#8b8a96'),'spine');m.tri(f(-larg_,-l*.45,z*.07),f(larg_,-l*.45,z*.07),f(0,-l*.62,0),srgb('#a3a2ae'),'spine')
+    if nome in('guerreiro','paladino'):
+        om(0,c1,1 if nome=='guerreiro' else 0,1.08);lathe(m,[(4.7,.98*w),(5.6,1.14*w),(6.4,1.16*w),(6.7,.7)],'spine',c1,seg=9,sz=.82,cap=(0,0));lathe(m,[(5.0,1.02*w),(5.25,1.08*w)],'spine',c2,seg=9,sz=.84,cap=(0,0))
+        o=(0,8.42,-.04);lathe(m,[(-.05,1.34),(.45,1.36),(.95,1.0),(1.28,.2)],'hat',c1,o,rot('x',-6),seg=9);lathe(m,[(-.12,1.38),(.10,1.40)],'hat',c2,o,rot('x',-6),seg=9,cap=(0,0));spike(m,(0,9.3,-.2),(0,10.35,-.7),.30,'hat',c3,4,.4)
+        if nome=='guerreiro': espada(rot('z',-36),(0,5.3,-1.15),4.2,.36);capa(c3,3.6)
+        else: capa(c3);lathe(m,[(-.10,1.25),(.05,1.15),(.16,.3)],'spine',c1,(0,5.3,-1.45),rot('x',-90),seg=8);box(m,(0,5.3,-1.66),(.28,1.5,.1),'spine',c2);box(m,(0,5.3,-1.66),(1.5,.28,.1),'spine',c2)
+    if nome=='mago':
+        R=rot('x',-12);o=(0,8.72,-.02);lathe(m,[(-.10,1.95),(.02,2.0),(.10,1.2),(.9,.85),(1.9,.42),(2.7,.03)],'hat',c1,o,R,seg=10,cols=[c1,c1,c1,c1,c1*1.1]);lathe(m,[(.10,1.23),(.42,1.12)],'hat',c2,o,R,seg=10,cap=(0,0));om(4,c1,0,.92);capa(c1,5.2)
+    if nome=='cacador':
+        for i in range(8): a,b=math.radians(56+i*31),math.radians(87+i*31);P_=lambda r,h,a:np.array([r*math.sin(a),h,r*math.cos(a)-.08]);m.quad(P_(1.52,6.7,a),P_(1.52,6.7,b),P_(1.44,8.4,b),P_(1.44,8.4,a),c1*(.9+.1*(i%2)),'head');m.quad(P_(1.44,8.4,a),P_(1.44,8.4,b),np.array([0,9.7,-.45]),np.array([0,9.7,-.45]),c1,'head')
+        m.tri(P_(1.44,8.4,math.radians(56)),P_(1.44,8.4,math.radians(-56)),np.array([0,9.7,-.45]),c1,'head');lathe(m,[(-1.4,.34),(1.1,.38)],'spine',c2,(.35,5.6,-1.2),rot('z',-24),seg=7);[box(m,(.35+.75+.12*i,7.0+.05*i,-1.2+.1*(i%2)),(.10,.5,.10),'spine',srgb('#c9b48a'),rot('z',-24)) for i in range(3)];capa(c3,4.0)
+    if nome=='ladino': lathe(m,[(7.05,1.20),(7.62,1.27)],'head',c2,(0,0,.04),seg=12,cap=(0,0));om(6,c1,0,.86);[espada(rot('z',s*140),(s*.3,5.2,-1.05),1.9,.15) for s in(-1,1)]
+    if nome=='sacerdote': om(2,c2,0,.86);capa(c1,5.2);lathe(m,[(-.05,1.33),(.18,1.36)],'hat',c2,(0,8.5,-.05),rot('x',-6),seg=10,cap=(0,0));lathe(m,[(-.12,.22),(.12,.22)],'hat',srgb('#e8b23a'),(0,8.62,1.26),rot('x',90),seg=6)
+    if nome=='xama': om(8,c1,1,1.);lathe(m,[(-.05,1.32),(.22,1.34)],'hat',c2,(0,8.45,-.05),rot('x',-6),seg=10,cap=(0,0));[spike(m,(x,8.6,-.9),(x*1.9,10.5-abs(x),-1.5),.22,'hat',c,4,.4) for x,c in((-.5,c3),(0,c2),(.5,c3))];capa(c3,3.4)
+    if nome=='novato': espada(rot('z',-30),(0,5.5,-1.0),2.2,.16);box(m,(0,5.4,.92*w),(.24,2.4,.06),'spine',c2,rot('z',34))
+    T=np.array(m.t);j=np.array(m.j);k=np.isin(j,['head','hat']);pv=np.array([0,6.95,0]);T[k]=(T[k]-pv)*1.14+pv;return T,np.array(m.c),j
+def aventureiro(nome,traje=None,*a,**k):
+    """morador() com um traje de TRAJES por cima. Bone, touca e chapeu do morador somem quando o traje cobre a cabeca"""
+    q,I_=morador(nome,*a,**k)
+    if traje is None: return q,I_
+    T,C,Jn=_traje(traje,TIPOS[nome]['larg']);o=np.empty_like(T);W=I_['W']
+    for j in set(Jn): i=Jn==j;o[i]=T[i]@W[j][0].T+W[j][1]
+    return join(q,(I_['g'](o),C,np.zeros(len(o)))),I_
 def chama(o,t,s=1.,seed=0):
     """fogo de tocha no ponto o"""
     if s<.05: return None

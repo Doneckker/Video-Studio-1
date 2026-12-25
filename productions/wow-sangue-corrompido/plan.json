@@ -1,0 +1,244 @@
+{
+  "slug": "wow-sangue-corrompido",
+  "title": "O bichinho que derrubou um mundo inteiro",
+  "tema": "World of Warcraft",
+  "pesquisa": "World of Warcraft Corrupted Blood 2005",
+  "createdAt": "2026-12-25T15:33:30.690Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Em 2005, um bichinho de estimação derrubou um mundo inteiro. E ele era meu.",
+      "script": "[dramatic] Em 2005, um bichinho de estimação derrubou um mundo inteiro. [sad] E ele era meu.",
+      "title": "E ele era meu",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "2005",
+        "2005,"
+      ],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Isso aconteceu de verdade, dentro de World of Warcraft. Um jogo com milhões de pessoas, vivendo no mesmo mundo, ao mesmo tempo. Com cidades, mercados e amizades.",
+      "script": "[curious] Isso aconteceu de verdade, dentro de World of Warcraft. Um jogo com milhões de pessoas, vivendo no mesmo mundo, ao mesmo tempo. Com cidades, mercados e amizades.",
+      "title": "Um mundo só",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "World",
+        "Warcraft"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "Naquele mês, abriram um templo novo, no meio da selva. No fundo dele tinha um chefe, com uma maldição diferente: ela pegava. Ficou perto de alguém doente? Adoeceu também.",
+      "script": "[serious] Naquele mês, abriram um templo novo, no meio da selva. No fundo dele tinha um chefe, com uma maldição diferente: ela pegava. Ficou perto de alguém doente? Adoeceu também.",
+      "title": "O templo novo",
+      "pose": "posicao-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Naquele",
+        "Ficou",
+        "Adoeceu"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "Mas tudo bem. Ela só existia ali dentro. Saiu do templo, acabou. Pelo menos, esse era o plano.",
+      "script": "[confident] Mas tudo bem. Ela só existia ali dentro. Saiu do templo, acabou. [dramatic] Pelo menos, esse era o plano.",
+      "title": "Era o plano",
+      "pose": "bracos-cruzados",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Saiu",
+        "Pelo"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Só que esqueceram de uma coisa: os bichinhos. No meio da luta, muita gente guardou o seu, pra ele não morrer. Eu guardei o meu. E ele foi guardado doente.",
+      "script": "[curious] Só que esqueceram de uma coisa: os bichinhos. No meio da luta, muita gente guardou o seu, pra ele não morrer. Eu guardei o meu. [sad] E ele foi guardado doente.",
+      "title": "Esqueceram dos bichinhos",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "Aí eu voltei pra cidade. Praça cheia, gente conversando, gente vendendo espada. E chamei meu amigo pra passear. Em segundos, todo mundo em volta começou a cair.",
+      "script": "[happy] Aí eu voltei pra cidade. Praça cheia, gente conversando, gente vendendo espada. E chamei meu amigo pra passear. [fearful] Em segundos, todo mundo em volta começou a cair.",
+      "title": "Um passeio na praça",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Praça"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "Os mais fortes aguentavam. Os novatos caíam na hora. Levantavam, e caíam de novo. Em questão de horas, as maiores cidades viraram um tapete de ossos.",
+      "script": "[dramatic] Os mais fortes aguentavam. Os novatos caíam na hora. Levantavam, e caíam de novo. Em questão de horas, as maiores cidades viraram um tapete de ossos.",
+      "title": "Tapete de ossos",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Levantavam"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "Os donos do jogo tentaram fazer quarentena. Não funcionou. E é aqui que a história fica estranha. Porque o que veio depois, ninguém programou.",
+      "script": "[serious] Os donos do jogo tentaram fazer quarentena. Não funcionou. [curious] E é aqui que a história fica estranha. Porque o que veio depois, ninguém programou.",
+      "title": "Ninguém programou",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "Teve gente que fugiu pra longe das cidades. Teve gente que saiu do jogo com medo, e voltou só pra espiar.",
+      "script": "[serious] Teve gente que fugiu pra longe das cidades. Teve gente que saiu do jogo com medo, e voltou só pra espiar.",
+      "title": "Os que fugiram",
+      "pose": "avanco-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Teve"
+      ],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "Teve curandeiro correndo pra dentro da praga, pra salvar gente que nunca tinha visto. E teve quem ficou avisando os outros: não entra aí!",
+      "script": "[confident] Teve curandeiro correndo pra dentro da praga, pra salvar gente que nunca tinha visto. E teve quem ficou avisando os outros: não entra aí!",
+      "title": "Os que cuidaram",
+      "pose": "joinha",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Teve"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "E teve quem pegou a doença de propósito, e saiu espalhando. Só pra ver os outros caírem.",
+      "script": "[angry] E teve quem pegou a doença de propósito, e saiu espalhando. Só pra ver os outros caírem.",
+      "title": "Os que espalharam",
+      "pose": "irritado",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "E eu fiquei lá na praça, com o meu bichinho no colo, tentando entender de onde vinha aquilo. Era dele.",
+      "script": "[sad] E eu fiquei lá na praça, com o meu bichinho no colo, tentando entender de onde vinha aquilo. Era dele.",
+      "title": "Eu não sabia",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "No fim, só teve um jeito: desligar o mundo, e ligar de novo. A praga sumiu. Os ossos sumiram. Mas dois cientistas, que estudavam epidemias, não esqueceram.",
+      "script": "[serious] No fim, só teve um jeito: desligar o mundo, e ligar de novo. A praga sumiu. Os ossos sumiram. [curious] Mas dois cientistas, que estudavam epidemias, não esqueceram.",
+      "title": "Desligar o mundo",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "Pra eles, aquilo não era só um jogo quebrado. Era gente de verdade, escolhendo o que fazer. E, em 2007, virou artigo numa das revistas médicas mais respeitadas do mundo.",
+      "script": "[dramatic] Pra eles, aquilo não era só um jogo quebrado. Era gente de verdade, escolhendo o que fazer. E, em 2007, virou artigo numa das revistas médicas mais respeitadas do mundo.",
+      "title": "Gente de verdade",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pra",
+        "2007",
+        "2007,"
+      ],
+      "media": []
+    },
+    {
+      "id": "c15",
+      "layout": "host",
+      "text": "Treze anos depois, veio uma pandemia de verdade. E estava tudo lá, de novo. Os que fugiram. Os que espiaram. Os que cuidaram. E os que espalharam.",
+      "script": "[sad] Treze anos depois, veio uma pandemia de verdade. E estava tudo lá, de novo. Os que fugiram. Os que espiaram. Os que cuidaram. E os que espalharam.",
+      "title": "Tudo de novo",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Treze"
+      ],
+      "media": []
+    },
+    {
+      "id": "c16",
+      "layout": "host",
+      "text": "Eu acho que um jogo não mostra quem você é quando dá tudo certo. Ser legal, aí, é fácil. Ele mostra quando está tudo caindo em volta.",
+      "script": "[confident] Eu acho que um jogo não mostra quem você é quando dá tudo certo. Ser legal, aí, é fácil. Ele mostra quando está tudo caindo em volta.",
+      "title": "Quem você é",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Ser"
+      ],
+      "media": []
+    },
+    {
+      "id": "c17",
+      "layout": "outro",
+      "text": "E você? Se a praga chegasse na sua cidade, você fugia, curava ou espalhava? Seja sincero, e escreve aqui embaixo.",
+      "script": "[curious] E você? Se a praga chegasse na sua cidade, você fugia, curava ou espalhava? Seja sincero, e escreve aqui embaixo.",
+      "title": "Fugia, curava ou espalhava?",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Seja"
+      ],
+      "media": []
+    }
+  ]
+}
