@@ -1,0 +1,95 @@
+"""Atalhos do video 3D. uso, na raiz do projeto:
+  python3 scripts/3d/estudio.py nova <slug>                   cria cenas/<slug>.py com uma cena inicial para cada cena3d do roteiro
+  python3 scripts/3d/estudio.py previa <slug> [cena ...]      video inteiro em baixa, com som, e folhas de quadros (1 a 2 min)
+  python3 scripts/3d/estudio.py final <slug> [cena ...]       video em 1080x1920; com nomes de cena, refaz so elas
+  python3 scripts/3d/estudio.py folhas <slug> [video.mp4]     folhas de quadros de um video pronto
+  python3 scripts/3d/estudio.py confere <slug> [--fala] [video.mp4]   confere quadros, laco e volume; --fala transcreve e compara com o roteiro
+Os arquivos saem em out/<slug>/."""
+import sys,os,re,subprocess,time,json,numpy as np
+from concurrent.futures import ThreadPoolExecutor
+AQUI=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(AQUI+'/../..');NP=os.cpu_count() or 4
+def roda(*c,**k): return subprocess.run([str(x) for x in c],check=True,**k)
+def quadros_de(v): return int(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=nb_frames','-of','csv=p=0',v],capture_output=True,text=True).stdout.strip() or 0) if os.path.exists(v) else 0
+def tempos(slug):
+    import film;film.carrega(slug);cs,sc,ws=film.timeline(slug);falta=[c for c in cs if c not in film.SC]
+    if falta: sys.exit(f"cenas sem funcao em cenas/: {', '.join(falta)}")
+    N=int(sum(sc[-1])*film.FPS);return cs,sc,[len(film.quadros(sc,N,i)) for i in range(len(cs))]
+def nova(slug):
+    txt=open(f'{ROOT}/productions/{slug}/roteiro.md').read();out=f"{AQUI}/cenas/{slug.replace('-','_')}.py"
+    if os.path.exists(out): sys.exit(f'{out} ja existe')
+    L=[];desc=''
+    for m in re.finditer(r'<!--\s*(.*?)\s*-->|cena3d:\s*([\w-]+)',txt,re.S):
+        if m[1] is not None: desc=re.sub(r'\s+',' ',m[1][3:]).strip() if m[1].startswith('3D:') else desc
+        else: L.append((m[2],desc));desc=''
+    if not L: sys.exit('o roteiro nao tem nenhum "cena3d: nome"')
+    f=lambda c:'s_'+re.sub(r'\W','_',c);tit=re.search(r'^titulo:\s*(.+)$',txt,re.M)
+    s=f'"""{tit[1].strip() if tit else slug} (productions/{slug})"""\nfrom pecas import *\n'
+    for c,d in L: s+=f'''def {f(c)}(u,D,t):
+    """{d.replace('"',"'") or 'descrever a cena'}"""
+    z=sm(u/D);q=DN(idle(t,**gesto(t,1)),None,t=t)
+    return tela(join(q,forno(),bacia(),fogueira(t),motes(t,60,(0,7,0),(15,14,12),8,'#ff9a40',.06,2.2)),(2.2-1.6*z,6.8,21-2*z),(0,6.4,0),42,'forno',[luzf(t)],t=t)
+'''
+    s+='SC={'+','.join(f"'{c}':{f(c)}" for c,_ in L)+'}\n'
+    s+='EMO={}   # cena: uma expressao por frase, ex. \'curioso serio\' (nomes em don.EX)\n'
+    s+='# def titulos(a,name,u,D,t): ...        textos grandes na tela (ver dark_souls_lenha.py)\n'
+    s+="# ---- som: EV[cena] = lambda duracao: [(arquivo em public/audio/sfx, instante na cena, volume)]\nCORTE=.35   # sopro em cada troca de cena\nEV={}\n"
+    open(out,'w').write(s);print(f'{os.path.relpath(out,ROOT)}: {len(L)} cenas iniciais. Ja da para rodar: estudio.py previa {slug}')
+def voz(slug):
+    """o WAV da narracao nao vai para o git; refaz a partir do MP3 quando falta"""
+    V=f'{ROOT}/public/productions/{slug}/voice/narracao'
+    if not os.path.exists(V+'.wav') and os.path.exists(V+'.mp3'): print('refazendo o WAV da narracao');roda(sys.executable,AQUI+'/align.py',slug,V+'.mp3',stdout=subprocess.DEVNULL)
+def monta(slug,tam,ss,pasta,saida,so=()):
+    voz(slug);cs,sc,n=tempos(slug);P=f'{ROOT}/out/{slug}/{pasta}';os.makedirs(P,exist_ok=True);ruim=[c for c in so if c not in cs]
+    if ruim: sys.exit(f"cena desconhecida: {', '.join(ruim)}. Cenas: {', '.join(cs)}")
+    arq=lambda i:f'{P}/{i+1:02d}-{cs[i]}.mp4';faz=[i for i in range(len(cs)) if not so or cs[i] in so or quadros_de(arq(i))!=n[i]];t0=time.time();print(f'{len(faz)} de {len(cs)} cenas, {sum(n[i] for i in faz)} quadros')
+    def um(i): roda(sys.executable,AQUI+'/film.py',slug,'render',tam,ss,arq(i),cs[i],env=dict(os.environ,OMP_NUM_THREADS='1'));print(f'  {cs[i]} ({time.time()-t0:.0f}s)',flush=True)
+    with ThreadPoolExecutor(NP) as ex: list(ex.map(um,sorted(faz,key=lambda i:-n[i])))
+    lista=P+'/lista.txt';open(lista,'w').write(''.join(f"file '{arq(i)}'\n" for i in range(len(cs)) if n[i]));mudo=P+'/mudo.mp4'
+    roda('ffmpeg','-y','-loglevel','error','-f','concat','-safe',0,'-i',lista,'-c','copy',mudo);roda(sys.executable,AQUI+'/mix.py',slug,mudo,saida);return saida
+def folhas(slug,v,fps=2,col=12,lin=4):
+    """folhas de quadros em sequencia: e assim que se revisa o movimento sem assistir"""
+    d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',v],capture_output=True,text=True).stdout);k=col*lin/fps;m=int(np.ceil(d/k));b=os.path.splitext(v)[0]
+    def um(i): roda('ffmpeg','-y','-loglevel','error','-ss',i*k,'-t',k,'-i',v,'-vf',f'fps={fps},scale=200:-2,tile={col}x{lin}','-frames:v',1,f'{b}-folha{i+1}.png')
+    with ThreadPoolExecutor(NP) as ex: list(ex.map(um,range(m)))
+    print(f'{m} folhas: {os.path.relpath(b,ROOT)}-folha1.png a {m} ({k:.0f}s em cada)')
+def confere(slug,v,fala=False):
+    import mix;cs,sc,n=tempos(slug);ok=True
+    def diz(certo,s): nonlocal ok;ok&=bool(certo);print(('ok    ' if certo else 'VER   ')+s)
+    r=subprocess.run(['ffmpeg','-v','error','-i',v,'-vf','scale=108:192','-an','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout;q=np.frombuffer(r,np.uint8).reshape(-1,192,108,3).astype(np.int16);d=np.abs(np.diff(q,axis=0)).mean((1,2,3))
+    diz(len(q)==sum(n),f'{len(q)} quadros, esperados {sum(n)} ({len(q)/30:.1f}s)');diz(len(q)<=180*30,'ate 3 minutos')
+    esc=np.where(q.mean((1,2,3))<8)[0];diz(not len(esc),f'quadros quase pretos: {len(esc)}'+(f', o primeiro em {esc[0]/30:.1f}s' if len(esc) else ''));par=int((d<.02).sum());diz(par<15,f'quadros parados: {par}')
+    ini=np.cumsum(n)[:-1];corte=float(np.median(d[ini-1])) if len(ini) else 0;la=float(np.abs(q[-1]-q[0]).mean());print(f'      laco: do ultimo quadro para o primeiro muda {la:.1f}; numa troca de cena deste video, {corte:.1f}. Menor = emenda melhor')
+    C={};x,tot=mix.mistura(slug,C);L=mix.lufs(mix.le(v));diz(-16<L<-13,f'volume geral {L:.1f} LUFS (alvo -14.5)')
+    if np.abs(C['voz']).max()<1e-3: diz(False,'sem narracao')
+    else:
+        R_={};from scipy.signal import butter,sosfilt;F=butter(3,[300,4000],'band',fs=mix.R,output='sos');w=int(.05*mix.R);P=lambda a:(sosfilt(F,a.mean(1))[:len(x)//w*w].reshape(-1,w)**2).mean(1);v_,f_=P(C['voz']),P(C['fundo']+C['efeitos'])   # faixa da voz, so nos trechos em que ele fala
+        for c,(a,D) in zip(cs,sc):
+            s=slice(int(a*20),int((a+D)*20));m=v_[s]>v_.max()*10**-3;f=10*np.log10(v_[s][m].mean()/f_[s][m].mean()) if m.any() else 99
+            if f<8: diz(False,f'{c}: enquanto ele fala, trilha e efeitos ficam so {f:.1f} dB abaixo da voz')
+            R_[c]=f
+        print('      voz acima do fundo, por cena (dB): '+', '.join(f'{c} {f:.0f}' for c,f in R_.items()))
+    if fala: ok&=transcreve(slug,v)
+    print('tudo certo' if ok else 'ha pontos para ver acima');return ok
+URL='https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2'
+def transcreve(slug,v):
+    """ouve o video pronto (whisper local, sem servico pago) e compara cada cena com o roteiro"""
+    import difflib
+    try: import sherpa_onnx
+    except ImportError: print('      --fala pede: pip install sherpa-onnx');return False
+    D=os.environ.get('WHISPER_DIR',AQUI+'/.modelos/sherpa-onnx-whisper-small')
+    if not os.path.exists(D+'/small-tokens.txt'): os.makedirs(AQUI+'/.modelos',exist_ok=True);print('baixando o modelo de transcricao (uma vez so)');roda('curl','-sSfL','-o',AQUI+'/.modelos/m.tar.bz2',URL);roda('tar','xjf',AQUI+'/.modelos/m.tar.bz2','-C',AQUI+'/.modelos');os.remove(AQUI+'/.modelos/m.tar.bz2')
+    x=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',v,'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout,np.float32)
+    R=sherpa_onnx.OfflineRecognizer.from_whisper(encoder=D+'/small-encoder.int8.onnx',decoder=D+'/small-decoder.int8.onnx',tokens=D+'/small-tokens.txt',language='pt',task='transcribe',num_threads=NP);lim=lambda s:re.sub(r'[^\w ]','',s.lower()).split();ok=True
+    for s in json.load(open(f'{ROOT}/productions/{slug}/video3d.json'))['scenes']:
+        a=s['start'];st=R.create_stream();st.accept_waveform(16000,x[int(a*16000):int((a+s['duration'])*16000)]);R.decode_stream(st);A,B=lim(s['text']),lim(st.result.text);k=difflib.SequenceMatcher(None,A,B);bom=k.ratio()>.8;ok&=bom
+        print(('ok    ' if bom else 'VER   ')+f"fala {s['id']} {k.ratio():.2f}",[(' '.join(A[i:j]),' '.join(B[p:q])) for o,i,j,p,q in k.get_opcodes() if o!='equal'] or '',flush=True)
+    return ok
+if __name__=='__main__':
+    if len(sys.argv)<3: sys.exit(__doc__)
+    cmd,slug,*r=sys.argv[1:];fim=f'{ROOT}/out/{slug}/{slug}.mp4';vid=next((a for a in r if a.endswith('.mp4')),fim)
+    if cmd=='nova': nova(slug)
+    elif cmd=='previa': v=monta(slug,'270x480','1','partes-previa',f'{ROOT}/out/{slug}/previa.mp4',r);folhas(slug,v)
+    elif cmd=='final': confere(slug,monta(slug,'1080x1920','1.5','partes',fim,r))
+    elif cmd=='folhas': folhas(slug,vid)
+    elif cmd=='confere': sys.exit(0 if confere(slug,vid,'--fala' in r) else 1)
+    else: sys.exit(__doc__)

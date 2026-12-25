@@ -1,54 +1,94 @@
 # Donecker 3D (low poly)
 
 Modelo oficial do Donecker em 3D, feito a partir das poses em `public/assets/presenter`.
-O modelo é código: não depende de Blender nem de arquivo externo. Veja `modelo.png`.
+O modelo é código: não depende de Blender nem de arquivo externo. Veja `modelo.png` (o boneco) e
+`catalogo.png` (personagens, efeitos e cenários prontos).
 
-| Arquivo | Função |
-| --- | --- |
-| `don.py` | O boneco: corpo, juntas, capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
-| `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso |
-| `film.py` | Cenas, câmeras, legendas, fala e emoção por frase (`EMO`) |
-| `align.py` | Alinha o áudio da narração ao roteiro e mede a abertura da boca |
-| `mix.py` | Junta vídeo, narração, trilha e efeitos. `EV` guarda os efeitos de cada cena |
-| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/` e o piano original |
-| `modelo.py` | Gera a folha do modelo (`modelo.png`) |
+## Pedidos do dono do canal para os próximos vídeos
 
-Requer Python 3 com `numpy`, `scipy`, `opencv-python` e `pillow`, além de `gcc` (com OpenMP) e `ffmpeg`.
+Aplicar já no próximo vídeo 3D e riscar daqui quando estiver feito:
+
+1. **Dedos do Donecker com mais movimento.** Hoje a mão é uma peça só, fechada (`handL` e `handR` em `don.py`);
+   a única mão aberta é `mao_aberta()`, parada. Caminho: juntas para o polegar, o indicador e os outros dedos, poses
+   prontas (punho, aberta, apontar, segurar, contar), um movimento leve quando ele está parado e gestos na fala.
+   Cor, tamanho e desenho da mão continuam os mesmos.
+2. **Figurantes mais trabalhados.** Hoje `gente()` tem um corpo simples e um rosto parado. Caminho: piscar e mudar de
+   expressão, mãos e pernas que se movem, roupas, cabelos e objetos variados, e cada um com seu próprio ritmo.
 
 ## Fazer um vídeo
 
-No `roteiro.md`, cada cena escolhe a sua com `cena3d: nome`. O Studio 2D ignora esse campo.
+Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc` com OpenMP e `ffmpeg`).
 
-    npm run studio -- plan <slug>
-    python3 scripts/3d/align.py <slug> narracao.mp3
-    python3 scripts/3d/film.py <slug> render 1080x1920 1.5 video.mp4 1/1
-    python3 scripts/3d/mix.py <slug> video.mp4 final.mp4
+    npm run studio -- plan <slug>                                  # do roteiro.md para as cenas
+    python3 scripts/3d/align.py <slug> narracao.mp3                # tempos das palavras e da boca
+    python3 scripts/3d/estudio.py nova <slug>                      # cria cenas/<slug>.py com todas as cenas
+    python3 scripts/3d/estudio.py previa <slug>                    # vídeo em baixa, com som, e folhas de quadros
+    python3 scripts/3d/estudio.py final <slug>                     # 1080x1920, já conferido
+    python3 scripts/3d/estudio.py confere <slug> --fala            # transcreve o vídeo e compara com o roteiro
 
-O `align.py` grava `productions/<slug>/video3d.json`, separado do `video.json` que o Studio 2D lê.
+1. No `roteiro.md`, cada cena tem `cena3d: nome` e, antes, `<!-- 3D: o que aparece -->`. O Studio 2D ignora esse campo.
+2. Guardar a narração em `public/productions/<slug>/voice/narracao.mp3` e versionar. O WAV é refeito a partir dela.
+3. O `nova` já deixa um rascunho que roda: Donecker falando perto da fogueira em toda cena, com a descrição do roteiro
+   em cada função. A partir daí, trocar uma cena por vez, escolhendo peças em `catalogo.png`.
+4. Testar quadros soltos: `python3 scripts/3d/film.py <slug> stills 360x640 1.5 teste.png cena:0.1 cena:0.5`.
+5. Revisar o movimento nas folhas de quadros da prévia. Mudou só uma cena? `previa <slug> cena` ou `final <slug> cena`
+   refaz só ela.
+6. Escrever `checagem.md`, com a fonte de cada afirmação e o que é interpretação nossa.
+
+Numa máquina de 4 núcleos, para 2min15 de vídeo: a prévia leva 1 a 2 minutos e o final, cerca de 8.
 Sem áudio, pule o `align.py`: o vídeo sai com tempos estimados e a boca parada.
+O `align.py` funciona sem internet nem créditos. Ele grava `productions/<slug>/video3d.json`, separado do `video.json`
+que o Studio 2D lê.
 
-O render usa todos os núcleos. Em máquina de 4 núcleos, 2min15 em 1080x1920 é mais rápido em 4 partes
-(`1/4` a `4/4`, com `OMP_NUM_THREADS=1`), unidas depois com `ffmpeg -f concat -c copy`.
+## Arquivos
 
-Testar quadros soltos (cena:fração): `film.py <slug> stills 540x960 1.5 teste.png final:0.5`
+| Arquivo | Função |
+| --- | --- |
+| `estudio.py` | Atalhos: rascunho das cenas, prévia, final, folhas de quadros e conferência |
+| `cenas/<slug>.py` | Tudo que é de um vídeo só: cenas (`SC`), emoções (`EMO`), textos (`titulos`) e som (`EV`, `curvas`, `CORTE`) |
+| `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes |
+| `don.py` | O boneco: corpo, juntas, capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
+| `film.py` | Motor: fala, piscar, gestos, legendas e render |
+| `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso |
+| `align.py` | Alinha o áudio da narração ao roteiro e mede a abertura da boca |
+| `mix.py` | Junta vídeo, narração, trilha e efeitos, e acerta o volume final |
+| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/` e o piano original |
+| `modelo.py`, `catalogo.py` | Geram `modelo.png` e `catalogo.png` |
 
-## Casar imagem e som com a fala
+Peça que nasceu em um vídeo e serve para outros deve ir para `pecas.py` e ganhar uma foto em `catalogo.py`.
+Também dá para usar a de outro vídeo: `from cenas.dark_souls_lenha import templo`.
 
-- `em('cena', 'palavra')` devolve o instante, dentro da cena, em que a palavra começa. Aceita só o começo dela;
-  o terceiro argumento escolhe a repetição (0 é a primeira) e `fim=True` devolve quando ela termina. Use sempre
-  isso no lugar de tempos fixos: se a narração mudar, a cena acompanha. Cuidado com prefixos iguais
-  ("encontra" também acha "encontrar").
-- `titulos()` desenha os textos gigantes (Cinzel, com letra que queima).
-- Em `mix.py`, `EV['cena']` lista `(som, instante, volume)` e `auto()` traz as curvas da trilha, da fogueira e do piano.
-- `align.py`: `INI` dá o silêncio antes da primeira palavra e `EX` os respiros no fim de cada cena.
+## Escrever uma cena
 
-Peças prontas para reaproveitar em `film.py`: `fogo` (chamas), `ardendo` (corpo em chamas), `carvao` (pele em brasa),
-`cinza`, `brasao` (silhueta de brasa), `sombra` (sombra projetada em parede ou chão), `forno`, `bacia` e `fogueira`
-(cenário), `rei`, `velho`, `guerreiro` e `gente` (personagens originais), `clarao` (feixe de luz) e `lente` (vinheta).
+    def s_nome(u,D,t):      # u: segundos dentro da cena; D: duração dela; t: segundos do vídeo
+        fo=em('nome','fogo');z=sm(u/D)       # o fogo cresce quando ele fala "fogo"
+        q=DN(idle(t,**gesto(t,1)),None,t=t)      # None = expressão da frase (EMO) e boca da narração
+        return tela(join(q,forno(),bacia(),fogueira(t,1+rampa(u,fo,fo+.3))),(2-z,6.8,21-2*z),(0,6.4,0),42,'forno',[luzf(t)],t=t)
+
+- `em('cena', 'palavra')` devolve quando a palavra começa. Aceita só o começo dela; o terceiro argumento escolhe a
+  repetição (0 é a primeira) e `fim=True` devolve quando ela termina. Usar sempre isso no lugar de tempos fixos: se a
+  narração mudar, imagem e som acompanham. Cuidado com prefixos iguais ("encontra" também acha "encontrar").
+- `tela(malha, olho, alvo, abertura, clima, luzes)` é a câmera. Os climas estão em `G`, e `clima(a,b,k)` mistura dois.
+- `rampa(u,a,b)` vai de 0 a 1 entre dois instantes; `mix(a,b,k)` e `pm(pose1,pose2,k)` misturam pontos e poses.
+- Cenário novo: função com `@unico` que começa com `semente(n)`. Assim ele é montado uma vez e sai sempre igual.
+- `EV['cena']` lista `(som, instante, volume)`. `curvas()` traz os volumes da trilha, da fogueira e do piano.
+- `align.py`: `INI` é o silêncio antes da primeira palavra e `EX`, os respiros no fim de cada cena.
+
+## O que aprendemos
+
+- **Gancho:** o primeiro quadro já é o impacto, com a ação começada e enchendo a tela. A fala entra em 0,3s.
+- **Laço:** na última cena, usar `tt=u-D` como relógio e terminar com a pose e a câmera do primeiro quadro.
+- **Cena parada cansa:** mais de 2 segundos sem mudança aparece logo nas folhas de quadros. Abrir perto de alguém e
+  revelar o tamanho da cena com a câmera.
+- **Figurantes em cores apagadas.** Roupa colorida rouba a atenção do Donecker e quebra o tom.
+- **Tela escura de repente** costuma ser a câmera dentro de um pilar. Feixe de luz forte lava o rosto: usar pouco.
+- **Close de olhos:** `VOZ['pisca']=0`, para ele não piscar bem na hora.
+- **Som:** a voz precisa ficar pelo menos 8 dB acima do fundo; o `confere` mede por cena. No vídeo do Dark Souls, o piano
+  de "espelho" ficou a 4 dB e a trilha de "mil-anos" a 7: baixar um pouco nos próximos.
+- **Música do jogo não entra.** Compor uma melodia própria em `sons.py` com a mesma emoção.
 
 ## Regras
 
 - Não mude rosto, roupa, cores ou proporção do boneco sem o dono do canal pedir.
-- Cena nova é uma função `s_nome(u, D, t)` em `film.py`, registrada em `SC`; a emoção de cada frase vai em `EMO`.
-- Respiros extras na narração ficam em `EX`, no `align.py`.
+- Personagem de jogo é sempre versão original nossa, sem copiar o visual.
 - Duração: cerca de 3 palavras por segundo com a voz do canal. Para 2min15, 405 palavras; o limite é 3 minutos.

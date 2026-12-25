@@ -40,7 +40,7 @@ personagens vêm de transcrições feitas pela comunidade; nenhuma foi conferida
 
 ## Imagem e som
 
-- Rei, vozes, guerreiro e cenários são modelos originais em low poly, feitos em código (`scripts/3d/film.py`).
+- Rei, vozes, guerreiro e cenários são modelos originais em low poly, feitos em código (`scripts/3d/cenas/dark_souls_lenha.py` e `pecas.py`).
   Nenhuma imagem do jogo foi usada.
 - Trilha e efeitos são síntese própria. O piano (`piano-das-cinzas.mp3`, `scripts/3d/sons.py`) é uma melodia
   original em ré menor, e não o tema de Gwyn.

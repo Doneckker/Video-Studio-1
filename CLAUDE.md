@@ -6,7 +6,8 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
 ## Formato: 3D ou 2D
 
 - **Vídeos de história** (o Donecker vivendo ou contando algo do universo de um jogo) são feitos em
-  **3D low poly**, com o módulo `scripts/3d/`. Ler `scripts/3d/README.md` antes de começar.
+  **3D low poly**, com o módulo `scripts/3d/`. Ler `scripts/3d/README.md` antes de começar: ele abre com
+  os pedidos do dono do canal para os próximos vídeos e traz o que já aprendemos.
 - **O formato 2D** (Remotion, com cenários e poses oficiais) continua disponível para notícias,
   curiosidades e quando o dono do canal pedir. Na dúvida sobre qual usar, perguntar.
 - No 3D, as regras de **Cenário** e **Apresentador** abaixo mudam: cenários, câmeras, poses e
@@ -45,7 +46,9 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
 
 ## Fluxo de trabalho
 
-- Vídeo 3D: seguir os comandos de `scripts/3d/README.md`.
+- Vídeo 3D: seguir os comandos de `scripts/3d/README.md` (`estudio.py nova`, `previa`, `final`, `confere`). As cenas de
+  cada vídeo ficam em `scripts/3d/cenas/<slug>.py`; peças prontas em `pecas.py`, com fotos em `catalogo.png`.
+  Pedido ou correção do dono que valha para outros vídeos entra no README do 3D na mesma hora.
 - Novo vídeo 2D: `npm run studio -- new <slug>`, escrever `productions/<slug>/roteiro.md`,
   depois `npm run studio -- make <slug>` (ou etapa por etapa; ver `docs/PRODUCAO.md`).
 - Voz: o Donecker interpreta cada frase. Marcar emoções no roteiro com tags em inglês

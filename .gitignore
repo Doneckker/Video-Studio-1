@@ -12,3 +12,5 @@ out
 build
 # WAV gerado por scripts/3d/align.py a partir do narracao.mp3
 public/productions/*/voice/narracao.wav
+# modelo de transcricao baixado por scripts/3d/estudio.py confere --fala
+scripts/3d/.modelos
