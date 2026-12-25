@@ -67,7 +67,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
    o histórico do git guarda. Se a antiga for melhor, é a nova que sai.
 4. **Medir, não achar.** `estudio.py compara` (cerca de 1 minuto) desenha todas as cenas prontas com o código do GitHub e
    com o seu, e mostra tempo, diferença de imagem e o que quebrou. Com nomes, `compara escolha soma` mede só elas, com
-   mais precisão. Só fica a troca que:
+   mais precisão. Rodar sozinho, sem render, lint ou build ao mesmo tempo: junto, já acusou 47% a mais onde não havia nada. Só fica a troca que:
    - faz a mesma ação e aceita os mesmos momentos e ajustes;
    - tem imagem igual ou melhor (olhar `out/compara.png`): nunca trocar qualidade por velocidade;
    - é mais rápida ou, com o mesmo tempo, mais curta e simples. Numa cena só, menos de 25% costuma ser oscilação da máquina;
@@ -140,6 +140,9 @@ Parado, o Donecker mexe os dedos sozinho, e a mão abre nos gestos da fala. Para
 
 - Com roupa de aventura: `aventureiro('jovem','cacador',...)` recebe o mesmo que `morador()`. Trajes: `guerreiro`, `paladino`, `mago`,
   `cacador`, `ladino`, `sacerdote`, `xama` e `novato`.
+
+- Multidão: `faz('conversa',nome,t,i)` dá a pose no ritmo de cada um (`conversa`, `ri`, `danca`, `acena`, `medo`, `fraco`); `corre(fase)` e
+  `agachado(t)` são as outras. `rumo(a,b)` é o giro para um ponto olhar o outro.
 
 ### Bichinhos
 

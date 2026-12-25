@@ -192,3 +192,39 @@ def rua_hoje():
     for i in range(-20,20): box(m,(i*4.0,.18,-11),(3.92,.4,6),'x',srgb('#66605f')*r.uniform(.85,1.12));m.quad(*[np.array(p) for p in((i*4.+.4,.02,4),(i*4.+2.6,.02,4),(i*4.+2.6,.02,4.4),(i*4.+.4,.02,4.4))],srgb('#a89a72'),'x')
     for x in(-19,3,25): lathe(m,[(0,.45),(.6,.4),(.7,.18),(13,.14)],'x',srgb('#26242c'),(x,.3,-8.6),seg=6);box(m,(x,13.2,-7.6),(.3,.3,2.4),'x',srgb('#26242c'));lathe(m,[(12.4,.8),(13.1,.3)],'x',srgb('#26242c'),(x,0,-6.5),seg=8);lathe(l,[(12.2,.55),(12.42,.6)],'x',srgb('#ffcf8a'),(x,0,-6.5),seg=8)
     q=static(l);q[2][:]=2.6;return static(m),q
+# ---- gabinete, tampo de mesa e o quarto atras de uma janela
+@unico
+def gabinete():
+    """sala de estudo: assoalho, estantes de livros, janela redonda. A mesa fica por conta de quem usa"""
+    r=don.rng;m=M();
+    for i in range(-10,11): box(m,(i*1.9,-.2,0),(1.84,.4,34),'x',srgb('#5a3c2a')*r.uniform(.75,1.1))
+    box(m,(0,12,-11),(44,26,1),'x',srgb('#4a3a36'))
+    for x0 in(-15,-5.4,5.4,15):
+        for y in(0,4.2,8.4,12.6): box(m,(x0,y+.2,-9.6),(8.8,.4,2.4),'x',srgb('#5e3d28'))
+        for s in(-1,1): box(m,(x0+s*4.4,8.4,-9.6),(.5,17,2.6),'x',srgb('#523422'))
+        for y in(.4,4.6,8.8):
+            x=x0-4.0
+            while x<x0+3.8:
+                w=r.uniform(.35,.75);h=r.uniform(2.3,3.4)
+                if r.random()<.86: box(m,(x+w/2,y+h/2,-9.3),(w*.94,h,1.6),'x',srgb(('#7a2f28','#8a6a3a','#3f5a52','#4a4466','#6a4a34','#a08a62')[r.integers(6)])*r.uniform(.7,1.1),rot('z',r.uniform(-3,3)))
+                x+=w
+    return static(m)
+def tampo(o,w,d,h=4.,c='#6a4630'):
+    m=M();o=np.array(o,float)
+    for i in range(5): box(m,o+[(i-2)*w/5,h-.18,0],(w/5-.05,.36,d),'x',srgb(c)*don.rng.uniform(.85,1.15))
+    for x in(-1,1):
+        for z in(-1,1): box(m,o+[x*(w/2-.4),(h-.3)/2,z*(d/2-.4)],(.42,h-.3,.42),'x',srgb(c)*.75)
+    return static(m)
+@unico
+def comodo(cor='#b8794a',porta=0):
+    """quarto atras de uma janela, com o centro da janela na origem e o fundo em z=-6"""
+    m=M();c=srgb(cor);b=3.6;x=3.3;f=-3.55
+    m.quad(V(-x,f,-6),V(x,f,-6),V(x,b,-6),V(-x,b,-6),c,'x');[m.quad(V(s*x,f,-.8),V(s*x,f,-6),V(s*x,b,-6),V(s*x,b,-.8),c*.8,'x') for s in(-1,1)];m.quad(V(-x,f,-.8),V(x,f,-.8),V(x,f,-6),V(-x,f,-6),srgb('#6a4630'),'x');m.quad(V(-x,b,-.8),V(x,b,-.8),V(x,b,-6),V(-x,b,-6),c*.6,'x');box(m,(0,f+.3,-5.9),(6.6,.5,.2),'x',c*.55)
+    if porta: box(m,(1.5,-1.0,-5.95),(2.3,5.0,.2),'x',srgb('#1a1620'));[box(m,(1.5+s*1.25,-1.0,-5.9),(.25,5.2,.3),'x',srgb('#e2cfae')) for s in(-1,1)];box(m,(1.5,1.6,-5.9),(2.75,.25,.3),'x',srgb('#e2cfae'));box(m,(3.0,-1.0,-4.9),(.16,4.9,2.2),'x',srgb('#8a5a3a'),rot('y',12))
+    else: box(m,(-1.6,.9,-5.9),(1.5,1.9,.12),'x',srgb('#4a3426'));box(m,(-1.6,.9,-5.82),(1.2,1.6,.1),'x',srgb('#7f9a8a'))
+    return static(m)
+def abajur(o,t=0): m=M();o=V(*o);lathe(m,[(0,.35),(.12,.32),(.18,.07),(1.5,.06)],'x',srgb('#4a3426'),o,seg=7);l=M();lathe(l,[(1.3,.62),(2.15,.36)],'x',srgb('#ffd08a'),o,seg=9);b=static(l);b[2][:]=1.6;return join(static(m),b)
+def pano_janela(x0,x1,t,c='#8a3a30',v=0,z=-.95):
+    m=M();n=max(3,int(abs(x1-x0)/.28));k=srgb(c)
+    for i in range(n): a,b=x0+(x1-x0)*i/n,x0+(x1-x0)*(i+1)/n;w=lambda x,y:V(x+v*(1-y)*.9*math.sin(t*1.7+x)+v*(1-y)*.7,-2.35+4.7*y,z+.10*(1 if int(round((x-x0)/(x1-x0)*n))%2 else -1)+v*(1-y)*.6);[m.quad(w(a,q/3),w(b,q/3),w(b,(q+1)/3),w(a,(q+1)/3),k*(1 if i%2 else .8),'x',v=.03) for q in range(3)]
+    return static(m)

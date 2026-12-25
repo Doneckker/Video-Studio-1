@@ -221,3 +221,29 @@ def chama(o,t,s=1.,seed=0):
     if s<.05: return None
     r=np.random.default_rng(seed);return fogo(np.array(o)+r.normal(0,.10,(13,3))*[1,.6,1]*s,t+seed*.37,.46*s,1.25*s,1.6,seed)
 def luzt(o,t,k=1.,seed=0,r=6.): f=k*(1+.12*math.sin(t*11+seed)+.08*math.sin(t*23+seed*2));return (o[0],o[1]+.5,o[2],1.7*f,.74*f,.23*f,r)
+# ---- o que a multidao faz: conversar, rir, dancar, correr, agachar; objeto e luz na mao
+def rumo(a,b): return math.degrees(math.atan2(b[0]-a[0],b[2]-a[2]))
+def faz(acao,nome,t,k=0):
+    """pose de quem esta na praca, no ritmo de cada um"""
+    v,f=ritmo(nome,k);a=t*v+f;p=vive(nome,t,k)
+    if acao=='conversa': g=sm(.5+.9*math.sin(a*1.1));p.update(armR=(-26*g-4,0,-8-6*g),foreR=(-30-52*g+10*math.sin(a*5)*g,0,0),armL=(-12,0,8),foreL=(-30-26*(1-g),0,0),head=(-2+4*math.sin(a*2.2),8*math.sin(a*.8),3*math.sin(a*1.5)))
+    elif acao=='ri': b=abs(math.sin(a*6));p.update(spine=(-7+5*b,0,0),head=(-12+7*b,0,0),armL=(-20,0,10),foreL=(-62,0,0),armR=(-20,0,-10),foreR=(-62,0,0))
+    elif acao=='danca':
+        b=a*4.6;s,c=math.sin(b),math.cos(b);p.update(bob=-.32*abs(s),hips=(0,16*s,7*s),spine=(3,-14*s,-9*s),head=(-6,8*s,8*s),armL=(-138-30*s,0,-22),armR=(-138+30*s,0,22),foreL=(-26,0,0),foreR=(-26,0,0),thighL=(-34*max(0,c),0,6),shinL=(48*max(0,c),0,0),thighR=(-34*max(0,-c),0,-6),shinR=(48*max(0,-c),0,0))
+    elif acao=='acena': p.update(armR=(-150,0,-24+10*math.sin(a*7)),foreR=(-22,0,-14*math.sin(a*7)),head=(-6,6*math.sin(a),0))
+    elif acao=='medo': p.update(spine=(-10,0,0),armL=(-62,0,16),armR=(-62,0,-16),foreL=(-70,0,0),foreR=(-70,0,0),head=(-4,14*math.sin(a*2.4),0),thighL=(-10,0,4),thighR=(12,0,-4))
+    elif acao=='fraco': p.update(spine=(24+4*math.sin(a*3),0,5*math.sin(a*2)),head=(16,6*math.sin(a*2),0),armL=(-18,0,12),armR=(-44,0,10),foreR=(-86,0,0),bob=-.35,thighL=(-20,0,4),shinL=(30,0,0),thighR=(-8,0,-4),shinR=(22,0,0))
+    return p
+def corre(ph,am=1.,**k):
+    s,c=math.sin(ph),math.cos(ph);d={'bob':.28*abs(c)*am,'hips':(0,8*s*am,0),'spine':(17*am,-10*s*am,0),'head':(-13*am,4*s,0),'thighL':(-50*s*am-6,0,2),'thighR':(50*s*am-6,0,-2),'shinL':(am*(26+44*max(0,c)),0,0),'shinR':(am*(26+44*max(0,-c)),0,0),'armL':(50*s*am,0,10),'armR':(-50*s*am,0,-10),'foreL':(-78*am-10,0,0),'foreR':(-78*am-10,0,0)};d.update(k);return d
+def agachado(t,k=1.,**a):
+    """um joelho no chao, corpo inclinado para a frente"""
+    d=pm(idle(t),{'bob':-1.95,'spine':(16,0,0),'head':(6,0,0),'thighL':(-84,0,10),'shinL':(84,0,0),'thighR':(-8,0,-6),'shinR':(98,0,0),'footR':(20,0,0),'armL':(-30,0,10),'armR':(-20,0,-10),'foreL':(-50,0,0),'foreR':(-40,0,0)},k);d.update(a);return d
+def na_mao(I_,n,q,eixo,sobe=0,s=1.):
+    """prende uma peca (cabo na origem, ponta para +y) na mao n do morador; eixo no espaco do personagem"""
+    W=I_['W'];c,B=palma(W,n,.12);R=align(V(0,1,0),W['root'][0]@(np.array(eixo,float)/np.linalg.norm(eixo)));return I_['g'](q[0]*s@R.T+c+R@V(0,sobe,0)),q[1],q[2]
+def brilho_mao(I_,t,k=1.,n='LR'):
+    """luz dourada nas maos de quem cura: (malha, luzes)"""
+    L,F=[],[]
+    for j,h in enumerate(n): c=I_['g'](palma(I_['W'],h,.35,.25)[0]);r=np.random.default_rng(3+j);L.append(fogo(c+r.normal(0,.10,(9,3)),t,.34*k,.9,1.5,j));L.append(motes(t+j,int(14*k),c+[0,1,0],(1.6,3,1.6),j,'#ffe08a',.055,2.,3.,.3));F.append((*(c+[0,.4,.6]),1.05*k,.76*k,.32*k,5.))
+    L=[(q[0],np.maximum(q[1],srgb('#ffc84a')*.9),q[2]) for q in L if q is not None];return join(*L) if L else None,F

@@ -200,3 +200,11 @@ def ergue(q,v,o,seed=0,s=1.,leve=False,dur=.42):
     if k<.5: L.append(put(mk(seed%6),o+[.10*math.sin(v*70),.5*k,0],seed*47,s*(1-.5*k)))
     if k>.3: z=rampa(k,.3,.85);y=1+.18*math.sin(math.pi*rampa(k,.4,1));L.append(((q[0]-o)*[z,z*y,z]+o,q[1],q[2]))
     return join(*L,poeira(o,v-dur*.3,12,seed=seed,s=s))
+# ---- a praga correndo pelo chao
+def onda(o,r,t,k=1.,cor='#ff2a14'):
+    """anel vermelho que corre pelo chao, com crista"""
+    if r<.3 or k<=.02: return None
+    m=M();n=48;c=srgb(cor);o=np.array(o,float);P=lambda q,h,i:o+V(q*math.sin(2*math.pi*i/n),h,q*math.cos(2*math.pi*i/n))
+    for i in range(n):
+        h=(1.0+.55*math.sin(i*2.4+t*15)+.3*math.sin(i*5.1-t*9))*k*min(1,r/3);m.quad(P(max(0,r-1.7*k),.16,i),P(max(0,r-1.7*k),.16,i+1),P(r,.2,i+1),P(r,.2,i),c*.7,'x',v=.05);m.quad(P(r,.16,i),P(r,.16,i+1),P(r+.25,h*.55,i+1),P(r+.25,h*.55,i),c,'x',v=.05);m.tri(P(r+.25,h*.5,i),P(r+.25,h*.5,i+1),P(r+.55,h*1.25,i+.5),srgb('#ff8a50'),'x')
+    return lum(static(m),1.7)

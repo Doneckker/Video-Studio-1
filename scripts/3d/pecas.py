@@ -659,3 +659,24 @@ def sala_tv(m):
     for y in(3.95,9.25): box(m,(0,y,-2.6),(8.5,.4,1.6),'x',srgb('#17161b'))
     for x,y,c in((-7.5,9.5,'#7a2c22'),(7.4,10,'#2d4c60')): box(m,(x,y,-5.6),(2.6,3.6,.1),'x',srgb(c))
     box(m,(1.4,3.35,-.6),(1.5,.28,.7),'x',srgb('#26242c'));box(m,(-4.4,3.7,-.9),(.7,1,.7),'x',srgb('#a4452c'))
+# ---- do video do bichinho: curva, sumir em luz, corda e a mao do ceu
+V=lambda *a:np.array(a,float)   # ponto
+def poly(P,k):
+    """ponto numa curva suave que passa por P; k de 0 a 1"""
+    n=len(P)-1;x=min(.99999,max(0,k))*n;i=int(x);f=x-i;q=lambda j:np.array(P[min(n,max(0,j))],float);a,b,c,d=q(i-1),q(i),q(i+1),q(i+2);return .5*((2*b)+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f**3)
+def livre(k): return 1-(1-min(1,max(0,k)))**3
+def some(q,k,t,cor='#ffd98a',seed=0):
+    """a pessoa vira pontinhos de luz que sobem (saiu do jogo). k 0..1; ao contrario, ela volta"""
+    if k<=0: return q
+    if k>=1: return None
+    r=np.random.default_rng(seed).random((len(q[2]),3));c=q[0].mean(1);h=(c[:,1]-c[:,1].min())/max(1e-6,np.ptp(c[:,1]));v=np.clip((k*1.7-.55*(1-h)-.25*r[:,0])/.9,0,1);z=(1-v)**.8*np.where(v>0,1,1);up=np.stack([(r[:,1]-.5)*2.4*v,5.*v**1.5*(.5+r[:,0]),(r[:,2]-.5)*2.4*v],1);T=(q[0]-c[:,None])*z[:,None,None]+c[:,None]+up[:,None];m=v>.03;C=q[1].copy();E=q[2].copy();C[m]=C[m]*(1-np.clip(v[m,None]*3,0,1))+srgb(cor)*np.clip(v[m,None]*3,0,1);E[m]=np.maximum(E[m],2.6*np.clip(v[m]*3,0,1));i=z>.02;return T[i],C[i],E[i]
+def corda(a,b,k,t,cai_=.9,c='#c9a56a'):
+    """corda de a ate b, com fitas vermelhas; k = quanto ja esticou"""
+    if k<=0: return None
+    a,b=V(*a),V(*b);n=10;P=[a+(b-a)*k*j/n-[0,cai_*4*(j/n)*(1-j/n)*k*(1+.12*math.sin(t*3)),0] for j in range(n+1)];m=M()
+    for j in range(n): d=P[j+1]-P[j];box(m,(P[j]+P[j+1])/2,(.16,np.linalg.norm(d)+.05,.16),'x',srgb(c),align(V(0,1,0),d))
+    for j in range(1,n,2): w=.22+.1*math.sin(t*4+j);m.tri(P[j]+[-.3,0,.1],P[j]+[.3,0,.1],P[j]+[w-.2,-1.5,.15],srgb('#b8322a'),'x')
+    return static(m)
+def mao_do_ceu(o,t,pose='pinca',s=6.):
+    """mao gigante que desce das nuvens: a ponta dos dedos fica em o. Manga azul com barra dourada"""
+    T,tp=mao(-1,dedos(pose,t,.15));p0=(tp[3][0]+tp[4][0])/2;T=(T-p0)*s;q=(T,np.tile(srgb('#e9b48a'),(len(T),1))*(.9+.2*don.np.random.default_rng(1).random((len(T),1))),np.zeros(len(T)));m=M();c=(V(-1.12,6.3,0)+rot('z',-13)@V(0,-2.0,0)-p0)*s;az,ou=srgb('#34506e'),srgb('#d9a13c');lathe(m,[(0,2.3),(1.6,2.7),(30,5.4)],'x',az,c,rot('z',-13)@I,seg=10,cap=(1,0));lathe(m,[(-.2,2.5),(1.3,2.9)],'x',ou,c,rot('z',-13),seg=10,cap=(0,0));a=static(m);return join((q[0]+V(*o),q[1],q[2]),(a[0]+V(*o),a[1],a[2]))

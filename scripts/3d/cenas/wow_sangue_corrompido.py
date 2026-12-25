@@ -1,28 +1,7 @@
 """O bichinho que derrubou um mundo inteiro: World of Warcraft, 2005 (productions/wow-sangue-corrompido)"""
 import pecas
 from povo import *;from lugares import *;from bichos import *
-V=lambda *a:np.array(a,float)
-def rumo(a,b): return math.degrees(math.atan2(b[0]-a[0],b[2]-a[2]))
-def poly(P,k):
-    """ponto numa curva suave que passa por P; k de 0 a 1"""
-    n=len(P)-1;x=min(.99999,max(0,k))*n;i=int(x);f=x-i;q=lambda j:np.array(P[min(n,max(0,j))],float);a,b,c,d=q(i-1),q(i),q(i+1),q(i+2);return .5*((2*b)+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f**3)
 # ---- gente da praca
-def faz(acao,nome,t,k=0):
-    """pose de quem esta na praca, no ritmo de cada um"""
-    v,f=ritmo(nome,k);a=t*v+f;p=vive(nome,t,k)
-    if acao=='conversa': g=sm(.5+.9*math.sin(a*1.1));p.update(armR=(-26*g-4,0,-8-6*g),foreR=(-30-52*g+10*math.sin(a*5)*g,0,0),armL=(-12,0,8),foreL=(-30-26*(1-g),0,0),head=(-2+4*math.sin(a*2.2),8*math.sin(a*.8),3*math.sin(a*1.5)))
-    elif acao=='ri': b=abs(math.sin(a*6));p.update(spine=(-7+5*b,0,0),head=(-12+7*b,0,0),armL=(-20,0,10),foreL=(-62,0,0),armR=(-20,0,-10),foreR=(-62,0,0))
-    elif acao=='danca':
-        b=a*4.6;s,c=math.sin(b),math.cos(b);p.update(bob=-.32*abs(s),hips=(0,16*s,7*s),spine=(3,-14*s,-9*s),head=(-6,8*s,8*s),armL=(-138-30*s,0,-22),armR=(-138+30*s,0,22),foreL=(-26,0,0),foreR=(-26,0,0),thighL=(-34*max(0,c),0,6),shinL=(48*max(0,c),0,0),thighR=(-34*max(0,-c),0,-6),shinR=(48*max(0,-c),0,0))
-    elif acao=='acena': p.update(armR=(-150,0,-24+10*math.sin(a*7)),foreR=(-22,0,-14*math.sin(a*7)),head=(-6,6*math.sin(a),0))
-    elif acao=='medo': p.update(spine=(-10,0,0),armL=(-62,0,16),armR=(-62,0,-16),foreL=(-70,0,0),foreR=(-70,0,0),head=(-4,14*math.sin(a*2.4),0),thighL=(-10,0,4),thighR=(12,0,-4))
-    elif acao=='fraco': p.update(spine=(24+4*math.sin(a*3),0,5*math.sin(a*2)),head=(16,6*math.sin(a*2),0),armL=(-18,0,12),armR=(-44,0,10),foreR=(-86,0,0),bob=-.35,thighL=(-20,0,4),shinL=(30,0,0),thighR=(-8,0,-4),shinR=(22,0,0))
-    return p
-def corre(ph,am=1.,**k):
-    s,c=math.sin(ph),math.cos(ph);d={'bob':.28*abs(c)*am,'hips':(0,8*s*am,0),'spine':(17*am,-10*s*am,0),'head':(-13*am,4*s,0),'thighL':(-50*s*am-6,0,2),'thighR':(50*s*am-6,0,-2),'shinL':(am*(26+44*max(0,c)),0,0),'shinR':(am*(26+44*max(0,-c)),0,0),'armL':(50*s*am,0,10),'armR':(-50*s*am,0,-10),'foreL':(-78*am-10,0,0),'foreR':(-78*am-10,0,0)};d.update(k);return d
-def na_mao(I_,n,q,eixo,sobe=0,s=1.):
-    """prende uma peca (cabo na origem, ponta para +y) na mao n do morador; eixo no espaco do personagem"""
-    W=I_['W'];c,B=palma(W,n,.12);R=align(V(0,1,0),W['root'][0]@(np.array(eixo,float)/np.linalg.norm(eixo)));return I_['g'](q[0]*s@R.T+c+R@V(0,sobe,0)),q[1],q[2]
 _G=[('ferreiro','guerreiro'),('moca','sacerdote'),('velho','mago'),('jovem','cacador'),('loiro','paladino'),('mulher',None),('aba',None),('moca','xama'),('jovem','novato'),('curandeira','sacerdote'),('bone',None),('mae','mago'),('touca',None),('aba','ladino'),('loiro','cacador'),('avo',None),('ferreiro','xama'),('mulher','ladino'),('velho',None),('jovem','guerreiro')]
 def _roda():
     """34 pessoas espalhadas: (nome, traje, lugar, giro, acao)"""
@@ -36,13 +15,6 @@ RODA=_roda()
 LONGE=[(V(x,0,z),i) for i,(x,z) in enumerate([(-20,-25),(-6,-30),(-2,-34),(2,-31),(5,-36),(-4,-40),(3,-44),(19,-24),(-21,-12),(21,-8),(0,-50),(-19,-2),(20,3),(-3,-56)])]
 @unico
 def _longe(i): q=_G[(i*3)%len(_G)];return aventureiro(q[0],q[1],None,'feliz',(0,0,0),0,i*1.3,k=i)[0]
-def onda(o,r,t,k=1.,cor='#ff2a14'):
-    """anel vermelho que corre pelo chao, com crista"""
-    if r<.3 or k<=.02: return None
-    m=M();n=48;c=srgb(cor);o=np.array(o,float);P=lambda q,h,i:o+V(q*math.sin(2*math.pi*i/n),h,q*math.cos(2*math.pi*i/n))
-    for i in range(n):
-        h=(1.0+.55*math.sin(i*2.4+t*15)+.3*math.sin(i*5.1-t*9))*k*min(1,r/3);m.quad(P(max(0,r-1.7*k),.16,i),P(max(0,r-1.7*k),.16,i+1),P(r,.2,i+1),P(r,.2,i),c*.7,'x',v=.05);m.quad(P(r,.16,i),P(r,.16,i+1),P(r+.25,h*.55,i+1),P(r+.25,h*.55,i),c,'x',v=.05);m.tri(P(r+.25,h*.5,i),P(r+.25,h*.5,i+1),P(r+.55,h*1.25,i+.5),srgb('#ff8a50'),'x')
-    return lum(static(m),1.7)
 # ---- 1. o gancho
 VO=24.   # velocidade da onda
 def pulo(u):
@@ -100,35 +72,10 @@ def luzes_globo(k,t,R=2.7,n=900):
     if not len(P): return None
     P=P+.045*np.stack([np.sin(t*.9+f),np.cos(t*.7+2*f),np.sin(t*.8+3*f)],1);P/=np.linalg.norm(P,axis=1,keepdims=True);u=np.cross(P,[0,1,.02]);u/=np.linalg.norm(u,axis=1,keepdims=True);v=np.cross(P,u);s=(.035+.02*np.sin(t*4+f*5))[:,None]*on[:,None];q=P*R*1.055
     return np.stack([q-u*s-v*s*.6,q+u*s-v*s*.6,q+v*s],1),np.tile(srgb('#ffcf7a'),(len(P),1)),np.full(len(P),3.2)
-@unico
-def gabinete():
-    """sala de estudo: assoalho, estantes de livros, janela redonda. A mesa fica por conta de quem usa"""
-    r=don.rng;m=M();
-    for i in range(-10,11): box(m,(i*1.9,-.2,0),(1.84,.4,34),'x',srgb('#5a3c2a')*r.uniform(.75,1.1))
-    box(m,(0,12,-11),(44,26,1),'x',srgb('#4a3a36'))
-    for x0 in(-15,-5.4,5.4,15):
-        for y in(0,4.2,8.4,12.6): box(m,(x0,y+.2,-9.6),(8.8,.4,2.4),'x',srgb('#5e3d28'))
-        for s in(-1,1): box(m,(x0+s*4.4,8.4,-9.6),(.5,17,2.6),'x',srgb('#523422'))
-        for y in(.4,4.6,8.8):
-            x=x0-4.0
-            while x<x0+3.8:
-                w=r.uniform(.35,.75);h=r.uniform(2.3,3.4)
-                if r.random()<.86: box(m,(x+w/2,y+h/2,-9.3),(w*.94,h,1.6),'x',srgb(('#7a2f28','#8a6a3a','#3f5a52','#4a4466','#6a4a34','#a08a62')[r.integers(6)])*r.uniform(.7,1.1),rot('z',r.uniform(-3,3)))
-                x+=w
-    return static(m)
-def tampo(o,w,d,h=4.,c='#6a4630'):
-    m=M();o=np.array(o,float)
-    for i in range(5): box(m,o+[(i-2)*w/5,h-.18,0],(w/5-.05,.36,d),'x',srgb(c)*don.rng.uniform(.85,1.15))
-    for x in(-1,1):
-        for z in(-1,1): box(m,o+[x*(w/2-.4),(h-.3)/2,z*(d/2-.4)],(.42,h-.3,.42),'x',srgb(c)*.75)
-    return static(m)
 def vara(I_,n,t,alvo):
     """vara de pescar na mao n, com a linha ate o ponto alvo (mundo)"""
     m=M();lathe(m,[(-.6,.10),(1.2,.08),(5.2,.03)],'x','wood',seg=5);q=na_mao(I_,n,static(m),(0,.55,1));p=q[0].reshape(-1,3);b=p[np.argmax(p[:,2]*0+np.linalg.norm(p-I_['g'](I_['W']['hand'+n][0]@V(0,4,0)+I_['W']['hand'+n][1]),axis=1))];a=np.array(alvo,float);m=M();d=a-b;c=(a+b)/2;box(m,c,(.035,np.linalg.norm(d),.035),'x',srgb('#d8cdb8'),align(V(0,1,0),d));elipsoide(m,a,(.18,.2,.18),'x',srgb('#c2352a'),4,6);return join(q,static(m))
 def peixe(o,R): m=M();elipsoide(m,(0,0,0),(.26,.36,.72),'x',srgb('#e89a3a'),5,7);spike(m,(0,0,-.6),(0,.5,-1.25),.3,'x',srgb('#d9762a'),4,.3);spike(m,(0,0,-.6),(0,-.5,-1.25),.3,'x',srgb('#d9762a'),4,.3);[box(m,(s*.22,.08,.42),(.05,.14,.14),'x',srgb('#1a1010')) for s in(-1,1)];return put(static(m),o,R=R)
-def agachado(t,k=1.,**a):
-    """um joelho no chao, corpo inclinado para a frente"""
-    d=pm(idle(t),{'bob':-1.95,'spine':(16,0,0),'head':(6,0,0),'thighL':(-84,0,10),'shinL':(84,0,0),'thighR':(-8,0,-6),'shinR':(98,0,0),'footR':(20,0,0),'armL':(-30,0,10),'armR':(-20,0,-10),'foreL':(-50,0,0),'foreR':(-40,0,0)},k);d.update(a);return d
 def s_mundo(u,D,t):
     e=em_('mundo');mi=e('milhões');vi=e('vivendo')-.12;a1=vi;a2=e('mundo',1)-.18;a3=e('tempo')-.5;a4=e('cidades')-.38
     if u<a1:
@@ -368,16 +315,6 @@ def s_ossos(u,D,t):
 def placa():
     """placa de madeira com o desenho de uma caveirinha riscada"""
     m=M();lathe(m,[(0,.24),(8.2,.18)],'x','wood',seg=6);lathe(m,[(-.16,2.0),(.16,2.0)],'x',srgb('#caa06a'),(0,7.2,.3),rot('x',90),seg=12);lathe(m,[(.12,2.0),(.24,2.0),(.24,1.62),(.12,1.62)],'x',srgb('#b02a20'),(0,7.2,.3),rot('x',90),seg=12,cap=(0,0));caveira(m,(0,6.55,.42),I,1.0);box(m,(0,7.2,1.10),(3.4,.34,.16),'x',srgb('#c22d22'),rot('z',38));return static(m)
-def corda(a,b,k,t,cai_=.9,c='#c9a56a'):
-    """corda de a ate b, com fitas vermelhas; k = quanto ja esticou"""
-    if k<=0: return None
-    a,b=V(*a),V(*b);n=10;P=[a+(b-a)*k*j/n-[0,cai_*4*(j/n)*(1-j/n)*k*(1+.12*math.sin(t*3)),0] for j in range(n+1)];m=M()
-    for j in range(n): d=P[j+1]-P[j];box(m,(P[j]+P[j+1])/2,(.16,np.linalg.norm(d)+.05,.16),'x',srgb(c),align(V(0,1,0),d))
-    for j in range(1,n,2): w=.22+.1*math.sin(t*4+j);m.tri(P[j]+[-.3,0,.1],P[j]+[.3,0,.1],P[j]+[w-.2,-1.5,.15],srgb('#b8322a'),'x')
-    return static(m)
-def mao_do_ceu(o,t,pose='pinca',s=6.):
-    """mao gigante que desce das nuvens: a ponta dos dedos fica em o. Manga azul com barra dourada"""
-    T,tp=mao(-1,dedos(pose,t,.15));p0=(tp[3][0]+tp[4][0])/2;T=(T-p0)*s;q=(T,np.tile(srgb('#e9b48a'),(len(T),1))*(.9+.2*don.np.random.default_rng(1).random((len(T),1))),np.zeros(len(T)));m=M();c=(V(-1.12,6.3,0)+rot('z',-13)@V(0,-2.0,0)-p0)*s;az,ou=srgb('#34506e'),srgb('#d9a13c');lathe(m,[(0,2.3),(1.6,2.7),(30,5.4)],'x',az,c,rot('z',-13)@I,seg=10,cap=(1,0));lathe(m,[(-.2,2.5),(1.3,2.9)],'x',ou,c,rot('z',-13),seg=10,cap=(0,0));a=static(m);return join((q[0]+V(*o),q[1],q[2]),(a[0]+V(*o),a[1],a[2]))
 def s_quarentena(u,D,t):
     e=em_('quarentena');po=e('quarentena')-.45;nf=e('não')-.05;b1=e('estranha')-1.15;ZC=-8.;L=[*praca(),agua(FONTE_,t),motes(t,20,(0,6,0),(24,12,24),7,'#ff5a34',.05,.7,1.8,.6)];F=[];cr=clima('dia','rubro',.45)
     for i,(n,tr,o,g,ac) in enumerate(RODA):
@@ -402,11 +339,6 @@ def s_quarentena(u,D,t):
         hd=[('R',tuple(mix((-1.75,4.1,.4),(-1.25,6.4,1.9),h)))] if h>.02 else None;L.append(DN(p,None,(.6,0,4.2),-6,t=t,wind=.25,hand=hd,maos={'R':dedos(mp) if h>.02 else 'aberta','L':'solta' if sh_<.5 else 'aberta'},pulso={'R':((-.05,1,.05),(.2,.05,1),h)} if h>.02 else {'R':((-.75,.1,.6),(0,1,.1),sh_),'L':((.75,.1,.6),(0,1,.1),sh_)} if sh_>.02 else None));F.append((4,9,14,.75,.56,.38,10));z=x/(D-b1);eye=(2.0-1.5*z,6.4,20.5-1.5*z);at=(.1,5.9,2);fov=44
     return tela(join(*L),eye,at,fov,cr,F,t=t,ext=26,cen=(0,4,-4),shake=.5*max(0,1-abs(u-po-.05)/.3))
 # ---- 9. os que fugiram
-def some(q,k,t,cor='#ffd98a',seed=0):
-    """a pessoa vira pontinhos de luz que sobem (saiu do jogo). k 0..1; ao contrario, ela volta"""
-    if k<=0: return q
-    if k>=1: return None
-    r=np.random.default_rng(seed).random((len(q[2]),3));c=q[0].mean(1);h=(c[:,1]-c[:,1].min())/max(1e-6,np.ptp(c[:,1]));v=np.clip((k*1.7-.55*(1-h)-.25*r[:,0])/.9,0,1);z=(1-v)**.8*np.where(v>0,1,1);up=np.stack([(r[:,1]-.5)*2.4*v,5.*v**1.5*(.5+r[:,0]),(r[:,2]-.5)*2.4*v],1);T=(q[0]-c[:,None])*z[:,None,None]+c[:,None]+up[:,None];m=v>.03;C=q[1].copy();E=q[2].copy();C[m]=C[m]*(1-np.clip(v[m,None]*3,0,1))+srgb(cor)*np.clip(v[m,None]*3,0,1);E[m]=np.maximum(E[m],2.6*np.clip(v[m]*3,0,1));i=z>.02;return T[i],C[i],E[i]
 def s_fuga(u,D,t):
     e=em_('fuga');b1=e('teve',1)-.18;b2=e('voltou')-.32;L=[*estrada()];F=[(0,8,-44,3.2,.7,.35,18),(-8,14,-52,2.6,.6,.3,16)];L.append(motes(t,40,(0,14,-46),(40,26,8),7,'#ff5a34',.22,2.2,2.4,.8))
     if u<b1:
@@ -425,11 +357,6 @@ def s_fuga(u,D,t):
         q=aventureiro('loiro','cacador',p,ex,O,0,t,hand=(('L',(1.25,8.05,1.75)),('R',(-1.25,8.05,1.75))),maos='segurar',pulso={'L':((0,-.2,1),(0,-1,0)),'R':((0,-.2,1),(0,-1,0))})[0];L+=[some(q,k,t,seed=2),motes(t,int(34*(k>.02)+4),(13.4,6,11.6),(4,7,3),5,'#ffd98a',.07,-1.8,2.8,.4)];F+=[(12,7.5,17,1.05,.75,.45,7)];z=x/(D-b2);eye=(12.2+1.0*z,5.3,26-2.2*z);at=(13.2,4.7,13);fov=36
     return tela(join(*L),eye,at,fov,'tarde',F,t=t,ext=34,cen=(at[0],4,-4 if u<b1 else 6))
 # ---- 10. os que cuidaram
-def brilho_mao(I_,t,k=1.,n='LR'):
-    """luz dourada nas maos de quem cura: (malha, luzes)"""
-    L,F=[],[]
-    for j,h in enumerate(n): c=I_['g'](palma(I_['W'],h,.35,.25)[0]);r=np.random.default_rng(3+j);L.append(fogo(c+r.normal(0,.10,(9,3)),t,.34*k,.9,1.5,j));L.append(motes(t+j,int(14*k),c+[0,1,0],(1.6,3,1.6),j,'#ffe08a',.055,2.,3.,.3));F.append((*(c+[0,.4,.6]),1.05*k,.76*k,.32*k,5.))
-    L=[(q[0],np.maximum(q[1],srgb('#ffc84a')*.9),q[2]) for q in L if q is not None];return join(*L) if L else None,F
 def s_cuidaram(u,D,t):
     e=em_('cuidaram');b1=e('salvar')-.30;b2=e('teve',1)-.18;F=[]
     if u<b2: L=[*praca(),agua(FONTE_,t),motes(t,34,(0,6,0),(24,12,24),7,'#ff5a34',.06,.7,1.8,.6)];cr=clima('dia','rubro',.8)
@@ -529,7 +456,6 @@ def s_desligar(u,D,t):
         s=1 if i else -1;p=sitp(t+i,bob=-2.4,spine=(12-3*ol,0,0),head=(2+4*math.sin(t*1.3+i*2),(s*46)*ol*1.0+6*math.sin(t*.9+i),0),armL=(-44,0,2),foreL=(-62,0,-10),armR=(-50+3*math.sin(t*14)*(1-ol),0,0),foreR=(-58,0,14));q,I_=morador(n,p,'curioso',(x_,0,6.4),g,t,k=i,maos={'R':'pinca','L':'segurar'},cor=('#5a5468',.45));L.append(q);c=I_['g'](palma(I_['W'],'L',.25,.1)[0]);m=M();box(m,c+[0,.10,0],(1.5,.10,2.0),'x',srgb('#e8dcc0'),rot('y',g)@rot('x',-28));box(m,c+[0,.02,0],(1.7,.10,2.2),'x',srgb('#6a3a2a'),rot('y',g)@rot('x',-28));c=I_['g'](palma(I_['W'],'R',.15,.3)[0]);box(m,c,(.10,1.3,.10),'x',srgb('#d9a13c'),rot('x',25)@rot('z',20));L.append(static(m));m=M();box(m,(x_,1.3,7.0),(2.6,2.2,2.2),'x',srgb('#4c3222'));box(m,(x_,4.0,8.2),(2.6,4.0,.3),'x',srgb('#4c3222'));L.append(static(m) if 0 else None);m=M();box(m,(x_,1.0,6.4),(2.4,2.0,2.2),'x',srgb('#4c3222'));L.append(static(m))
     return tela(join(*L),(4.6-5.4*z,9.6-1.5*z,25.5-5.*z),(0,6.0,-1),42,'breu',[(0,6.6,1.0,2.4,1.1,.8,12),(-7,12,14,.55,.55,.72,15)],t=t,expo=1.85)
 # ---- 14. gente de verdade
-def livre(k): return 1-(1-min(1,max(0,k)))**3
 FIM4=[V(-2.5,0,-4.6),V(2.5,0,-4.6),V(-2.5,0,2.9),V(2.5,0,2.9)];COR4=['#8fb4d8','#d8b45a','#ffd98a','#ff4a2c']
 @unico
 def _mapa(lado):
@@ -591,19 +517,6 @@ def s_mapa(u,D,t):
     return tela(join(*L),eye,at,fov,'salao',F,t=t,ext=16,cen=(0,4,0),expo=1.45)
 # ---- 15. janelas
 FUROS=((1,3),(3,2),(1,1),(3,0));ZP=-14.
-@unico
-def comodo(cor='#b8794a',porta=0):
-    """quarto atras de uma janela, com o centro da janela na origem e o fundo em z=-6"""
-    m=M();c=srgb(cor);b=3.6;x=3.3;f=-3.55
-    m.quad(V(-x,f,-6),V(x,f,-6),V(x,b,-6),V(-x,b,-6),c,'x');[m.quad(V(s*x,f,-.8),V(s*x,f,-6),V(s*x,b,-6),V(s*x,b,-.8),c*.8,'x') for s in(-1,1)];m.quad(V(-x,f,-.8),V(x,f,-.8),V(x,f,-6),V(-x,f,-6),srgb('#6a4630'),'x');m.quad(V(-x,b,-.8),V(x,b,-.8),V(x,b,-6),V(-x,b,-6),c*.6,'x');box(m,(0,f+.3,-5.9),(6.6,.5,.2),'x',c*.55)
-    if porta: box(m,(1.5,-1.0,-5.95),(2.3,5.0,.2),'x',srgb('#1a1620'));[box(m,(1.5+s*1.25,-1.0,-5.9),(.25,5.2,.3),'x',srgb('#e2cfae')) for s in(-1,1)];box(m,(1.5,1.6,-5.9),(2.75,.25,.3),'x',srgb('#e2cfae'));box(m,(3.0,-1.0,-4.9),(.16,4.9,2.2),'x',srgb('#8a5a3a'),rot('y',12))
-    else: box(m,(-1.6,.9,-5.9),(1.5,1.9,.12),'x',srgb('#4a3426'));box(m,(-1.6,.9,-5.82),(1.2,1.6,.1),'x',srgb('#7f9a8a'))
-    return static(m)
-def abajur(o,t=0): m=M();o=V(*o);lathe(m,[(0,.35),(.12,.32),(.18,.07),(1.5,.06)],'x',srgb('#4a3426'),o,seg=7);l=M();lathe(l,[(1.3,.62),(2.15,.36)],'x',srgb('#ffd08a'),o,seg=9);b=static(l);b[2][:]=1.6;return join(static(m),b)
-def cortina(x0,x1,t,c='#8a3a30',v=0,z=-.95):
-    m=M();n=max(3,int(abs(x1-x0)/.28));k=srgb(c)
-    for i in range(n): a,b=x0+(x1-x0)*i/n,x0+(x1-x0)*(i+1)/n;w=lambda x,y:V(x+v*(1-y)*.9*math.sin(t*1.7+x)+v*(1-y)*.7,-2.35+4.7*y,z+.10*(1 if int(round((x-x0)/(x1-x0)*n))%2 else -1)+v*(1-y)*.6);[m.quad(w(a,q/3),w(b,q/3),w(b,(q+1)/3),w(a,(q+1)/3),k*(1 if i%2 else .8),'x',v=.03) for q in range(3)]
-    return static(m)
 def s_janelas(u,D,t):
     e=em_('janelas');h=[e('fugiram')-.42,e('espiaram')-.42,e('cuidaram')-.42,e('espalharam')-.42];P_=predio(5,4,5,'#6a5450',FUROS);C_=[V((i-2)*JX,6.6+k*JY,ZP) for i,k in FUROS];L=[*rua_hoje(),put(P_[0],(0,0,ZP)),put(P_[1],(0,0,ZP))]
     for i,(x,c) in enumerate(((-36.5,'#4a4a5c'),(36.5,'#5a5048'))): q=predio(5,3+i,9+i,c);L+=[put(q[0],(x,0,ZP-1.5)),put(q[1],(x,0,ZP-1.5))]
@@ -611,12 +524,12 @@ def s_janelas(u,D,t):
     for j,c in enumerate(C_):
         x=u-h[j];ac=rampa(u,.9+j*.75,1.1+j*.75);w=[];ne=u>h[j]-.6 and u<(h[j+1]+.35 if j<3 else 99);k=ac
         if j==0:
-            k=ac*(1-rampa(x,.85,.95));go=rampa(x,-.25,.95);p=walk(t*8,.9,head=(-4,-50*(1-rampa(x,.25,.5)),0));q,I_=morador('jovem',p,'medo',(-1.9+3.6*go,-3.5,-3.4),72,t,.5,obj=None,maos={'R':'punho','L':'punho'});w=[q,put(comodo('#b8794a',1)),abajur((-2.4,-3.5,-4.8))];b=I_['g'](palma(I_['W'],'R',.1,.2)[0]);m=M();box(m,b-[0,.62,0],(1.5,1.05,.5),'x',srgb('#6a3a26'),rot('y',72-90));box(m,b-[0,.62,0],(1.55,.16,.55),'x',srgb('#d0a050'),rot('y',72-90));w.append(static(m));w+=[cortina(-1.75,-1.2,t),cortina(1.75,1.2,t)]
+            k=ac*(1-rampa(x,.85,.95));go=rampa(x,-.25,.95);p=walk(t*8,.9,head=(-4,-50*(1-rampa(x,.25,.5)),0));q,I_=morador('jovem',p,'medo',(-1.9+3.6*go,-3.5,-3.4),72,t,.5,obj=None,maos={'R':'punho','L':'punho'});w=[q,put(comodo('#b8794a',1)),abajur((-2.4,-3.5,-4.8))];b=I_['g'](palma(I_['W'],'R',.1,.2)[0]);m=M();box(m,b-[0,.62,0],(1.5,1.05,.5),'x',srgb('#6a3a26'),rot('y',72-90));box(m,b-[0,.62,0],(1.55,.16,.55),'x',srgb('#d0a050'),rot('y',72-90));w.append(static(m));w+=[pano_janela(-1.75,-1.2,t),pano_janela(1.75,1.2,t)]
         if j==1:
-            ab=.16+.42*rampa(x,.05,.4);sw=math.sin((x-.3)*6)*rampa(x,.3,.5);O=V(.05,-3.75,-2.05);q,I_=morador('moca',idle(t,spine=(8,0,0),head=(0,16*sw,0)),expr('medo',ox=.09*sw,pal=.05),O,0,t,.5,k=2,hand=('R',(-1.0,7.0,1.5)),maos={'R':'segurar'});w=[q,put(comodo('#8a5f4a')),abajur((-2.2,-3.5,-4.6)),cortina(-1.75,-ab,t,'#a08a5c'),cortina(1.75,ab,t,'#a08a5c')]
+            ab=.16+.42*rampa(x,.05,.4);sw=math.sin((x-.3)*6)*rampa(x,.3,.5);O=V(.05,-3.75,-2.05);q,I_=morador('moca',idle(t,spine=(8,0,0),head=(0,16*sw,0)),expr('medo',ox=.09*sw,pal=.05),O,0,t,.5,k=2,hand=('R',(-1.0,7.0,1.5)),maos={'R':'segurar'});w=[q,put(comodo('#8a5f4a')),abajur((-2.2,-3.5,-4.6)),pano_janela(-1.75,-ab,t,'#a08a5c'),pano_janela(1.75,ab,t,'#a08a5c')]
         if j==2:
-            b=math.sin(t*2.2);q1,_=morador('avo',sitp(t,armL=(-46,0,-6),armR=(-46,0,6),foreL=(-62,0,-8),foreR=(-62,0,8),bob=-2.4,head=(2,16,0)),'feliz',(-.95,-3.5,-3.2),38,t,.5,maos='segurar');q2,I_=morador('jovem',idle(t,spine=(17+2*b,0,0),head=(4,0,0)),'sereno',(1.45,-3.5,-3.3),-66,t,.5,k=4,hand=(('L',(.42,5.0,2.3)),('R',(-.42,5.0,2.3))),maos='segurar');bw=(I_['g'](palma(I_['W'],'L',.1,.2)[0])+I_['g'](palma(I_['W'],'R',.1,.2)[0]))/2;m=M();lathe(m,[(0,.14),(.12,.32),(.30,.38)],'x',srgb('#d9cdb0'),bw+[0,-.05,0],seg=9);box(m,(-1.0,-3.0,-3.6),(1.5,1.3,1.4),'x',srgb('#6a4a5a'));box(m,(-1.15,-1.8,-4.3),(1.6,3.0,.35),'x',srgb('#6a4a5a'));w=[q1,q2,static(m),put(comodo('#c08a50')),abajur((2.5,-3.5,-5.0)),motes(t,9,bw+[0,.9,0],(.4,1.4,.4),3,'#fff0d8',.05,.9,1.2,.15),cortina(-1.75,-1.35,t,'#7a5a3a'),cortina(1.75,1.35,t,'#7a5a3a')]
-        if j==3: w=[put(comodo('#a8703f',1)),abajur((-2.2,-3.5,-4.6)),cortina(-1.75,-.95,t,'#9a8a78',.55),cortina(1.75,1.2,t,'#9a8a78',.35)];m=M();box(m,(-.4,-2.9,-4.2),(1.3,1.1,1.2),'x',srgb('#5a4636'));box(m,(-.4,-1.6,-4.75),(1.3,1.8,.2),'x',srgb('#5a4636'));w.append(static(m))
+            b=math.sin(t*2.2);q1,_=morador('avo',sitp(t,armL=(-46,0,-6),armR=(-46,0,6),foreL=(-62,0,-8),foreR=(-62,0,8),bob=-2.4,head=(2,16,0)),'feliz',(-.95,-3.5,-3.2),38,t,.5,maos='segurar');q2,I_=morador('jovem',idle(t,spine=(17+2*b,0,0),head=(4,0,0)),'sereno',(1.45,-3.5,-3.3),-66,t,.5,k=4,hand=(('L',(.42,5.0,2.3)),('R',(-.42,5.0,2.3))),maos='segurar');bw=(I_['g'](palma(I_['W'],'L',.1,.2)[0])+I_['g'](palma(I_['W'],'R',.1,.2)[0]))/2;m=M();lathe(m,[(0,.14),(.12,.32),(.30,.38)],'x',srgb('#d9cdb0'),bw+[0,-.05,0],seg=9);box(m,(-1.0,-3.0,-3.6),(1.5,1.3,1.4),'x',srgb('#6a4a5a'));box(m,(-1.15,-1.8,-4.3),(1.6,3.0,.35),'x',srgb('#6a4a5a'));w=[q1,q2,static(m),put(comodo('#c08a50')),abajur((2.5,-3.5,-5.0)),motes(t,9,bw+[0,.9,0],(.4,1.4,.4),3,'#fff0d8',.05,.9,1.2,.15),pano_janela(-1.75,-1.35,t,'#7a5a3a'),pano_janela(1.75,1.35,t,'#7a5a3a')]
+        if j==3: w=[put(comodo('#a8703f',1)),abajur((-2.2,-3.5,-4.6)),pano_janela(-1.75,-.95,t,'#9a8a78',.55),pano_janela(1.75,1.2,t,'#9a8a78',.35)];m=M();box(m,(-.4,-2.9,-4.2),(1.3,1.1,1.2),'x',srgb('#5a4636'));box(m,(-.4,-1.6,-4.75),(1.3,1.8,.2),'x',srgb('#5a4636'));w.append(static(m))
         s=1 if ne else 1
         for q in w:
             if q is not None: L.append((q[0]+c,q[1]*(.10+.90*k),q[2]*k if (q[2]>0).any() else q[2]))
@@ -691,20 +604,20 @@ def curvas(S,tot):
     fo=[(0,.0),(f('mapa')-.1,.0),(f('mapa')+.4,.10),(z('mapa')-.2,.10),(f('janelas'),.0),(f('quem')-.05,.0),(f('quem')+.3,.75),(a('quem','certo')+.3,.75),(a('quem','ele'),.12),(z('quem'),.05),(z('quem')+.2,.0),(tot,.0)]
     return sorted(tr,key=lambda p:p[0]),fo,[],.03
 MOMENTO={
- 'raposa':dict(meu='ela olha para trás, para ele, e o rosto dele fica triste'),
- 'mundo':dict(milhões='a mesa mostra o globo e a câmera chega perto',vivendo='as luzinhas acendem no globo',mundo_1='corte: gente na praça',tempo='corte: outro grupo, danças',cidades='corte: a feira'),
- 'templo-novo':dict(fundo='corte: dentro do templo, os olhos do chefe acendem'),
- 'portao':dict(saiu='ele passa pela porta do templo',acabou='o vermelho some',pelo='ele olha para a câmera'),
- 'bolsa':dict(bichinhos='corte: a raposinha com medo',muita='corte: três jogadores guardam os bichos nas bolsas',eu='corte: ele abre a bolsa',meu='ela pula para dentro',guardado='a bolsa pulsa em vermelho'),
- 'praca':dict(gente='corte: grupo conversando',vendendo='corte: vendedor ergue a espada',chamei='corte: ele abre a bolsa e ela salta',passear='ele faz carinho e fica vermelho',segundos='corte: o vermelho pula de um para outro',todo='começam a cair'),
- 'ossos':dict(novatos='corte: os novatos',caíam='caem em ossos',levantavam='os ossos viram gente de novo',caíam_1='caem de novo',questão='corte: a cidade vista de cima enche de ossos',tapete='tudo branco'),
+ 'raposa':dict(ele='ele olha para ela, ainda em choque',meu='ela olha para trás, para ele, e o rosto dele fica triste'),
+ 'mundo':dict(amizades='só o som: latidinho',milhões='a mesa mostra o globo e a câmera chega perto',vivendo='as luzinhas acendem no globo',mundo_1='corte: gente na praça',tempo='corte: outro grupo, danças',cidades='corte: a feira'),
+ 'templo-novo':dict(naquele='entra o texto com o mês',abriram='os olhos da porta de pedra acendem',chefe='os olhos enormes se abrem no escuro',maldição='só o som: rosnado',diferente='as correntes aparecem presas aos pulsos dele',pegava='a luz vermelha desce pelas correntes e ele fica vermelho',alguém='o vermelho começa a passar para os vizinhos',adoeceu='os vizinhos ficam vermelhos',fundo='corte: dentro do templo, os olhos do chefe acendem'),
+ 'portao':dict(plano='só o som: a raposinha estranha',saiu='ele passa pela porta do templo',acabou='o vermelho some',pelo='ele olha para a câmera'),
+ 'bolsa':dict(guardou='os bichos pulam para dentro das bolsas',doente='só o som: coração e chiado',bichinhos='corte: a raposinha com medo',muita='corte: três jogadores guardam os bichos nas bolsas',eu='corte: ele abre a bolsa',meu='ela pula para dentro',guardado='a bolsa pulsa em vermelho'),
+ 'praca':dict(espada='o vendedor levanta a espada inteira',amigo='só o som: latidinho',começou='a queda em ossos se espalha',gente='corte: grupo conversando',vendendo='corte: vendedor ergue a espada',chamei='corte: ele abre a bolsa e ela salta',passear='ele faz carinho e fica vermelho',segundos='corte: o vermelho pula de um para outro',todo='começam a cair'),
+ 'ossos':dict(aguentavam='só o som: coração',horas='só o som: ossos caindo ao longe',novatos='corte: os novatos',caíam='caem em ossos',levantavam='os ossos viram gente de novo',caíam_1='caem de novo',questão='corte: a cidade vista de cima enche de ossos',tapete='tudo branco'),
  'quarentena':dict(quarentena='a mão gigante finca a placa e as cordas esticam',não='começam a passar por baixo',estranha='corte: ele conta nos dedos',porque='terceiro dedo',ninguém='ele desiste e abre os braços'),
- 'fuga':dict(teve_1='corte: um deles para e ofega',saiu='ele vira pontinhos de luz',voltou='corte: volta atrás do muro',espiar='só os olhos por cima do muro'),
+ 'fuga':dict(só='só o som: passo na ponta dos pés',teve_1='corte: um deles para e ofega',saiu='ele vira pontinhos de luz',voltou='corte: volta atrás do muro',espiar='só os olhos por cima do muro'),
  'cuidaram':dict(salvar='corte: a curandeira ergue alguém dos ossos',teve_1='corte: o velho no portão',não='a câmera chega perto e ele grita com a voz da narração'),
- 'espalharam':dict(propósito='corte: encosta no doente e fica vermelho',saiu='corte: anda de braços abertos',só='ele ri'),
- 'colo':dict(aquilo='ele vê o vermelho nos dedos',era='ela lambe a mão dele'),
- 'desligar':dict(desligar='a tela apaga',ligar='a tela acende com a cidade limpa',novo='corte para dentro da praça',sumiu='o vermelho some',ossos='os ossos viram gente',dois='corte: duas silhuetas anotam diante da tela',esqueceram='as duas se olham'),
- 'mapa':dict(gente='as casinhas viram pessoas',escolhendo='quatro trilhas de luz',**{'2007':'o mapa dobra e vira a revista'}),
+ 'espalharam':dict(ver='só o som: ossos',outros='só o som: ossos',caírem='só o som: ossos',propósito='corte: encosta no doente e fica vermelho',saiu='corte: anda de braços abertos',só='ele ri'),
+ 'colo':dict(entender='só o som: gemidinho da raposinha',aquilo='ele vê o vermelho nos dedos',era='ela lambe a mão dele'),
+ 'desligar':dict(cientistas='só o som: papel',desligar='a tela apaga',ligar='a tela acende com a cidade limpa',novo='corte para dentro da praça',sumiu='o vermelho some',ossos='os ossos viram gente',dois='corte: duas silhuetas anotam diante da tela',esqueceram='as duas se olham'),
+ 'mapa':dict(jogo='as casinhas começam a pular',quebrado='as casinhas pulam no máximo',fazer='a câmera termina de subir',revistas='a raposinha aparece atrás da mesa',respeitadas='só o som: latidinho',mundo='a raposinha fica contente',gente='as casinhas viram pessoas',escolhendo='quatro trilhas de luz',**{'2007':'o mapa dobra e vira a revista'}),
  'janelas':dict(fugiram='primeira janela: alguém sai com a mala',espiaram='segunda: olhos na cortina',cuidaram='terceira: alguém cuida de uma senhora',espalharam='quarta: a janela vazia'),
- 'tres-dedos':dict(fugia='um dedo',curava='dois dedos',espalhava='três dedos',seja='a mão desce',embaixo='ele aponta para baixo')}
+ 'tres-dedos':dict(escreve='ele aponta para baixo',fugia='um dedo',curava='dois dedos',espalhava='três dedos',seja='a mão desce',embaixo='a raposinha se encolhe para pular')}
 DESC={'raposa':'A raposinha pula na câmera, pousa, uma onda vermelha sai das patas e a praça inteira cai em ossos. O Donecker aparece atrás, em choque.','mundo':'Globo de mesa com luzinhas e cortes rápidos de gente vivendo na cidade.','templo-novo':'A porta de um templo na selva se abre; no fundo, os olhos do chefe. A maldição passa de um para outro.','portao':'Ele sai doente do templo e o vermelho some na porta.','bolsa':'Na luta, todos guardam os bichinhos nas bolsas. Ele guarda a raposinha, e a bolsa pulsa em vermelho.','praca':'A feira cheia. Ele solta a raposinha para passear e a praga se espalha.','ossos':'Os fortes aguentam, os novatos caem, levantam e caem de novo. De cima, a cidade vira um tapete de ossos.','quarentena':'Uma mão gigante do céu põe placa e cordas, e todo mundo passa por baixo. Ele conta nos dedos e desiste.','fuga':'Gente correndo para longe da cidade. Um some em pontinhos de luz e volta só para espiar por cima do muro.','cuidaram':'Uma curandeira corre contra a multidão e ergue alguém dos ossos. No portão, um velho manda não entrar.','espalharam':'Um sorriso no escuro: ele encosta no doente de propósito e sai de braços abertos derrubando os outros.','colo':'Sozinho na praça vazia, com a raposinha no colo, ele entende de onde veio a praga.','desligar':'O mundo dentro de uma tela que desliga e liga de novo, limpo. Dois cientistas anotam.','mapa':'Pecinhas viram gente num mapa, seguem quatro caminhos, e o mapa vira a capa de uma revista.','janelas':'Rua de hoje, vazia, à noite. Quatro janelas: quem fugiu, quem espiou, quem cuidou e uma vazia.','tres-dedos':'Ele levanta três dedos, um por escolha, com a raposinha no ombro. Ela pula na câmera e emenda no começo.'}
