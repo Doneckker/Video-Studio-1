@@ -1,5 +1,5 @@
 // Composição em 1080x1920: posições medidas nos cenários oficiais.
-import type { Layout, Scene } from "../types";
+import type { ElementKind, Layout, Scene } from "../types";
 
 export type Rect = { x: number; y: number; w: number; h: number };
 /** Apresentador: x = centro do corpo, y = linha dos pés, height = altura visível. */
@@ -79,6 +79,44 @@ export const LAYOUTS: Record<Layout, LayoutSpec> = {
     captions: { x: 650, y: 1330, maxWidth: 560 },
     content: { x: 60, y: 330, w: 960, h: 760 },
   },
+  motion: {
+    presenter: { x: 225, y: 1890, height: 640 },
+    captions: { x: 670, y: 1240, maxWidth: 500 },
+    content: { x: 60, y: 240, w: 960, h: 900 },
+  },
+  stage: {
+    presenter: { x: 330, y: 1870, height: 900 },
+    captions: { x: 540, y: 845, maxWidth: 900 },
+    content: { x: 60, y: 240, w: 960, h: 480 },
+  },
+};
+
+/**
+ * Posição padrão (centro) e escala de cada elemento animado nas cenas `motion`/`stage`.
+ * O roteiro pode trocar com `x:`, `y:` e `escala:`. Mantém a área de conteúdo acima das
+ * legendas e longe das zonas de interface (topo 210 px, base 380 px).
+ */
+export const ELEMENT_SPOTS: Record<ElementKind, { x: number; y: number; scale: number }> = {
+  sign: { x: 610, y: 690, scale: 1 },
+  stamp: { x: 610, y: 640, scale: 1 },
+  burst: { x: 560, y: 560, scale: 1 },
+  bus: { x: 540, y: 330, scale: 1 },
+  calendar: { x: 560, y: 650, scale: 1 },
+  gameTitle: { x: 560, y: 600, scale: 1 },
+  phone: { x: 640, y: 720, scale: 1 },
+  magnifier: { x: 540, y: 640, scale: 1 },
+  seal: { x: 560, y: 700, scale: 1 },
+  mic: { x: 540, y: 600, scale: 1 },
+  chip: { x: 540, y: 1000, scale: 1 },
+  brush: { x: 900, y: 640, scale: 1 },
+  thought: { x: 700, y: 380, scale: 1 },
+  comments: { x: 540, y: 700, scale: 1 },
+  petition: { x: 600, y: 720, scale: 1 },
+  fireWord: { x: 560, y: 360, scale: 1 },
+  counter: { x: 560, y: 640, scale: 1 },
+  choices: { x: 540, y: 470, scale: 1 },
+  label: { x: 540, y: 255, scale: 1 },
+  dim: { x: 540, y: 960, scale: 1 },
 };
 
 /** Placa, título do gancho e nota das animações (layout effects). */

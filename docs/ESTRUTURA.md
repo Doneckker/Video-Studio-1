@@ -30,6 +30,7 @@ productions/<slug>/             Texto e dados de cada vídeo
   interpretacao.md              emoção de cada trecho da narração (gerado; revisar)
   interpretacao.json            análise emocional feita com IA (opcional, --ai)
   voice.json                    tempos da narração por cena, por trecho (com emoção) e por palavra
+  youtube.md                    comentário fixado e descrição (opcional, escrito à mão)
   video.json                    dados finais lidos pelo Remotion
   video3d.json                  tempos da voz e abertura da boca, lidos por scripts/3d
   CREDITOS.md                   fontes e créditos para a descrição do vídeo
@@ -57,13 +58,14 @@ src/                            Motor de vídeo (Remotion + React)
   components/                   Scenery, Embers, Presenter, Captions, MediaView, Panel, Plaque,
                                 AudioTrack, SceneFlash, SafeZones, FontLoader, FrameParts
   scenes/                       um componente por layout (Host, Frame, Showcase, Headline,
-                                Fact, Quote, Outro, Effects, Graphic)
+                                Fact, Quote, Outro, Graphic, Effects; Motion para motion/stage)
   effects/                      animações com placa de título (Flood, Pile, Counter, Stamp, Seal, Banner,
                                 Booths, Bars, Desk, Scroll, Conveyor, Calendar, PixelDev, Sparks)
   graphics/                     gráficos animados do layout graphic (Comparacao, Feed,
                                 Explosao, Pergaminho, Laboratorio, Clima, DejaVu, Cartas,
                                 Escolha), NeonCity (cidade ilustrativa) e utilidades
-  lib/                          catálogo, linha do tempo, movimento, contagem, tremor, assets,
+  elements/                     objetos soltos das cenas motion/stage (placa, carimbo, lupa, selo, contador…)
+  lib/                          catálogo, linha do tempo, movimento, contagem, tremor, assets, texto,
                                 ajuste de texto, texto no quadro (frame-text)
   Video.tsx                     ordem das camadas
   Root.tsx, productions.ts      registra uma composição por productions/<slug>/video.json

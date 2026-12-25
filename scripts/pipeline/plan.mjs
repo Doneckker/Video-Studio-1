@@ -20,6 +20,8 @@ const LAYOUT_MOODS = {
   quote: ["caution", "explain", "emphasis"],
   outro: ["outro", "calm"],
   graphic: ["emphasis", "explain"],
+  motion: ["emphasis", "explain", "reaction"],
+  stage: ["story", "calm", "outro"],
 };
 
 const NUMBER_RE = /(R\$\s?)?\d[\d.,]*\s?(%|mil\b|milh(ão|ões)|bilh(ão|ões)|trilh(ão|ões)|anos?\b|horas?\b|dias?\b|pessoas\b|jogadores\b|cópias\b|vezes\b|reais\b|dólares\b)/i;

@@ -14,11 +14,16 @@
 //   Texto narrado...
 //
 // Tipos: gancho, apresentador, quadro, destaque, manchete, numero, citacao, pergunta,
-//        grafico e animacao.
-// grafico = cena inteira pronta (ver graphics.mjs); animacao = placa de título + animações (effects.mjs):
+//        grafico, animacao, cena e palco.
+// Animações desenhadas pelo estúdio, em três formatos (lista com fotos em docs/ANIMACOES.md):
 //   [grafico: cartas | titulo: A DICA@comparar | itens: MESMO LUGAR@mesmo; MESMO CLIMA@mesmo]
+//       cena inteira pronta (graphics.mjs)
 //   [animacao: Demos grátis | estandes: 6 @ grátis]
-// "@ palavra" marca o momento pela fala (todas as formas em cues.mjs; lista em docs/PRODUCAO.md).
+//       placa de título + animações (effects.mjs)
+//   [cena: Gancho] ou [palco: Pergunta], com uma linha por elemento (elements.mjs):
+//   {placa: TEXTO | estilo: queda | em: palavra}   {pose: surpreso | em: milhões}   {tremor | em: guerra}
+//       objetos soltos; no palco o apresentador fica grande, perto da fogueira
+// As marcas de tempo ("@ palavra" e "em: palavra") são as mesmas em todos: ver cues.mjs.
 // Emoção da voz (ver scripts/pipeline/emotion.mjs): tags no texto, que valem até a
 // próxima tag da cena e nunca são faladas nem aparecem nas legendas:
 //   [excited] Você não vai acreditar no que aconteceu!
@@ -38,6 +43,7 @@ import { norm } from "../lib/common.mjs";
 import { cleanScript, parseTag } from "./emotion.mjs";
 import { parseCue } from "./cues.mjs";
 import { parseEffects } from "./effects.mjs";
+import { parseElement } from "./elements.mjs";
 import { parseGraphic } from "./graphics.mjs";
 
 const TYPES = {
@@ -50,11 +56,14 @@ const TYPES = {
   pergunta: "outro", final: "outro", encerramento: "outro", outro: "outro",
   animacao: "effects", effects: "effects",
   grafico: "graphic", graphic: "graphic",
+  cena: "motion", motion: "motion",
+  palco: "stage", stage: "stage",
 };
 
 const splitList = (v) => (v ?? "").split(";").map((s) => s.trim()).filter(Boolean);
 
-function parseDirective(line) {
+/** `[tipo: valor | opção: valor]` ou `{tipo: valor | opção: valor}` → { kind, value, opts }. */
+function parseOptions(line) {
   const body = line.trim().slice(1, -1);
   const parts = body.split("|").map((p) => p.trim()).filter(Boolean);
   const [head, ...rest] = parts;
@@ -67,9 +76,14 @@ function parseDirective(line) {
     if (i < 0) opts[norm(p)] = "sim";
     else opts[norm(p.slice(0, i))] = p.slice(i + 1).trim();
   }
-  const layout = TYPES[kind];
-  if (!layout) throw new Error(`Tipo de cena desconhecido no roteiro: [${body}]`);
-  return { kind, layout, value, opts };
+  return { kind, value, opts };
+}
+
+function parseDirective(line) {
+  const d = parseOptions(line);
+  const layout = TYPES[d.kind];
+  if (!layout) throw new Error(`Tipo de cena desconhecido no roteiro: ${line.trim()}`);
+  return { ...d, layout };
 }
 
 export function parseRoteiro(file) {
@@ -108,7 +122,13 @@ export function parseRoteiro(file) {
   for (const line of body.split("\n")) {
     if (/^\s*#/.test(line) && !current && !buffer.length) continue; // títulos markdown soltos
     const bracket = line.match(/^\s*\[(.+)\]\s*$/);
-    if (bracket && parseTag(bracket[1])) {
+    if (/^\s*\{.+\}\s*$/.test(line)) {
+      if (!current) throw new Error(`Elemento animado fora de uma cena marcada: ${line.trim()}`);
+      const item = parseElement(parseOptions(line));
+      if (item.element) (current.elements ??= []).push(item.element);
+      if (item.pose) (current.poseCues ??= []).push(item.pose);
+      if (item.shake) (current.shakes ??= []).push(item.shake);
+    } else if (bracket && parseTag(bracket[1])) {
       buffer.push(line.trim()); // tag de emoção sozinha na linha: vale para o texto seguinte
     } else if (bracket) {
       flush();
@@ -140,7 +160,7 @@ export function parseRoteiro(file) {
         }
       }
       if (o.titulo && !scene.graphic) scene.title = o.titulo;
-      if (["host", "frame", "showcase", "effects"].includes(scene.layout) && value) scene.title = value;
+      if (["host", "frame", "showcase", "effects", "motion", "stage"].includes(scene.layout) && value) scene.title = value;
       if (s.layout === "outro") scene.title = value || o.titulo || undefined;
       if (s.layout === "headline") {
         scene.headline = { title: value || o.titulo || "", source: o.fonte ?? "", date: o.data ?? "", url: o.url ?? "" };
@@ -156,8 +176,11 @@ export function parseRoteiro(file) {
       if (o.ilustrativa) scene.illustrative = o.ilustrativa === "sim";
       if (o.nota && !scene.graphic) scene.note = o.nota;
       if (o.legendas && /^n(a|ã)o$/.test(norm(o.legendas))) scene.hideCaptions = true;
-      const poseCues = [...splitList(o.reacao), ...splitList(o.troca)].map(parseCue);
-      if (poseCues.length) scene.poseCues = poseCues.map((c) => ({ pose: c.value, cue: c.cue }));
+      const poseCues = [...splitList(o.reacao), ...splitList(o.troca)].map(parseCue).map((c) => ({ pose: c.value, cue: c.cue }));
+      if (s.poseCues) poseCues.push(...s.poseCues);
+      if (poseCues.length) scene.poseCues = poseCues;
+      if (s.elements) scene.elements = s.elements;
+      if (s.shakes) scene.shakes = s.shakes;
       return scene;
     });
 

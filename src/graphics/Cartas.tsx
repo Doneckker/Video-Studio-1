@@ -2,7 +2,7 @@ import { AbsoluteFill, interpolate } from "remotion";
 import { Plaque } from "../components/Plaque";
 import { GRAPHIC_LAYOUTS } from "../config/layout";
 import { COLORS, FONTS } from "../config/theme";
-import { norm } from "./norm";
+import { norm } from "../lib/text";
 import type { GraphicProps } from "./common";
 import { SPRINGS, useGraphicClock } from "./common";
 

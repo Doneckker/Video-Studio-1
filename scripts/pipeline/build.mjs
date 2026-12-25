@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { ROOT, log, norm, paths, readJson, warn, writeJson } from "../lib/common.mjs";
 import { fitForMedia } from "../lib/media-fit.mjs";
 import { cuedPoseBeats } from "./cues.mjs";
+import { timeElements } from "./elements.mjs";
 import { timeEffects, titleCues } from "./effects.mjs";
 import { timeGraphic } from "./graphics.mjs";
 import { SFX } from "./sfx.mjs";
@@ -83,7 +84,11 @@ export function buildProduction(slug, { safeZones = false } = {}) {
   const poseIds = new Set(catalog.poses.map((p) => p.id));
   const timing = new Map(voice.scenes.map((s) => [s.id, s]));
 
-  const sfx = [{ src: SFX.riser, at: 0, volume: 0.22 }, { src: SFX.impact, at: 0.55, volume: 0.35 }];
+  // Abertura: subida + impacto (o gancho animado traz o próprio impacto).
+  const sfx = [{ src: SFX.riser, at: 0, volume: 0.22 }];
+  if (!plan.scenes[0]?.elements?.length) sfx.push({ src: SFX.impact, at: 0.55, volume: 0.35 });
+  const shakes = [];
+  const ducks = [];
   const scenes = plan.scenes.map((s, i) => {
     const t = timing.get(s.id);
     if (!t) throw new Error(`Cena ${s.id} sem narração: rode a etapa voice novamente.`);
@@ -121,6 +126,13 @@ export function buildProduction(slug, { safeZones = false } = {}) {
       scene.fx = timed.fx;
       sfx.push(...timed.sfx);
     }
+    if (s.elements?.length || s.shakes?.length) {
+      const timed = timeElements(s, ctx);
+      if (timed.elements.length) scene.elements = timed.elements;
+      shakes.push(...timed.shakes);
+      ducks.push(...timed.ducks);
+      sfx.push(...timed.sfx);
+    }
     if (s.titleStyle) scene.titleStyle = s.titleStyle;
     if (s.titleStyle === "hook") scene.titleCues = titleCues(s.title, scene, sceneWords);
     if (s.note) scene.note = s.note;
@@ -150,7 +162,9 @@ export function buildProduction(slug, { safeZones = false } = {}) {
     voiceEnvelope: voice.envelope,
     music: MUSIC,
     ambience: AMBIENCE,
-    sfx,
+    sfx: sfx.sort((a, b) => a.at - b.at),
+    shakes: shakes.length ? shakes : undefined,
+    ducks: ducks.length ? ducks : undefined,
     showSafeZones: safeZones,
   };
   writeJson(P.video, video);
@@ -167,6 +181,7 @@ function writeCredits(plan, research, P) {
   const media = plan.scenes.flatMap((s) => (s.media ?? []).map((m) => ({ scene: s.id, ...m })));
   const news = plan.scenes.filter((s) => s.headline?.title);
   const lines = [`# Créditos e fontes — ${plan.title}`, "", "Texto pronto para a descrição do vídeo.", "", "Fontes:"];
+  const before = lines.length;
   for (const s of news) lines.push(`- ${s.headline.source}: "${s.headline.title}"${s.headline.date ? ` (${s.headline.date})` : ""}${s.headline.url ? ` ${s.headline.url}` : ""}`);
   for (const c of research.claims ?? []) for (const src of c.sources ?? []) lines.push(`- ${src.title} ${src.url}`);
   const manual = join(P.dir, "fontes.md");
@@ -179,9 +194,10 @@ function writeCredits(plan, research, P) {
     const label = line.replace(url, "").replace(/^[\s-]+|[\s—-]+$/g, "");
     lines.push(label ? `- ${label} ${url}` : `- ${url}`);
   }
+  if (lines.length === before) lines.push("- (nenhuma fonte automática: use a apuração do roteiro e o checagem.md)");
   if (media.length) lines.push("", "Imagens:");
   for (const m of media) lines.push(`- ${m.credit || m.src}${m.license ? ` — ${m.license}` : ""}${m.sourceUrl ? ` — ${m.sourceUrl}` : ""}${m.illustrative ? " (ilustrativa)" : ""}`);
-  if (plan.scenes.some((s) => s.graphic || s.fx?.length)) lines.push("", "Animações: produção própria do canal (ilustrações, não registros dos fatos).");
+  if (plan.scenes.some((s) => s.graphic || s.fx?.length || s.elements?.length)) lines.push("", "Animações: produção própria do canal (ilustrações, não registros dos fatos).");
   lines.push("", "Trilha e efeitos sonoros: produção própria do canal. Narração: voz sintética.");
   // sem linhas repetidas (mantém as linhas em branco entre as seções)
   const seen = new Set();

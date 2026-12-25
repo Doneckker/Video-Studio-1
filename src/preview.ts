@@ -21,6 +21,23 @@ const demo: Array<Omit<Scene, "id" | "start" | "duration">> = [
     ],
   },
   { layout: "outro", background: "open", pose: "aceno", title: "Qual layout você mais gostou?", text: "E você? Conta nos comentários." },
+  {
+    layout: "motion",
+    background: "open",
+    pose: "apontando-direita",
+    text: "Cenas animadas com objetos desenhados.",
+    elements: [
+      { kind: "sign", at: 0, variant: "queda", text: "ALÉM DA / FOGUEIRA" },
+      { kind: "stamp", at: 1.2, text: "EXEMPLO" },
+    ],
+  },
+  {
+    layout: "stage",
+    background: "open",
+    pose: "descanso-com-caneca",
+    text: "E o palco para a pergunta final.",
+    elements: [{ kind: "choices", at: 0.2, text: "E VOCÊ?", items: ["OPÇÃO UM", "OPÇÃO DOIS"] }],
+  },
 ];
 
 const SCENE = 3;

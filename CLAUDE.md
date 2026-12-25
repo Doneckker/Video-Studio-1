@@ -66,6 +66,10 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
   `eleven_v4` (`scripts/pipeline/elevenlabs.mjs`). A chave fica só em `ELEVENLABS_API_KEY`
   (`.env`, ignorado pelo git, ou segredo do ambiente): nunca no código, em commits ou no chat.
   `--provider=edge` usa o edge-tts gratuito.
+- Roteiro que descreve o visual de cada cena: usar `[cena: …]`/`[palco: …]` com elementos `{…}`
+  sincronizados a palavras da fala (`docs/PRODUCAO.md`, "Cenas animadas"). Elementos novos ficam em
+  `src/components/graphics/`, desenhados no estilo do canal (nada gerado por IA), com posição padrão em
+  `GRAPHIC_SPOTS` (`src/config/layout.ts`).
 - Novas poses adicionadas manualmente: colocar o PNG (fundo transparente) na categoria certa e
   rodar `npm run catalog`; depois completar descrição, `keywords` e `moods` em `catalog.json`.
 - Ao pesquisar um assunto em sessão do Claude Code, apurar com fontes atuais e confiáveis e

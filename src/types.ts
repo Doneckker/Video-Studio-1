@@ -14,8 +14,21 @@ export type BackgroundId = "frame" | "open";
  * - outro: pergunta final e despedida.
  * - effects: animações (src/effects) com placa de título no topo.
  * - graphic: cena inteira pronta (src/graphics), com textos sincronizados à fala.
+ * - motion: cena de elementos soltos (src/elements), apresentador menor à esquerda.
+ * - stage: palco, apresentador grande perto da fogueira e elementos no alto (pergunta final, conversa).
  */
-export type Layout = "host" | "frame" | "showcase" | "headline" | "fact" | "quote" | "outro" | "effects" | "graphic";
+export type Layout =
+  | "host"
+  | "frame"
+  | "showcase"
+  | "headline"
+  | "fact"
+  | "quote"
+  | "outro"
+  | "graphic"
+  | "effects"
+  | "motion"
+  | "stage";
 
 /**
  * Animações próprias do canal (src/effects), desenhadas em código no estilo do Style Guide:
@@ -107,6 +120,61 @@ export type MediaItem = {
 
 export type PoseBeat = { at: number; pose: string };
 
+/**
+ * Elementos animados desenhados pelo motor (nada de imagem gerada): placa de madeira,
+ * carimbo, balão, calendário, lupa, selo, contador... Ver src/elements/.
+ */
+export type ElementKind =
+  | "sign"
+  | "stamp"
+  | "burst"
+  | "bus"
+  | "calendar"
+  | "gameTitle"
+  | "phone"
+  | "magnifier"
+  | "seal"
+  | "mic"
+  | "chip"
+  | "brush"
+  | "thought"
+  | "comments"
+  | "petition"
+  | "fireWord"
+  | "counter"
+  | "choices"
+  | "label"
+  | "dim";
+
+export type SceneElement = {
+  kind: ElementKind;
+  /** Entrada, em segundos relativos ao início da cena. */
+  at: number;
+  /** Saída, em segundos relativos ao início da cena (padrão: fim da cena). */
+  until?: number;
+  /** Momentos internos (s, relativos à cena): itens da lupa, posts, trava do contador... */
+  times?: number[];
+  text?: string;
+  sub?: string;
+  items?: string[];
+  value?: string;
+  /** Variação do elemento (ex.: placa "queda" | "close"; texto "placa" | "fogo" | "alerta" | "nome"). */
+  variant?: string;
+  /** Centro do elemento em 1080x1920 (padrão em ELEMENT_SPOTS). */
+  x?: number;
+  y?: number;
+  scale?: number;
+  rotate?: number;
+  /** Camada: "base" fica atrás do apresentador; "top" fica à frente. */
+  layer?: "base" | "top";
+};
+
+/** Tremor de tela (tempos absolutos, em segundos). */
+export type Shake = { at: number; duration: number; strength: number };
+
+/** Trilha e ambiente mais baixos num trecho (silêncio dramático), tempos absolutos. */
+export type Duck = { from: number; to: number; level: number };
+
 export type Scene = {
   id: string;
   layout: Layout;
@@ -130,7 +198,7 @@ export type Scene = {
   quote?: { text: string; author: string };
   /** Palavras destacadas nas legendas. */
   keywords?: string[];
-  /** Animações da cena (ver EffectKind). */
+  /** Animações da cena (roteiro: opções como `carimbo: TEXTO @ palavra`; ver EffectKind). */
   fx?: Effect[];
   /** "hook": título grande, palavra por palavra junto com a fala (gancho com animação). */
   titleStyle?: "plaque" | "hook";
@@ -140,7 +208,10 @@ export type Scene = {
   note?: string;
   /** Esconde as legendas nesta cena (ex.: o título já acompanha a fala). */
   hideCaptions?: boolean;
+  /** Cena inteira pronta (roteiro: `[grafico: tipo | …]`). */
   graphic?: Graphic;
+  /** Elementos animados da cena (roteiro: linhas `{tipo: texto | em: palavra}`). */
+  elements?: SceneElement[];
 };
 
 export type Word = { text: string; start: number; end: number };
@@ -159,5 +230,7 @@ export type VideoData = {
   music?: { src: string; volume?: number };
   ambience?: { src: string; volume?: number };
   sfx: AudioCue[];
+  shakes?: Shake[];
+  ducks?: Duck[];
   showSafeZones?: boolean;
 };

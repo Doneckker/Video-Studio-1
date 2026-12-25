@@ -66,6 +66,28 @@ export const GAME_COLORS = {
     shadow: "#3a1d0e",
     paper: "#d9b98a",
   },
+  /** Fortnite: roxo e azul do ônibus, do logo e dos ícones de skin/menu. */
+  fortnite: {
+    blue: "#2f7bff",
+    blueLight: "#7fd0ff",
+    purple: "#7a3cff",
+    purpleDeep: "#3a1a8a",
+    pink: "#d94bff",
+  },
+} as const;
+
+/** Madeira, pergaminho e tinta dos objetos desenhados (placas, calendário, abaixo-assinado). */
+export const PROP_COLORS = {
+  woodLight: "#b07a43",
+  wood: "#8a5a2e",
+  woodDark: "#4a2c14",
+  woodEdge: "#2a170a",
+  ink: "#2a1608",
+  stampRed: "#d42a1e",
+  wax: "#a3121a",
+  waxLight: "#e0443a",
+  felt: "#1f3a2a",
+  glass: "rgba(190,225,255,0.18)",
 } as const;
 
 export const FONTS = {

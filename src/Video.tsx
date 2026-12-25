@@ -7,6 +7,7 @@ import { PresenterTrack } from "./components/Presenter";
 import { SafeZones } from "./components/SafeZones";
 import { SceneFlash } from "./components/SceneFlash";
 import { Scenery } from "./components/Scenery";
+import { ElementsLayer, hasLayer } from "./elements";
 import { placeScenes } from "./lib/frame-text";
 import { sceneryCamera } from "./lib/motion";
 import { screenShake } from "./lib/shake";
@@ -14,9 +15,9 @@ import { SceneRenderer } from "./scenes";
 import type { VideoData } from "./types";
 
 /**
- * Ordem das camadas: cenário oficial → conteúdo da cena → apresentador →
- * legendas → clarão de corte. O áudio acompanha a linha do tempo global.
- * Impactos das animações (carimbo, selo...) tremem a imagem inteira.
+ * Ordem das camadas: cenário oficial → conteúdo da cena (e elementos animados) →
+ * apresentador → elementos animados da frente → legendas → clarão de corte.
+ * Os tremores de tela movem todas as camadas visuais. O áudio segue a linha do tempo global.
  */
 export const Video: React.FC<{ data: VideoData }> = ({ data }) => {
   useChannelFonts();
@@ -27,7 +28,7 @@ export const Video: React.FC<{ data: VideoData }> = ({ data }) => {
   const scenes = useMemo(() => (fontsReady ? placeScenes(data.scenes) : data.scenes), [fontsReady, data.scenes]);
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <AbsoluteFill style={screenShake(scenes, frame / fps)}>
+      <AbsoluteFill style={screenShake(scenes, data.shakes, frame / fps)}>
         <Scenery scenes={scenes} />
         {/* O conteúdo das cenas acompanha o zoom do cenário (fica alinhado ao quadro e à faixa). */}
         <AbsoluteFill style={sceneryCamera(frame, durationInFrames)}>
@@ -42,6 +43,18 @@ export const Video: React.FC<{ data: VideoData }> = ({ data }) => {
           })}
         </AbsoluteFill>
         <PresenterTrack scenes={scenes} envelope={data.voiceEnvelope} />
+        {scenes
+          .filter((scene) => hasLayer(scene, "top"))
+          .map((scene) => (
+            <Sequence
+              key={`${scene.id}-top`}
+              from={Math.round(scene.start * fps)}
+              durationInFrames={Math.max(1, Math.round(scene.duration * fps))}
+              name={`${scene.id} · frente`}
+            >
+              <ElementsLayer scene={scene} layer="top" />
+            </Sequence>
+          ))}
         <Captions words={data.words} scenes={scenes} />
         <SceneFlash scenes={scenes} />
       </AbsoluteFill>
