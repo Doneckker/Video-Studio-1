@@ -1,0 +1,183 @@
+{
+  "slug": "gta6-jogo-do-ano",
+  "title": "GTA 6 virou Jogo do Ano em 21 dias… merecia?",
+  "tema": "GTA 6 Jogo do Ano no The Game Awards 2026",
+  "pesquisa": "GTA 6 Game of the Year The Game Awards 2026",
+  "createdAt": "2026-12-12T05:23:34.495Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Vinte e um dias. Foi o tempo que GTA 6 precisou pra virar o Jogo do Ano.",
+      "script": "[excited] Vinte e um dias. Foi o tempo que GTA 6 precisou pra virar o Jogo do Ano.",
+      "title": "21 dias até o Jogo do Ano",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Vinte",
+        "GTA 6",
+        "Jogo",
+        "Ano",
+        "6"
+      ],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "headline",
+      "text": "Na quinta-feira, o The Game Awards entregou o prêmio principal pra Rockstar, e mais sete troféus. Oito vitórias em nove indicações.",
+      "headline": {
+        "title": "The Game Awards 2026: Complete list of winners as GTA 6 wins Game of the Year and 7 more awards",
+        "source": "VGC",
+        "date": "11/12/2026",
+        "url": ""
+      },
+      "imageQueries": [
+        "Grand Theft Auto VI"
+      ],
+      "background": "open",
+      "poseLocked": false,
+      "pose": "apontando-direita",
+      "keywords": [
+        "The Game Awards",
+        "Rockstar",
+        "Oito"
+      ],
+      "media": [
+        {
+          "src": "productions/gta6-jogo-do-ano/media/c02-1.jpg",
+          "credit": "Grand Theft Auto: Vice City – The Definitive Edition · Steam / Rockstar Games",
+          "license": "Material oficial de divulgação (Steam)",
+          "sourceUrl": "https://store.steampowered.com/app/1546990/",
+          "illustrative": true,
+          "fit": "cover"
+        },
+        {
+          "src": "productions/gta6-jogo-do-ano/media/c02-2.jpg",
+          "credit": "Grand Theft Auto: Vice City – The Definitive Edition · Steam / Rockstar Games",
+          "license": "Material oficial de divulgação (Steam)",
+          "sourceUrl": "https://store.steampowered.com/app/1546990/",
+          "illustrative": true,
+          "fit": "cover"
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "layout": "fact",
+      "text": "Somando os prêmios de Mais Aguardado dos anos anteriores, são dez troféus. Um a mais que Clair Obscur.",
+      "fact": {
+        "value": "10",
+        "label": "troféus do TGA somados, um a mais que Clair Obscur"
+      },
+      "pose": "sinal-de-vitoria",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Somando",
+        "Mais Aguardado",
+        "Clair Obscur"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "E é o primeiro Jogo do Ano da história da Rockstar.",
+      "title": "Primeiro Jogo do Ano da Rockstar",
+      "pose": "joinha",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Jogo",
+        "Ano",
+        "Rockstar"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Só que tem um detalhe.",
+      "script": "[serious] Só que tem um detalhe.",
+      "title": "Só que tem um detalhe",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "frame",
+      "text": "O jogo foi indicado antes mesmo de chegar às lojas, e teve gente chamando a premiação de vendida.",
+      "title": "Indicado em 17/11, lançado em 19/11",
+      "imageQueries": [
+        "The Game Awards"
+      ],
+      "emotion": "serious",
+      "background": "frame",
+      "poseLocked": false,
+      "pose": "maos-abertas",
+      "keywords": [],
+      "media": [
+        {
+          "src": "productions/gta6-jogo-do-ano/media/c06-1.png",
+          "credit": "Zion Grassl · Wikimedia Commons (CC BY-SA 4.0)",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Best_Independent_Game,_The_Game_Awards_2022.png",
+          "illustrative": true,
+          "fit": "cover"
+        }
+      ]
+    },
+    {
+      "id": "c07",
+      "layout": "fact",
+      "text": "E enquanto a crítica dava noventa e nove, os jogadores derrubavam a nota pra perto de cinco no Metacritic.",
+      "fact": {
+        "value": "99",
+        "label": "nota da crítica no Metacritic; a dos jogadores caiu para perto de 5"
+      },
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Metacritic"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "Mas aí veio a ironia: o único prêmio decidido cem por cento pelo público também foi pro GTA.",
+      "script": "[sarcastic] Mas aí veio a ironia: o único prêmio decidido cem por cento pelo público também foi pro GTA.",
+      "title": "100% voto do público",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "GTA"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "outro",
+      "text": "Então me diz: três semanas bastam pra ser o Jogo do Ano? Ou o TGA só premiou o mais famoso? Comenta aí.",
+      "script": "[curious] Então me diz: três semanas bastam pra ser o Jogo do Ano? Ou o TGA só premiou o mais famoso? Comenta aí.",
+      "title": "GTA 6 mereceu o Jogo do Ano ou o TGA premiou o mais famoso?",
+      "background": "open",
+      "poseLocked": false,
+      "pose": "descanso-com-caneca",
+      "keywords": [
+        "Jogo",
+        "Ano",
+        "TGA",
+        "Comenta"
+      ],
+      "media": []
+    }
+  ]
+}

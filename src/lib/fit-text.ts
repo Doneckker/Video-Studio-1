@@ -36,6 +36,9 @@ export type FitParagraphOptions = {
   fontFamily: string;
   fontWeight: number;
   italic?: boolean;
+  /** Espaçamento entre letras em px (igual ao `letterSpacing` do estilo). */
+  letterSpacing?: number;
+  uppercase?: boolean;
   /** Altura da linha em múltiplos do tamanho da fonte. */
   lineHeight: number;
   maxWidth: number;
@@ -45,13 +48,13 @@ export type FitParagraphOptions = {
 };
 
 /** Linhas ocupadas pelo texto em maxWidth, quebrando entre palavras. */
-const countLines = (words: string[], maxWidth: number) => {
+const countLines = (words: string[], maxWidth: number, tracking = 0) => {
   if (!context) return 1;
-  const space = context.measureText(" ").width;
+  const space = context.measureText(" ").width + tracking;
   let lines = 1;
   let width = 0;
   for (const word of words) {
-    const w = context.measureText(word).width;
+    const w = context.measureText(word).width + tracking * [...word].length;
     if (width > 0 && width + space + w > maxWidth) {
       lines++;
       width = w;
@@ -71,12 +74,12 @@ export const fitParagraph = (text: string, o: FitParagraphOptions): { size: numb
   if (typeof document === "undefined") return unmeasured;
   context ??= document.createElement("canvas").getContext("2d");
   if (!context) return unmeasured;
-  const words = text.split(/\s+/).filter(Boolean);
+  const words = (o.uppercase ? text.toUpperCase() : text).split(/\s+/).filter(Boolean);
   // margem para diferenças de arredondamento entre o canvas e o layout do navegador
   const width = o.maxWidth * 0.97;
   for (let size = o.maxSize; size >= o.minSize; size--) {
     context.font = `${o.italic ? "italic " : ""}${o.fontWeight} ${size}px "${o.fontFamily}"`;
-    if (countLines(words, width) * size * o.lineHeight <= o.maxHeight) return { size, fits: true };
+    if (countLines(words, width, o.letterSpacing) * size * o.lineHeight <= o.maxHeight) return { size, fits: true };
   }
   return { size: o.minSize, fits: false };
 };

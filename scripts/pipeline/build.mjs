@@ -18,11 +18,11 @@ const MUSIC = { src: "audio/music/trilha-fogueira-sombria.mp3", volume: 0.07 };
 const AMBIENCE = { src: "audio/music/fogueira-ambiente.mp3", volume: 0.1 };
 
 /**
- * Título da faixa do quadro: o FrameScene reduz a fonte até caber (TYPE.banner → TYPE.bannerMin
- * em src/config/theme.ts, largura FRAME_BANNER em src/config/layout.ts). No menor tamanho cabem
- * cerca de 29 caracteres (Cinzel 800 ≈ 0,64 em por letra); acima disso o título acaba em "…".
+ * Título da faixa do quadro: o FrameBanner reduz a fonte até caber (TYPE.banner → TYPE.bannerMin
+ * em src/config/theme.ts, largura FRAME_BANNER em src/config/layout.ts) e, a partir de ~29
+ * caracteres, quebra em duas linhas. Acima deste limite nem duas linhas bastam e sobra "…".
  */
-const FRAME_TITLE_MAX_CHARS = 29;
+const FRAME_TITLE_MAX_CHARS = 54;
 
 /** Poses de reação que podem entrar no meio de uma cena, na palavra certa. */
 const REACTION_POSES = ["surpreso", "defesa-bracos-abertos", "joinha", "sinal-de-vitoria", "apontando-direita"];
