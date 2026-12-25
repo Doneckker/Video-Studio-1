@@ -216,6 +216,15 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Tela preta contando história** (jogo desligando): manter uma luzinha, poeira e a câmera andando. Mais de meio segundo igual parece travado.
 - **Sumir com alguém no meio da ação** (`None` depois que cai) pede a mesma folga da função: a figurante sumiu 2 quadros antes e parou o render.
 - **Música do jogo não entra.** Compor uma melodia própria em `sons.py` com a mesma emoção.
+- **Pessoa real não é retratada.** Aparece só uma parte: `mao_terno` e a sombra da poltrona (`sombra_chefe`), em `cenas/demons_souls_lixo.py`. A cor da
+  manga separa uma empresa da outra. Quem age na história é o Donecker.
+- **Objeto que passa de mão em mão** costura o vídeo: a mesma peça (`caixa(brasa,t,aberta,poeira)`) em todas as cenas, com a brasa contando como a história vai.
+- **Número vira tamanho.** 75 mil e 280 mil viraram uma torre em escala que quebra a placa. Vale mais que um contador sozinho.
+- **Chão que some perto da câmera:** triângulo que passa por trás da câmera não é desenhado. Fazer piso em pedaços curtos, não em tábuas inteiras.
+- **Dedo que agarra borda:** curvar pouco (perto de 10 e 20 graus). Com o punho fechado, a ponta entra no objeto e a mão parece cortada.
+- **Corte dentro de cena pronta:** a função de `ator` pode mudar `s.giro`, `s.perto` e `s.alto` conforme `s.u` e devolver `None`. Uma cena de 11 segundos ganhou
+  três enquadramentos assim (`_cam_ninguem`).
+- **Palavra curta em `em()`** acha a errada: "e" encontra "ele" e "o" encontra "oitenta". Usar a palavra seguinte.
 
 ## Regras
 

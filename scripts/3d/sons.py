@@ -154,10 +154,38 @@ def feira():     # povo contente na praca, sem palavra que se entenda
     for i in range(46):
         k=rng.uniform(.25,.7);f=rng.choice((110,130,165,210,250));n=int(rng.integers(2,5));vg=[(k*j/n,V[int(rng.integers(4))]) for j in range(n)];y=voz_(k,f*np.interp(T(k),(0,k*.5,k),(1.,1.12,.92)),vg,.2)*env(k,(0,0),(.05,1),(k*.7,.8),(k,0));L.append((rng.uniform(0,d-.9),y/np.abs(y).max()*rng.uniform(.2,.8)))
     L+=[(x,.35*_osso(rng.uniform(1800,2600))) for x in rng.uniform(0,d-.5,14)];return fil(eco(soma(d,*L)*env(d,(0,0),(.4,1),(5.,.9),(6.,0)),1.1,.4),160,3600)
+# ---- o jogo que chamaram de lixo: escritorio, lixeira, moedas e portas
+_lata=lambda f,d,q:sino(f,d,((1,1),(1.47,.9),(2.09,.8),(2.56,.6),(3.39,.5),(4.61,.35),(6.3,.2)),q)
+def lata():      # algo pesado bate no metal de uma lixeira
+    d=1.5;x=_lata(172,d,5.5)*.9+_lata(233,d,8)*.5+np.sin(2*np.pi*62*T(d))*np.exp(-T(d)*13)*1.6+fil(ru(d),700,6000)*np.exp(-T(d)*55)*1.6;return eco(np.tanh(1.2*x),1.0,.22,4200)
+def lata_treme():# a lixeira balancando
+    a=np.cumsum(rng.uniform(.045,.075,18));return eco(soma(1.6,*[(t,(_lata(rng.uniform(190,260),.35,17)+fil(ru(.35),900,5000)*np.exp(-T(.35)*70)*.7)*v) for t,v in zip(a,np.interp(np.arange(18),(0,6,17),(.35,1,.25))*rng.uniform(.6,1,18))]),.7,.18,4500)
+def carimbo():   # borracha e madeira na mesa, com a sala inteira atras
+    d=.4;t=T(d);x=np.sin(2*np.pi*(88*t+26*(1-np.exp(-t*40))/40))*np.exp(-t*26)*1.4+fil(ru(d),250,2200)*np.exp(-t*75)*1.1;return eco(soma(.5,(0,x),*[(rng.uniform(.0,.035),x*rng.uniform(.12,.3)) for _ in range(7)]),.9,.3,2600)
+def _moeda(): f=rng.uniform(2600,4300);d=.32;return (sino(f,d,((1,1),(1.52,.6),(2.33,.4)),16)+fil(ru(d),3000,10000)*np.exp(-T(d)*180)*.5)
+def moedas():    # pilhas de moedas indo embora
+    return eco(soma(1.8,*[(t,_moeda()*rng.uniform(.3,1)) for t in np.sort(rng.uniform(0,1.35,46))]),.6,.14,9000)
+def moeda_cai(): return eco(soma(.8,*[(.08*i,_moeda()*rng.uniform(.6,1)) for i in range(6)]),.5,.14,9000)
+def batida():    # porta fechada na cara
+    d=.8;t=T(d);x=np.sin(2*np.pi*(56*t+44*(1-np.exp(-t*26))/26))*np.exp(-t*11)*2.+fil(ru(d),140,1900)*np.exp(-t*30)*2.+soma(d,(.045,fil(ru(.2),1500,6000)*np.exp(-T(.2)*60)*.6),(.07,.4*_osso(1900)));return eco(np.tanh(x),1.0,.26,3000)
+def blocos():    # castelinho de madeira desmontando na mesa
+    return eco(soma(1.1,*[(.03+.62*k**1.3+rng.uniform(0,.03),(_osso(rng.uniform(260,720))+np.sin(2*np.pi*130*T(.14))*np.exp(-T(.14)*40)*.7)*(1-.6*k)*rng.uniform(.5,1)) for k in np.linspace(0,1,22)]),.6,.16,4200)
+def sopro():     # ele sopra a poeira
+    d=1.1;return fil(ru(d),500,3400)*env(d,(0,0),(.10,1),(.42,.75),(.62,.12),(1.1,0))*(1+.25*fil(ru(d),None,20)*14)+.35*fil(ru(d),3000,9000)*env(d,(0,0),(.08,1),(.5,.4),(1.1,0))
+def tique():     # relogio de parede
+    L=[(i*.25,(np.sin(2*np.pi*(1500 if i%2 else 1900)*T(.05))*np.exp(-T(.05)*120)+fil(ru(.05),1800,7000)*np.exp(-T(.05)*260))*(1 if i%2 else .75)) for i in range(17)];return eco(soma(4.4,*L),.5,.14,6000)
+def grilos():    # silencio constrangedor
+    d=2.;t=T(d);x=np.zeros(len(t))
+    for a in(.05,.62,1.2): x+=np.sin(2*np.pi*4300*t)*np.clip(np.sin(2*np.pi*31*(t-a)),0,1)**2*((t>a)&(t<a+.34))
+    return eco(x,.6,.2,8000)
+def sineta():    # sino da porta da loja
+    return eco(soma(1.2,(0,sino(2350,1.,((1,1),(2.41,.4),(3.9,.2)),7)),(.13,.8*sino(2350,1.,((1,1),(2.41,.4),(3.9,.2)),7)),(.27,.5*sino(2210,.9,((1,1),(2.41,.4)),8))),.8,.2,9000)
+def pilha():     # caixas empilhando cada vez mais rapido
+    a=1.9*(1-(1-np.linspace(0,1,30))**1.0)**.72;return eco(soma(2.1,*[(t,(_osso(420+520*i/30)+fil(ru(.14),300,2500)*np.exp(-T(.14)*90))*(.45+.55*i/30)) for i,t in enumerate(a)]),.5,.12,5000)
 def grava(nome,x,pico=.7):
     x=x/np.abs(x).max()*pico;n=int(.008*R);x[-n:]*=np.linspace(1,0,n);os.makedirs(os.path.dirname(nome),exist_ok=True);w=wave.open(nome,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
 if __name__=='__main__':
-    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
+    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira,lata,lata_treme,carimbo,moedas,moeda_cai,batida,blocos,sopro,tique,grilos,sineta,pilha);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
     so=sys.argv[1:]   # nomes: refaz so esses efeitos
     for f in todos:
         if not so or f.__name__ in so: rng=np.random.default_rng(7 if not so else 11);grava(f'{AUD}sfx/3d/{f.__name__}.wav',f())
