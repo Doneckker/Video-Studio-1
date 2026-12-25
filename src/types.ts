@@ -13,8 +13,9 @@ export type BackgroundId = "frame" | "open";
  * - quote: declaração com autoria.
  * - outro: pergunta final e despedida.
  * - effects: animações (src/effects) com placa de título no topo.
+ * - graphic: cena inteira pronta (src/graphics), com textos sincronizados à fala.
  */
-export type Layout = "host" | "frame" | "showcase" | "headline" | "fact" | "quote" | "outro" | "effects";
+export type Layout = "host" | "frame" | "showcase" | "headline" | "fact" | "quote" | "outro" | "effects" | "graphic";
 
 /**
  * Animações próprias do canal (src/effects), desenhadas em código no estilo do Style Guide:
@@ -70,6 +71,23 @@ export type Effect = {
   hits?: Hit[];
 };
 
+/** Texto que entra num instante da cena (segundos desde o início da cena). */
+export type Beat = { text: string; at: number };
+
+/**
+ * Gráfico animado. `type` escolhe o componente em src/graphics; cada tipo usa os grupos
+ * de textos à sua maneira (ver docs/PRODUCAO.md, "Gráficos animados").
+ */
+export type Graphic = {
+  type: string;
+  title?: Beat;
+  items?: Beat[];
+  labels?: Beat[];
+  stamp?: Beat;
+  /** Crédito ou observação curta exibida junto do gráfico. */
+  note?: string;
+};
+
 export type MediaItem = {
   /** Caminho relativo a public/ ou URL absoluta. */
   src: string;
@@ -122,6 +140,7 @@ export type Scene = {
   note?: string;
   /** Esconde as legendas nesta cena (ex.: o título já acompanha a fala). */
   hideCaptions?: boolean;
+  graphic?: Graphic;
 };
 
 export type Word = { text: string; start: number; end: number };

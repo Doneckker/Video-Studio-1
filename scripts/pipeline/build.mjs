@@ -5,16 +5,11 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, log, norm, paths, readJson, warn, writeJson } from "../lib/common.mjs";
 import { fitForMedia } from "../lib/media-fit.mjs";
-import { cuedPoseBeats, timeEffects, titleCues } from "./effects.mjs";
+import { cuedPoseBeats } from "./cues.mjs";
+import { timeEffects, titleCues } from "./effects.mjs";
+import { timeGraphic } from "./graphics.mjs";
+import { SFX } from "./sfx.mjs";
 
-const SFX = {
-  whoosh: "audio/sfx/whoosh.wav",
-  impact: "audio/sfx/impact.wav",
-  riser: "audio/sfx/riser.wav",
-  parchment: "audio/sfx/parchment.wav",
-  blade: "audio/sfx/blade.wav",
-  pop: "audio/sfx/ember-pop.wav",
-};
 const MUSIC = { src: "audio/music/trilha-fogueira-sombria.mp3", volume: 0.07 };
 const AMBIENCE = { src: "audio/music/fogueira-ambiente.mp3", volume: 0.1 };
 
@@ -85,6 +80,7 @@ export function buildProduction(slug, { safeZones = false } = {}) {
   const voice = readJson(P.voice);
   if (!plan || !voice) throw new Error("Rode as etapas plan e voice primeiro.");
   const catalog = JSON.parse(readFileSync(join(ROOT, "public/assets/pose-catalog/catalog.json"), "utf8"));
+  const poseIds = new Set(catalog.poses.map((p) => p.id));
   const timing = new Map(voice.scenes.map((s) => [s.id, s]));
 
   const sfx = [{ src: SFX.riser, at: 0, volume: 0.22 }, { src: SFX.impact, at: 0.55, volume: 0.35 }];
@@ -113,7 +109,13 @@ export function buildProduction(slug, { safeZones = false } = {}) {
     }
     const sceneWords = voice.words.filter((w) => w.start >= t.start && w.start < t.start + t.duration);
     const sceneSegments = (voice.segments ?? []).filter((g) => g.scene === s.id);
-    // Animações (src/effects): marcas da fala → tempos, impactos e efeitos sonoros.
+    const ctx = { scene, words: sceneWords };
+    // Animações: marcas da fala → tempos, impactos e efeitos sonoros.
+    if (s.graphic) {
+      const timed = timeGraphic(s.graphic, ctx);
+      scene.graphic = timed.graphic;
+      sfx.push(...timed.sfx);
+    }
     if (s.fx?.length) {
       const timed = timeEffects(s.fx, scene, sceneWords);
       scene.fx = timed.fx;
@@ -123,10 +125,11 @@ export function buildProduction(slug, { safeZones = false } = {}) {
     if (s.titleStyle === "hook") scene.titleCues = titleCues(s.title, scene, sceneWords);
     if (s.note) scene.note = s.note;
     if (s.hideCaptions) scene.hideCaptions = true;
-    const cued = cuedPoseBeats(s.poseCues, scene, sceneWords);
-    if (s.poseCues?.length && cued.length < s.poseCues.length) warn(`Cena ${s.id}: troca de pose sem marca encontrada na fala.`);
-    const planned = cued.length ? cued : s.poseBeats;
-    scene.poseBeats = poseBeats({ ...scene, poseLocked: s.poseLocked || cued.length > 0, poseBeats: planned }, sceneWords, catalog, sceneSegments);
+    // Trocas de pose marcadas no roteiro substituem as automáticas.
+    const cued = cuedPoseBeats(s.poseCues, ctx, poseIds);
+    scene.poseBeats = cued.length
+      ? cued
+      : poseBeats({ ...scene, poseLocked: s.poseLocked, poseBeats: s.poseBeats }, sceneWords, catalog, sceneSegments);
 
     if (i > 0) sfx.push({ src: SFX.whoosh, at: Math.max(0, t.start - 0.12), volume: 0.28 });
     if (scene.layout === "headline") sfx.push({ src: SFX.parchment, at: t.start + 0.15, volume: 0.45 });
@@ -151,19 +154,25 @@ export function buildProduction(slug, { safeZones = false } = {}) {
     showSafeZones: safeZones,
   };
   writeJson(P.video, video);
-  writeCredits(plan, readJson(P.research, {}), P.credits, P.roteiro);
+  writeCredits(plan, readJson(P.research, {}), P);
   log(`Montagem: ${scenes.length} cenas, ${video.durationInSeconds.toFixed(1)}s → ${P.video}`);
   return video;
 }
 
-function writeCredits(plan, research, file, roteiro) {
+/**
+ * CREDITOS.md: manchetes, fontes da checagem automática, do arquivo fontes.md (linhas "- ") e dos
+ * comentários do roteiro, imagens com licença e, se houver, as animações desenhadas pelo estúdio.
+ */
+function writeCredits(plan, research, P) {
   const media = plan.scenes.flatMap((s) => (s.media ?? []).map((m) => ({ scene: s.id, ...m })));
   const news = plan.scenes.filter((s) => s.headline?.title);
   const lines = [`# Créditos e fontes — ${plan.title}`, "", "Texto pronto para a descrição do vídeo.", "", "Fontes:"];
   for (const s of news) lines.push(`- ${s.headline.source}: "${s.headline.title}"${s.headline.date ? ` (${s.headline.date})` : ""}${s.headline.url ? ` ${s.headline.url}` : ""}`);
   for (const c of research.claims ?? []) for (const src of c.sources ?? []) lines.push(`- ${src.title} ${src.url}`);
+  const manual = join(P.dir, "fontes.md");
+  if (existsSync(manual)) lines.push(...readFileSync(manual, "utf8").split("\n").filter((l) => l.startsWith("- ")));
   // Fontes registradas nos comentários do roteiro (linhas "Veículo: título — URL" ou só a URL).
-  const notes = roteiro && existsSync(roteiro) ? [...readFileSync(roteiro, "utf8").matchAll(/<!--([\s\S]*?)-->/g)].map((m) => m[1]).join("\n") : "";
+  const notes = existsSync(P.roteiro) ? [...readFileSync(P.roteiro, "utf8").matchAll(/<!--([\s\S]*?)-->/g)].map((m) => m[1]).join("\n") : "";
   for (const line of notes.split("\n")) {
     const url = line.match(/https?:\/\/\S+/)?.[0];
     if (!url) continue;
@@ -172,9 +181,9 @@ function writeCredits(plan, research, file, roteiro) {
   }
   if (media.length) lines.push("", "Imagens:");
   for (const m of media) lines.push(`- ${m.credit || m.src}${m.license ? ` — ${m.license}` : ""}${m.sourceUrl ? ` — ${m.sourceUrl}` : ""}${m.illustrative ? " (ilustrativa)" : ""}`);
-  if (plan.scenes.some((s) => s.fx?.length)) lines.push("", "Animações: produção própria do canal (ilustrações, não registros dos fatos).");
+  if (plan.scenes.some((s) => s.graphic || s.fx?.length)) lines.push("", "Animações: produção própria do canal (ilustrações, não registros dos fatos).");
   lines.push("", "Trilha e efeitos sonoros: produção própria do canal. Narração: voz sintética.");
   // sem linhas repetidas (mantém as linhas em branco entre as seções)
   const seen = new Set();
-  writeFileSync(file, lines.filter((l) => !l || (!seen.has(l) && seen.add(l))).join("\n") + "\n");
+  writeFileSync(P.credits, lines.filter((l) => !l || (!seen.has(l) && seen.add(l))).join("\n") + "\n");
 }

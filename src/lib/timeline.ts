@@ -1,5 +1,5 @@
 import type { PresenterSpot } from "../config/layout";
-import { LAYOUTS } from "../config/layout";
+import { sceneLayout } from "../config/layout";
 import type { Scene, VideoData } from "../types";
 
 export const sceneIndexAt = (scenes: Scene[], t: number) => {
@@ -8,7 +8,7 @@ export const sceneIndexAt = (scenes: Scene[], t: number) => {
   return idx;
 };
 
-export const presenterSpot = (scene: Scene): PresenterSpot => LAYOUTS[scene.layout].presenter;
+export const presenterSpot = (scene: Scene): PresenterSpot => sceneLayout(scene).presenter;
 
 /** Pose ativa no tempo relativo `local` da cena. */
 export const poseAt = (scene: Scene, local: number) => {

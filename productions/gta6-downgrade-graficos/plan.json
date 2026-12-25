@@ -1,0 +1,406 @@
+{
+  "slug": "gta6-downgrade-graficos",
+  "title": "A Rockstar piorou os gráficos do GTA 6 escondido?",
+  "tema": "downgrade gráfico do GTA 6 depois do primeiro patch",
+  "pesquisa": "GTA 6 downgrade patch Digital Foundry",
+  "createdAt": "2026-12-13T18:51:59.443Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "graphic",
+      "text": "A Rockstar piorou os gráficos do GTA 6 escondido?",
+      "graphic": {
+        "type": "comparacao",
+        "items": [
+          {
+            "text": "PIOROU",
+            "cue": "piorou"
+          },
+          {
+            "text": "O GTA 6?",
+            "cue": "GTA"
+          }
+        ],
+        "labels": [
+          {
+            "text": "ANTES"
+          },
+          {
+            "text": "DEPOIS"
+          }
+        ],
+        "stamp": {
+          "text": "MITO?",
+          "cue": "escondido"
+        }
+      },
+      "poseCues": [
+        {
+          "pose": "surpreso",
+          "cue": "escondido"
+        }
+      ],
+      "pose": "reflexao",
+      "keywords": [
+        "Rockstar",
+        "GTA 6"
+      ],
+      "background": "open",
+      "poseLocked": true,
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "graphic",
+      "text": "Depois do primeiro patch, jogadores de PS5 começaram a postar comparações. Fundo mais borrado. Menos distância de visão. Objetos surgindo do nada.",
+      "graphic": {
+        "type": "feed",
+        "items": [
+          {
+            "text": "FUNDO BORRADO",
+            "cue": "borrado"
+          },
+          {
+            "text": "OBJETOS SURGINDO DO NADA",
+            "cue": "objetos"
+          }
+        ],
+        "labels": [
+          {
+            "text": "FUNDO MAIS BORRADO?",
+            "cue": "patch"
+          },
+          {
+            "text": "CADÊ A DISTÂNCIA DE VISÃO?",
+            "cue": "começaram"
+          },
+          {
+            "text": "PRÉDIO SURGIU DO NADA!",
+            "cue": "comparações"
+          }
+        ]
+      },
+      "pose": "apontando-direita",
+      "keywords": [
+        "patch",
+        "PS5",
+        "borrado",
+        "nada"
+      ],
+      "background": "open",
+      "poseLocked": true,
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "graphic",
+      "text": "As redes explodiram: downgrade!",
+      "title": "DOWNGRADE!",
+      "graphic": {
+        "type": "explosao",
+        "title": {
+          "text": "DOWNGRADE!",
+          "cue": "downgrade"
+        },
+        "items": [
+          {
+            "text": "DOWNGRADE?!"
+          },
+          {
+            "text": "PIOROU!"
+          },
+          {
+            "text": "TÁ BORRADO"
+          },
+          {
+            "text": "ESCONDERAM?"
+          },
+          {
+            "text": "QUE ISSO, ROCKSTAR?"
+          },
+          {
+            "text": "😡"
+          },
+          {
+            "text": "🔥🔥🔥"
+          },
+          {
+            "text": "CADÊ OS GRÁFICOS?"
+          }
+        ]
+      },
+      "pose": "irritado",
+      "keywords": [
+        "downgrade"
+      ],
+      "background": "open",
+      "poseLocked": true,
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "graphic",
+      "text": "Só tem um detalhe… as notas daquele patch tinham só sete correções. E nenhuma mexia no visual.",
+      "title": "NOTAS DO PATCH",
+      "graphic": {
+        "type": "pergaminho",
+        "title": {
+          "text": "NOTAS DO PATCH"
+        },
+        "items": [
+          {
+            "text": "Travamentos do jogo",
+            "cue": "notas"
+          },
+          {
+            "text": "Salvamento automático"
+          },
+          {
+            "text": "Clima que não mudava"
+          },
+          {
+            "text": "Ligações da história"
+          },
+          {
+            "text": "Nível de procurado"
+          },
+          {
+            "text": "Barra da academia"
+          },
+          {
+            "text": "Bolsas dos receptadores",
+            "cue": "sete"
+          }
+        ],
+        "labels": [
+          {
+            "text": "7 CORREÇÕES",
+            "cue": "sete"
+          },
+          {
+            "text": "0 MUDANÇAS VISUAIS",
+            "cue": "nenhuma"
+          }
+        ],
+        "stamp": {
+          "text": "GRÁFICOS",
+          "cue": "mexia"
+        },
+        "note": "01.002.002 · 23/11/2026"
+      },
+      "pose": "leitura",
+      "keywords": [
+        "sete",
+        "nenhuma",
+        "visual"
+      ],
+      "background": "open",
+      "poseLocked": true,
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "graphic",
+      "text": "Aí o Digital Foundry testou no PS5, no PS5 Pro e no Xbox Series X. Texturas, sombras, multidões, desempenho… tudo igual.",
+      "title": "DIGITAL FOUNDRY",
+      "graphic": {
+        "type": "laboratorio",
+        "title": {
+          "text": "DIGITAL FOUNDRY",
+          "cue": "Foundry"
+        },
+        "items": [
+          {
+            "text": "TEXTURAS",
+            "cue": "texturas"
+          },
+          {
+            "text": "SOMBRAS",
+            "cue": "sombras"
+          },
+          {
+            "text": "MULTIDÕES",
+            "cue": "multidões"
+          },
+          {
+            "text": "DESEMPENHO",
+            "cue": "desempenho"
+          }
+        ],
+        "labels": [
+          {
+            "text": "PS5",
+            "cue": "PS5"
+          },
+          {
+            "text": "PS5 PRO",
+            "cue": "Pro"
+          },
+          {
+            "text": "XBOX SERIES X",
+            "cue": "Xbox"
+          }
+        ],
+        "stamp": {
+          "text": "TUDO IGUAL",
+          "cue": "tudo"
+        },
+        "note": "Testes: Digital Foundry (versão de lançamento × patch 1.002.002)"
+      },
+      "poseCues": [
+        {
+          "pose": "joinha",
+          "cue": "tudo"
+        }
+      ],
+      "pose": "bracos-cruzados",
+      "keywords": [
+        "Digital Foundry",
+        "PS5",
+        "Pro",
+        "Xbox",
+        "igual"
+      ],
+      "background": "open",
+      "poseLocked": true,
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "graphic",
+      "text": "O culpado? O clima do jogo. Uma mudança de tempo muda a luz inteira… e pronto, parece outro jogo.",
+      "title": "O CULPADO: O CLIMA",
+      "graphic": {
+        "type": "clima",
+        "title": {
+          "text": "O CULPADO: O CLIMA",
+          "cue": "clima"
+        },
+        "labels": [
+          {
+            "text": "SOL",
+            "cue": "culpado"
+          },
+          {
+            "text": "NUBLADO",
+            "cue": "mudança"
+          }
+        ]
+      },
+      "poseCues": [
+        {
+          "pose": "gargalhada",
+          "cue": "parece"
+        }
+      ],
+      "pose": "defesa-bracos-abertos",
+      "background": "frame",
+      "keywords": [
+        "clima",
+        "luz"
+      ],
+      "poseLocked": true,
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "graphic",
+      "text": "E não é a primeira vez. Com Red Dead 2 no PS4 rolou a mesma briga.",
+      "title": "JÁ ACONTECEU COM / RED DEAD 2",
+      "graphic": {
+        "type": "dejavu",
+        "title": {
+          "text": "JÁ ACONTECEU COM / RED DEAD 2",
+          "cue": "Red"
+        },
+        "labels": [
+          {
+            "text": "PATCH 1.06 · PS4 · 2019",
+            "cue": "PS4"
+          }
+        ],
+        "note": "2026 → 2019"
+      },
+      "pose": "descanso-com-caneca",
+      "keywords": [
+        "Red Dead 2",
+        "PS4"
+      ],
+      "background": "open",
+      "poseLocked": true,
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "graphic",
+      "text": "Quer comparar de verdade? Mesmo lugar, mesmo horário, mesmo clima.",
+      "title": "A DICA",
+      "graphic": {
+        "type": "cartas",
+        "title": {
+          "text": "A DICA",
+          "cue": "comparar"
+        },
+        "items": [
+          {
+            "text": "MESMO LUGAR",
+            "cue": "mesmo"
+          },
+          {
+            "text": "MESMO HORÁRIO",
+            "cue": "mesmo"
+          },
+          {
+            "text": "MESMO CLIMA",
+            "cue": "mesmo"
+          }
+        ]
+      },
+      "pose": "maos-abertas",
+      "keywords": [
+        "lugar",
+        "horário",
+        "clima"
+      ],
+      "background": "open",
+      "poseLocked": true,
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "graphic",
+      "text": "Então me diz… você notou diferença, ou foi coisa da sua cabeça?",
+      "title": "E VOCÊ?",
+      "graphic": {
+        "type": "escolha",
+        "title": {
+          "text": "E VOCÊ?"
+        },
+        "items": [
+          {
+            "text": "NOTEI",
+            "cue": "notou"
+          },
+          {
+            "text": "COISA DA CABEÇA",
+            "cue": "coisa"
+          }
+        ]
+      },
+      "poseCues": [
+        {
+          "pose": "aceno",
+          "cue": "cabeça"
+        }
+      ],
+      "pose": "reflexao",
+      "keywords": [
+        "notou",
+        "cabeça"
+      ],
+      "background": "open",
+      "poseLocked": true,
+      "media": []
+    }
+  ]
+}

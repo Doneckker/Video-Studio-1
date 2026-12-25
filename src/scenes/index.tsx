@@ -3,6 +3,7 @@ import type { Layout } from "../types";
 import type { SceneProps } from "./common";
 import { FactScene } from "./FactScene";
 import { FrameScene } from "./FrameScene";
+import { GraphicScene } from "../graphics";
 import { HeadlineScene } from "./HeadlineScene";
 import { HostScene } from "./HostScene";
 import { OutroScene } from "./OutroScene";
@@ -19,6 +20,7 @@ const SCENES: Record<Layout, React.FC<SceneProps>> = {
   quote: QuoteScene,
   outro: OutroScene,
   effects: EffectsScene,
+  graphic: GraphicScene,
 };
 
 export const SceneRenderer: React.FC<SceneProps> = (props) => {

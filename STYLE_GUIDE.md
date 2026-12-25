@@ -27,6 +27,10 @@ x > 930 entre y 1000–1700) não recebem texto importante. Revise com `--safe-z
   vermelho-sangue (`#b3141b`), texto claro (`#fbf3e6`).
 - Âmbar e dourado são luz e acabamento (bordas, reflexos, números); texto corrido é claro.
 - Proibido: estética tecnológica/futurista, neon, interfaces "sci-fi", fundos genéricos.
+- Exceção controlada: as cores de um jogo citado (ex.: rosa e ciano de Vice City no GTA 6)
+  podem aparecer **só dentro dos elementos desse jogo** (a cidade ilustrativa, "GTA 6" escrito
+  na tela), definidas em `GAME_COLORS` (`src/config/theme.ts`). Placas, legendas, painéis,
+  apresentador e cenário continuam na paleta do canal. Vermelho-sangue marca alertas.
 
 ## 3. Cenário oficial (permanente)
 
@@ -67,6 +71,7 @@ maior parte do tempo (o apresentador fica à esquerda dela).
 | `quote` | com quadro se couber | declaração com autoria (faixa: "Declaração"); longa demais, painel no cenário aberto |
 | `outro` | sem quadro | pergunta final + "Conta nos comentários" |
 | `effects` | sem quadro | animações (`src/effects/`) com placa de título; no gancho, letreiro palavra por palavra |
+| `graphic` | conforme o tipo | gráfico animado desenhado pelo motor (comparação, feed, explosão de comentários, pergaminho, bancada de testes, clima, déjà vu, cartas, escolha final), com textos sincronizados à fala |
 
 Ritmo típico de um Short: gancho (`host`) → contexto com imagens (`frame`) → evidência
 (`headline`/`fact`) → comentário (`host`) → o que é oficial (`frame`/`showcase`) → pergunta.
@@ -97,6 +102,11 @@ nas costas. Esse design é fixo.
 - Todo item leva crédito na tela e entra em `CREDITOS.md` (descrição do vídeo).
 - Selo "Imagem ilustrativa" em tudo que não for registro do fato narrado.
 - Imagens ganham zoom/pan lento (Ken Burns) e uma leve correção quente para integrar ao cenário.
+
+Gráficos animados (`graphic`) seguem as mesmas regras: ferro, brasa, dourado e pergaminho;
+"telas" (celular, scanner) ganham acabamento de ferro e luz de brasa, nunca brilho azul de
+ficção científica. Ilustrações são genéricas (sem logotipos nem arte copiada dos jogos) e levam
+o selo "Imagem ilustrativa".
 
 ## 8. Movimento e edição
 

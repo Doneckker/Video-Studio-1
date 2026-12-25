@@ -24,6 +24,8 @@ public/                         Arquivos servidos ao Remotion (caminhos relativo
 productions/<slug>/             Texto e dados de cada vídeo
   roteiro.md                    ENTRADA: roteiro escrito à mão
   plan.json                     cenas, layouts, poses, consultas e mídia (editável)
+  fontes.md                     fontes escritas à mão (opcional; entram no CREDITOS.md)
+  youtube.md                    comentário fixado e descrição (opcional)
   research.json, checagem.md    notícias, contexto, imagens e conferência de fatos
   interpretacao.md              emoção de cada trecho da narração (gerado; revisar)
   interpretacao.json            análise emocional feita com IA (opcional, --ai)
@@ -55,9 +57,12 @@ src/                            Motor de vídeo (Remotion + React)
   components/                   Scenery, Embers, Presenter, Captions, MediaView, Panel, Plaque,
                                 AudioTrack, SceneFlash, SafeZones, FontLoader, FrameParts
   scenes/                       um componente por layout (Host, Frame, Showcase, Headline,
-                                Fact, Quote, Outro, Effects)
+                                Fact, Quote, Outro, Effects, Graphic)
   effects/                      animações com placa de título (Flood, Pile, Counter, Stamp, Seal, Banner,
                                 Booths, Bars, Desk, Scroll, Conveyor, Calendar, PixelDev, Sparks)
+  graphics/                     gráficos animados do layout graphic (Comparacao, Feed,
+                                Explosao, Pergaminho, Laboratorio, Clima, DejaVu, Cartas,
+                                Escolha), NeonCity (cidade ilustrativa) e utilidades
   lib/                          catálogo, linha do tempo, movimento, contagem, tremor, assets,
                                 ajuste de texto, texto no quadro (frame-text)
   Video.tsx                     ordem das camadas

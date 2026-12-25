@@ -1,8 +1,7 @@
 // Animações com placa de título (src/effects): leitura no roteiro e tempos na montagem.
 //
-// No roteiro, cada animação é uma opção da cena; "@ palavra" amarra o momento principal
-// à fala (a primeira palavra da cena que começa assim), "@ 1.5s" a um tempo fixo e
-// "@ fim" ao fim da última palavra:
+// No roteiro, cada animação é uma opção da cena; "@ marca" amarra o momento principal
+// à fala (marcas em cues.mjs: palavra, palavra#2, 1.5s, fim...):
 //   [gancho: TÁ SE AFOGANDO | enxurrada: STEAM | contador: 29.555 lançamentos @ afogando
 //    | carimbo: EVENTO CANCELADO @ seus | legendas: nao]
 //   [animacao: DEMOS GRÁTIS | estandes: 6 @ grátis]
@@ -12,21 +11,8 @@
 // A montagem (build) transforma as marcas em segundos (`at`, `marks`), define os
 // impactos que tremem a tela (`hits`) e os efeitos sonoros de cada animação.
 import { warn } from "../lib/common.mjs";
-
-const SFX = {
-  whoosh: "audio/sfx/whoosh.wav",
-  impact: "audio/sfx/impact.wav",
-  riser: "audio/sfx/riser.wav",
-  parchment: "audio/sfx/parchment.wav",
-  pop: "audio/sfx/ember-pop.wav",
-};
-
-/** "texto @ marca" → { value, cue }. */
-export function parseCue(v) {
-  const s = String(v ?? "");
-  const i = s.lastIndexOf("@");
-  return i < 0 ? { value: s.trim(), cue: undefined } : { value: s.slice(0, i).trim(), cue: s.slice(i + 1).trim() || undefined };
-}
+import { cueTime, parseCue, simple } from "./cues.mjs";
+import { SFX } from "./sfx.mjs";
 
 const yes = (v) => !v || /^(sim|yes)$/i.test(v);
 
@@ -76,35 +62,11 @@ const PARSERS = {
 };
 PARSERS["dev-sozinho"] = PARSERS.dev;
 
-/** Animações declaradas nas opções de uma cena do roteiro. */
-export function parseEffects(opts) {
+/** Animações declaradas nas opções de uma cena do roteiro (`skip`: opções que não são animação ali). */
+export function parseEffects(opts, skip = []) {
   return Object.entries(opts ?? {})
-    .filter(([k]) => PARSERS[k])
+    .filter(([k]) => PARSERS[k] && !skip.includes(k))
     .map(([k, v]) => PARSERS[k](v));
-}
-
-const simple = (s) =>
-  String(s)
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]/g, "");
-
-/** Tempo (s, relativo à cena) de uma marca: palavra falada, "1.5s", "inicio" ou "fim". */
-export function cueTime(cue, ctx, fallback) {
-  if (cue === undefined || cue === null || cue === "") return fallback;
-  const { scene, words } = ctx;
-  const m = String(cue).match(/^(\d+(?:[.,]\d+)?)\s*s$/);
-  if (m) return parseFloat(m[1].replace(",", "."));
-  const c = simple(cue);
-  if (c === "inicio") return 0;
-  if (c === "fim") return words.length ? words.at(-1).end - scene.start : fallback;
-  const w = words.find((x) => simple(x.text).startsWith(c));
-  if (!w) {
-    warn(`Cena ${scene.id}: marca "@ ${cue}" não encontrada na fala; usando ${fallback.toFixed(2)}s.`);
-    return fallback;
-  }
-  return w.start - scene.start;
 }
 
 /** Ordem embaralhada (determinística) para as lanternas apagarem "ao acaso". */
@@ -250,14 +212,4 @@ export function titleCues(title, scene, words) {
       from = k + 1;
       return r2(words[k].start - scene.start);
     });
-}
-
-/** Trocas de pose marcadas no roteiro (`troca: pose @ palavra`) → poseBeats. */
-export function cuedPoseBeats(poseCues, scene, words) {
-  return (poseCues ?? [])
-    .map((pc) => {
-      const at = cueTime(pc.cue, { scene, words }, NaN);
-      return Number.isFinite(at) ? { at: r2(Math.max(0.05, at - 0.05)), pose: pc.pose } : null;
-    })
-    .filter(Boolean);
 }

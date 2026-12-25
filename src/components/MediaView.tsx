@@ -86,30 +86,38 @@ const MediaFrameContent: React.FC<{ item: MediaItem; local: number; length: numb
   );
 };
 
+/** Selo para o que não é registro do fato narrado (imagens e ilustrações). */
+export const IllustrativeSeal: React.FC<{ text?: string; style?: React.CSSProperties }> = ({
+  text = "Imagem ilustrativa",
+  style,
+}) => (
+  <div
+    style={{
+      position: "absolute",
+      top: 14,
+      left: 14,
+      padding: "6px 12px",
+      borderRadius: 8,
+      background: "rgba(0,0,0,0.7)",
+      border: `1px solid ${COLORS.gold}`,
+      color: COLORS.goldPale,
+      fontFamily: FONTS.body,
+      fontWeight: 800,
+      fontSize: TYPE.credit,
+      letterSpacing: 1.5,
+      textTransform: "uppercase",
+      whiteSpace: "nowrap",
+      ...style,
+    }}
+  >
+    {text}
+  </div>
+);
+
 /** Crédito da fonte e selo "Imagem ilustrativa" quando aplicável. */
 export const MediaLabels: React.FC<{ item: MediaItem }> = ({ item }) => (
   <>
-    {item.illustrative ? (
-      <div
-        style={{
-          position: "absolute",
-          top: 14,
-          left: 14,
-          padding: "6px 12px",
-          borderRadius: 8,
-          background: "rgba(0,0,0,0.7)",
-          border: `1px solid ${COLORS.gold}`,
-          color: COLORS.goldPale,
-          fontFamily: FONTS.body,
-          fontWeight: 800,
-          fontSize: TYPE.credit,
-          letterSpacing: 1.5,
-          textTransform: "uppercase",
-        }}
-      >
-        Imagem ilustrativa
-      </div>
-    ) : null}
+    {item.illustrative ? <IllustrativeSeal /> : null}
     {item.credit ? (
       <div
         style={{

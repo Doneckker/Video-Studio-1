@@ -1,6 +1,6 @@
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Rect } from "../config/layout";
-import { LAYOUTS } from "../config/layout";
+import { sceneLayout } from "../config/layout";
 import type { EffectKind, Scene } from "../types";
 import { Banner } from "./Banner";
 import { Bars } from "./Bars";
@@ -49,7 +49,7 @@ export const Effects: React.FC<{ scene: Scene; durationInFrames: number }> = ({ 
   const { fps } = useVideoConfig();
   const list = (scene.fx ?? []).filter((fx) => EFFECTS[fx.kind]);
   if (!list.length) return null;
-  const area = LAYOUTS[scene.layout].content;
+  const area = sceneLayout(scene).content;
   const panels = list.filter((fx) => EFFECTS[fx.kind].area === "panel");
   const boxOf = (i: number): Rect => {
     const fx = list[i];

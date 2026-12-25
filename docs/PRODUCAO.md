@@ -48,13 +48,18 @@ Texto narrado enquanto as imagens aparecem no quadro.
 [excited] Você não vai acreditar no que aconteceu! (emoção a partir deste ponto)
 [curious] Tudo começou... [surprised+] E então!   (troca no meio do parágrafo; + forte, - suave)
 O preço *dobrou*.                                 (ênfase numa palavra)
+[grafico: comparacao | itens: PIOROU@piorou; O GTA 6?@GTA | carimbo: MITO?@escondido]
+                                                  (gráfico animado; ver "Gráficos animados")
+[apresentador: Calma | pose: reflexao | reacao: surpreso@escondido]
+                                                  (troca a pose quando a fala diz a palavra)
+<!-- comentários de uma ou várias linhas (apuração, fontes) não entram no vídeo -->
 ```
 
 As tags de emoção nunca são faladas nem aparecem nas legendas (ver seção 4).
 
 Opções em qualquer cena: `pose`, `fundo: quadro|aberto`, `destaque: palavra, palavra`,
 `imagem: consulta; outra consulta`, `midia`, `ilustrativa: sim`, `nota: Fonte: …` (rodapé
-das animações), `legendas: nao`, `troca: pose @ palavra` (troca de pose quando a palavra é falada;
+das animações), `legendas: nao`, `reacao: pose @ palavra` (troca de pose quando a palavra é falada;
 `@ fim` = depois da última palavra). Texto sem marcação vira cenas automáticas (um parágrafo
 por cena; parágrafos longos são divididos em frases). Comentários `<!-- … -->` (inclusive de
 várias linhas) são ignorados: use-os para registrar as fontes da apuração.
@@ -93,6 +98,35 @@ segundos, gera os efeitos sonoros e os impactos que tremem a tela.
 Exemplo completo: `productions/steam-next-fest-cancelada/roteiro.md`. Dados (barras, contador)
 levam a fonte em `nota:`; animações são ilustrações e entram no `CREDITOS.md` como produção própria.
 
+### Gráficos animados (`[grafico: tipo]`)
+
+Cenas em que o motor desenha a animação inteira (sem imagem pesquisada), em `src/graphics/`,
+com os textos sincronizados à narração. Cada texto pode levar `@palavra`: ele entra quando a
+narração diz essa palavra (a primeira ocorrência depois do texto anterior da mesma lista; o
+começo da palavra basta, então `@correç` acha "correções"). Textos sem `@` ficam entre os vizinhos que têm; numa lista sem
+nenhum, entram em sequência logo no começo da cena. A montagem (`build`) converte tudo em
+segundos e avisa (⚠) quando a palavra não aparece na fala da cena.
+
+Grupos de texto: `titulo`, `itens` (lista com `;`), `rotulos` (lista), `carimbo` e `nota`.
+
+| Tipo | Animação | Como usa os textos |
+| --- | --- | --- |
+| `comparacao` | cidade ilustrativa dividida ANTES/DEPOIS, lupa em movimento desde o 1º quadro, o "depois" borra, palavras grandes e carimbo com tremor | itens: palavras do título (a 1ª também borra o "depois"; texto com "GTA" usa as cores do jogo) · rotulos: os dois lados · carimbo |
+| `feed` | celular com posts de comparação entrando um a um; cidade ao fundo borra, perde distância de visão e ganha prédios surgindo do nada | rotulos: posts · itens: alertas (o 1º borra o fundo, o 2º faz prédios surgirem; entre os dois a visão encurta) |
+| `explosao` | notificações e balões de comentário voando, palavra pegando fogo | itens: comentários (emoji sozinho vira figura) · titulo: palavra que acende |
+| `pergaminho` | notas oficiais num pergaminho que desenrola, lidas com lupa, e contadores ao lado | titulo, nota (versão/data) · itens: linhas · rotulos: contadores ("7 CORREÇÕES": número + texto; 0 fica vermelho) · carimbo: linha riscada com X |
+| `laboratorio` | bancada com consoles (silhuetas genéricas, sem logotipo) escaneados um a um, checklist e carimbo | titulo: placa · rotulos: consoles · itens: checklist · carimbo · nota: crédito do teste |
+| `clima` | a mesma rua (ilustrativa) alternando sol forte e céu nublado, dentro do quadro oficial | titulo "PARTE 1: PARTE 2" · rotulos: [estado 1, estado 2 (início do ciclo)] |
+| `dejavu` | chapéu de caubói cai na moldura, fita rebobina até o caso anterior | titulo "TEXTO / DESTAQUE" · rotulos: etiqueta do caso · nota "2026 → 2019" (contador) |
+| `cartas` | três cartas em leque virando uma a uma (ícone pela palavra: lugar, horário, clima) | titulo: placa · itens: cartas ("MESMO LUGAR": 1ª palavra pequena) |
+| `escolha` | pergunta final com duas opções em botões e faíscas subindo da fogueira | titulo · itens: as duas opções |
+
+Posições (gráfico, apresentador e legendas) em `GRAPHIC_LAYOUTS` (`src/config/layout.ts`);
+efeitos sonoros de cada tipo em `GRAPHIC_SFX` (`scripts/pipeline/graphics.mjs`). Tudo o que é
+desenhado leva o selo "Imagem ilustrativa". Para criar um tipo novo: componente em
+`src/graphics/`, registro em `GRAPHICS` (`src/graphics/index.tsx`), posições e efeitos.
+Exemplo completo: `productions/gta6-downgrade-graficos/roteiro.md`.
+
 ## 2. Plano (`plan.json`)
 
 - Define layout, cenário (quadro para `frame`, aberto para o resto) e pose de cada cena.
@@ -111,6 +145,10 @@ levam a fonte em `nota:`; animações são ilustrações e entram no `CREDITOS.m
 | Steam (API da loja) | capturas e arte oficiais de jogos | material oficial de divulgação |
 | Wikimedia Commons | fotos e imagens com licença livre | CC0 / CC BY / CC BY-SA / domínio público |
 | Openverse | fotos com licença para uso comercial | CC (marcadas como ilustrativas) |
+
+Fontes escritas à mão (ex.: apuração feita numa sessão do Claude Code) vão em
+`productions/<slug>/fontes.md`, uma por linha começando com `- `; o build as inclui no
+`CREDITOS.md`.
 
 Saídas: imagens em `public/productions/<slug>/media/`, `research.json`, `checagem.md` (cada
 afirmação com número, data ou declaração ao lado de possíveis fontes, notícias com data e alerta
@@ -257,7 +295,9 @@ Demonstrações: `productions/demo-emocoes` (história fictícia com várias emo
   `plan.json` mostra o fundo pedido; a troca para o quadro acontece no render.
 - Animações (`scripts/pipeline/effects.mjs`): marcas `@ palavra` viram tempos (`at`, `marks`),
   impactos (`hits`, tremor de tela) e efeitos sonoros (impacto, whoosh, riser, pergaminho, estalo).
-- `troca: pose @ palavra` fixa as trocas de pose da cena (substitui as automáticas).
+- Gráficos animados (`scripts/pipeline/graphics.mjs`): `@palavra` vira segundos (`graphic` no `video.json`);
+  eles saem em corte seco (3 quadros) com o clarão de brasa.
+- `reacao: pose @ palavra` fixa as trocas de pose da cena (substitui as automáticas); `troca:` é o mesmo.
 
 ## 6. Render
 
