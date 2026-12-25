@@ -263,7 +263,8 @@ VOZ=dict(ab=0,forma=0,pisca=0,expr=None)   # preenchido pelo filme a cada quadro
 _c={}
 def posed(pose,face='neutro',move=(0,0,0),yaw=0,t=0,wind=.25,back=0,sword=None,hand=None,fala=True,sem=()):
     """face: nome ou dict de expressao; None usa a emocao da narracao. sem: juntas escondidas"""
-    if 'b' not in _c: _c['b']=donecker()
+    global rng
+    if 'b' not in _c: v=rng;rng=np.random.default_rng(4);_c['b']=donecker();rng=v   # sorteio fixo: sempre o boneco da folha modelo.png
     T,C,Jn,E=_c['b'];W=mats(pose,move,yaw)
     if sword: grip(W,*sword)
     if hand: reach(W,hand[0],W['spine'][0]@np.array(hand[1],float)+W['spine'][1])

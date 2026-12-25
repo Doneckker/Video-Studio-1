@@ -1,17 +1,37 @@
-"""Junta video + trilha + efeitos (+ narracao.mp3, se existir). uso: mix.py <slug> video.mp4 saida.mp4"""
-import sys,os,subprocess,film
-slug,vid,out=sys.argv[1:4];cs,sc,ws=film.timeline(slug);tot=sc[-1][0]+sc[-1][1];A=film.ROOT+'/public/audio/'
-S={c:a for c,a in zip(cs,sc)};ev=[('whoosh',a,.7) for a,_ in sc[1:]]
-ev+=[('whoosh',.25,1),('impact',.85,1.3),('blade',.80,.9),('riser',sum(S['quarenta-e-oito'])-1.9,.8),('impact',sum(S['quarenta-e-oito'])-.08,1.4),('blade',sum(S['mensagem'])*1-S['mensagem'][1]*.18,.9),('impact',S['tela'][0]+S['tela'][1]*.8,.7),('ember-pop',S['motivo'][0]+S['motivo'][1]*.55,1)]
-a,d=S['contador'];ev+=[('impact',a+d*.8*((i+.18)/9)**1.25,.55) for i in range(9)]+[('impact',a+d*.8,1.2)]
-camp=[c for c in S if c in('despertar','fogueira','motivo','guerreiro','mensagem','final')]
-fire='+'.join(f'between(t,{S[c][0]:.2f},{sum(S[c]):.2f})' for c in camp)
-q=S['parado'];duck=f"if(between(t,{q[0]+1:.2f},{sum(q):.2f}),0.25,1)"
-narr=os.path.join(film.ROOT,'public/productions',slug,'voice/narracao.wav');nv=os.path.exists(narr)
-cmd=['ffmpeg','-y','-loglevel','error','-i',vid,'-stream_loop','-1','-i',A+'music/trilha-fogueira-sombria.mp3','-stream_loop','-1','-i',A+'music/fogueira-ambiente.mp3']
-g=[f"[1:a]volume='{.35 if nv else .8}*{duck}':eval=frame[m]",f"[2:a]volume='0.10+0.9*({fire})':eval=frame[f]"];L='[m][f]'
-for i,(n,t,v) in enumerate(ev): cmd+=['-i',f'{A}sfx/{n}.wav'];g.append(f'[{i+3}:a]volume={v*(.6 if nv else 1)},adelay={int(max(0,t)*1000)}:all=1[e{i}]');L+=f'[e{i}]'
-k=len(ev)+2
-if nv: cmd+=['-i',narr];g.append(f'[{k+1}:a]anull[n]');L+='[n]';k+=1
-g.append(f'{L}amix={k}:duration=longest:normalize=0,atrim=0:{tot},afade=t=out:st={tot-1.5}:d=1.5,alimiter=limit=.9[o]')
-subprocess.run(cmd+['-filter_complex',';'.join(g),'-map','0:v','-map','[o]','-c:v','copy','-c:a','aac','-b:a','192k','-t',str(tot),'-movflags','+faststart',out],check=True)
+"""Junta video + narracao (se existir) + trilha + efeitos. uso: mix.py <slug> video.mp4 saida.mp4
+O som de cada video fica no arquivo dele em cenas/: EV (efeitos por cena), curvas (volumes) e CORTE. Sons novos em sons.py."""
+import sys,os,subprocess,re,numpy as np,film
+R=48000;A=film.ROOT+'/public/audio/'
+def padrao(S,tot): return [(0,.42)],[(0,.35)],[],1.5   # trilha e fogueira baixas do comeco ao fim
+_l={}
+def le(p):
+    if p not in _l: _l[p]=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-f','f32le','-ac','2','-ar',str(R),'-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).astype(float)
+    return _l[p]
+def curva(p,n): x=np.arange(0,n,64)/R;g=np.interp(x,*zip(*p));return np.repeat(g,64)[:n,None]
+def mistura(slug,camadas=None):
+    """devolve o audio pronto (n,2); camadas: dict opcional que recebe voz, fundo e efeitos separados"""
+    film.carrega(slug);cs,sc,ws=film.timeline(slug);M=film.DONO;tot=sc[-1][0]+sc[-1][1];n=int(tot*R);S=dict(zip(cs,sc));narr=os.path.join(film.ROOT,'public/productions',slug,'voice/narracao.wav');nv=os.path.exists(narr);voz,fun,efe=(np.zeros((n,2)) for _ in range(3))
+    def poe(alvo,x,t,v):
+        i=int(t*R)
+        if i<0: x=x[-i:];i=0
+        k=min(len(x),n-i)
+        if k>0: alvo[i:i+k]+=x[:k]*v
+    if not nv and os.path.exists(narr[:-3]+'mp3'): sys.exit('falta o narracao.wav: rode align.py com o narracao.mp3 (o estudio.py faz isso sozinho)')
+    if nv: poe(voz,le(narr),0,1)
+    tr,fo,pi,fim=getattr(M,'curvas',padrao)(S,tot);laco=lambda x:np.tile(x,(n//len(x)+1,1))[:n]
+    fun+=laco(le(A+'music/trilha-fogueira-sombria.mp3'))*curva(tr,n)*(.62 if nv else 1.4)+laco(le(A+'music/fogueira-ambiente.mp3'))*curva(fo,n)*.75
+    for a,b,v in pi:
+        x=le(A+'music/piano-das-cinzas.mp3')[:int((b-a)*R)].copy();q=min(len(x),int((1.6 if b-a>5 else .07)*R));x[-q:]*=np.linspace(1,0,q)[:,None]**2;poe(fun,x,a,v)
+    for i,(c,(a,d)) in enumerate(S.items()):
+        f=film.SC[c];L=(f.som if isinstance(f,film.usa) and c not in getattr(M,'EV',{}) else getattr(film.MOD[c],'EV',{}).get(c,lambda d:[]))(d);v=getattr(M,'CORTE',0)
+        if i and v: L=L+[('whoosh',0,v)]
+        for s,t,v in L: poe(efe,le(f'{A}sfx/{s}.wav'),a+t,v*(.55 if nv else 1))
+    if nv:   # fundo e efeitos abaixam um pouco enquanto ele fala
+        e=np.abs(voz).max(1);j=int(.02*R);e=np.array([e[k:k+j].max() for k in range(0,n,j)])>.03;e=np.convolve(e,np.ones(9)/9,'same');g=1-.38*np.repeat(e,j)[:n,None];fun*=g;efe*=1-.6*(1-g)
+    if camadas is not None: camadas.update(voz=voz,fundo=fun,efeitos=efe)
+    x=voz+fun+efe;f=min(n,int(fim*R));x[-f:]*=np.linspace(1,0,f)[:,None];return x,tot
+def lufs(x):
+    r=subprocess.run(['ffmpeg','-hide_banner','-f','f32le','-ac','2','-ar',str(R),'-i','-','-af','ebur128','-f','null','-'],input=x.astype(np.float32).tobytes(),capture_output=True).stderr.decode();return float(re.findall(r'I:\s+(-?[\d.]+) LUFS',r)[-1])
+if __name__=='__main__':
+    slug,vid,out=sys.argv[1:4];x,tot=mistura(slug);x=x*10**((-14.5-lufs(x))/20)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',vid,'-f','f32le','-ac','2','-ar',str(R),'-i','-','-map','0:v','-map','1:a','-af','alimiter=limit=.84:level=false:attack=3:release=60','-c:v','copy','-c:a','aac','-ar',str(R),'-b:a','256k','-t',str(tot),'-movflags','+faststart',out],input=x.astype(np.float32).tobytes(),check=True);print(out,f'{tot:.2f}s',lufs(le(out)),'LUFS')

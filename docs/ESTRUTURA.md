@@ -18,6 +18,7 @@ public/                         Arquivos servidos ao Remotion (caminhos relativo
     pose-catalog/               catalog.json (fonte), README.md e index.html (gerados)
   fonts/                        Cinzel e Alegreya Sans (OFL)
   audio/sfx/, audio/music/      Efeitos e trilha próprios (gerados por npm run audio:generate)
+  audio/sfx/3d/                 Efeitos dos vídeos 3D e piano (gerados por scripts/3d/sons.py)
   productions/<slug>/           Mídia baixada e narração de cada vídeo (gerado pelo pipeline)
 
 productions/<slug>/             Texto e dados de cada vídeo
@@ -39,7 +40,10 @@ scripts/
   catalog.mjs                   atualiza o catálogo de poses (npm run catalog)
   pipeline/                     roteiro, plan, sources, research, ai-check, emotion (interpretação
                                 da voz), ai-emotion, elevenlabs, voice, build, render
-  3d/                           Donecker em 3D low poly: modelo, cenas, sincronia da boca, mixagem
+  3d/                           Donecker em 3D low poly: modelo, peças prontas, sincronia da boca, mixagem
+    cenas/                      um arquivo por vídeo 3D: cenas, emoções, textos e som
+    planos/                     catálogo das cenas prontas, para usar em outros vídeos
+    estudio.py                  atalhos: nova, previa, final, folhas, confere, planos
   tts/edge_tts_words.py         voz neural com tempos por palavra
   audio/generate-audio.mjs      síntese da trilha e dos efeitos
   lib/                          utilidades (PNG, tamanho de imagem, ffmpeg/navegador)

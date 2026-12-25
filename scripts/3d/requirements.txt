@@ -1,0 +1,6 @@
+numpy
+scipy
+opencv-python-headless
+pillow
+# opcional, para "estudio.py confere <slug> --fala":
+# sherpa-onnx
