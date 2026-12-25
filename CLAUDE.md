@@ -41,12 +41,12 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
 
 - Cores, tipografia, movimento: `src/config/theme.ts`. Posições e áreas medidas nos cenários:
   `src/config/layout.ts`. Não colocar valores fixos de estilo/posição nos componentes sem motivo.
-- Gráficos animados (`[grafico: tipo]` no roteiro, textos com `@palavra`): `src/graphics/`, tipos
-  e regras em `docs/PRODUCAO.md`. Cores de jogo (`GAME_COLORS`) só dentro dos elementos do jogo.
+- Animações 2D prontas, com foto e exemplo de cada uma: `docs/ANIMACOES.md`. Três formatos: cena pronta
+  (`[grafico: …]`, `src/graphics/`), com placa de título (`[animacao: …]`, `src/effects/`) e peças soltas
+  (`[cena: …]`/`[palco: …]` com linhas `{…}`, `src/elements/`). A leitura do roteiro fica em
+  `scripts/pipeline/{graphics,effects,elements}.mjs` e as marcas de tempo em `cues.mjs`.
+  Cores de jogo (`GAME_COLORS`) só dentro dos elementos do jogo.
 - Estrutura de pastas: `docs/ESTRUTURA.md`. Processo de produção: `docs/PRODUCAO.md`.
-- Animações com placa de título (enxurrada, carimbo, selo, barras, calendário...): `src/effects/`,
-  declaradas no roteiro como opções da cena (`docs/PRODUCAO.md`, "Animações com placa de título") e
-  cronometradas pela fala em `scripts/pipeline/effects.mjs`.
 - Catálogo de poses: `public/assets/pose-catalog/README.md` (gerado de `catalog.json`).
 
 ## Fluxo de trabalho
@@ -66,10 +66,10 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
   `eleven_v4` (`scripts/pipeline/elevenlabs.mjs`). A chave fica só em `ELEVENLABS_API_KEY`
   (`.env`, ignorado pelo git, ou segredo do ambiente): nunca no código, em commits ou no chat.
   `--provider=edge` usa o edge-tts gratuito.
-- Roteiro que descreve o visual de cada cena: usar `[cena: …]`/`[palco: …]` com elementos `{…}`
-  sincronizados a palavras da fala (`docs/PRODUCAO.md`, "Cenas animadas"). Elementos novos ficam em
-  `src/components/graphics/`, desenhados no estilo do canal (nada gerado por IA), com posição padrão em
-  `GRAPHIC_SPOTS` (`src/config/layout.ts`).
+- Vídeo 2D com animações: **reaproveitar antes de criar.** Olhar `docs/ANIMACOES.md` e usar o que já existe,
+  trocando os textos; criar só o que falta, desenhado em código no estilo do canal (nada gerado por IA), em um
+  dos três formatos. Animação nova entra em `scripts/animacoes/exemplos.mjs`, e `npm run animacoes` refaz o
+  catálogo com as fotos.
 - Novas poses adicionadas manualmente: colocar o PNG (fundo transparente) na categoria certa e
   rodar `npm run catalog`; depois completar descrição, `keywords` e `moods` em `catalog.json`.
 - Ao pesquisar um assunto em sessão do Claude Code, apurar com fontes atuais e confiáveis e

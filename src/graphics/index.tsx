@@ -13,7 +13,8 @@ import { Pergaminho } from "./Pergaminho";
 
 /**
  * Gráficos animados disponíveis no roteiro ([grafico: tipo]). Posições em
- * GRAPHIC_LAYOUTS (src/config/layout.ts); efeitos sonoros em scripts/pipeline/build.mjs.
+ * GRAPHIC_LAYOUTS (src/config/layout.ts); efeitos sonoros em GRAPHIC_SFX
+ * (scripts/pipeline/graphics.mjs). Tipo novo entra também no catálogo (scripts/animacoes/exemplos.mjs).
  */
 export const GRAPHICS: Record<string, React.FC<GraphicProps>> = {
   comparacao: Comparacao,

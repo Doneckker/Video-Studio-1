@@ -175,6 +175,7 @@ export const Explosao: React.FC<GraphicProps> = ({ graphic, durationInFrames }) 
           </svg>
           <GradientText
             size={112}
+            maxWidth={1000}
             gradient={heat > 0 ? GRADIENTS.fireText : "linear-gradient(180deg, #6a2a1a 0%, #3a1208 100%)"}
             glow={`rgba(255,${80 + 60 * heat},20,${0.3 + 0.5 * heat})`}
             style={{ position: "relative", filter: `drop-shadow(0 6px 0 rgba(0,0,0,0.9)) drop-shadow(0 0 ${20 + 30 * heat}px rgba(255,90,20,${0.4 + 0.5 * heat}))` }}

@@ -2,6 +2,7 @@ import { AbsoluteFill, interpolate, random } from "remotion";
 import { FIRE, GRAPHIC_LAYOUTS } from "../config/layout";
 import { COLORS, FONTS, TEXT_SHADOW } from "../config/theme";
 import { clamp } from "../lib/motion";
+import { useFitSize } from "../lib/use-fit-size";
 import type { GraphicProps } from "./common";
 import { Chip, SPRINGS, useGraphicClock } from "./common";
 
@@ -43,6 +44,8 @@ export const Escolha: React.FC<GraphicProps> = ({ graphic, durationInFrames }) =
   const box = GRAPHIC_LAYOUTS.escolha.content;
   const items = graphic.items ?? [];
   const head = pop(graphic.title?.at ?? 0.1);
+  const titleSize = useFitSize(graphic.title?.text ?? "", 74, 940, { tracking: 4 });
+  const chipSize = useFitSize(items.map((it) => it.text), 72, 780, { family: FONTS.body, tracking: 1.5, uppercase: true });
   const last = items.at(-1)?.at ?? seconds * 0.6;
   const cta = pop(last + 0.7, SPRINGS.punch);
   return (
@@ -50,7 +53,7 @@ export const Escolha: React.FC<GraphicProps> = ({ graphic, durationInFrames }) =
       <Sparks t={t} strength={lin(0, 0.6)} />
       <div style={{ position: "absolute", left: box.x, top: box.y, width: box.w, display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
         {graphic.title ? (
-          <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: 74, color: COLORS.emberSoft, letterSpacing: 4, textShadow: TEXT_SHADOW.warmGlow, opacity: head, transform: `translateY(${(1 - head) * -30}px)` }}>
+          <div style={{ fontFamily: FONTS.title, fontWeight: 900, whiteSpace: "nowrap", fontSize: titleSize, color: COLORS.emberSoft, letterSpacing: 4, textShadow: TEXT_SHADOW.warmGlow, opacity: head, transform: `translateY(${(1 - head) * -30}px)` }}>
             {graphic.title.text}
           </div>
         ) : null}
@@ -64,7 +67,7 @@ export const Escolha: React.FC<GraphicProps> = ({ graphic, durationInFrames }) =
                 <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: 48, color: COLORS.gold, textShadow: TEXT_SHADOW.strong, opacity: p }}>OU</div>
               ) : null}
               <div style={{ opacity: Math.min(1, p * 1.5), transform: `scale(${(0.4 + 0.6 * p) * press * pulse})` }}>
-                <Chip tone={i === 0 ? "gold" : "alert"} size={i === 0 ? 72 : 60} style={{ padding: "18px 54px", borderRadius: 30, justifyContent: "center" }}>
+                <Chip tone={i === 0 ? "gold" : "alert"} size={i === 0 ? chipSize : Math.min(60, chipSize)} style={{ padding: "18px 54px", borderRadius: 30, justifyContent: "center" }}>
                   {it.text}
                 </Chip>
               </div>

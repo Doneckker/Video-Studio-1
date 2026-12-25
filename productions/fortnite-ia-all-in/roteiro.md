@@ -17,7 +17,7 @@ pesquisa: Fortnite AI Tim Sweeney all in
 - Pico de 19.436.387 jogadores simultâneos em 5/12 segundo o Fortnite.gg (rastreador independente;
   a Epic não divulgou o número oficial): Windows Central, Chip Dispatch.
 Áudio: narração gerada no site da ElevenLabs (Fortnite_IA_2.mp3), importada com import-voice.
-Cenas animadas: elementos desenhados pelo motor (src/components/graphics), sem imagens externas.
+Cenas animadas: elementos desenhados pelo motor (src/elements), sem imagens externas.
 -->
 
 [cena: Gancho | pose: apontando-direita | destaque: Fortnite, guerra]
@@ -72,7 +72,7 @@ Mas dois dias depois, o chefão da Epic, Tim Sweeney, disse que a empresa está 
 
 [cena: A ironia | pose: bracos-cruzados | destaque: 19,4 milhões]
 {silencio | ate: essa | valor: 0.6}
-{contador: 19,4 / MILHÕES | valor: 19.436.387 | sub: jogando ao mesmo tempo | em: essa | tempos: 19,4 | tremor: 18}
+{contador: 19,4 / MILHÕES | valor: 19.436.387 | sub: jogando ao mesmo tempo | itens: JOGADORES ONLINE | em: essa | tempos: 19,4 | tremor: 18}
 {fonte: Pico de 19.436.387 em 5/12 · Fortnite.gg | em: milhões | y: 1040}
 {pose: surpreso | em: 19,4}
 [dramatic] Só que… [surprised] essa mesma temporada passou de 19,4 milhões de jogadores ao mesmo tempo no lançamento.

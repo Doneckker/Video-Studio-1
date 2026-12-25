@@ -1,5 +1,8 @@
+import { useMemo } from "react";
 import { Easing, interpolate } from "remotion";
+import { useChannelFontsReady } from "../components/FontLoader";
 import { COLORS, FONTS } from "../config/theme";
+import { fitParagraph } from "../lib/fit-text";
 import { clamp } from "../lib/motion";
 import type { EffectProps } from "./types";
 
@@ -35,6 +38,12 @@ export const Scroll: React.FC<EffectProps & { quote?: { text: string; author: st
   const fullH = box.h * 0.74;
   const open = interpolate(t, [fx.at, fx.at + (fx.duration ?? 1)], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const h = 20 + open * fullH;
+  const ready = useChannelFontsReady();
+  const text = quote?.text ?? fx.text ?? "";
+  const size = useMemo(() => {
+    const font = { fontFamily: FONTS.title, fontWeight: 800, uppercase: true, lineHeight: 1.15 };
+    return ready ? fitParagraph(text, { ...font, maxWidth: w - 120, maxHeight: fullH - 300, maxSize: 66, minSize: 30 }).size : 66;
+  }, [ready, text, w, fullH]);
   return (
     <>
       <div
@@ -66,8 +75,8 @@ export const Scroll: React.FC<EffectProps & { quote?: { text: string; author: st
           }}
         >
           <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: 140, lineHeight: 0.5, color: COLORS.blood, height: 60 }}>“</div>
-          <div style={{ fontFamily: FONTS.title, fontWeight: 800, fontSize: 66, lineHeight: 1.15, color: "#3a2414", textTransform: "uppercase" }}>
-            {quote?.text ?? fx.text}
+          <div style={{ fontFamily: FONTS.title, fontWeight: 800, fontSize: size, lineHeight: 1.15, color: "#3a2414", textTransform: "uppercase" }}>
+            {text}
           </div>
           {quote?.author ? (
             <div style={{ marginTop: 34, fontFamily: FONTS.title, fontWeight: 900, fontSize: 46, color: COLORS.blood }}>— {quote.author}</div>

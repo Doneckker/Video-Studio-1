@@ -49,17 +49,13 @@ Texto narrado enquanto as imagens aparecem no quadro.
 [curious] Tudo começou... [surprised+] E então!   (troca no meio do parágrafo; + forte, - suave)
 O preço *dobrou*.                                 (ênfase numa palavra)
 [grafico: comparacao | itens: PIOROU@piorou; O GTA 6?@GTA | carimbo: MITO?@escondido]
-                                                  (gráfico animado; ver "Gráficos animados")
+                                                  (cena animada; ver "Animações prontas")
 [apresentador: Calma | pose: reflexao | reacao: surpreso@escondido]
                                                   (troca a pose quando a fala diz a palavra)
 <!-- comentários de uma ou várias linhas (apuração, fontes) não entram no vídeo -->
 ```
 
 As tags de emoção nunca são faladas nem aparecem nas legendas (ver seção 4).
-
-Cenas animadas (`[cena: …]` e `[palco: …]`) levam elementos desenhados pelo motor, um por linha
-entre chaves (`{placa: …}`, `{lupa | …}`) — ver a seção [Cenas animadas](#cenas-animadas).
-Comentários `<!-- … -->` (inclusive de várias linhas, como a lista de fontes) não são narrados.
 
 Opções em qualquer cena: `pose`, `fundo: quadro|aberto`, `destaque: palavra, palavra`,
 `imagem: consulta; outra consulta`, `midia`, `ilustrativa: sim`, `nota: Fonte: …` (rodapé
@@ -70,66 +66,22 @@ várias linhas) são ignorados: use-os para registrar as fontes da apuração.
 `fundo:` fixa o cenário; sem ele, manchete sem imagem e citação vão para o quadro quando cabem
 (seção 5).
 
-### Animações com placa de título
+### Animações prontas
 
-Para roteiros com storyboard, a cena recebe animações desenhadas em código (`src/effects/`,
-no estilo do Style Guide, sem imagens de terceiros). Uma cena `gancho`/`apresentador`/`quadro`/
-`destaque` com animação vira o layout `effects`: animação na área central, placa de
-título no topo e apresentador menor à esquerda; `[animacao: Título | …]` cria a cena direto.
-No gancho, o título vira letreiro grande que entra palavra por palavra junto com a fala.
+O catálogo com foto, opções e exemplo para copiar de cada animação está em **[`ANIMACOES.md`](ANIMACOES.md)**.
+Olhe lá antes de criar qualquer uma. Os três formatos:
 
-`@ palavra` amarra o momento principal à primeira palavra da cena que começa assim
-(`@ 1.5s` = tempo fixo; `@ fim` = fim da fala da cena). O build converte as marcas em
-segundos, gera os efeitos sonoros e os impactos que tremem a tela.
+```markdown
+[grafico: cartas | titulo: A DICA@dica | itens: MESMO LUGAR@lugar; MESMO CLIMA@clima]   (cena pronta)
 
-| Opção | Animação | Momento (`@`) |
-| --- | --- | --- |
-| `enxurrada: STEAM` | capinhas caindo do céu e se amontoando; a placa da loja afunda | — |
-| `pilha: @ palavra` | caixas empilhando até estourar a viga do teto | estouro |
-| `contador: 29.555 rótulo @ palavra` | número dispara de 0 e trava com estalo (topo da tela) | início da contagem |
-| `carimbo: TEXTO @ palavra` | carimbo vermelho batendo, a tela treme | batida |
-| `selo: TEXTO @ palavra` | selo de cera caindo com impacto | impacto |
-| `faixa: TEXTO / rótulo @ palavra` | faixa de tecido pegando fogo, letras derretendo | início do fogo |
-| `estandes: 6 @ palavra` | estandes de demo com lanternas apagando uma a uma | primeira a apagar |
-| `barras: 2025 = 21.170 @ a .. b; 2026 = 29.555 @ a .. b` | barras proporcionais; a maior rasga o topo | sobe em `a`, chega ao valor (ou rasga) em `b` |
-| `mesa: APROVADO @ palavra` | mesa soterrada por papéis; o carimbo escorrega | escorregão |
-| `pergaminho: origem` (em `citacao`) | a citação num pergaminho descendo | — |
-| `esteira: TEXTO @ palavra` | forja cuspindo jogos genéricos; balão de fala | balão |
-| `calendario: FEV 2027 > … > JUN 2027 @ palavra` | 1ª página riscada, páginas voando até a última | última página |
-| `dev` | dev em pixel art sozinho num estande vazio (divide a área com o calendário) | — |
-| `faiscas` | faíscas fortes subindo da fogueira | — |
+[animacao: O evento | carimbo: CANCELADO @ cancelado]                                   (com placa de título)
 
-Exemplo completo: `productions/steam-next-fest-cancelada/roteiro.md`. Dados (barras, contador)
-levam a fonte em `nota:`; animações são ilustrações e entram no `CREDITOS.md` como produção própria.
+[cena: Placa | pose: apontando-direita]                                                 (peças soltas)
+{placa: ALÉM DA / FOGUEIRA | estilo: queda | tremor: 12}
+{carimbo: SERÁ? | em: verdade}
+```
 
-### Gráficos animados (`[grafico: tipo]`)
-
-Cenas em que o motor desenha a animação inteira (sem imagem pesquisada), em `src/graphics/`,
-com os textos sincronizados à narração. Cada texto pode levar `@palavra`: ele entra quando a
-narração diz essa palavra (a primeira ocorrência depois do texto anterior da mesma lista; o
-começo da palavra basta, então `@correç` acha "correções"). Textos sem `@` ficam entre os vizinhos que têm; numa lista sem
-nenhum, entram em sequência logo no começo da cena. A montagem (`build`) converte tudo em
-segundos e avisa (⚠) quando a palavra não aparece na fala da cena.
-
-Grupos de texto: `titulo`, `itens` (lista com `;`), `rotulos` (lista), `carimbo` e `nota`.
-
-| Tipo | Animação | Como usa os textos |
-| --- | --- | --- |
-| `comparacao` | cidade ilustrativa dividida ANTES/DEPOIS, lupa em movimento desde o 1º quadro, o "depois" borra, palavras grandes e carimbo com tremor | itens: palavras do título (a 1ª também borra o "depois"; texto com "GTA" usa as cores do jogo) · rotulos: os dois lados · carimbo |
-| `feed` | celular com posts de comparação entrando um a um; cidade ao fundo borra, perde distância de visão e ganha prédios surgindo do nada | rotulos: posts · itens: alertas (o 1º borra o fundo, o 2º faz prédios surgirem; entre os dois a visão encurta) |
-| `explosao` | notificações e balões de comentário voando, palavra pegando fogo | itens: comentários (emoji sozinho vira figura) · titulo: palavra que acende |
-| `pergaminho` | notas oficiais num pergaminho que desenrola, lidas com lupa, e contadores ao lado | titulo, nota (versão/data) · itens: linhas · rotulos: contadores ("7 CORREÇÕES": número + texto; 0 fica vermelho) · carimbo: linha riscada com X |
-| `laboratorio` | bancada com consoles (silhuetas genéricas, sem logotipo) escaneados um a um, checklist e carimbo | titulo: placa · rotulos: consoles · itens: checklist · carimbo · nota: crédito do teste |
-| `clima` | a mesma rua (ilustrativa) alternando sol forte e céu nublado, dentro do quadro oficial | titulo "PARTE 1: PARTE 2" · rotulos: [estado 1, estado 2 (início do ciclo)] |
-| `dejavu` | chapéu de caubói cai na moldura, fita rebobina até o caso anterior | titulo "TEXTO / DESTAQUE" · rotulos: etiqueta do caso · nota "2026 → 2019" (contador) |
-| `cartas` | três cartas em leque virando uma a uma (ícone pela palavra: lugar, horário, clima) | titulo: placa · itens: cartas ("MESMO LUGAR": 1ª palavra pequena) |
-| `escolha` | pergunta final com duas opções em botões e faíscas subindo da fogueira | titulo · itens: as duas opções |
-
-Posições (gráfico, apresentador e legendas) em `GRAPHIC_LAYOUTS` (`src/config/layout.ts`);
-efeitos sonoros de cada tipo em `GRAPHIC_SFX` (`scripts/pipeline/graphics.mjs`). Tudo o que é
-desenhado leva o selo "Imagem ilustrativa". Para criar um tipo novo: componente em
-`src/graphics/`, registro em `GRAPHICS` (`src/graphics/index.tsx`), posições e efeitos.
-Exemplo completo: `productions/gta6-downgrade-graficos/roteiro.md`.
+As marcas (`@palavra`, `em:`) viram segundos na montagem, junto com os efeitos sonoros e os tremores de tela.
 
 ## 2. Plano (`plan.json`)
 
@@ -280,65 +232,6 @@ quadro continuam alimentando legendas e a animação da fala.
 Demonstrações: `productions/demo-emocoes` (história fictícia com várias emoções) e
 `productions/demo-galeria-emocoes` (a mesma frase nas 15 emoções).
 
-
-## Cenas animadas
-
-Para roteiros que descrevem o visual de cada cena (placa caindo, carimbo, lupa, contador…), o motor
-desenha os elementos em `src/components/graphics/` — madeira, pergaminho, ferro e brasa, sem imagem
-gerada por IA — e sincroniza cada um com uma palavra da narração. Exemplo completo:
-`productions/fortnite-ia-all-in/roteiro.md`.
-
-```markdown
-[cena: Gancho | pose: apontando-direita | destaque: Fortnite]
-{onibus | y: 250 | escala: 0.75}
-{placa: DON'T PICK THE FLOWERS… / OR ELSE! | sub: “Não colha as flores…” | estilo: queda | tremor: 12}
-{carimbo: FEITA POR IA? | em: Fortnite}
-{balao: ALL-IN / EM IA | em: em | tremor: 22}
-{pose: posicao-de-combate | em: guerra}
-Essa placa colocou o Fortnite inteiro em guerra.
-```
-
-- `[cena: título]` → layout `motion` (elementos em destaque, apresentador menor à esquerda, legendas à
-  direita). `[palco: título]` → layout `stage` (apresentador grande perto da fogueira, elementos no alto).
-  O título não aparece na tela: o texto visível vem dos elementos.
-- **Quando:** `em:` (entrada), `ate:` (saída; padrão = fim da cena) e `tempos:` (momentos internos,
-  separados por `;`) aceitam uma palavra da fala (`placas`), a 2ª ocorrência (`placas#2`), o fim da palavra
-  (`guerra>`), deslocamento (`nova-0.15`, `Tim+0.3`), segundos (`1.2s`), `inicio` ou `fim`. Palavra não
-  encontrada gera aviso no build e usa o início da cena.
-- **Onde:** `x:`, `y:` (centro, em 1080×1920), `escala:`, `rotacao:`; padrões em `GRAPHIC_SPOTS`
-  (`src/config/layout.ts`). `camada: frente` põe o elemento à frente do apresentador (o balão já fica).
-- `tremor: 12` (ou `sim`) treme a tela no impacto do elemento; `{tremor | em: palavra | forca: 18}` sozinho.
-- `{pose: surpreso | em: milhões}` troca a pose do Donecker na palavra (só poses do catálogo).
-- Texto com ` / ` quebra a linha (placa, balão, pensamento, contador).
-
-| Elemento | O que faz | Opções principais |
-| --- | --- | --- |
-| `{placa: texto}` | placa de madeira entalhada (selo "Ilustração") | `estilo: queda` (despenca girando e crava no chão) \| `close` (aproximação lenta); `sub:` bilhete abaixo |
-| `{carimbo: texto}` | carimbo vermelho que bate, palavra por palavra | `rotacao:` |
-| `{balao: texto}` | balão de grito que explode (à frente do apresentador) | `tremor:` |
-| `{onibus}` | ônibus voador nas cores do jogo cruzando a tela | `estilo: esquerda` (sentido) |
-| `{calendario: MÊS}` | folhas virando até o dia | `valor:` dia, `sub:` ano, `tempos:` chegada |
-| `{jogo: NOME}` | nome do jogo nas cores do jogo, com fogos | `sub:` faixa, `valor:` linha extra |
-| `{celular: #tag}` | celular com posts surgindo em sequência (selo "Ilustração") | `itens:` posts, `tempos:` cada post |
-| `{lupa}` | lupa passando por cartões; cada um ganha "?" vermelho | `itens:` (SKINS?; PLACAS?; MENUS? têm ícones), `tempos:` um por item + 1 opcional (todos acendem) |
-| `{selo: texto}` | selo de cera que desce, trava no meio e some | `sub:` título do documento, `tempos:` quando some |
-| `{microfone}` | microfone dourado com canhão de luz | — |
-| `{ficha: texto}` | mesa de aposta; a ficha é empurrada ao centro | `tempos:` empurrão |
-| `{pincel}` | pincel que paira e cai | `tempos:` queda |
-| `{pensamento: texto}` | balão de pensamento em nuvem | `estilo: direita` (bolinhas à direita) |
-| `{comentarios}` | chuva de comentários | `itens:` |
-| `{abaixo-assinado: título}` | pergaminho com assinaturas e contador | `sub:`, `valor:` (ex.: +1.500) |
-| `{fogo: PALAVRA}` | palavra pegando fogo | — |
-| `{contador: 19,4 / MILHÕES}` | número que dispara e trava, depois o resumo | `valor:` número exato, `sub:` legenda, `tempos:` trava |
-| `{botoes: E VOCÊ?}` | dois botões de escolha com "ou" | `itens:` 2 botões, `tempos:` surgem (2) + são ditos (2) |
-| `{texto: …}` | texto na tela | `estilo: placa` (padrão) \| `fogo` \| `alerta` \| `nome` \| `data` \| `fonte` |
-| `{nome: NOME}`, `{data: …}`, `{alerta: …}`, `{fonte: …}` | atalhos dos estilos de texto | `sub:` (cargo, no `nome`) |
-| `{silencio}` / `{escurecer}` | escurece a cena e baixa a trilha | `valor:` 0..1, `ate:` |
-
-Cores: roxo/azul do jogo (`GAME_COLORS`) só em elementos do jogo; o resto usa a paleta de fogueira e
-`PROP_COLORS` (`src/config/theme.ts`). Cada elemento tem efeito sonoro próprio (madeira, carimbo,
-whoosh, pergaminho…), definido em `graphicSfx` (`scripts/pipeline/build.mjs`).
-
 ## 5. Montagem (`video.json`)
 
 - Tempo de cada cena = duração real da fala + pausa.
@@ -355,13 +248,13 @@ whoosh, pergaminho…), definido em `graphicSfx` (`scripts/pipeline/build.mjs`).
   caber; citação curta cresce até `TYPE.quoteFrameMax`. Manchete com imagem, texto longo demais
   ou `fundo: aberto` ficam no painel do cenário aberto, centrado na altura do quadro. O
   `plan.json` mostra o fundo pedido; a troca para o quadro acontece no render.
-- Animações (`scripts/pipeline/effects.mjs`): marcas `@ palavra` viram tempos (`at`, `marks`),
+- Animações com placa de título (`scripts/pipeline/effects.mjs`): marcas `@ palavra` viram tempos (`at`, `marks`),
   impactos (`hits`, tremor de tela) e efeitos sonoros (impacto, whoosh, riser, pergaminho, estalo).
-- Gráficos animados (`scripts/pipeline/graphics.mjs`): `@palavra` vira segundos (`graphic` no `video.json`);
+- Cenas prontas (`scripts/pipeline/graphics.mjs`): `@palavra` vira segundos (`graphic` no `video.json`);
   eles saem em corte seco (3 quadros) com o clarão de brasa.
 - `reacao: pose @ palavra` fixa as trocas de pose da cena (substitui as automáticas); `troca:` é o mesmo.
-- Elementos soltos (`scripts/pipeline/elements.mjs`): marcas de palavra viram segundos, com tremores de tela (`shakes`), trilha mais baixa
-  nos silêncios (`ducks`), trocas de pose (`{pose: …}`) e sons de cada elemento.
+- Peças soltas (`scripts/pipeline/elements.mjs`): marcas de palavra viram segundos, com tremores de tela
+  (`shakes`), trilha mais baixa nos silêncios (`ducks`), trocas de pose (`{pose: …}`) e sons de cada elemento.
 
 ## 6. Render
 

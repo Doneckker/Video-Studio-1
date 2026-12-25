@@ -1,6 +1,8 @@
 import { interpolate } from "remotion";
 import { COLORS, FONTS, PROP_COLORS, TYPE } from "../config/theme";
 import { clamp } from "../lib/motion";
+import { twoLines } from "../lib/text";
+import { useFitSize } from "../lib/use-fit-size";
 import type { ElementProps } from "./core";
 import { At, BOUNCE, clamp01, easeInQuad, lines, progress } from "./core";
 
@@ -34,6 +36,9 @@ const Nail: React.FC<{ left: number; top: number }> = ({ left, top }) => (
 /** Placa de madeira com texto entalhado (desenhada pelo motor, recriação ilustrativa). */
 const Board: React.FC<{ text?: string; sub?: string; tag?: boolean }> = ({ text, sub, tag = true }) => {
   const rows = lines(text);
+  // cada linha do roteiro pode ocupar até duas na tábua
+  const firstSize = useFitSize(twoLines(rows[0] ?? ""), rows.length > 1 ? 50 : 62, BOARD_W - 100, { tracking: 1 });
+  const nextSize = useFitSize(rows.slice(1).flatMap(twoLines), 62, BOARD_W - 100, { tracking: 1 });
   return (
     <div style={{ position: "relative", width: BOARD_W, height: BOARD_H + 250 }}>
       {/* Estacas */}
@@ -87,7 +92,7 @@ const Board: React.FC<{ text?: string; sub?: string; tag?: boolean }> = ({ text,
               position: "relative",
               fontFamily: FONTS.title,
               fontWeight: 900,
-              fontSize: i === 0 && rows.length > 1 ? 50 : 62,
+              fontSize: i === 0 ? firstSize : nextSize,
               lineHeight: 1.12,
               letterSpacing: 1,
               color: PROP_COLORS.ink,

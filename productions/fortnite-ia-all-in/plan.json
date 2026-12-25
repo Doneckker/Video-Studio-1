@@ -399,7 +399,10 @@
           ],
           "sub": "jogando ao mesmo tempo",
           "value": "19.436.387",
-          "shake": 18
+          "shake": 18,
+          "items": [
+            "JOGADORES ONLINE"
+          ]
         },
         {
           "kind": "label",

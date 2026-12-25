@@ -81,7 +81,7 @@ export const EffectsScene: React.FC<SceneProps> = ({ scene, durationInFrames }) 
       {words.length && scene.titleStyle === "hook" ? (
         <HookTitle words={words} cues={scene.titleCues ?? []} frame={frame} fps={fps} out={out} />
       ) : null}
-      {words.length && scene.titleStyle !== "hook" ? <Plaque text={scene.title ?? ""} y={EFFECTS_STAGE.plaqueY} progress={inAt(0)} /> : null}
+      {words.length && scene.titleStyle !== "hook" ? <Plaque oneLine text={scene.title ?? ""} y={EFFECTS_STAGE.plaqueY} progress={inAt(0)} /> : null}
       {scene.note ? (
         <div
           style={{

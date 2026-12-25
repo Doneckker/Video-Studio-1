@@ -1,0 +1,4091 @@
+{
+ "slug": "catalogo-animacoes",
+ "title": "Catálogo de animações",
+ "durationInSeconds": 207.49,
+ "scenes": [
+  {
+   "id": "ex01",
+   "layout": "graphic",
+   "background": "open",
+   "start": 0,
+   "duration": 5.71,
+   "text": "O visual piorou no jogo novo ou isso é só mito mesmo?",
+   "pose": "reflexao",
+   "media": [],
+   "keywords": [],
+   "graphic": {
+    "type": "comparacao",
+    "items": [
+     {
+      "text": "PIOROU",
+      "at": 1.01
+     },
+     {
+      "text": "O JOGO?",
+      "at": 1.77
+     }
+    ],
+    "labels": [
+     {
+      "text": "ANTES",
+      "at": 0.15
+     },
+     {
+      "text": "DEPOIS",
+      "at": 0.45
+     }
+    ],
+    "stamp": {
+     "text": "MITO?",
+     "at": 4.05
+    }
+   },
+   "poseBeats": []
+  },
+  {
+   "id": "ex02",
+   "layout": "graphic",
+   "background": "open",
+   "start": 5.71,
+   "duration": 5.71,
+   "text": "Jogadores postaram fotos comparando tudo: fundo borrado e objetos surgindo do nada.",
+   "pose": "apontando-direita",
+   "media": [],
+   "keywords": [],
+   "graphic": {
+    "type": "feed",
+    "title": {
+     "text": "#SeuJogo",
+     "at": 0.15
+    },
+    "items": [
+     {
+      "text": "FUNDO BORRADO",
+      "at": 2.53
+     },
+     {
+      "text": "OBJETOS DO NADA",
+      "at": 3.29
+     }
+    ],
+    "labels": [
+     {
+      "text": "FUNDO BORRADO?",
+      "at": 0.63
+     },
+     {
+      "text": "CADÊ A DISTÂNCIA?",
+      "at": 1.01
+     },
+     {
+      "text": "SURGIU DO NADA!",
+      "at": 1.39
+     }
+    ]
+   },
+   "poseBeats": []
+  },
+  {
+   "id": "ex03",
+   "layout": "graphic",
+   "background": "open",
+   "start": 11.42,
+   "duration": 3.81,
+   "text": "Aí as redes explodiram: polêmica na certa!",
+   "pose": "irritado",
+   "media": [],
+   "keywords": [],
+   "graphic": {
+    "type": "explosao",
+    "title": {
+     "text": "POLÊMICA!",
+     "at": 1.77
+    },
+    "items": [
+     {
+      "text": "SÉRIO?!",
+      "at": 0.15
+     },
+     {
+      "text": "NÃO ACREDITO",
+      "at": 0.45
+     },
+     {
+      "text": "EU AVISEI",
+      "at": 0.75
+     },
+     {
+      "text": "QUE ISSO?",
+      "at": 1.05
+     },
+     {
+      "text": "😡",
+      "at": 1.35
+     },
+     {
+      "text": "🔥🔥🔥",
+      "at": 1.65
+     },
+     {
+      "text": "DE NOVO?",
+      "at": 1.95
+     }
+    ]
+   },
+   "poseBeats": []
+  },
+  {
+   "id": "ex04",
+   "layout": "graphic",
+   "background": "open",
+   "start": 15.23,
+   "duration": 6.47,
+   "text": "As notas do patch tinham só cinco correções, e nenhuma delas era no visual.",
+   "pose": "leitura",
+   "media": [],
+   "keywords": [],
+   "graphic": {
+    "type": "pergaminho",
+    "title": {
+     "text": "NOTAS DO PATCH",
+     "at": 0.15
+    },
+    "items": [
+     {
+      "text": "Travamentos",
+      "at": 0.63
+     },
+     {
+      "text": "Salvamento",
+      "at": 1.26
+     },
+     {
+      "text": "Clima",
+      "at": 1.9
+     },
+     {
+      "text": "Missões",
+      "at": 2.53
+     }
+    ],
+    "labels": [
+     {
+      "text": "5 CORREÇÕES",
+      "at": 2.53
+     },
+     {
+      "text": "0 MUDANÇAS VISUAIS",
+      "at": 3.67
+     }
+    ],
+    "stamp": {
+     "text": "GRÁFICOS",
+     "at": 5.19
+    },
+    "note": "VERSÃO DE EXEMPLO"
+   },
+   "poseBeats": []
+  },
+  {
+   "id": "ex05",
+   "layout": "graphic",
+   "background": "open",
+   "start": 21.7,
+   "duration": 6.85,
+   "text": "Alguém testou no primeiro, no segundo e no terceiro console: texturas, sombras, desempenho, tudo igual.",
+   "pose": "bracos-cruzados",
+   "media": [],
+   "keywords": [],
+   "graphic": {
+    "type": "laboratorio",
+    "title": {
+     "text": "O TESTE",
+     "at": 0.63
+    },
+    "items": [
+     {
+      "text": "TEXTURAS",
+      "at": 4.05
+     },
+     {
+      "text": "SOMBRAS",
+      "at": 4.43
+     },
+     {
+      "text": "DESEMPENHO",
+      "at": 4.81
+     }
+    ],
+    "labels": [
+     {
+      "text": "CONSOLE A",
+      "at": 1.39
+     },
+     {
+      "text": "CONSOLE B",
+      "at": 2.15
+     },
+     {
+      "text": "CONSOLE C",
+      "at": 3.29
+     }
+    ],
+    "stamp": {
+     "text": "TUDO IGUAL",
+     "at": 5.57
+    },
+    "note": "Fonte do teste"
+   },
+   "poseBeats": []
+  },
+  {
+   "id": "ex06",
+   "layout": "graphic",
+   "background": "frame",
+   "start": 28.55,
+   "duration": 5.71,
+   "text": "O culpado é o clima, que muda a luz inteira da cena.",
+   "pose": "defesa-bracos-abertos",
+   "media": [],
+   "keywords": [],
+   "graphic": {
+    "type": "clima",
+    "title": {
+     "text": "O CULPADO: O CLIMA",
+     "at": 1.77
+    },
+    "labels": [
+     {
+      "text": "SOL",
+      "at": 0.63
+     },
+     {
+      "text": "NUBLADO",
+      "at": 2.53
+     }
+    ]
+   },
+   "poseBeats": []
+  },
+  {
+   "id": "ex07",
+   "layout": "graphic",
+   "background": "open",
+   "start": 34.26,
+   "duration": 5.71,
+   "text": "E não é a primeira vez: um caso antigo foi bem parecido.",
+   "pose": "descanso-com-caneca",
+   "media": [],
+   "keywords": [],
+   "graphic": {
+    "type": "dejavu",
+    "title": {
+     "text": "JÁ ACONTECEU / ANTES",
+     "at": 2.15
+    },
+    "labels": [
+     {
+      "text": "O CASO ANTIGO",
+      "at": 3.29
+     }
+    ],
+    "note": "2026 → 2019"
+   },
+   "poseBeats": []
+  },
+  {
+   "id": "ex08",
+   "layout": "graphic",
+   "background": "open",
+   "start": 39.97,
+   "duration": 6.47,
+   "text": "A dica é usar o mesmo lugar, o mesmo horário e o mesmo clima.",
+   "pose": "maos-abertas",
+   "media": [],
+   "keywords": [],
+   "graphic": {
+    "type": "cartas",
+    "title": {
+     "text": "A DICA",
+     "at": 0.63
+    },
+    "items": [
+     {
+      "text": "MESMO LUGAR",
+      "at": 2.53
+     },
+     {
+      "text": "MESMO HORÁRIO",
+      "at": 3.67
+     },
+     {
+      "text": "MESMO CLIMA",
+      "at": 5.19
+     }
+    ]
+   },
+   "poseBeats": []
+  },
+  {
+   "id": "ex09",
+   "layout": "graphic",
+   "background": "open",
+   "start": 46.44,
+   "duration": 4.95,
+   "text": "Então me diz: você compra agora ou espera a promoção?",
+   "pose": "reflexao",
+   "media": [],
+   "keywords": [],
+   "graphic": {
+    "type": "escolha",
+    "title": {
+     "text": "E VOCÊ?",
+     "at": 0.15
+    },
+    "items": [
+     {
+      "text": "COMPRO",
+      "at": 1.77
+     },
+     {
+      "text": "ESPERO",
+      "at": 2.91
+     }
+    ]
+   },
+   "poseBeats": []
+  },
+  {
+   "id": "ex10",
+   "layout": "effects",
+   "background": "open",
+   "start": 51.39,
+   "duration": 4.95,
+   "text": "Todo dia chega uma enxurrada de jogos novos na loja.",
+   "title": "Jogo que não acaba",
+   "pose": "defesa-bracos-abertos",
+   "media": [],
+   "keywords": [],
+   "fx": [
+    {
+     "kind": "flood",
+     "text": "STEAM",
+     "at": 0
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex11",
+   "layout": "effects",
+   "background": "open",
+   "start": 56.34,
+   "duration": 5.33,
+   "text": "O motivo é bem simples: tem jogo demais para todo mundo.",
+   "title": "Tem jogo demais",
+   "pose": "reflexao",
+   "media": [],
+   "keywords": [],
+   "fx": [
+    {
+     "kind": "pile",
+     "at": 2.91,
+     "hits": [
+      {
+       "at": 2.91,
+       "strength": 0.8
+      }
+     ]
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex12",
+   "layout": "effects",
+   "background": "open",
+   "start": 61.67,
+   "duration": 5.33,
+   "text": "O número passou de doze mil, e ninguém esperava por isso.",
+   "pose": "surpreso",
+   "media": [],
+   "keywords": [],
+   "fx": [
+    {
+     "kind": "counter",
+     "text": "12.345",
+     "label": "jogos neste exemplo",
+     "at": 1.01,
+     "duration": 0.6,
+     "hits": [
+      {
+       "at": 1.61,
+       "strength": 0.35
+      }
+     ]
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex13",
+   "layout": "effects",
+   "background": "open",
+   "start": 67,
+   "duration": 5.33,
+   "text": "E o evento mais esperado do ano foi cancelado de vez.",
+   "title": "O evento",
+   "pose": "surpreso",
+   "media": [],
+   "keywords": [],
+   "fx": [
+    {
+     "kind": "stamp",
+     "text": "CANCELADO",
+     "at": 3.29,
+     "hits": [
+      {
+       "at": 3.29,
+       "strength": 1
+      }
+     ]
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex14",
+   "layout": "effects",
+   "background": "open",
+   "start": 72.33,
+   "duration": 4.57,
+   "text": "Fica aqui a promessa, selada na frente da fogueira.",
+   "title": "Combinado",
+   "pose": "sinal-de-vitoria",
+   "media": [],
+   "keywords": [],
+   "fx": [
+    {
+     "kind": "seal",
+     "text": "PROMESSA",
+     "at": 1.39,
+     "hits": [
+      {
+       "at": 1.39,
+       "strength": 1
+      }
+     ]
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex15",
+   "layout": "effects",
+   "background": "open",
+   "start": 76.9,
+   "duration": 4.95,
+   "text": "A empresa cancelou o evento que ia acontecer em fevereiro.",
+   "title": "Acabou",
+   "pose": "surpreso",
+   "media": [],
+   "keywords": [],
+   "fx": [
+    {
+     "kind": "banner",
+     "text": "GRANDE EVENTO",
+     "label": "FEVEREIRO",
+     "at": 1.01
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex16",
+   "layout": "effects",
+   "background": "open",
+   "start": 81.85,
+   "duration": 5.71,
+   "text": "As luzes se apagaram uma por uma, e a feira ficou vazia.",
+   "title": "Demos grátis",
+   "pose": "espada-sobre-ombro",
+   "media": [],
+   "keywords": [],
+   "fx": [
+    {
+     "kind": "booths",
+     "count": 6,
+     "at": 1.39,
+     "marks": [
+      1.69,
+      1.99,
+      2.29,
+      2.59,
+      2.89,
+      1.39
+     ]
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex17",
+   "layout": "effects",
+   "background": "open",
+   "start": 87.56,
+   "duration": 6.85,
+   "text": "Antes eram vinte e um mil, e agora já são vinte e nove mil jogos.",
+   "title": "Lançamentos",
+   "pose": "maos-abertas",
+   "media": [],
+   "keywords": [],
+   "fx": [
+    {
+     "kind": "bars",
+     "items": [
+      {
+       "label": "ANO 1",
+       "value": "21.170",
+       "at": 0.25,
+       "duration": 2.1
+      },
+      {
+       "label": "ANO 2",
+       "value": "29.555",
+       "at": 2.91,
+       "duration": 2.85
+      }
+     ],
+     "marks": [
+      4.96
+     ],
+     "hits": [
+      {
+       "at": 4.96,
+       "strength": 0.7
+      }
+     ],
+     "at": 0.25
+    }
+   ],
+   "note": "Fonte do dado aqui",
+   "poseBeats": []
+  },
+  {
+   "id": "ex18",
+   "layout": "effects",
+   "background": "open",
+   "start": 94.41,
+   "duration": 5.33,
+   "text": "A equipe de revisão simplesmente não deu conta de tanta coisa.",
+   "title": "Sem dar conta",
+   "pose": "leitura",
+   "media": [],
+   "keywords": [],
+   "fx": [
+    {
+     "kind": "desk",
+     "text": "APROVADO",
+     "at": 2.15
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex19",
+   "layout": "quote",
+   "background": "open",
+   "start": 99.74,
+   "duration": 4.95,
+   "text": "A resposta oficial foi curta, e não convenceu muita gente.",
+   "pose": "bracos-cruzados",
+   "media": [],
+   "quote": {
+    "text": "Uma frase dita de verdade, copiada da fonte.",
+    "author": "Quem disse"
+   },
+   "keywords": [],
+   "fx": [
+    {
+     "kind": "scroll",
+     "label": "Origem e data",
+     "at": 0.1,
+     "duration": 1
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex20",
+   "layout": "effects",
+   "background": "open",
+   "start": 104.69,
+   "duration": 5.33,
+   "text": "É jogo feito em massa, sempre com o mesmo rosto cansado.",
+   "pose": "irritado",
+   "media": [],
+   "keywords": [],
+   "fx": [
+    {
+     "kind": "conveyor",
+     "text": "DE NOVO?",
+     "at": 3.29
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex21",
+   "layout": "effects",
+   "background": "open",
+   "start": 110.02,
+   "duration": 5.33,
+   "text": "A próxima chance dos estúdios pequenos é só em junho agora.",
+   "title": "Próxima chance",
+   "pose": "meditacao",
+   "media": [],
+   "keywords": [],
+   "fx": [
+    {
+     "kind": "lonelyDev",
+     "at": 0
+    },
+    {
+     "kind": "calendar",
+     "steps": [
+      "FEV",
+      "MAR",
+      "ABR",
+      "MAI",
+      "JUNHO"
+     ],
+     "at": 3.67,
+     "marks": [
+      2.57,
+      2.89,
+      3.2,
+      3.52
+     ],
+     "hits": [
+      {
+       "at": 3.67,
+       "strength": 0.3
+      }
+     ]
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex22",
+   "layout": "outro",
+   "background": "open",
+   "start": 115.35,
+   "duration": 5.33,
+   "text": "Então me conta aqui embaixo: o que você achou dessa história?",
+   "title": "O que você achou?",
+   "pose": "maos-abertas",
+   "media": [],
+   "keywords": [],
+   "fx": [
+    {
+     "kind": "sparks",
+     "at": 0
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex23",
+   "layout": "motion",
+   "background": "open",
+   "start": 120.68,
+   "duration": 4.57,
+   "text": "Essa placa caiu bem no meio do nosso acampamento.",
+   "title": "Placa",
+   "pose": "apontando-direita",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "sign",
+     "at": 0,
+     "text": "ALÉM DA / FOGUEIRA",
+     "variant": "queda",
+     "sub": "“bilhete de exemplo”"
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex24",
+   "layout": "motion",
+   "background": "open",
+   "start": 125.25,
+   "duration": 5.33,
+   "text": "Mas será que é verdade o que estão contando por aí?",
+   "title": "Carimbo",
+   "pose": "reflexao",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "stamp",
+     "at": 1.77,
+     "text": "SERÁ VERDADE?"
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex25",
+   "layout": "motion",
+   "background": "open",
+   "start": 130.58,
+   "duration": 4.95,
+   "text": "E todo mundo gritou junto: agora vai de qualquer jeito!",
+   "title": "Balão",
+   "pose": "posicao-de-combate",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "burst",
+     "at": 2.15,
+     "text": "AGORA / VAI",
+     "y": 660
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex26",
+   "layout": "motion",
+   "background": "open",
+   "start": 135.53,
+   "duration": 4.95,
+   "text": "O ônibus passou voando por cima da nossa fogueira hoje.",
+   "title": "Ônibus",
+   "pose": "apontando-direita",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "bus",
+     "at": 0,
+     "y": 420
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex27",
+   "layout": "motion",
+   "background": "open",
+   "start": 140.48,
+   "duration": 4.95,
+   "text": "Tudo isso aconteceu no fim de dezembro, bem no Natal.",
+   "title": "Data",
+   "pose": "espada-sobre-ombro",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "calendar",
+     "at": 0,
+     "text": "DEZEMBRO",
+     "times": [
+      2.53
+     ],
+     "sub": "2026",
+     "value": "25"
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex28",
+   "layout": "motion",
+   "background": "open",
+   "start": 145.43,
+   "duration": 4.95,
+   "text": "Saiu a nova temporada, e o servidor quase não aguentou.",
+   "title": "Jogo",
+   "pose": "sinal-de-vitoria",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "gameTitle",
+     "at": 0,
+     "text": "NOME DO JOGO",
+     "sub": "NOVA TEMPORADA",
+     "value": "5 DE DEZEMBRO"
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex29",
+   "layout": "motion",
+   "background": "open",
+   "start": 150.38,
+   "duration": 4.95,
+   "text": "Em poucas horas, muitos jogadores começaram a desconfiar da história.",
+   "title": "Celular",
+   "pose": "reflexao",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "phone",
+     "at": 0,
+     "text": "#Fogueira",
+     "times": [
+      0.63,
+      1.01,
+      1.77,
+      2.91
+     ],
+     "items": [
+      "Viu isso?",
+      "Olha só…",
+      "Não pode ser!",
+      "Cadê todo mundo?"
+     ]
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex30",
+   "layout": "motion",
+   "background": "open",
+   "start": 155.33,
+   "duration": 5.33,
+   "text": "Olharam as roupas, as placas, até o menu. Tudo parecia estranho.",
+   "title": "Lupa",
+   "pose": "leitura",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "magnifier",
+     "at": 0,
+     "times": [
+      1.01,
+      1.77,
+      2.91,
+      3.29
+     ],
+     "items": [
+      "SKINS?",
+      "PLACAS?",
+      "MENUS?"
+     ],
+     "y": 740
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex31",
+   "layout": "motion",
+   "background": "open",
+   "start": 160.66,
+   "duration": 4.57,
+   "text": "Calma, porque até agora ninguém confirmou nada disso oficialmente.",
+   "title": "Selo",
+   "pose": "defesa-bracos-abertos",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "seal",
+     "at": 0,
+     "text": "CONFIRMADO",
+     "times": [
+      2.53
+     ],
+     "sub": "SERÁ?"
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex32",
+   "layout": "motion",
+   "background": "open",
+   "start": 165.23,
+   "duration": 5.33,
+   "text": "O chefe disse que a empresa vai apostar tudo nessa ideia.",
+   "title": "Aposta",
+   "pose": "maos-abertas",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "mic",
+     "at": 0,
+     "y": 520,
+     "scale": 0.8
+    },
+    {
+     "kind": "chip",
+     "at": 0,
+     "text": "TUDO",
+     "times": [
+      3.29
+     ],
+     "y": 960
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex33",
+   "layout": "motion",
+   "background": "open",
+   "start": 170.56,
+   "duration": 4.95,
+   "text": "Será que o artista sonha com isso à noite também?",
+   "title": "Ideia",
+   "pose": "reflexao",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "thought",
+     "at": 1.77,
+     "text": "E SE / FOSSE EU?",
+     "x": 520,
+     "y": 620
+    },
+    {
+     "kind": "brush",
+     "at": 0,
+     "times": [
+      3.29
+     ],
+     "x": 940,
+     "y": 860
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex34",
+   "layout": "motion",
+   "background": "open",
+   "start": 175.51,
+   "duration": 5.33,
+   "text": "E aí choveu comentário de tudo quanto é lado do reino.",
+   "title": "Comentários",
+   "pose": "irritado",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "comments",
+     "at": 0,
+     "items": [
+      "SEM ALMA",
+      "SÉRIO?",
+      "CADÊ OS ARTISTAS?",
+      "QUE DECEPÇÃO",
+      "EU GOSTEI",
+      "DE NOVO NÃO!"
+     ]
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex35",
+   "layout": "motion",
+   "background": "open",
+   "start": 180.84,
+   "duration": 4.57,
+   "text": "Teve até abaixo-assinado pedindo mudança, com muita gente assinando.",
+   "title": "Abaixo-assinado",
+   "pose": "irritado",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "petition",
+     "at": 0.63,
+     "text": "ABAIXO-ASSINADO",
+     "sub": "Motivo do pedido",
+     "value": "+1.500"
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex36",
+   "layout": "motion",
+   "background": "open",
+   "start": 185.41,
+   "duration": 4.95,
+   "text": "E então, de uma hora para outra, acabou para sempre.",
+   "title": "Fogo",
+   "pose": "posicao-de-combate",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "fireWord",
+     "at": 2.91,
+     "text": "ACABOU",
+     "y": 560
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex37",
+   "layout": "motion",
+   "background": "open",
+   "start": 190.36,
+   "duration": 5.33,
+   "text": "Só que mesmo assim o jogo passou dos milhões de jogadores.",
+   "title": "Recorde",
+   "pose": "surpreso",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "dim",
+     "at": 0,
+     "until": 1.01,
+     "value": "0.6"
+    },
+    {
+     "kind": "counter",
+     "at": 1.01,
+     "text": "19,4 / MILHÕES",
+     "times": [
+      3.29
+     ],
+     "items": [
+      "JOGADORES ONLINE"
+     ],
+     "sub": "legenda do número",
+     "value": "19.436.387"
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex38",
+   "layout": "stage",
+   "background": "open",
+   "start": 195.69,
+   "duration": 6.09,
+   "text": "Me diz: se o jogo mudar, você para de jogar ou nem liga?",
+   "title": "Pergunta",
+   "pose": "descanso-com-caneca",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "choices",
+     "at": 0,
+     "text": "E VOCÊ?",
+     "times": [
+      1.01,
+      1.77,
+      2.91,
+      4.43
+     ],
+     "items": [
+      "PARO DE JOGAR",
+      "NEM LIGO"
+     ],
+     "y": 500
+    }
+   ],
+   "poseBeats": []
+  },
+  {
+   "id": "ex39",
+   "layout": "motion",
+   "background": "open",
+   "start": 201.78,
+   "duration": 5.71,
+   "text": "Todo tipo de texto pode entrar na hora em que é falado.",
+   "title": "Textos",
+   "pose": "apontando-direita",
+   "media": [],
+   "keywords": [],
+   "elements": [
+    {
+     "kind": "label",
+     "at": 0,
+     "text": "25 DE DEZEMBRO",
+     "variant": "data",
+     "y": 260
+    },
+    {
+     "kind": "label",
+     "at": 0,
+     "text": "NOME DA PESSOA",
+     "variant": "nome",
+     "sub": "Cargo dela",
+     "y": 400
+    },
+    {
+     "kind": "label",
+     "at": 0,
+     "text": "TEXTO DE FOGO",
+     "variant": "fogo",
+     "y": 560
+    },
+    {
+     "kind": "label",
+     "at": 0,
+     "text": "TEXTO NA PLACA",
+     "y": 700
+    },
+    {
+     "kind": "label",
+     "at": 0,
+     "text": "ALERTA IMPORTANTE",
+     "variant": "alerta",
+     "y": 850
+    },
+    {
+     "kind": "label",
+     "at": 0,
+     "text": "Fonte: veículo e data",
+     "variant": "fonte",
+     "y": 980
+    }
+   ],
+   "poseBeats": []
+  }
+ ],
+ "words": [
+  {
+   "text": "O",
+   "start": 0.25,
+   "end": 0.63
+  },
+  {
+   "text": "visual",
+   "start": 0.63,
+   "end": 1.01
+  },
+  {
+   "text": "piorou",
+   "start": 1.01,
+   "end": 1.39
+  },
+  {
+   "text": "no",
+   "start": 1.39,
+   "end": 1.77
+  },
+  {
+   "text": "jogo",
+   "start": 1.77,
+   "end": 2.15
+  },
+  {
+   "text": "novo",
+   "start": 2.15,
+   "end": 2.53
+  },
+  {
+   "text": "ou",
+   "start": 2.53,
+   "end": 2.91
+  },
+  {
+   "text": "isso",
+   "start": 2.91,
+   "end": 3.29
+  },
+  {
+   "text": "é",
+   "start": 3.29,
+   "end": 3.67
+  },
+  {
+   "text": "só",
+   "start": 3.67,
+   "end": 4.05
+  },
+  {
+   "text": "mito",
+   "start": 4.05,
+   "end": 4.43
+  },
+  {
+   "text": "mesmo?",
+   "start": 4.43,
+   "end": 4.81
+  },
+  {
+   "text": "Jogadores",
+   "start": 5.96,
+   "end": 6.34
+  },
+  {
+   "text": "postaram",
+   "start": 6.34,
+   "end": 6.72
+  },
+  {
+   "text": "fotos",
+   "start": 6.72,
+   "end": 7.1
+  },
+  {
+   "text": "comparando",
+   "start": 7.1,
+   "end": 7.48
+  },
+  {
+   "text": "tudo:",
+   "start": 7.48,
+   "end": 7.86
+  },
+  {
+   "text": "fundo",
+   "start": 7.86,
+   "end": 8.24
+  },
+  {
+   "text": "borrado",
+   "start": 8.24,
+   "end": 8.62
+  },
+  {
+   "text": "e",
+   "start": 8.62,
+   "end": 9
+  },
+  {
+   "text": "objetos",
+   "start": 9,
+   "end": 9.38
+  },
+  {
+   "text": "surgindo",
+   "start": 9.38,
+   "end": 9.76
+  },
+  {
+   "text": "do",
+   "start": 9.76,
+   "end": 10.14
+  },
+  {
+   "text": "nada.",
+   "start": 10.14,
+   "end": 10.52
+  },
+  {
+   "text": "Aí",
+   "start": 11.67,
+   "end": 12.05
+  },
+  {
+   "text": "as",
+   "start": 12.05,
+   "end": 12.43
+  },
+  {
+   "text": "redes",
+   "start": 12.43,
+   "end": 12.81
+  },
+  {
+   "text": "explodiram:",
+   "start": 12.81,
+   "end": 13.19
+  },
+  {
+   "text": "polêmica",
+   "start": 13.19,
+   "end": 13.57
+  },
+  {
+   "text": "na",
+   "start": 13.57,
+   "end": 13.95
+  },
+  {
+   "text": "certa!",
+   "start": 13.95,
+   "end": 14.33
+  },
+  {
+   "text": "As",
+   "start": 15.48,
+   "end": 15.86
+  },
+  {
+   "text": "notas",
+   "start": 15.86,
+   "end": 16.24
+  },
+  {
+   "text": "do",
+   "start": 16.24,
+   "end": 16.62
+  },
+  {
+   "text": "patch",
+   "start": 16.62,
+   "end": 17
+  },
+  {
+   "text": "tinham",
+   "start": 17,
+   "end": 17.38
+  },
+  {
+   "text": "só",
+   "start": 17.38,
+   "end": 17.76
+  },
+  {
+   "text": "cinco",
+   "start": 17.76,
+   "end": 18.14
+  },
+  {
+   "text": "correções,",
+   "start": 18.14,
+   "end": 18.52
+  },
+  {
+   "text": "e",
+   "start": 18.52,
+   "end": 18.9
+  },
+  {
+   "text": "nenhuma",
+   "start": 18.9,
+   "end": 19.28
+  },
+  {
+   "text": "delas",
+   "start": 19.28,
+   "end": 19.66
+  },
+  {
+   "text": "era",
+   "start": 19.66,
+   "end": 20.04
+  },
+  {
+   "text": "no",
+   "start": 20.04,
+   "end": 20.42
+  },
+  {
+   "text": "visual.",
+   "start": 20.42,
+   "end": 20.8
+  },
+  {
+   "text": "Alguém",
+   "start": 21.95,
+   "end": 22.33
+  },
+  {
+   "text": "testou",
+   "start": 22.33,
+   "end": 22.71
+  },
+  {
+   "text": "no",
+   "start": 22.71,
+   "end": 23.09
+  },
+  {
+   "text": "primeiro,",
+   "start": 23.09,
+   "end": 23.47
+  },
+  {
+   "text": "no",
+   "start": 23.47,
+   "end": 23.85
+  },
+  {
+   "text": "segundo",
+   "start": 23.85,
+   "end": 24.23
+  },
+  {
+   "text": "e",
+   "start": 24.23,
+   "end": 24.61
+  },
+  {
+   "text": "no",
+   "start": 24.61,
+   "end": 24.99
+  },
+  {
+   "text": "terceiro",
+   "start": 24.99,
+   "end": 25.37
+  },
+  {
+   "text": "console:",
+   "start": 25.37,
+   "end": 25.75
+  },
+  {
+   "text": "texturas,",
+   "start": 25.75,
+   "end": 26.13
+  },
+  {
+   "text": "sombras,",
+   "start": 26.13,
+   "end": 26.51
+  },
+  {
+   "text": "desempenho,",
+   "start": 26.51,
+   "end": 26.89
+  },
+  {
+   "text": "tudo",
+   "start": 26.89,
+   "end": 27.27
+  },
+  {
+   "text": "igual.",
+   "start": 27.27,
+   "end": 27.65
+  },
+  {
+   "text": "O",
+   "start": 28.8,
+   "end": 29.18
+  },
+  {
+   "text": "culpado",
+   "start": 29.18,
+   "end": 29.56
+  },
+  {
+   "text": "é",
+   "start": 29.56,
+   "end": 29.94
+  },
+  {
+   "text": "o",
+   "start": 29.94,
+   "end": 30.32
+  },
+  {
+   "text": "clima,",
+   "start": 30.32,
+   "end": 30.7
+  },
+  {
+   "text": "que",
+   "start": 30.7,
+   "end": 31.08
+  },
+  {
+   "text": "muda",
+   "start": 31.08,
+   "end": 31.46
+  },
+  {
+   "text": "a",
+   "start": 31.46,
+   "end": 31.84
+  },
+  {
+   "text": "luz",
+   "start": 31.84,
+   "end": 32.22
+  },
+  {
+   "text": "inteira",
+   "start": 32.22,
+   "end": 32.6
+  },
+  {
+   "text": "da",
+   "start": 32.6,
+   "end": 32.98
+  },
+  {
+   "text": "cena.",
+   "start": 32.98,
+   "end": 33.36
+  },
+  {
+   "text": "E",
+   "start": 34.51,
+   "end": 34.89
+  },
+  {
+   "text": "não",
+   "start": 34.89,
+   "end": 35.27
+  },
+  {
+   "text": "é",
+   "start": 35.27,
+   "end": 35.65
+  },
+  {
+   "text": "a",
+   "start": 35.65,
+   "end": 36.03
+  },
+  {
+   "text": "primeira",
+   "start": 36.03,
+   "end": 36.41
+  },
+  {
+   "text": "vez:",
+   "start": 36.41,
+   "end": 36.79
+  },
+  {
+   "text": "um",
+   "start": 36.79,
+   "end": 37.17
+  },
+  {
+   "text": "caso",
+   "start": 37.17,
+   "end": 37.55
+  },
+  {
+   "text": "antigo",
+   "start": 37.55,
+   "end": 37.93
+  },
+  {
+   "text": "foi",
+   "start": 37.93,
+   "end": 38.31
+  },
+  {
+   "text": "bem",
+   "start": 38.31,
+   "end": 38.69
+  },
+  {
+   "text": "parecido.",
+   "start": 38.69,
+   "end": 39.07
+  },
+  {
+   "text": "A",
+   "start": 40.22,
+   "end": 40.6
+  },
+  {
+   "text": "dica",
+   "start": 40.6,
+   "end": 40.98
+  },
+  {
+   "text": "é",
+   "start": 40.98,
+   "end": 41.36
+  },
+  {
+   "text": "usar",
+   "start": 41.36,
+   "end": 41.74
+  },
+  {
+   "text": "o",
+   "start": 41.74,
+   "end": 42.12
+  },
+  {
+   "text": "mesmo",
+   "start": 42.12,
+   "end": 42.5
+  },
+  {
+   "text": "lugar,",
+   "start": 42.5,
+   "end": 42.88
+  },
+  {
+   "text": "o",
+   "start": 42.88,
+   "end": 43.26
+  },
+  {
+   "text": "mesmo",
+   "start": 43.26,
+   "end": 43.64
+  },
+  {
+   "text": "horário",
+   "start": 43.64,
+   "end": 44.02
+  },
+  {
+   "text": "e",
+   "start": 44.02,
+   "end": 44.4
+  },
+  {
+   "text": "o",
+   "start": 44.4,
+   "end": 44.78
+  },
+  {
+   "text": "mesmo",
+   "start": 44.78,
+   "end": 45.16
+  },
+  {
+   "text": "clima.",
+   "start": 45.16,
+   "end": 45.54
+  },
+  {
+   "text": "Então",
+   "start": 46.69,
+   "end": 47.07
+  },
+  {
+   "text": "me",
+   "start": 47.07,
+   "end": 47.45
+  },
+  {
+   "text": "diz:",
+   "start": 47.45,
+   "end": 47.83
+  },
+  {
+   "text": "você",
+   "start": 47.83,
+   "end": 48.21
+  },
+  {
+   "text": "compra",
+   "start": 48.21,
+   "end": 48.59
+  },
+  {
+   "text": "agora",
+   "start": 48.59,
+   "end": 48.97
+  },
+  {
+   "text": "ou",
+   "start": 48.97,
+   "end": 49.35
+  },
+  {
+   "text": "espera",
+   "start": 49.35,
+   "end": 49.73
+  },
+  {
+   "text": "a",
+   "start": 49.73,
+   "end": 50.11
+  },
+  {
+   "text": "promoção?",
+   "start": 50.11,
+   "end": 50.49
+  },
+  {
+   "text": "Todo",
+   "start": 51.64,
+   "end": 52.02
+  },
+  {
+   "text": "dia",
+   "start": 52.02,
+   "end": 52.4
+  },
+  {
+   "text": "chega",
+   "start": 52.4,
+   "end": 52.78
+  },
+  {
+   "text": "uma",
+   "start": 52.78,
+   "end": 53.16
+  },
+  {
+   "text": "enxurrada",
+   "start": 53.16,
+   "end": 53.54
+  },
+  {
+   "text": "de",
+   "start": 53.54,
+   "end": 53.92
+  },
+  {
+   "text": "jogos",
+   "start": 53.92,
+   "end": 54.3
+  },
+  {
+   "text": "novos",
+   "start": 54.3,
+   "end": 54.68
+  },
+  {
+   "text": "na",
+   "start": 54.68,
+   "end": 55.06
+  },
+  {
+   "text": "loja.",
+   "start": 55.06,
+   "end": 55.44
+  },
+  {
+   "text": "O",
+   "start": 56.59,
+   "end": 56.97
+  },
+  {
+   "text": "motivo",
+   "start": 56.97,
+   "end": 57.35
+  },
+  {
+   "text": "é",
+   "start": 57.35,
+   "end": 57.73
+  },
+  {
+   "text": "bem",
+   "start": 57.73,
+   "end": 58.11
+  },
+  {
+   "text": "simples:",
+   "start": 58.11,
+   "end": 58.49
+  },
+  {
+   "text": "tem",
+   "start": 58.49,
+   "end": 58.87
+  },
+  {
+   "text": "jogo",
+   "start": 58.87,
+   "end": 59.25
+  },
+  {
+   "text": "demais",
+   "start": 59.25,
+   "end": 59.63
+  },
+  {
+   "text": "para",
+   "start": 59.63,
+   "end": 60.01
+  },
+  {
+   "text": "todo",
+   "start": 60.01,
+   "end": 60.39
+  },
+  {
+   "text": "mundo.",
+   "start": 60.39,
+   "end": 60.77
+  },
+  {
+   "text": "O",
+   "start": 61.92,
+   "end": 62.3
+  },
+  {
+   "text": "número",
+   "start": 62.3,
+   "end": 62.68
+  },
+  {
+   "text": "passou",
+   "start": 62.68,
+   "end": 63.06
+  },
+  {
+   "text": "de",
+   "start": 63.06,
+   "end": 63.44
+  },
+  {
+   "text": "doze",
+   "start": 63.44,
+   "end": 63.82
+  },
+  {
+   "text": "mil,",
+   "start": 63.82,
+   "end": 64.2
+  },
+  {
+   "text": "e",
+   "start": 64.2,
+   "end": 64.58
+  },
+  {
+   "text": "ninguém",
+   "start": 64.58,
+   "end": 64.96
+  },
+  {
+   "text": "esperava",
+   "start": 64.96,
+   "end": 65.34
+  },
+  {
+   "text": "por",
+   "start": 65.34,
+   "end": 65.72
+  },
+  {
+   "text": "isso.",
+   "start": 65.72,
+   "end": 66.1
+  },
+  {
+   "text": "E",
+   "start": 67.25,
+   "end": 67.63
+  },
+  {
+   "text": "o",
+   "start": 67.63,
+   "end": 68.01
+  },
+  {
+   "text": "evento",
+   "start": 68.01,
+   "end": 68.39
+  },
+  {
+   "text": "mais",
+   "start": 68.39,
+   "end": 68.77
+  },
+  {
+   "text": "esperado",
+   "start": 68.77,
+   "end": 69.15
+  },
+  {
+   "text": "do",
+   "start": 69.15,
+   "end": 69.53
+  },
+  {
+   "text": "ano",
+   "start": 69.53,
+   "end": 69.91
+  },
+  {
+   "text": "foi",
+   "start": 69.91,
+   "end": 70.29
+  },
+  {
+   "text": "cancelado",
+   "start": 70.29,
+   "end": 70.67
+  },
+  {
+   "text": "de",
+   "start": 70.67,
+   "end": 71.05
+  },
+  {
+   "text": "vez.",
+   "start": 71.05,
+   "end": 71.43
+  },
+  {
+   "text": "Fica",
+   "start": 72.58,
+   "end": 72.96
+  },
+  {
+   "text": "aqui",
+   "start": 72.96,
+   "end": 73.34
+  },
+  {
+   "text": "a",
+   "start": 73.34,
+   "end": 73.72
+  },
+  {
+   "text": "promessa,",
+   "start": 73.72,
+   "end": 74.1
+  },
+  {
+   "text": "selada",
+   "start": 74.1,
+   "end": 74.48
+  },
+  {
+   "text": "na",
+   "start": 74.48,
+   "end": 74.86
+  },
+  {
+   "text": "frente",
+   "start": 74.86,
+   "end": 75.24
+  },
+  {
+   "text": "da",
+   "start": 75.24,
+   "end": 75.62
+  },
+  {
+   "text": "fogueira.",
+   "start": 75.62,
+   "end": 76
+  },
+  {
+   "text": "A",
+   "start": 77.15,
+   "end": 77.53
+  },
+  {
+   "text": "empresa",
+   "start": 77.53,
+   "end": 77.91
+  },
+  {
+   "text": "cancelou",
+   "start": 77.91,
+   "end": 78.29
+  },
+  {
+   "text": "o",
+   "start": 78.29,
+   "end": 78.67
+  },
+  {
+   "text": "evento",
+   "start": 78.67,
+   "end": 79.05
+  },
+  {
+   "text": "que",
+   "start": 79.05,
+   "end": 79.43
+  },
+  {
+   "text": "ia",
+   "start": 79.43,
+   "end": 79.81
+  },
+  {
+   "text": "acontecer",
+   "start": 79.81,
+   "end": 80.19
+  },
+  {
+   "text": "em",
+   "start": 80.19,
+   "end": 80.57
+  },
+  {
+   "text": "fevereiro.",
+   "start": 80.57,
+   "end": 80.95
+  },
+  {
+   "text": "As",
+   "start": 82.1,
+   "end": 82.48
+  },
+  {
+   "text": "luzes",
+   "start": 82.48,
+   "end": 82.86
+  },
+  {
+   "text": "se",
+   "start": 82.86,
+   "end": 83.24
+  },
+  {
+   "text": "apagaram",
+   "start": 83.24,
+   "end": 83.62
+  },
+  {
+   "text": "uma",
+   "start": 83.62,
+   "end": 84
+  },
+  {
+   "text": "por",
+   "start": 84,
+   "end": 84.38
+  },
+  {
+   "text": "uma,",
+   "start": 84.38,
+   "end": 84.76
+  },
+  {
+   "text": "e",
+   "start": 84.76,
+   "end": 85.14
+  },
+  {
+   "text": "a",
+   "start": 85.14,
+   "end": 85.52
+  },
+  {
+   "text": "feira",
+   "start": 85.52,
+   "end": 85.9
+  },
+  {
+   "text": "ficou",
+   "start": 85.9,
+   "end": 86.28
+  },
+  {
+   "text": "vazia.",
+   "start": 86.28,
+   "end": 86.66
+  },
+  {
+   "text": "Antes",
+   "start": 87.81,
+   "end": 88.19
+  },
+  {
+   "text": "eram",
+   "start": 88.19,
+   "end": 88.57
+  },
+  {
+   "text": "vinte",
+   "start": 88.57,
+   "end": 88.95
+  },
+  {
+   "text": "e",
+   "start": 88.95,
+   "end": 89.33
+  },
+  {
+   "text": "um",
+   "start": 89.33,
+   "end": 89.71
+  },
+  {
+   "text": "mil,",
+   "start": 89.71,
+   "end": 90.09
+  },
+  {
+   "text": "e",
+   "start": 90.09,
+   "end": 90.47
+  },
+  {
+   "text": "agora",
+   "start": 90.47,
+   "end": 90.85
+  },
+  {
+   "text": "já",
+   "start": 90.85,
+   "end": 91.23
+  },
+  {
+   "text": "são",
+   "start": 91.23,
+   "end": 91.61
+  },
+  {
+   "text": "vinte",
+   "start": 91.61,
+   "end": 91.99
+  },
+  {
+   "text": "e",
+   "start": 91.99,
+   "end": 92.37
+  },
+  {
+   "text": "nove",
+   "start": 92.37,
+   "end": 92.75
+  },
+  {
+   "text": "mil",
+   "start": 92.75,
+   "end": 93.13
+  },
+  {
+   "text": "jogos.",
+   "start": 93.13,
+   "end": 93.51
+  },
+  {
+   "text": "A",
+   "start": 94.66,
+   "end": 95.04
+  },
+  {
+   "text": "equipe",
+   "start": 95.04,
+   "end": 95.42
+  },
+  {
+   "text": "de",
+   "start": 95.42,
+   "end": 95.8
+  },
+  {
+   "text": "revisão",
+   "start": 95.8,
+   "end": 96.18
+  },
+  {
+   "text": "simplesmente",
+   "start": 96.18,
+   "end": 96.56
+  },
+  {
+   "text": "não",
+   "start": 96.56,
+   "end": 96.94
+  },
+  {
+   "text": "deu",
+   "start": 96.94,
+   "end": 97.32
+  },
+  {
+   "text": "conta",
+   "start": 97.32,
+   "end": 97.7
+  },
+  {
+   "text": "de",
+   "start": 97.7,
+   "end": 98.08
+  },
+  {
+   "text": "tanta",
+   "start": 98.08,
+   "end": 98.46
+  },
+  {
+   "text": "coisa.",
+   "start": 98.46,
+   "end": 98.84
+  },
+  {
+   "text": "A",
+   "start": 99.99,
+   "end": 100.37
+  },
+  {
+   "text": "resposta",
+   "start": 100.37,
+   "end": 100.75
+  },
+  {
+   "text": "oficial",
+   "start": 100.75,
+   "end": 101.13
+  },
+  {
+   "text": "foi",
+   "start": 101.13,
+   "end": 101.51
+  },
+  {
+   "text": "curta,",
+   "start": 101.51,
+   "end": 101.89
+  },
+  {
+   "text": "e",
+   "start": 101.89,
+   "end": 102.27
+  },
+  {
+   "text": "não",
+   "start": 102.27,
+   "end": 102.65
+  },
+  {
+   "text": "convenceu",
+   "start": 102.65,
+   "end": 103.03
+  },
+  {
+   "text": "muita",
+   "start": 103.03,
+   "end": 103.41
+  },
+  {
+   "text": "gente.",
+   "start": 103.41,
+   "end": 103.79
+  },
+  {
+   "text": "É",
+   "start": 104.94,
+   "end": 105.32
+  },
+  {
+   "text": "jogo",
+   "start": 105.32,
+   "end": 105.7
+  },
+  {
+   "text": "feito",
+   "start": 105.7,
+   "end": 106.08
+  },
+  {
+   "text": "em",
+   "start": 106.08,
+   "end": 106.46
+  },
+  {
+   "text": "massa,",
+   "start": 106.46,
+   "end": 106.84
+  },
+  {
+   "text": "sempre",
+   "start": 106.84,
+   "end": 107.22
+  },
+  {
+   "text": "com",
+   "start": 107.22,
+   "end": 107.6
+  },
+  {
+   "text": "o",
+   "start": 107.6,
+   "end": 107.98
+  },
+  {
+   "text": "mesmo",
+   "start": 107.98,
+   "end": 108.36
+  },
+  {
+   "text": "rosto",
+   "start": 108.36,
+   "end": 108.74
+  },
+  {
+   "text": "cansado.",
+   "start": 108.74,
+   "end": 109.12
+  },
+  {
+   "text": "A",
+   "start": 110.27,
+   "end": 110.65
+  },
+  {
+   "text": "próxima",
+   "start": 110.65,
+   "end": 111.03
+  },
+  {
+   "text": "chance",
+   "start": 111.03,
+   "end": 111.41
+  },
+  {
+   "text": "dos",
+   "start": 111.41,
+   "end": 111.79
+  },
+  {
+   "text": "estúdios",
+   "start": 111.79,
+   "end": 112.17
+  },
+  {
+   "text": "pequenos",
+   "start": 112.17,
+   "end": 112.55
+  },
+  {
+   "text": "é",
+   "start": 112.55,
+   "end": 112.93
+  },
+  {
+   "text": "só",
+   "start": 112.93,
+   "end": 113.31
+  },
+  {
+   "text": "em",
+   "start": 113.31,
+   "end": 113.69
+  },
+  {
+   "text": "junho",
+   "start": 113.69,
+   "end": 114.07
+  },
+  {
+   "text": "agora.",
+   "start": 114.07,
+   "end": 114.45
+  },
+  {
+   "text": "Então",
+   "start": 115.6,
+   "end": 115.98
+  },
+  {
+   "text": "me",
+   "start": 115.98,
+   "end": 116.36
+  },
+  {
+   "text": "conta",
+   "start": 116.36,
+   "end": 116.74
+  },
+  {
+   "text": "aqui",
+   "start": 116.74,
+   "end": 117.12
+  },
+  {
+   "text": "embaixo:",
+   "start": 117.12,
+   "end": 117.5
+  },
+  {
+   "text": "o",
+   "start": 117.5,
+   "end": 117.88
+  },
+  {
+   "text": "que",
+   "start": 117.88,
+   "end": 118.26
+  },
+  {
+   "text": "você",
+   "start": 118.26,
+   "end": 118.64
+  },
+  {
+   "text": "achou",
+   "start": 118.64,
+   "end": 119.02
+  },
+  {
+   "text": "dessa",
+   "start": 119.02,
+   "end": 119.4
+  },
+  {
+   "text": "história?",
+   "start": 119.4,
+   "end": 119.78
+  },
+  {
+   "text": "Essa",
+   "start": 120.93,
+   "end": 121.31
+  },
+  {
+   "text": "placa",
+   "start": 121.31,
+   "end": 121.69
+  },
+  {
+   "text": "caiu",
+   "start": 121.69,
+   "end": 122.07
+  },
+  {
+   "text": "bem",
+   "start": 122.07,
+   "end": 122.45
+  },
+  {
+   "text": "no",
+   "start": 122.45,
+   "end": 122.83
+  },
+  {
+   "text": "meio",
+   "start": 122.83,
+   "end": 123.21
+  },
+  {
+   "text": "do",
+   "start": 123.21,
+   "end": 123.59
+  },
+  {
+   "text": "nosso",
+   "start": 123.59,
+   "end": 123.97
+  },
+  {
+   "text": "acampamento.",
+   "start": 123.97,
+   "end": 124.35
+  },
+  {
+   "text": "Mas",
+   "start": 125.5,
+   "end": 125.88
+  },
+  {
+   "text": "será",
+   "start": 125.88,
+   "end": 126.26
+  },
+  {
+   "text": "que",
+   "start": 126.26,
+   "end": 126.64
+  },
+  {
+   "text": "é",
+   "start": 126.64,
+   "end": 127.02
+  },
+  {
+   "text": "verdade",
+   "start": 127.02,
+   "end": 127.4
+  },
+  {
+   "text": "o",
+   "start": 127.4,
+   "end": 127.78
+  },
+  {
+   "text": "que",
+   "start": 127.78,
+   "end": 128.16
+  },
+  {
+   "text": "estão",
+   "start": 128.16,
+   "end": 128.54
+  },
+  {
+   "text": "contando",
+   "start": 128.54,
+   "end": 128.92
+  },
+  {
+   "text": "por",
+   "start": 128.92,
+   "end": 129.3
+  },
+  {
+   "text": "aí?",
+   "start": 129.3,
+   "end": 129.68
+  },
+  {
+   "text": "E",
+   "start": 130.83,
+   "end": 131.21
+  },
+  {
+   "text": "todo",
+   "start": 131.21,
+   "end": 131.59
+  },
+  {
+   "text": "mundo",
+   "start": 131.59,
+   "end": 131.97
+  },
+  {
+   "text": "gritou",
+   "start": 131.97,
+   "end": 132.35
+  },
+  {
+   "text": "junto:",
+   "start": 132.35,
+   "end": 132.73
+  },
+  {
+   "text": "agora",
+   "start": 132.73,
+   "end": 133.11
+  },
+  {
+   "text": "vai",
+   "start": 133.11,
+   "end": 133.49
+  },
+  {
+   "text": "de",
+   "start": 133.49,
+   "end": 133.87
+  },
+  {
+   "text": "qualquer",
+   "start": 133.87,
+   "end": 134.25
+  },
+  {
+   "text": "jeito!",
+   "start": 134.25,
+   "end": 134.63
+  },
+  {
+   "text": "O",
+   "start": 135.78,
+   "end": 136.16
+  },
+  {
+   "text": "ônibus",
+   "start": 136.16,
+   "end": 136.54
+  },
+  {
+   "text": "passou",
+   "start": 136.54,
+   "end": 136.92
+  },
+  {
+   "text": "voando",
+   "start": 136.92,
+   "end": 137.3
+  },
+  {
+   "text": "por",
+   "start": 137.3,
+   "end": 137.68
+  },
+  {
+   "text": "cima",
+   "start": 137.68,
+   "end": 138.06
+  },
+  {
+   "text": "da",
+   "start": 138.06,
+   "end": 138.44
+  },
+  {
+   "text": "nossa",
+   "start": 138.44,
+   "end": 138.82
+  },
+  {
+   "text": "fogueira",
+   "start": 138.82,
+   "end": 139.2
+  },
+  {
+   "text": "hoje.",
+   "start": 139.2,
+   "end": 139.58
+  },
+  {
+   "text": "Tudo",
+   "start": 140.73,
+   "end": 141.11
+  },
+  {
+   "text": "isso",
+   "start": 141.11,
+   "end": 141.49
+  },
+  {
+   "text": "aconteceu",
+   "start": 141.49,
+   "end": 141.87
+  },
+  {
+   "text": "no",
+   "start": 141.87,
+   "end": 142.25
+  },
+  {
+   "text": "fim",
+   "start": 142.25,
+   "end": 142.63
+  },
+  {
+   "text": "de",
+   "start": 142.63,
+   "end": 143.01
+  },
+  {
+   "text": "dezembro,",
+   "start": 143.01,
+   "end": 143.39
+  },
+  {
+   "text": "bem",
+   "start": 143.39,
+   "end": 143.77
+  },
+  {
+   "text": "no",
+   "start": 143.77,
+   "end": 144.15
+  },
+  {
+   "text": "Natal.",
+   "start": 144.15,
+   "end": 144.53
+  },
+  {
+   "text": "Saiu",
+   "start": 145.68,
+   "end": 146.06
+  },
+  {
+   "text": "a",
+   "start": 146.06,
+   "end": 146.44
+  },
+  {
+   "text": "nova",
+   "start": 146.44,
+   "end": 146.82
+  },
+  {
+   "text": "temporada,",
+   "start": 146.82,
+   "end": 147.2
+  },
+  {
+   "text": "e",
+   "start": 147.2,
+   "end": 147.58
+  },
+  {
+   "text": "o",
+   "start": 147.58,
+   "end": 147.96
+  },
+  {
+   "text": "servidor",
+   "start": 147.96,
+   "end": 148.34
+  },
+  {
+   "text": "quase",
+   "start": 148.34,
+   "end": 148.72
+  },
+  {
+   "text": "não",
+   "start": 148.72,
+   "end": 149.1
+  },
+  {
+   "text": "aguentou.",
+   "start": 149.1,
+   "end": 149.48
+  },
+  {
+   "text": "Em",
+   "start": 150.63,
+   "end": 151.01
+  },
+  {
+   "text": "poucas",
+   "start": 151.01,
+   "end": 151.39
+  },
+  {
+   "text": "horas,",
+   "start": 151.39,
+   "end": 151.77
+  },
+  {
+   "text": "muitos",
+   "start": 151.77,
+   "end": 152.15
+  },
+  {
+   "text": "jogadores",
+   "start": 152.15,
+   "end": 152.53
+  },
+  {
+   "text": "começaram",
+   "start": 152.53,
+   "end": 152.91
+  },
+  {
+   "text": "a",
+   "start": 152.91,
+   "end": 153.29
+  },
+  {
+   "text": "desconfiar",
+   "start": 153.29,
+   "end": 153.67
+  },
+  {
+   "text": "da",
+   "start": 153.67,
+   "end": 154.05
+  },
+  {
+   "text": "história.",
+   "start": 154.05,
+   "end": 154.43
+  },
+  {
+   "text": "Olharam",
+   "start": 155.58,
+   "end": 155.96
+  },
+  {
+   "text": "as",
+   "start": 155.96,
+   "end": 156.34
+  },
+  {
+   "text": "roupas,",
+   "start": 156.34,
+   "end": 156.72
+  },
+  {
+   "text": "as",
+   "start": 156.72,
+   "end": 157.1
+  },
+  {
+   "text": "placas,",
+   "start": 157.1,
+   "end": 157.48
+  },
+  {
+   "text": "até",
+   "start": 157.48,
+   "end": 157.86
+  },
+  {
+   "text": "o",
+   "start": 157.86,
+   "end": 158.24
+  },
+  {
+   "text": "menu.",
+   "start": 158.24,
+   "end": 158.62
+  },
+  {
+   "text": "Tudo",
+   "start": 158.62,
+   "end": 159
+  },
+  {
+   "text": "parecia",
+   "start": 159,
+   "end": 159.38
+  },
+  {
+   "text": "estranho.",
+   "start": 159.38,
+   "end": 159.76
+  },
+  {
+   "text": "Calma,",
+   "start": 160.91,
+   "end": 161.29
+  },
+  {
+   "text": "porque",
+   "start": 161.29,
+   "end": 161.67
+  },
+  {
+   "text": "até",
+   "start": 161.67,
+   "end": 162.05
+  },
+  {
+   "text": "agora",
+   "start": 162.05,
+   "end": 162.43
+  },
+  {
+   "text": "ninguém",
+   "start": 162.43,
+   "end": 162.81
+  },
+  {
+   "text": "confirmou",
+   "start": 162.81,
+   "end": 163.19
+  },
+  {
+   "text": "nada",
+   "start": 163.19,
+   "end": 163.57
+  },
+  {
+   "text": "disso",
+   "start": 163.57,
+   "end": 163.95
+  },
+  {
+   "text": "oficialmente.",
+   "start": 163.95,
+   "end": 164.33
+  },
+  {
+   "text": "O",
+   "start": 165.48,
+   "end": 165.86
+  },
+  {
+   "text": "chefe",
+   "start": 165.86,
+   "end": 166.24
+  },
+  {
+   "text": "disse",
+   "start": 166.24,
+   "end": 166.62
+  },
+  {
+   "text": "que",
+   "start": 166.62,
+   "end": 167
+  },
+  {
+   "text": "a",
+   "start": 167,
+   "end": 167.38
+  },
+  {
+   "text": "empresa",
+   "start": 167.38,
+   "end": 167.76
+  },
+  {
+   "text": "vai",
+   "start": 167.76,
+   "end": 168.14
+  },
+  {
+   "text": "apostar",
+   "start": 168.14,
+   "end": 168.52
+  },
+  {
+   "text": "tudo",
+   "start": 168.52,
+   "end": 168.9
+  },
+  {
+   "text": "nessa",
+   "start": 168.9,
+   "end": 169.28
+  },
+  {
+   "text": "ideia.",
+   "start": 169.28,
+   "end": 169.66
+  },
+  {
+   "text": "Será",
+   "start": 170.81,
+   "end": 171.19
+  },
+  {
+   "text": "que",
+   "start": 171.19,
+   "end": 171.57
+  },
+  {
+   "text": "o",
+   "start": 171.57,
+   "end": 171.95
+  },
+  {
+   "text": "artista",
+   "start": 171.95,
+   "end": 172.33
+  },
+  {
+   "text": "sonha",
+   "start": 172.33,
+   "end": 172.71
+  },
+  {
+   "text": "com",
+   "start": 172.71,
+   "end": 173.09
+  },
+  {
+   "text": "isso",
+   "start": 173.09,
+   "end": 173.47
+  },
+  {
+   "text": "à",
+   "start": 173.47,
+   "end": 173.85
+  },
+  {
+   "text": "noite",
+   "start": 173.85,
+   "end": 174.23
+  },
+  {
+   "text": "também?",
+   "start": 174.23,
+   "end": 174.61
+  },
+  {
+   "text": "E",
+   "start": 175.76,
+   "end": 176.14
+  },
+  {
+   "text": "aí",
+   "start": 176.14,
+   "end": 176.52
+  },
+  {
+   "text": "choveu",
+   "start": 176.52,
+   "end": 176.9
+  },
+  {
+   "text": "comentário",
+   "start": 176.9,
+   "end": 177.28
+  },
+  {
+   "text": "de",
+   "start": 177.28,
+   "end": 177.66
+  },
+  {
+   "text": "tudo",
+   "start": 177.66,
+   "end": 178.04
+  },
+  {
+   "text": "quanto",
+   "start": 178.04,
+   "end": 178.42
+  },
+  {
+   "text": "é",
+   "start": 178.42,
+   "end": 178.8
+  },
+  {
+   "text": "lado",
+   "start": 178.8,
+   "end": 179.18
+  },
+  {
+   "text": "do",
+   "start": 179.18,
+   "end": 179.56
+  },
+  {
+   "text": "reino.",
+   "start": 179.56,
+   "end": 179.94
+  },
+  {
+   "text": "Teve",
+   "start": 181.09,
+   "end": 181.47
+  },
+  {
+   "text": "até",
+   "start": 181.47,
+   "end": 181.85
+  },
+  {
+   "text": "abaixo-assinado",
+   "start": 181.85,
+   "end": 182.23
+  },
+  {
+   "text": "pedindo",
+   "start": 182.23,
+   "end": 182.61
+  },
+  {
+   "text": "mudança,",
+   "start": 182.61,
+   "end": 182.99
+  },
+  {
+   "text": "com",
+   "start": 182.99,
+   "end": 183.37
+  },
+  {
+   "text": "muita",
+   "start": 183.37,
+   "end": 183.75
+  },
+  {
+   "text": "gente",
+   "start": 183.75,
+   "end": 184.13
+  },
+  {
+   "text": "assinando.",
+   "start": 184.13,
+   "end": 184.51
+  },
+  {
+   "text": "E",
+   "start": 185.66,
+   "end": 186.04
+  },
+  {
+   "text": "então,",
+   "start": 186.04,
+   "end": 186.42
+  },
+  {
+   "text": "de",
+   "start": 186.42,
+   "end": 186.8
+  },
+  {
+   "text": "uma",
+   "start": 186.8,
+   "end": 187.18
+  },
+  {
+   "text": "hora",
+   "start": 187.18,
+   "end": 187.56
+  },
+  {
+   "text": "para",
+   "start": 187.56,
+   "end": 187.94
+  },
+  {
+   "text": "outra,",
+   "start": 187.94,
+   "end": 188.32
+  },
+  {
+   "text": "acabou",
+   "start": 188.32,
+   "end": 188.7
+  },
+  {
+   "text": "para",
+   "start": 188.7,
+   "end": 189.08
+  },
+  {
+   "text": "sempre.",
+   "start": 189.08,
+   "end": 189.46
+  },
+  {
+   "text": "Só",
+   "start": 190.61,
+   "end": 190.99
+  },
+  {
+   "text": "que",
+   "start": 190.99,
+   "end": 191.37
+  },
+  {
+   "text": "mesmo",
+   "start": 191.37,
+   "end": 191.75
+  },
+  {
+   "text": "assim",
+   "start": 191.75,
+   "end": 192.13
+  },
+  {
+   "text": "o",
+   "start": 192.13,
+   "end": 192.51
+  },
+  {
+   "text": "jogo",
+   "start": 192.51,
+   "end": 192.89
+  },
+  {
+   "text": "passou",
+   "start": 192.89,
+   "end": 193.27
+  },
+  {
+   "text": "dos",
+   "start": 193.27,
+   "end": 193.65
+  },
+  {
+   "text": "milhões",
+   "start": 193.65,
+   "end": 194.03
+  },
+  {
+   "text": "de",
+   "start": 194.03,
+   "end": 194.41
+  },
+  {
+   "text": "jogadores.",
+   "start": 194.41,
+   "end": 194.79
+  },
+  {
+   "text": "Me",
+   "start": 195.94,
+   "end": 196.32
+  },
+  {
+   "text": "diz:",
+   "start": 196.32,
+   "end": 196.7
+  },
+  {
+   "text": "se",
+   "start": 196.7,
+   "end": 197.08
+  },
+  {
+   "text": "o",
+   "start": 197.08,
+   "end": 197.46
+  },
+  {
+   "text": "jogo",
+   "start": 197.46,
+   "end": 197.84
+  },
+  {
+   "text": "mudar,",
+   "start": 197.84,
+   "end": 198.22
+  },
+  {
+   "text": "você",
+   "start": 198.22,
+   "end": 198.6
+  },
+  {
+   "text": "para",
+   "start": 198.6,
+   "end": 198.98
+  },
+  {
+   "text": "de",
+   "start": 198.98,
+   "end": 199.36
+  },
+  {
+   "text": "jogar",
+   "start": 199.36,
+   "end": 199.74
+  },
+  {
+   "text": "ou",
+   "start": 199.74,
+   "end": 200.12
+  },
+  {
+   "text": "nem",
+   "start": 200.12,
+   "end": 200.5
+  },
+  {
+   "text": "liga?",
+   "start": 200.5,
+   "end": 200.88
+  },
+  {
+   "text": "Todo",
+   "start": 202.03,
+   "end": 202.41
+  },
+  {
+   "text": "tipo",
+   "start": 202.41,
+   "end": 202.79
+  },
+  {
+   "text": "de",
+   "start": 202.79,
+   "end": 203.17
+  },
+  {
+   "text": "texto",
+   "start": 203.17,
+   "end": 203.55
+  },
+  {
+   "text": "pode",
+   "start": 203.55,
+   "end": 203.93
+  },
+  {
+   "text": "entrar",
+   "start": 203.93,
+   "end": 204.31
+  },
+  {
+   "text": "na",
+   "start": 204.31,
+   "end": 204.69
+  },
+  {
+   "text": "hora",
+   "start": 204.69,
+   "end": 205.07
+  },
+  {
+   "text": "em",
+   "start": 205.07,
+   "end": 205.45
+  },
+  {
+   "text": "que",
+   "start": 205.45,
+   "end": 205.83
+  },
+  {
+   "text": "é",
+   "start": 205.83,
+   "end": 206.21
+  },
+  {
+   "text": "falado.",
+   "start": 206.21,
+   "end": 206.59
+  }
+ ],
+ "music": {
+  "src": "audio/music/trilha-fogueira-sombria.mp3",
+  "volume": 0.07
+ },
+ "ambience": {
+  "src": "audio/music/fogueira-ambiente.mp3",
+  "volume": 0.1
+ },
+ "sfx": [
+  {
+   "src": "audio/sfx/riser.wav",
+   "at": 0,
+   "volume": 0.22
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 0.55,
+   "volume": 0.35
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 1.01,
+   "volume": 0.22
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 1.77,
+   "volume": 0.22
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 4.05,
+   "volume": 0.5
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 5.59,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 6.34,
+   "volume": 0.32
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 6.72,
+   "volume": 0.32
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 7.1,
+   "volume": 0.32
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 8.24,
+   "volume": 0.22
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 9,
+   "volume": 0.22
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 11.3,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/riser.wav",
+   "at": 11.47,
+   "volume": 0.2
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 11.57,
+   "volume": 0.26
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 11.87,
+   "volume": 0.26
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 12.17,
+   "volume": 0.26
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 12.47,
+   "volume": 0.26
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 12.77,
+   "volume": 0.26
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 13.07,
+   "volume": 0.26
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 13.19,
+   "volume": 0.5
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 13.37,
+   "volume": 0.26
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 15.110000000000001,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/parchment.wav",
+   "at": 15.28,
+   "volume": 0.45
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 17.76,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 18.9,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/blade.wav",
+   "at": 20.42,
+   "volume": 0.25
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 21.58,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 23.09,
+   "volume": 0.18
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 23.85,
+   "volume": 0.18
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 24.99,
+   "volume": 0.18
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 25.75,
+   "volume": 0.34
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 26.13,
+   "volume": 0.34
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 26.51,
+   "volume": 0.34
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 27.27,
+   "volume": 0.42
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 28.43,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/riser.wav",
+   "at": 28.6,
+   "volume": 0.16
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 30.32,
+   "volume": 0.36
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 34.14,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 34.31,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 36.41,
+   "volume": 0.32
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 39.85,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/blade.wav",
+   "at": 42.5,
+   "volume": 0.2
+  },
+  {
+   "src": "audio/sfx/blade.wav",
+   "at": 43.64,
+   "volume": 0.2
+  },
+  {
+   "src": "audio/sfx/blade.wav",
+   "at": 45.16,
+   "volume": 0.2
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 46.32,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/blade.wav",
+   "at": 46.49,
+   "volume": 0.22
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 48.21,
+   "volume": 0.34
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 49.35,
+   "volume": 0.34
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 51.27,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 56.220000000000006,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 59.25,
+   "volume": 0.45
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 61.550000000000004,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 63.28,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 66.88,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 70.29,
+   "volume": 0.55
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 72.21,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 73.27,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 73.72,
+   "volume": 0.6
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 76.78,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/riser.wav",
+   "at": 77.91,
+   "volume": 0.22
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 81.72999999999999,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 83.24,
+   "volume": 0.2
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 83.54,
+   "volume": 0.2
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 83.84,
+   "volume": 0.2
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 84.14,
+   "volume": 0.2
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 84.44,
+   "volume": 0.2
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 84.74,
+   "volume": 0.2
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 87.44,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 87.81,
+   "volume": 0.2
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 90.47,
+   "volume": 0.2
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 92.52,
+   "volume": 0.45
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 94.28999999999999,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 96.56,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 99.61999999999999,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/blade.wav",
+   "at": 99.83999999999999,
+   "volume": 0.25
+  },
+  {
+   "src": "audio/sfx/parchment.wav",
+   "at": 99.84,
+   "volume": 0.5
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 104.57,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 107.98,
+   "volume": 0.4
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 109.89999999999999,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 112.59,
+   "volume": 0.16
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 112.91,
+   "volume": 0.16
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 113.22,
+   "volume": 0.16
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 113.54,
+   "volume": 0.16
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 113.69,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 115.22999999999999,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 115.35,
+   "volume": 0.25
+  },
+  {
+   "src": "audio/sfx/blade.wav",
+   "at": 115.55,
+   "volume": 0.22
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 120.56,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 120.78,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 121.53,
+   "volume": 0.5
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 125.13,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 127.08,
+   "volume": 0.45
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 130.46,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 132.73,
+   "volume": 0.5
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 135.41,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 135.53,
+   "volume": 0.15
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 140.35999999999999,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/parchment.wav",
+   "at": 140.48,
+   "volume": 0.4
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 143.01,
+   "volume": 0.35
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 145.31,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 145.43,
+   "volume": 0.35
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 145.53,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 145.88,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 146.23,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 150.26,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 150.38,
+   "volume": 0.25
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 151.01,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 151.39,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 152.15,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 153.29,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 155.21,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 156.09,
+   "volume": 0.18
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 156.64,
+   "volume": 0.35
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 156.85,
+   "volume": 0.18
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 157.4,
+   "volume": 0.35
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 157.99,
+   "volume": 0.18
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 158.54,
+   "volume": 0.35
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 158.62,
+   "volume": 0.25
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 160.54,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 160.66,
+   "volume": 0.25
+  },
+  {
+   "src": "audio/sfx/blade.wav",
+   "at": 161.36,
+   "volume": 0.18
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 163.19,
+   "volume": 0.35
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 165.10999999999999,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/blade.wav",
+   "at": 165.23,
+   "volume": 0.18
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 168.52,
+   "volume": 0.25
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 168.82,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 170.44,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 172.69,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 173.85,
+   "volume": 0.2
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 175.39,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 175.51,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 176.31,
+   "volume": 0.2
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 180.72,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/parchment.wav",
+   "at": 181.47,
+   "volume": 0.45
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 183.17,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 185.29,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 188.32,
+   "volume": 0.4
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 190.24,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/riser.wav",
+   "at": 191.37,
+   "volume": 0.3
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 193.65,
+   "volume": 0.55
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 195.57,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/blade.wav",
+   "at": 195.69,
+   "volume": 0.18
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 196.7,
+   "volume": 0.35
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 197.46,
+   "volume": 0.35
+  },
+  {
+   "src": "audio/sfx/whoosh.wav",
+   "at": 201.66,
+   "volume": 0.28
+  },
+  {
+   "src": "audio/sfx/ember-pop.wav",
+   "at": 201.78,
+   "volume": 0.25
+  },
+  {
+   "src": "audio/sfx/impact.wav",
+   "at": 201.78,
+   "volume": 0.3
+  }
+ ],
+ "shakes": [
+  {
+   "at": 121.53,
+   "strength": 12,
+   "duration": 0.45
+  },
+  {
+   "at": 127.1,
+   "strength": 8,
+   "duration": 0.45
+  },
+  {
+   "at": 132.73,
+   "strength": 22,
+   "duration": 0.45
+  },
+  {
+   "at": 188.32,
+   "strength": 10,
+   "duration": 0.45
+  },
+  {
+   "at": 193.65,
+   "strength": 18,
+   "duration": 0.45
+  }
+ ],
+ "ducks": [
+  {
+   "from": 190.36,
+   "to": 191.37,
+   "level": 0.2
+  }
+ ],
+ "showSafeZones": false
+}

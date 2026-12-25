@@ -4,11 +4,14 @@ import { COLORS, FONTS, GRADIENTS, TEXT_SHADOW, TYPE } from "../config/theme";
 import { VIDEO } from "../config/video";
 import { countUp } from "../lib/count";
 import { clamp } from "../lib/motion";
+import { useFitSize } from "../lib/use-fit-size";
 import type { EffectProps } from "./types";
 
 /** Contador que dispara de 0 até o valor e trava com um estalo (topo da tela). */
 export const Counter: React.FC<EffectProps> = ({ fx, t, fps, frame }) => {
   const dur = fx.duration ?? 0.6;
+  const size = useFitSize(fx.text ?? "0", TYPE.counter, VIDEO.width - 160);
+  const labelSize = useFitSize(fx.label ?? "", 36, VIDEO.width - 160, { family: FONTS.body, tracking: 2, uppercase: true });
   if (t < fx.at - 0.1) return null;
   const k = interpolate(t, [fx.at, fx.at + dur], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const appear = interpolate(t, [fx.at - 0.1, fx.at + 0.05], [0, 1], clamp);
@@ -33,7 +36,7 @@ export const Counter: React.FC<EffectProps> = ({ fx, t, fps, frame }) => {
         style={{
           fontFamily: FONTS.title,
           fontWeight: 900,
-          fontSize: TYPE.counter,
+          fontSize: size,
           lineHeight: 1,
           backgroundImage: GRADIENTS.fireText,
           WebkitBackgroundClip: "text",
@@ -52,7 +55,7 @@ export const Counter: React.FC<EffectProps> = ({ fx, t, fps, frame }) => {
             marginTop: 6,
             fontFamily: FONTS.body,
             fontWeight: 900,
-            fontSize: 36,
+            fontSize: labelSize,
             letterSpacing: 2,
             textTransform: "uppercase",
             color: COLORS.text,

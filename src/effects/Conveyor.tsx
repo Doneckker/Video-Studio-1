@@ -1,6 +1,8 @@
 import { interpolate, spring } from "remotion";
 import { COLORS, FONTS } from "../config/theme";
 import { clamp, flicker } from "../lib/motion";
+import { twoLines } from "../lib/text";
+import { useFitSize } from "../lib/use-fit-size";
 import { CASE_RATIO, GameCase } from "./GameCase";
 import type { EffectProps } from "./types";
 
@@ -14,6 +16,7 @@ const CASE_W = 96;
  */
 export const Conveyor: React.FC<EffectProps> = ({ fx, box, t, frame, fps }) => {
   const beltY = box.y + box.h * 0.72;
+  const size = useFitSize(twoLines(fx.text ?? ""), 92, box.w * 0.58 - 80);
   const mouthX = box.x + 270;
   const beltEnd = box.x + box.w - 10;
   const beltLen = beltEnd - mouthX;
@@ -170,7 +173,7 @@ export const Conveyor: React.FC<EffectProps> = ({ fx, box, t, frame, fps }) => {
               textAlign: "center",
               fontFamily: FONTS.title,
               fontWeight: 900,
-              fontSize: 92,
+              fontSize: size,
               lineHeight: 1,
               color: COLORS.blood,
             }}

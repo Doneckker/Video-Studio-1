@@ -3,6 +3,7 @@ import { IllustrativeSeal } from "../components/MediaView";
 import { FRAME_BANNER, GRAPHIC_LAYOUTS } from "../config/layout";
 import { COLORS, FONTS, GAME_COLORS, TEXT_SHADOW } from "../config/theme";
 import { clamp } from "../lib/motion";
+import { useFitSize } from "../lib/use-fit-size";
 import type { GraphicProps } from "./common";
 import { GradientText, SPRINGS, splitTitle, useGraphicClock } from "./common";
 import { Palm } from "./NeonCity";
@@ -139,6 +140,7 @@ export const Clima: React.FC<GraphicProps> = ({ graphic, durationInFrames }) => 
   const box = GRAPHIC_LAYOUTS.clima.content;
   const [l1, l2] = graphic.labels ?? [];
   const [part1, part2] = splitTitle(graphic.title?.text ?? "");
+  const part1Size = useFitSize(part1 ?? "", 52, 980, { tracking: 2 });
   const cycleAt = l2?.at ?? 2.5;
   const PERIOD = 1.0;
   let w = 0;
@@ -203,7 +205,7 @@ export const Clima: React.FC<GraphicProps> = ({ graphic, durationInFrames }) => 
       {/* título acima do quadro */}
       <div style={{ position: "absolute", left: 0, right: 0, top: 222, display: "flex", flexDirection: "column", alignItems: "center" }}>
         {part1 ? (
-          <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: 52, color: COLORS.text, textShadow: TEXT_SHADOW.strong, letterSpacing: 2, opacity: p1, transform: `translateY(${(1 - p1) * -24}px)` }}>
+          <div style={{ fontFamily: FONTS.title, fontWeight: 900, whiteSpace: "nowrap", fontSize: part1Size, color: COLORS.text, textShadow: TEXT_SHADOW.strong, letterSpacing: 2, opacity: p1, transform: `translateY(${(1 - p1) * -24}px)` }}>
             {part1}
           </div>
         ) : null}

@@ -1,8 +1,9 @@
 import { interpolate, random } from "remotion";
 import { COLORS, FONTS, GRADIENTS, PROP_COLORS } from "../config/theme";
 import { flicker } from "../lib/motion";
+import { useFitSize } from "../lib/use-fit-size";
 import type { ElementProps } from "./core";
-import { At, BOUNCE, SNAP, clamp01, easeOutCubic, lines, progress } from "./core";
+import { At, BOUNCE, SNAP, clamp01, easeOutCubic, lines, progress, roomAt } from "./core";
 
 /** Filtro de "tinta gasta" usado por carimbo e selo (bordas irregulares). */
 const InkFilter: React.FC<{ id: string; seed?: number }> = ({ id, seed = 3 }) => (
@@ -23,6 +24,7 @@ export const StampElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out, s
   const hit = springAt(g.at, SNAP);
   const s = interpolate(hit, [0, 1], [2.6, 1]);
   const words = (g.text ?? "").split(/\s+/).filter(Boolean);
+  const size = useFitSize(words.join(" "), 104, roomAt(x, scale) - 130);
   const id = `ink-${Math.round(g.at * 100)}`;
   return (
     <At x={x} y={y} scale={scale * s} rotate={g.rotate ?? -10} opacity={progress(t, 0, 0.07) * out}>
@@ -49,7 +51,7 @@ export const StampElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out, s
               style={{
                 fontFamily: FONTS.title,
                 fontWeight: 900,
-                fontSize: 104,
+                fontSize: size,
                 lineHeight: 1,
                 color: PROP_COLORS.stampRed,
                 opacity: k,
@@ -86,6 +88,7 @@ export const BurstElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out, s
   const jitter = 1 + Math.sin(t * 19) * 0.012;
   const rows = lines(g.text);
   const rays = progress(t, 0, 0.45);
+  const size = useFitSize(rows, 112, W * 0.68);
   const path = burstPath(W, H, 15, "burst");
   return (
     <At x={x} y={y} scale={scale * p * jitter} rotate={(g.rotate ?? -4) + (1 - p) * -25} opacity={clamp01(p * 3) * out}>
@@ -139,7 +142,7 @@ export const BurstElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out, s
               style={{
                 fontFamily: FONTS.title,
                 fontWeight: 900,
-                fontSize: 112,
+                fontSize: size,
                 lineHeight: 1.02,
                 color: "#2a0f05",
                 textShadow: "0 3px 0 rgba(255,240,200,0.6)",
@@ -179,6 +182,7 @@ export const SealElement: React.FC<ElementProps> = ({ g, x, y, scale, t, sceneT,
   const sealY = -760 + descend * 420; // para na metade do caminho (o documento fica em y + 170)
   const doc = springAt(g.at);
   const R = 150;
+  const size = useFitSize(g.text ?? "CONFIRMADO", 30, R * 1.45, { tracking: 1 });
   return (
     <At x={x} y={y} scale={scale} opacity={out}>
       <div style={{ position: "relative", width: 620, height: 700 }}>
@@ -242,7 +246,7 @@ export const SealElement: React.FC<ElementProps> = ({ g, x, y, scale, t, sceneT,
             <circle r={R * 0.72} fill="none" stroke="rgba(255,200,180,0.55)" strokeWidth={5} />
             <circle r={R * 0.64} fill="none" stroke="rgba(60,0,0,0.5)" strokeWidth={3} />
             <path d="M-46 -32 L-14 0 L48 -62" fill="none" stroke="#ffd9c8" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" transform="translate(0 -6)" />
-            <text y={52} textAnchor="middle" fontFamily={FONTS.title} fontWeight={900} fontSize={30} fill="#ffe3d6" letterSpacing={1}>
+            <text y={52} textAnchor="middle" fontFamily={FONTS.title} fontWeight={900} fontSize={size} fill="#ffe3d6" letterSpacing={1}>
               {g.text ?? "CONFIRMADO"}
             </text>
           </svg>
@@ -306,8 +310,10 @@ export const FireWordElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out
   const ignite = progress(t, 0.05, 0.5);
   const text = g.text ?? "";
   const W = Math.max(300, text.length * 175);
+  // palavra comprida: tudo (letras e chamas) diminui junto
+  const fit = useFitSize(text, 230, roomAt(x, scale) - 60, { tracking: 6 }) / 230;
   return (
-    <At x={x} y={y} scale={scale * (0.6 + 0.4 * p)} rotate={g.rotate ?? -3} opacity={clamp01(p * 2) * out}>
+    <At x={x} y={y} scale={scale * fit * (0.6 + 0.4 * p)} rotate={g.rotate ?? -3} opacity={clamp01(p * 2) * out}>
       <div style={{ position: "relative", width: W, height: 260, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
         <div
           style={{
@@ -329,6 +335,7 @@ export const FireWordElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out
             lineHeight: 1,
             letterSpacing: 6,
             padding: "0.14em 0.04em 0",
+            whiteSpace: "nowrap",
             backgroundImage: GRADIENTS.fireText,
             WebkitBackgroundClip: "text",
             backgroundClip: "text",

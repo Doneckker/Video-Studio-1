@@ -3,6 +3,7 @@ import { GRAPHIC_LAYOUTS } from "../config/layout";
 import { COLORS, FONTS, GRADIENTS } from "../config/theme";
 import { clamp } from "../lib/motion";
 import type { Beat } from "../types";
+import { useFitSize } from "../lib/use-fit-size";
 import type { GraphicProps } from "./common";
 import { CrossMark, GradientText, SPRINGS, useGraphicClock } from "./common";
 
@@ -17,9 +18,13 @@ const ZOOM = 1.45;
 const Sheet: React.FC<{ title: string; note?: string; items: Beat[]; stamp?: Beat; t: number }> = ({ title, note, items, stamp, t }) => {
   const k = (at: number, d = 0.25) => interpolate(t, [at, at + d], [0, 1], clamp);
   const lastY = ROW_Y0 + items.length * ROW_H + 26;
+  const inner = PAPER.w - 100;
+  const titleSize = useFitSize(title, 46, inner, { tracking: 2 });
+  const rowSize = useFitSize(items.map((it) => it.text), 34, inner - 60, { family: FONTS.body, weight: 800 });
+  const stampSize = useFitSize(stamp?.text ?? "", 40, inner - 90, { tracking: 2 });
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: PAPER.w, height: PAPER.h }}>
-      <div style={{ position: "absolute", top: 40, width: "100%", textAlign: "center", fontFamily: FONTS.title, fontWeight: 900, fontSize: 46, color: INK, letterSpacing: 2 }}>{title}</div>
+      <div style={{ position: "absolute", top: 40, width: "100%", textAlign: "center", fontFamily: FONTS.title, fontWeight: 900, whiteSpace: "nowrap", fontSize: titleSize, color: INK, letterSpacing: 2 }}>{title}</div>
       {note ? <div style={{ position: "absolute", top: 102, width: "100%", textAlign: "center", fontFamily: FONTS.body, fontWeight: 800, fontSize: 26, color: "#6b4a2a" }}>{note}</div> : null}
       <div style={{ position: "absolute", left: 50, right: 50, top: 146, height: 3, background: "linear-gradient(90deg, rgba(110,60,20,0), #8a5a2a, rgba(110,60,20,0))" }} />
       {items.map((it, i) => {
@@ -27,7 +32,7 @@ const Sheet: React.FC<{ title: string; note?: string; items: Beat[]; stamp?: Bea
         return (
           <div key={i} style={{ position: "absolute", left: 50, top: ROW_Y0 + i * ROW_H, display: "flex", alignItems: "center", gap: 18, opacity: p, transform: `translateX(${(1 - p) * 30}px)` }}>
             <div style={{ width: 42, height: 42, borderRadius: "50%", background: COLORS.blood, color: COLORS.goldPale, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONTS.title, fontWeight: 900, fontSize: 24 }}>{i + 1}</div>
-            <div style={{ fontFamily: FONTS.body, fontWeight: 800, fontSize: 34, color: INK }}>{it.text}</div>
+            <div style={{ fontFamily: FONTS.body, fontWeight: 800, whiteSpace: "nowrap", fontSize: rowSize, color: INK }}>{it.text}</div>
           </div>
         );
       })}
@@ -35,7 +40,7 @@ const Sheet: React.FC<{ title: string; note?: string; items: Beat[]; stamp?: Bea
         <>
           <div style={{ position: "absolute", left: 50, right: 50, top: lastY - 12, height: 2, background: "#8a5a2a", opacity: k(stamp.at - 0.3) }} />
           <div style={{ position: "absolute", left: 50, top: lastY, display: "flex", alignItems: "center", gap: 18, opacity: k(stamp.at - 0.3) }}>
-            <div style={{ position: "relative", fontFamily: FONTS.title, fontWeight: 900, fontSize: 40, color: INK, letterSpacing: 2 }}>
+            <div style={{ position: "relative", fontFamily: FONTS.title, fontWeight: 900, whiteSpace: "nowrap", fontSize: stampSize, color: INK, letterSpacing: 2 }}>
               {stamp.text}
               <div style={{ position: "absolute", left: -6, right: -6, top: "52%", height: 5, background: COLORS.crimson, transform: `scaleX(${k(stamp.at, 0.3)})`, transformOrigin: "left" }} />
             </div>

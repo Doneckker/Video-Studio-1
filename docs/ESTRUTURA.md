@@ -25,7 +25,6 @@ productions/<slug>/             Texto e dados de cada vídeo
   roteiro.md                    ENTRADA: roteiro escrito à mão
   plan.json                     cenas, layouts, poses, consultas e mídia (editável)
   fontes.md                     fontes escritas à mão (opcional; entram no CREDITOS.md)
-  youtube.md                    comentário fixado e descrição (opcional)
   research.json, checagem.md    notícias, contexto, imagens e conferência de fatos
   interpretacao.md              emoção de cada trecho da narração (gerado; revisar)
   interpretacao.json            análise emocional feita com IA (opcional, --ai)
@@ -41,7 +40,9 @@ references/estilo-visual/       Capturas de referência anteriores
 scripts/
   studio.mjs                    CLI da linha de produção (npm run studio -- …)
   catalog.mjs                   atualiza o catálogo de poses (npm run catalog)
-  pipeline/                     roteiro, plan, sources, research, ai-check, effects (animações),
+  animacoes/                    exemplos e gerador do catálogo de animações (npm run animacoes)
+  pipeline/                     roteiro, plan, sources, research, ai-check, cues (marcas de tempo),
+                                graphics, effects e elements (animações), sfx,
                                 emotion (interpretação da voz), ai-emotion, elevenlabs, voice,
                                 build, render
   3d/                           Donecker em 3D low poly: modelo, peças prontas, sincronia da boca, mixagem
@@ -56,20 +57,23 @@ scripts/
 src/                            Motor de vídeo (Remotion + React)
   config/                       video.ts (formato), theme.ts (identidade), layout.ts (posições)
   components/                   Scenery, Embers, Presenter, Captions, MediaView, Panel, Plaque,
-                                AudioTrack, SceneFlash, SafeZones, FontLoader, FrameParts
+                                AudioTrack, SceneFlash, SafeZones, FontLoader, FrameParts,
+                                AnimationSheet (folha de fotos do catálogo)
   scenes/                       um componente por layout (Host, Frame, Showcase, Headline,
                                 Fact, Quote, Outro, Graphic, Effects; Motion para motion/stage)
+  graphics/                     animações: cenas prontas (Comparacao, Feed, Explosao, Pergaminho,
+                                Laboratorio, Clima, DejaVu, Cartas, Escolha) e NeonCity (cidade)
   effects/                      animações com placa de título (Flood, Pile, Counter, Stamp, Seal, Banner,
                                 Booths, Bars, Desk, Scroll, Conveyor, Calendar, PixelDev, Sparks)
-  graphics/                     gráficos animados do layout graphic (Comparacao, Feed,
-                                Explosao, Pergaminho, Laboratorio, Clima, DejaVu, Cartas,
-                                Escolha), NeonCity (cidade ilustrativa) e utilidades
-  elements/                     objetos soltos das cenas motion/stage (placa, carimbo, lupa, selo, contador…)
+  elements/                     animações: peças soltas das cenas motion/stage (placa, carimbo, lupa…)
   lib/                          catálogo, linha do tempo, movimento, contagem, tremor, assets, texto,
                                 ajuste de texto, texto no quadro (frame-text)
   Video.tsx                     ordem das camadas
   Root.tsx, productions.ts      registra uma composição por productions/<slug>/video.json
   preview.ts                    composição "preview-layouts" com todos os layouts
+  catalogo-animacoes.json       composição "catalogo-animacoes" (gerado por npm run animacoes)
+
+docs/animacoes/                 fotos do catálogo de animações (gerado)
 
 out/<slug>/<slug>_<data>.mp4    vídeos renderizados (ignorado pelo Git)
 ```

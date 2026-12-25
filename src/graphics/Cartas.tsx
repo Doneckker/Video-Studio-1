@@ -94,7 +94,7 @@ export const Cartas: React.FC<GraphicProps> = ({ graphic, durationInFrames }) =>
   const slot = box.w / Math.max(1, items.length);
   return (
     <AbsoluteFill>
-      {graphic.title ? <Plaque text={graphic.title.text} y={box.y - 105} progress={pop(graphic.title.at)} /> : null}
+      {graphic.title ? <Plaque oneLine text={graphic.title.text} y={box.y - 105} progress={pop(graphic.title.at)} /> : null}
       {items.map((it, i) => {
         const fan = FAN[i % FAN.length];
         const enter = pop(0.08 + i * 0.1, SPRINGS.punch);

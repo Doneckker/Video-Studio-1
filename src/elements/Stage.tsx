@@ -1,6 +1,7 @@
 import { interpolate } from "remotion";
 import { COLORS, FONTS, GRADIENTS, MOTION, PROP_COLORS, TEXT_SHADOW } from "../config/theme";
 import { flicker } from "../lib/motion";
+import { useFitSize } from "../lib/use-fit-size";
 import type { ElementProps } from "./core";
 import { At, BOUNCE, clamp01, easeOutCubic, lines, progress } from "./core";
 
@@ -96,6 +97,7 @@ export const MicElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out, spr
 /** Ficha de pôquer desenhada (borda listrada, texto no centro). */
 const Chip: React.FC<{ text?: string; size?: number }> = ({ text, size = 230 }) => {
   const R = size / 2;
+  const textSize = useFitSize(text ?? "", size * 0.19, size * 0.62);
   return (
     <svg width={size} height={size * 0.78 + 22} viewBox={`0 0 ${size} ${size * 0.78 + 22}`} style={{ overflow: "visible" }}>
       <g transform={`translate(${R} ${R * 0.78}) scale(1 0.78)`}>
@@ -125,7 +127,7 @@ const Chip: React.FC<{ text?: string; size?: number }> = ({ text, size = 230 }) 
           textAnchor="middle"
           fontFamily={FONTS.title}
           fontWeight={900}
-          fontSize={size * 0.19}
+          fontSize={textSize}
           fill={COLORS.goldPale}
           style={{ paintOrder: "stroke" }}
           stroke="#2a0505"
@@ -214,6 +216,7 @@ export const ThoughtElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out,
   const rows = lines(g.text);
   const W = 600;
   const H = 300;
+  const size = useFitSize(rows, 50, W * 0.8);
   const bumps = 13;
   const circles = new Array(bumps).fill(0).map((_, i) => {
     const a = (i / bumps) * Math.PI * 2;
@@ -258,7 +261,7 @@ export const ThoughtElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out,
           </svg>
           <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
             {rows.map((r, i) => (
-              <div key={i} style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: 50, lineHeight: 1.1, color: PROP_COLORS.ink, textAlign: "center", whiteSpace: "nowrap" }}>
+              <div key={i} style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: size, lineHeight: 1.1, color: PROP_COLORS.ink, textAlign: "center", whiteSpace: "nowrap" }}>
                 {r}
               </div>
             ))}

@@ -75,11 +75,21 @@ function poseBeats(scene, sceneWords, catalog, sceneSegments = []) {
   return [];
 }
 
+/** Lê o plano e a narração da produção e grava video.json e CREDITOS.md. */
 export function buildProduction(slug, { safeZones = false } = {}) {
   const P = paths(slug);
   const plan = readJson(P.plan);
   const voice = readJson(P.voice);
   if (!plan || !voice) throw new Error("Rode as etapas plan e voice primeiro.");
+  const video = buildVideo(plan, voice, { slug, safeZones });
+  writeJson(P.video, video);
+  writeCredits(plan, readJson(P.research, {}), P);
+  log(`Montagem: ${video.scenes.length} cenas, ${video.durationInSeconds.toFixed(1)}s → ${P.video}`);
+  return video;
+}
+
+/** Plano + tempos da narração → dados do vídeo (VideoData em src/types.ts). */
+export function buildVideo(plan, voice, { slug, safeZones = false }) {
   const catalog = JSON.parse(readFileSync(join(ROOT, "public/assets/pose-catalog/catalog.json"), "utf8"));
   const poseIds = new Set(catalog.poses.map((p) => p.id));
   const timing = new Map(voice.scenes.map((s) => [s.id, s]));
@@ -152,13 +162,13 @@ export function buildProduction(slug, { safeZones = false } = {}) {
     return scene;
   });
 
-  const video = {
+  return {
     slug,
     title: plan.title,
     durationInSeconds: voice.durationInSeconds,
     scenes,
     words: voice.words,
-    narration: { src: voice.narration, volume: 1 },
+    narration: voice.narration ? { src: voice.narration, volume: 1 } : undefined,
     voiceEnvelope: voice.envelope,
     music: MUSIC,
     ambience: AMBIENCE,
@@ -167,10 +177,6 @@ export function buildProduction(slug, { safeZones = false } = {}) {
     ducks: ducks.length ? ducks : undefined,
     showSafeZones: safeZones,
   };
-  writeJson(P.video, video);
-  writeCredits(plan, readJson(P.research, {}), P);
-  log(`Montagem: ${scenes.length} cenas, ${video.durationInSeconds.toFixed(1)}s → ${P.video}`);
-  return video;
 }
 
 /**

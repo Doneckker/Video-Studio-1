@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { interpolate, spring } from "remotion";
 import { MOTION } from "../config/theme";
+import { VIDEO } from "../config/video";
 import { clamp } from "../lib/motion";
 import type { SceneElement } from "../types";
 
@@ -91,6 +92,9 @@ export const At: React.FC<{
     <div style={{ position: "absolute", left: 0, top: 0, transform: "translate(-50%, -50%)" }}>{children}</div>
   </div>
 );
+
+/** Largura livre (px do próprio objeto) para algo centrado em `x`, até as margens da tela. */
+export const roomAt = (x: number, scale = 1) => (2 * Math.min(x, VIDEO.width - x) - 40) / scale;
 
 /** Divide "linha 1 / linha 2" em linhas (para placas, balões e botões). */
 export const lines = (text = "") =>

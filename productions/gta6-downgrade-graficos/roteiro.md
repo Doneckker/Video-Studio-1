@@ -27,7 +27,7 @@ Apuração em 13/12/2026 (ver checagem.md):
 [grafico: comparacao | itens: PIOROU@piorou; O GTA 6?@GTA | carimbo: MITO?@escondido | rotulos: ANTES; DEPOIS | pose: reflexao | reacao: surpreso@escondido | destaque: Rockstar, GTA 6]
 A Rockstar piorou os gráficos do GTA 6 escondido?
 
-[grafico: feed | rotulos: FUNDO MAIS BORRADO?@patch; CADÊ A DISTÂNCIA DE VISÃO?@começaram; PRÉDIO SURGIU DO NADA!@comparações | itens: FUNDO BORRADO@borrado; OBJETOS SURGINDO DO NADA@objetos | pose: apontando-direita | destaque: patch, PS5, borrado, nada]
+[grafico: feed | titulo: #GTA6 | rotulos: FUNDO MAIS BORRADO?@patch; CADÊ A DISTÂNCIA DE VISÃO?@começaram; PRÉDIO SURGIU DO NADA!@comparações | itens: FUNDO BORRADO@borrado; OBJETOS SURGINDO DO NADA@objetos | pose: apontando-direita | destaque: patch, PS5, borrado, nada]
 Depois do primeiro patch, jogadores de PS5 começaram a postar comparações. Fundo mais borrado. Menos distância de visão. Objetos surgindo do nada.
 
 [grafico: explosao | titulo: DOWNGRADE!@downgrade | itens: DOWNGRADE?!; PIOROU!; TÁ BORRADO; ESCONDERAM?; QUE ISSO, ROCKSTAR?; 😡; 🔥🔥🔥; CADÊ OS GRÁFICOS? | pose: irritado | destaque: downgrade]

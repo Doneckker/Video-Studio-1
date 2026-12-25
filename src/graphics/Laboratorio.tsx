@@ -61,7 +61,7 @@ export const Laboratorio: React.FC<GraphicProps> = ({ graphic, durationInFrames 
 
   return (
     <AbsoluteFill>
-      {graphic.title ? <Plaque text={graphic.title.text} y={box.y - 78} progress={pop(graphic.title.at)} /> : null}
+      {graphic.title ? <Plaque oneLine text={graphic.title.text} y={box.y - 78} progress={pop(graphic.title.at)} /> : null}
       <Panel style={{ left: box.x, top: box.y, width: box.w, height: PANEL_H, opacity: enter, transform: `scale(${0.92 + 0.08 * enter})` }}>
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 70% at 50% 85%, rgba(255,120,30,0.18) 0%, rgba(0,0,0,0) 70%)" }} />
         {consoles.map((c, i) => {

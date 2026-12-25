@@ -26,7 +26,7 @@ e use `CREDITOS.md` na descrição.
 
 Exemplo completo: `productions/gta6-pc-rumor-steam/` (primeiro vídeo do canal). Roteiro com cenas
 animadas cena a cena (placa, carimbo, lupa, contador…) e narração importada:
-`productions/fortnite-ia-all-in/`.
+`productions/fortnite-ia-all-in/`. Todas as animações prontas, com foto: [`docs/ANIMACOES.md`](docs/ANIMACOES.md).
 
 ## Comandos
 
@@ -34,6 +34,7 @@ animadas cena a cena (placa, carimbo, lupa, contador…) e narração importada:
 | --- | --- |
 | `npm run studio -- <etapa> <slug>` | linha de produção (`new`, `plan`, `research`, `interpret`, `voice`, `import-voice`, `build`, `render`, `make`, `status`) |
 | `npm run dev` | Remotion Studio: prévia das produções e da composição `preview-layouts` |
+| `npm run animacoes` | refaz o catálogo das animações 2D (`docs/ANIMACOES.md` e fotos) |
 | `npm run catalog` | atualiza o catálogo de poses após adicionar imagens do apresentador |
 | `npm run audio:generate` | regera a trilha e os efeitos sonoros próprios |
 | `npm run lint` | ESLint + TypeScript |
@@ -44,6 +45,7 @@ animadas cena a cena (placa, carimbo, lupa, contador…) e narração importada:
 - [`CLAUDE.md`](CLAUDE.md) — regras de desenvolvimento.
 - [`STYLE_GUIDE.md`](STYLE_GUIDE.md) — identidade visual, layouts, apresentador, áudio.
 - [`docs/PRODUCAO.md`](docs/PRODUCAO.md) — processo de produção, formato do roteiro, fontes de pesquisa.
+- [`docs/ANIMACOES.md`](docs/ANIMACOES.md) — catálogo das animações 2D, com foto e exemplo para copiar.
 - [`docs/ESTRUTURA.md`](docs/ESTRUTURA.md) — pastas e origem dos assets.
 - [`public/assets/pose-catalog/README.md`](public/assets/pose-catalog/README.md) — catálogo de poses.
 

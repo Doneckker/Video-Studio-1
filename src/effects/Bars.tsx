@@ -2,6 +2,7 @@ import { Easing, interpolate, random, spring } from "remotion";
 import { COLORS, FONTS, GRADIENTS, TEXT_SHADOW } from "../config/theme";
 import { countUp, numberOf } from "../lib/count";
 import { clamp, flicker } from "../lib/motion";
+import { useFitSize } from "../lib/use-fit-size";
 import type { EffectProps } from "./types";
 
 const BORDER = 10;
@@ -27,6 +28,8 @@ export const Bars: React.FC<EffectProps> = ({ fx, box, t, frame, fps }) => {
   const tearF = Math.round(tearAt * fps);
   const slot = (right - left) / Math.max(1, items.length);
   const barW = Math.min(250, slot * 0.6);
+  const valueSize = useFitSize(items.map((it) => it.value), 76, slot);
+  const labelSize = useFitSize(items.map((it) => it.label), 56, slot - 24);
 
   const heights = items.map((it, i) => {
     const full = values[i] * scale;
@@ -102,7 +105,7 @@ export const Bars: React.FC<EffectProps> = ({ fx, box, t, frame, fps }) => {
                   textAlign: "center",
                   fontFamily: FONTS.title,
                   fontWeight: 900,
-                  fontSize: 76,
+                  fontSize: valueSize,
                   lineHeight: 1,
                   backgroundImage: hot ? GRADIENTS.fireText : `linear-gradient(180deg, #fff6dc 0%, ${COLORS.gold} 100%)`,
                   WebkitBackgroundClip: "text",
@@ -124,7 +127,8 @@ export const Bars: React.FC<EffectProps> = ({ fx, box, t, frame, fps }) => {
                 textAlign: "center",
                 fontFamily: FONTS.title,
                 fontWeight: 900,
-                fontSize: 56,
+                whiteSpace: "nowrap",
+                fontSize: labelSize,
                 color: hot ? COLORS.goldPale : COLORS.text,
                 textShadow: TEXT_SHADOW.strong,
               }}

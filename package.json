@@ -30,6 +30,7 @@
     "compositions": "remotion compositions",
     "studio": "node scripts/studio.mjs",
     "catalog": "node scripts/catalog.mjs",
+    "animacoes": "node scripts/animacoes/catalogo.mjs",
     "audio:generate": "node scripts/audio/generate-audio.mjs",
     "preview:still": "remotion still preview-layouts out/preview.png --frame=150",
     "upgrade": "remotion upgrade"

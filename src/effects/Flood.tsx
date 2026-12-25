@@ -2,6 +2,7 @@ import { Easing, interpolate, random } from "remotion";
 import { VIDEO } from "../config/video";
 import { FONTS, STORE } from "../config/theme";
 import { clamp } from "../lib/motion";
+import { useFitSize } from "../lib/use-fit-size";
 import { CASE_RATIO, GameCase } from "./GameCase";
 import type { EffectProps } from "./types";
 
@@ -15,6 +16,7 @@ const ROW_STEP = 72;
  */
 export const Flood: React.FC<EffectProps> = ({ fx, box, t, duration }) => {
   const bottom = box.y + box.h + 110;
+  const signSize = useFitSize(fx.text ?? "", 112, 500, { family: FONTS.body, tracking: 14 });
   // Nível da pilha: começa abaixo da área e sobe até um pouco abaixo do meio dela.
   const level = interpolate(t, [0, duration], [box.y + box.h + 10, box.y + box.h * 0.4], {
     ...clamp,
@@ -89,9 +91,10 @@ export const Flood: React.FC<EffectProps> = ({ fx, box, t, duration }) => {
             alignItems: "center",
             justifyContent: "center",
             transform: `rotate(${plateRot}deg)`,
+            whiteSpace: "nowrap",
             fontFamily: FONTS.body,
             fontWeight: 900,
-            fontSize: 112,
+            fontSize: signSize,
             letterSpacing: 14,
             color: STORE.text,
             textShadow: `0 0 22px rgba(102,192,244,0.7)`,

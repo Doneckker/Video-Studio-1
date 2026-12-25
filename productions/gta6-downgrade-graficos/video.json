@@ -67,6 +67,10 @@
       ],
       "graphic": {
         "type": "feed",
+        "title": {
+          "text": "#GTA6",
+          "at": 0.15
+        },
         "items": [
           {
             "text": "FUNDO BORRADO",

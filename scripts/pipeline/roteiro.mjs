@@ -86,8 +86,10 @@ function parseDirective(line) {
   return { ...d, layout };
 }
 
-export function parseRoteiro(file) {
-  const raw = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+export const parseRoteiro = (file) => parseRoteiroText(readFileSync(file, "utf8"));
+
+export function parseRoteiroText(text) {
+  const raw = text.replace(/\r\n/g, "\n");
   const meta = {};
   let body = raw;
   const fm = raw.match(/^---\n([\s\S]*?)\n---\n?/);

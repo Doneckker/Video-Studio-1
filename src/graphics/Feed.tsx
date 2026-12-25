@@ -4,6 +4,7 @@ import { Panel } from "../components/Panel";
 import { GRAPHIC_LAYOUTS } from "../config/layout";
 import { COLORS, FONTS, GAME_COLORS } from "../config/theme";
 import { clamp } from "../lib/motion";
+import { useFitSize } from "../lib/use-fit-size";
 import type { GraphicProps } from "./common";
 import { AlertIcon, Chip, SPRINGS, useGraphicClock } from "./common";
 import { NeonCity } from "./NeonCity";
@@ -106,7 +107,7 @@ const Post: React.FC<{ index: number; text: string; age: number; t: number }> = 
 /**
  * Feed de comparações: celular com posts entrando um a um, cidade ao fundo que borra,
  * perde a distância de visão e ganha prédios surgindo do nada.
- * rotulos: textos dos posts (na ordem em que entram) · itens: alertas na tela
+ * titulo: #tag no alto do celular · rotulos: textos dos posts (na ordem em que entram) · itens: alertas na tela
  * (o 1º borra o fundo, o 2º faz prédios surgirem; entre eles a visão encurta).
  */
 export const Feed: React.FC<GraphicProps> = ({ graphic, durationInFrames }) => {
@@ -119,6 +120,7 @@ export const Feed: React.FC<GraphicProps> = ({ graphic, durationInFrames }) => {
   // entre os dois alertas, a distância de visão encurta (neblina no horizonte)
   const fogAt = (blurAt + popAt) / 2;
   const enter = pop(0);
+  const tagSize = useFitSize(graphic.title?.text ?? "", 32, PHONE.w - 60, { family: FONTS.body, tracking: 1 });
   const phoneIn = pop(0.15, SPRINGS.punch);
 
   // posts novos entram no topo e empurram os anteriores
@@ -181,14 +183,14 @@ export const Feed: React.FC<GraphicProps> = ({ graphic, durationInFrames }) => {
               justifyContent: "center",
               fontFamily: FONTS.body,
               fontWeight: 900,
-              fontSize: 32,
+              fontSize: tagSize,
               color: V.pink,
               letterSpacing: 1,
               textShadow: `0 0 14px ${V.magenta}`,
               borderBottom: "1px solid rgba(255,255,255,0.08)",
             }}
           >
-            #GTA6
+            {graphic.title?.text}
           </div>
           <IllustrativeSeal text="Posts ilustrativos" style={{ top: 84, left: "50%", transform: "translateX(-50%)" }} />
           <div style={{ position: "absolute", left: 12, right: 12, top: 126 }}>

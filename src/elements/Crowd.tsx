@@ -1,5 +1,6 @@
 import { random } from "remotion";
 import { COLORS, FONTS, GRADIENTS, PROP_COLORS, TEXT_SHADOW } from "../config/theme";
+import { useFitSize } from "../lib/use-fit-size";
 import type { ElementProps } from "./core";
 import { At, BOUNCE, SNAP, clamp01, easeInOutCubic, lines, progress } from "./core";
 
@@ -79,6 +80,8 @@ export const PetitionElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out
   const count = easeInOutCubic(progress(t, 0.3, 1.7));
   const done = progress(t, 1.7, 1.8);
   const pop = done > 0 ? springAt(g.at + 1.7, SNAP) : 0;
+  const titleSize = useFitSize(g.text ?? "ABAIXO-ASSINADO", 42, 500);
+  const valueSize = useFitSize(g.value ?? "", 104, 500);
   const Rod: React.FC<{ top: number }> = ({ top }) => (
     <div style={{ position: "absolute", left: -24, right: -24, top, height: 40, borderRadius: 20, background: `linear-gradient(180deg, ${PROP_COLORS.woodLight}, ${PROP_COLORS.woodDark})`, boxShadow: "0 6px 12px rgba(0,0,0,0.6)" }}>
       {[0, 1].map((side) => (
@@ -102,7 +105,7 @@ export const PetitionElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out
             boxSizing: "border-box",
           }}
         >
-          <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: 42, color: PROP_COLORS.ink, textAlign: "center", whiteSpace: "nowrap" }}>{g.text ?? "ABAIXO-ASSINADO"}</div>
+          <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: titleSize, color: PROP_COLORS.ink, textAlign: "center", whiteSpace: "nowrap" }}>{g.text ?? "ABAIXO-ASSINADO"}</div>
           {g.sub ? (
             <div style={{ marginTop: 6, fontFamily: FONTS.body, fontWeight: 900, fontSize: 30, color: COLORS.blood, textAlign: "center", textTransform: "uppercase" }}>{g.sub}</div>
           ) : null}
@@ -126,7 +129,7 @@ export const PetitionElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out
                 style={{
                   fontFamily: FONTS.title,
                   fontWeight: 900,
-                  fontSize: 104,
+                  fontSize: valueSize,
                   lineHeight: 1,
                   color: COLORS.blood,
                   transform: `scale(${1 + pop * 0.08 - (done > 0 ? 0.08 : 0)})`,
@@ -160,6 +163,10 @@ export const CounterElement: React.FC<ElementProps> = ({ g, x, y, scale, sceneT,
   const hit = locked ? springAt(lockAt, SNAP) : 0;
   const enter = springAt(g.at, BOUNCE);
   const summary = lines(g.text);
+  const bigSize = useFitSize(summary[0] ?? "", 240, 960);
+  const smallSize = useFitSize(summary[1] ?? "", 118, 960, { tracking: 4 });
+  const countSize = useFitSize(g.value ?? "", 132, 960);
+  const subSize = useFitSize(g.sub ?? "", 52, 980, { family: FONTS.body, uppercase: true });
   const showSummary = summary.length > 0 && locked;
   const jitter = !locked ? Math.sin(t * 60) * 3 * k : 0;
   const rays = locked ? progress(sceneT, lockAt, lockAt + 0.6) : 0;
@@ -191,15 +198,15 @@ export const CounterElement: React.FC<ElementProps> = ({ g, x, y, scale, sceneT,
           />
         ) : null}
         <div style={{ fontFamily: FONTS.title, fontWeight: 800, fontSize: 40, letterSpacing: 4, color: COLORS.gold, textShadow: TEXT_SHADOW.strong, opacity: showSummary ? 0 : 1 }}>
-          JOGADORES ONLINE
+          {g.items?.[0] ?? "\u00a0"}
         </div>
         {showSummary ? (
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", transform: `scale(${1.35 - 0.35 * hit})` }}>
-            <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: 240, lineHeight: 0.95, ...fire }}>{summary[0]}</div>
-            {summary[1] ? <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: 118, lineHeight: 1, letterSpacing: 4, ...fire }}>{summary[1]}</div> : null}
+            <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: bigSize, lineHeight: 0.95, ...fire }}>{summary[0]}</div>
+            {summary[1] ? <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: smallSize, lineHeight: 1, letterSpacing: 4, ...fire }}>{summary[1]}</div> : null}
           </div>
         ) : (
-          <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: 132, lineHeight: 1.1, transform: `translateX(${jitter}px)`, fontVariantNumeric: "tabular-nums", ...fire }}>
+          <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: countSize, lineHeight: 1.1, transform: `translateX(${jitter}px)`, fontVariantNumeric: "tabular-nums", ...fire }}>
             {num ? `${num.pre}${locked ? num.raw : formatBR(Math.round(num.n * ramp), num.decimals)}${num.post}` : g.value}
           </div>
         )}
@@ -209,7 +216,7 @@ export const CounterElement: React.FC<ElementProps> = ({ g, x, y, scale, sceneT,
               marginTop: 18,
               fontFamily: FONTS.body,
               fontWeight: 900,
-              fontSize: 52,
+              fontSize: subSize,
               color: COLORS.text,
               textShadow: TEXT_SHADOW.strong,
               textTransform: "uppercase",
@@ -232,6 +239,8 @@ export const CounterElement: React.FC<ElementProps> = ({ g, x, y, scale, sceneT,
 export const ChoicesElement: React.FC<ElementProps> = ({ g, x, y, scale, sceneT, out, springAt, timeOf }) => {
   const items = (g.items ?? []).slice(0, 2);
   const head = springAt(g.at);
+  const titleSize = useFitSize(g.text ?? "", 64, 920, { tracking: 3 });
+  const size = useFitSize(items, 62, 575, { tracking: 2 });
   const styles = [
     { bg: `linear-gradient(180deg, ${COLORS.crimson} 0%, ${COLORS.blood} 60%, #6e0b0f 100%)`, color: "#fff" },
     { bg: GRADIENTS.ironPanel, color: COLORS.goldPale },
@@ -244,7 +253,8 @@ export const ChoicesElement: React.FC<ElementProps> = ({ g, x, y, scale, sceneT,
             style={{
               fontFamily: FONTS.title,
               fontWeight: 900,
-              fontSize: 64,
+              whiteSpace: "nowrap",
+              fontSize: titleSize,
               letterSpacing: 3,
               color: COLORS.emberSoft,
               textShadow: TEXT_SHADOW.strong,
@@ -289,7 +299,7 @@ export const ChoicesElement: React.FC<ElementProps> = ({ g, x, y, scale, sceneT,
                     background: styles[i].bg,
                     fontFamily: FONTS.title,
                     fontWeight: 900,
-                    fontSize: 62,
+                    fontSize: size,
                     textAlign: "center",
                     color: styles[i].color,
                     textShadow: TEXT_SHADOW.strong,

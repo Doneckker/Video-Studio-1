@@ -1,6 +1,8 @@
 import { Easing, random } from "remotion";
 import { COLORS, FONTS, GRADIENTS } from "../config/theme";
 import { flicker, ramp } from "../lib/motion";
+import { twoLines } from "../lib/text";
+import { useFitSize } from "../lib/use-fit-size";
 import { Flame } from "./Flame";
 import type { EffectProps } from "./types";
 
@@ -33,8 +35,8 @@ export const Banner: React.FC<EffectProps> = ({ fx, box, t, duration }) => {
     .reverse()
     .map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`)
     .join(", ")})`;
-  const words = (fx.text ?? "").split(/\s+/).filter(Boolean);
-  const [line1, line2] = [words[0] ?? "", words.slice(1).join(" ")];
+  const [line1, line2] = twoLines(fx.text ?? "");
+  const size = useFitSize(line2 ? [line1, line2] : line1, 168, W - 70, { tracking: 6 });
 
   const letters = (word: string, row: number) =>
     word.split("").map((ch, i) => {
@@ -130,9 +132,9 @@ export const Banner: React.FC<EffectProps> = ({ fx, box, t, duration }) => {
           boxSizing: "border-box",
         }}
       >
-        <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: 168, lineHeight: 1.02, letterSpacing: 6 }}>{letters(line1, 0)}</div>
+        <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: size, lineHeight: 1.02, letterSpacing: 6 }}>{letters(line1, 0)}</div>
         {line2 ? (
-          <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: 168, lineHeight: 1.02, letterSpacing: 6 }}>{letters(line2, 1)}</div>
+          <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: size, lineHeight: 1.02, letterSpacing: 6 }}>{letters(line2, 1)}</div>
         ) : null}
         {fx.label ? (
           <div

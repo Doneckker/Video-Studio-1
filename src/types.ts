@@ -89,7 +89,7 @@ export type Beat = { text: string; at: number };
 
 /**
  * Gráfico animado. `type` escolhe o componente em src/graphics; cada tipo usa os grupos
- * de textos à sua maneira (ver docs/PRODUCAO.md, "Gráficos animados").
+ * de textos à sua maneira (ver docs/ANIMACOES.md, "Cenas prontas").
  */
 export type Graphic = {
   type: string;

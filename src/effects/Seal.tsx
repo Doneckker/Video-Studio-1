@@ -1,7 +1,8 @@
 import { Easing, interpolate, random, spring } from "remotion";
 import { COLORS, FONTS } from "../config/theme";
 import { clamp } from "../lib/motion";
-import { twoLines } from "./Stamp";
+import { twoLines } from "../lib/text";
+import { useFitSize } from "../lib/use-fit-size";
 import type { EffectProps } from "./types";
 
 const R = 250;
@@ -21,6 +22,8 @@ const PATH = waxPath(R);
 /** Selo de cera com o texto, caindo do alto e batendo com impacto em `at`. */
 export const Seal: React.FC<EffectProps> = ({ fx, box, t, frame, fps }) => {
   const fallDur = 0.45;
+  const lines = twoLines(fx.text ?? "");
+  const size = useFitSize(lines, 96, R * 1.5);
   if (t < fx.at - fallDur) return null;
   const cx = box.x + box.w / 2;
   const cy = box.y + box.h * 0.45;
@@ -33,7 +36,6 @@ export const Seal: React.FC<EffectProps> = ({ fx, box, t, frame, fps }) => {
   const y = landed ? 0 : (1 - k) * -1000;
   const rot = landed ? -8 : interpolate(k, [0, 1], [-34, -8]);
   const dustK = landed ? interpolate(frame - hitF, [0, 18], [0, 1], clamp) : 0;
-  const lines = twoLines(fx.text ?? "");
   const pulse = landed ? 0.5 + 0.5 * Math.sin((t - fx.at) * 4) : 0;
   return (
     <>
@@ -114,7 +116,7 @@ export const Seal: React.FC<EffectProps> = ({ fx, box, t, frame, fps }) => {
           transform: `translateY(${y}px) rotate(${rot}deg) scale(${sx}, ${sy})`,
           fontFamily: FONTS.title,
           fontWeight: 900,
-          fontSize: 96,
+          fontSize: size,
           lineHeight: 1.02,
           color: COLORS.goldPale,
           textAlign: "center",

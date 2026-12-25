@@ -1,0 +1,308 @@
+// Catálogo das animações 2D: um exemplo de cada, escrito como no roteiro. `npm run animacoes` lê
+// estes exemplos com o próprio estúdio, tira as fotos e escreve docs/ANIMACOES.md.
+//
+// Animação nova: acrescentar aqui um exemplo e rodar `npm run animacoes`.
+//   nome   como aparece no catálogo          oque   o que acontece na tela
+//   como   o que cada opção faz              cena   linhas do roteiro (sem a fala)
+//   fala   frase narrada no exemplo          foto   momento da foto (marca de cues.mjs; padrão: "fim")
+
+export const FAMILIAS = {
+  grafico: {
+    titulo: "Cenas prontas",
+    resumo: "A cena inteira já vem montada: é só trocar os textos. `@palavra` faz cada texto entrar quando a narração diz a palavra.",
+  },
+  animacao: {
+    titulo: "Animações com placa de título",
+    resumo:
+      "Uma placa com o título no alto e a animação no meio. Dá para juntar mais de uma na mesma cena. `@ palavra` marca o momento principal. No `[gancho: …]`, o título vira um letreiro grande que entra palavra por palavra.",
+  },
+  cena: {
+    titulo: "Peças soltas",
+    resumo:
+      "Objetos que você posiciona e combina, um por linha entre chaves. Servem em `[cena: …]` (apresentador menor, à esquerda), em `[palco: …]` (apresentador grande, perto da fogueira) e por cima de qualquer outra cena.",
+  },
+};
+
+export const EXEMPLOS = [
+  // ── Cenas prontas ────────────────────────────────────────────────────────
+  {
+    familia: "grafico", nome: "comparacao",
+    oque: "Cidade dividida em antes e depois, com lupa; o \"depois\" borra e um carimbo bate.",
+    como: "`itens`: palavras do título (a 1ª borra o \"depois\"; texto com \"GTA\" usa as cores do jogo) · `rotulos`: os dois lados · `carimbo`",
+    cena: "[grafico: comparacao | itens: PIOROU@piorou; O JOGO?@jogo | carimbo: MITO?@mito | rotulos: ANTES; DEPOIS | pose: reflexao]",
+    fala: "O visual piorou no jogo novo ou isso é só mito mesmo?",
+  },
+  {
+    familia: "grafico", nome: "feed",
+    oque: "Celular com posts entrando um a um; a cidade ao fundo borra e ganha prédios surgindo do nada.",
+    como: "`titulo`: #tag do celular · `rotulos`: posts · `itens`: alertas (o 1º borra o fundo, o 2º faz os prédios surgirem)",
+    cena: "[grafico: feed | titulo: #SeuJogo | rotulos: FUNDO BORRADO?@postaram; CADÊ A DISTÂNCIA?@fotos; SURGIU DO NADA!@comparando | itens: FUNDO BORRADO@borrado; OBJETOS DO NADA@objetos | pose: apontando-direita]",
+    fala: "Jogadores postaram fotos comparando tudo: fundo borrado e objetos surgindo do nada.",
+  },
+  {
+    familia: "grafico", nome: "explosao",
+    oque: "Comentários voando por todo lado e uma palavra pegando fogo.",
+    como: "`itens`: comentários (emoji sozinho vira figura) · `titulo`: palavra que acende",
+    cena: "[grafico: explosao | titulo: POLÊMICA!@polêmica | itens: SÉRIO?!; NÃO ACREDITO; EU AVISEI; QUE ISSO?; 😡; 🔥🔥🔥; DE NOVO? | pose: irritado]",
+    fala: "Aí as redes explodiram: polêmica na certa!",
+  },
+  {
+    familia: "grafico", nome: "pergaminho",
+    oque: "Pergaminho que desenrola com uma lista, lida com lupa, e contadores ao lado.",
+    como: "`titulo`, `nota` (versão ou data) · `itens`: linhas · `rotulos`: contadores (número + texto; 0 fica vermelho) · `carimbo`: linha riscada com X",
+    cena: "[grafico: pergaminho | titulo: NOTAS DO PATCH | nota: VERSÃO DE EXEMPLO | itens: Travamentos@notas; Salvamento; Clima; Missões@cinco | rotulos: 5 CORREÇÕES@cinco; 0 MUDANÇAS VISUAIS@nenhuma | carimbo: GRÁFICOS@visual | pose: leitura]",
+    fala: "As notas do patch tinham só cinco correções, e nenhuma delas era no visual.",
+  },
+  {
+    familia: "grafico", nome: "laboratorio",
+    oque: "Bancada de testes com consoles escaneados um a um, checklist e carimbo.",
+    como: "`titulo`: placa · `rotulos`: consoles · `itens`: checklist · `carimbo` · `nota`: crédito do teste",
+    cena: "[grafico: laboratorio | titulo: O TESTE@testou | rotulos: CONSOLE A@primeiro; CONSOLE B@segundo; CONSOLE C@terceiro | itens: TEXTURAS@texturas; SOMBRAS@sombras; DESEMPENHO@desempenho | carimbo: TUDO IGUAL@igual | nota: Fonte do teste | pose: bracos-cruzados]",
+    fala: "Alguém testou no primeiro, no segundo e no terceiro console: texturas, sombras, desempenho, tudo igual.",
+  },
+  {
+    familia: "grafico", nome: "clima",
+    oque: "A mesma rua alternando sol forte e céu nublado, dentro do quadro oficial.",
+    como: "`titulo`: \"PARTE 1: PARTE 2\" · `rotulos`: estado 1 e estado 2 (início da troca) · usar com `fundo: quadro`",
+    cena: "[grafico: clima | titulo: O CULPADO: O CLIMA@clima | rotulos: SOL@culpado; NUBLADO@muda | fundo: quadro | pose: defesa-bracos-abertos]",
+    fala: "O culpado é o clima, que muda a luz inteira da cena.",
+  },
+  {
+    familia: "grafico", nome: "dejavu",
+    oque: "Chapéu de caubói cai na moldura e a fita rebobina até um caso antigo.",
+    como: "`titulo`: \"TEXTO / DESTAQUE\" · `rotulos`: etiqueta do caso · `nota`: \"2026 → 2019\" (contador)",
+    cena: "[grafico: dejavu | titulo: JÁ ACONTECEU / ANTES@vez | rotulos: O CASO ANTIGO@antigo | nota: 2026 → 2019 | pose: descanso-com-caneca]",
+    fala: "E não é a primeira vez: um caso antigo foi bem parecido.",
+  },
+  {
+    familia: "grafico", nome: "cartas",
+    oque: "Três cartas em leque virando uma a uma, com desenho de lugar, horário ou clima.",
+    como: "`titulo`: placa · `itens`: cartas (a 1ª palavra fica pequena)",
+    cena: "[grafico: cartas | titulo: A DICA@dica | itens: MESMO LUGAR@lugar; MESMO HORÁRIO@horário; MESMO CLIMA@clima | pose: maos-abertas]",
+    fala: "A dica é usar o mesmo lugar, o mesmo horário e o mesmo clima.",
+  },
+  {
+    familia: "grafico", nome: "escolha",
+    oque: "Pergunta final com duas opções em botões e faíscas subindo da fogueira.",
+    como: "`titulo` · `itens`: as duas opções",
+    cena: "[grafico: escolha | titulo: E VOCÊ? | itens: COMPRO@compra; ESPERO@espera | pose: reflexao]",
+    fala: "Então me diz: você compra agora ou espera a promoção?",
+  },
+  // ── Animações com placa de título ────────────────────────────────────────
+  {
+    familia: "animacao", nome: "enxurrada",
+    oque: "Capinhas de jogos caindo do céu e se amontoando; a placa da loja afunda.",
+    como: "nome na placa da loja",
+    cena: "[animacao: Jogo que não acaba | enxurrada: STEAM | pose: defesa-bracos-abertos]",
+    fala: "Todo dia chega uma enxurrada de jogos novos na loja.",
+  },
+  {
+    familia: "animacao", nome: "pilha",
+    oque: "Caixas empilhando até estourar a viga do teto.",
+    como: "`@` = estouro",
+    cena: "[animacao: Tem jogo demais | pilha: @ demais | pose: reflexao]",
+    fala: "O motivo é bem simples: tem jogo demais para todo mundo.",
+  },
+  {
+    familia: "animacao", nome: "contador",
+    oque: "Número grande que dispara do zero e trava com um estalo.",
+    como: "número + legenda · `@` = início da contagem",
+    cena: "[animacao | contador: 12.345 jogos neste exemplo @ passou | pose: surpreso]",
+    fala: "O número passou de doze mil, e ninguém esperava por isso.",
+  },
+  {
+    familia: "animacao", nome: "carimbo",
+    oque: "Carimbo vermelho que bate na tela e faz tudo tremer.",
+    como: "texto · `@` = batida",
+    cena: "[animacao: O evento | carimbo: CANCELADO @ cancelado | pose: surpreso]",
+    fala: "E o evento mais esperado do ano foi cancelado de vez.",
+  },
+  {
+    familia: "animacao", nome: "selo",
+    oque: "Selo de cera que cai com impacto.",
+    como: "texto · `@` = impacto",
+    cena: "[animacao: Combinado | selo: PROMESSA @ promessa | pose: sinal-de-vitoria]",
+    fala: "Fica aqui a promessa, selada na frente da fogueira.",
+  },
+  {
+    familia: "animacao", nome: "faixa",
+    oque: "Faixa de tecido pegando fogo, com as letras derretendo.",
+    como: "\"TEXTO / segunda linha\" · `@` = início do fogo",
+    cena: "[animacao: Acabou | faixa: GRANDE EVENTO / FEVEREIRO @ cancelou | pose: surpreso]",
+    fala: "A empresa cancelou o evento que ia acontecer em fevereiro.",
+    foto: "fevereiro",
+  },
+  {
+    familia: "animacao", nome: "estandes",
+    oque: "Estandes de demonstração com as lanternas apagando uma a uma.",
+    como: "quantidade · `@` = primeira a apagar",
+    cena: "[animacao: Demos grátis | estandes: 6 @ apagaram | pose: espada-sobre-ombro]",
+    fala: "As luzes se apagaram uma por uma, e a feira ficou vazia.",
+    foto: "feira",
+  },
+  {
+    familia: "animacao", nome: "barras",
+    oque: "Gráfico de barras proporcional; a maior rasga o topo.",
+    como: "\"rótulo = valor @ começo .. chegada\", separados por `;` · `nota`: fonte do dado",
+    cena: "[animacao: Lançamentos | barras: ANO 1 = 21.170 @ antes .. mil; ANO 2 = 29.555 @ agora .. nove | nota: Fonte do dado aqui | pose: maos-abertas]",
+    fala: "Antes eram vinte e um mil, e agora já são vinte e nove mil jogos.",
+  },
+  {
+    familia: "animacao", nome: "mesa",
+    oque: "Mesa de revisão soterrada por papéis; o carimbo escorrega.",
+    como: "texto do carimbo · `@` = escorregão",
+    cena: "[animacao: Sem dar conta | mesa: APROVADO @ não | pose: leitura]",
+    fala: "A equipe de revisão simplesmente não deu conta de tanta coisa.",
+  },
+  {
+    familia: "animacao", nome: "pergaminho",
+    oque: "A declaração aparece escrita num pergaminho que desce.",
+    como: "só em `[citacao: …]`; o texto é a origem da frase",
+    cena: "[citacao: \"Uma frase dita de verdade, copiada da fonte.\" | autor: Quem disse | pergaminho: Origem e data | pose: bracos-cruzados]",
+    fala: "A resposta oficial foi curta, e não convenceu muita gente.",
+  },
+  {
+    familia: "animacao", nome: "esteira",
+    oque: "Forja que cospe jogos todos iguais, com um balão de fala.",
+    como: "texto do balão · `@` = balão",
+    cena: "[animacao | esteira: DE NOVO? @ mesmo | pose: irritado]",
+    fala: "É jogo feito em massa, sempre com o mesmo rosto cansado.",
+  },
+  {
+    familia: "animacao", nome: "calendario + dev",
+    oque: "Páginas voando até a data final; ao lado, um dev em pixel art sozinho no estande.",
+    como: "`calendario`: páginas separadas por `>` · `@` = última página · `dev` divide a área com o calendário (cada um funciona sozinho)",
+    cena: "[animacao: Próxima chance | dev | calendario: FEV > MAR > ABR > MAI > JUNHO @ junho | pose: meditacao]",
+    fala: "A próxima chance dos estúdios pequenos é só em junho agora.",
+  },
+  {
+    familia: "animacao", nome: "faiscas",
+    oque: "Faíscas fortes subindo da fogueira.",
+    como: "combina com qualquer cena, inclusive a `[pergunta: …]`",
+    cena: "[pergunta: O que você achou? | faiscas | pose: maos-abertas]",
+    fala: "Então me conta aqui embaixo: o que você achou dessa história?",
+  },
+  // ── Peças soltas ─────────────────────────────────────────────────────────
+  {
+    familia: "cena", nome: "placa",
+    oque: "Placa de madeira entalhada que despenca girando e crava no chão.",
+    como: "` / ` quebra a linha · `estilo: queda` ou `close` (aproximação lenta) · `sub`: bilhete embaixo · `tremor`",
+    cena: "[cena: Placa | pose: apontando-direita]\n{placa: ALÉM DA / FOGUEIRA | sub: “bilhete de exemplo” | estilo: queda | tremor: 12}",
+    fala: "Essa placa caiu bem no meio do nosso acampamento.",
+  },
+  {
+    familia: "cena", nome: "carimbo",
+    oque: "Carimbo vermelho que bate palavra por palavra.",
+    como: "`rotacao`",
+    cena: "[cena: Carimbo | pose: reflexao]\n{carimbo: SERÁ VERDADE? | em: verdade | tremor: 8}",
+    fala: "Mas será que é verdade o que estão contando por aí?",
+  },
+  {
+    familia: "cena", nome: "balao",
+    oque: "Balão de grito que explode na frente do apresentador.",
+    como: "` / ` quebra a linha · `tremor`",
+    cena: "[cena: Balão | pose: posicao-de-combate]\n{balao: AGORA / VAI | em: agora | y: 660 | tremor: 22}",
+    fala: "E todo mundo gritou junto: agora vai de qualquer jeito!",
+  },
+  {
+    familia: "cena", nome: "onibus",
+    oque: "Ônibus voador cruzando a tela, nas cores do Fortnite.",
+    como: "`estilo: esquerda` muda o sentido",
+    cena: "[cena: Ônibus | pose: apontando-direita]\n{onibus | y: 420}",
+    fala: "O ônibus passou voando por cima da nossa fogueira hoje.",
+    foto: "1.8s",
+  },
+  {
+    familia: "cena", nome: "calendario",
+    oque: "Folhas virando até o dia certo.",
+    como: "texto: mês · `valor`: dia · `sub`: ano · `tempos`: chegada",
+    cena: "[cena: Data | pose: espada-sobre-ombro]\n{calendario: DEZEMBRO | valor: 25 | sub: 2026 | tempos: dezembro}",
+    fala: "Tudo isso aconteceu no fim de dezembro, bem no Natal.",
+  },
+  {
+    familia: "cena", nome: "jogo",
+    oque: "Nome do jogo em letras grandes, com fogos.",
+    como: "`sub`: faixa · `valor`: linha extra",
+    cena: "[cena: Jogo | pose: sinal-de-vitoria]\n{jogo: NOME DO JOGO | sub: NOVA TEMPORADA | valor: 5 DE DEZEMBRO}",
+    fala: "Saiu a nova temporada, e o servidor quase não aguentou.",
+  },
+  {
+    familia: "cena", nome: "celular",
+    oque: "Celular com posts surgindo em sequência.",
+    como: "texto: #tag · `itens`: posts · `tempos`: momento de cada um",
+    cena: "[cena: Celular | pose: reflexao]\n{celular: #Fogueira | itens: Viu isso?; Olha só…; Não pode ser!; Cadê todo mundo? | tempos: poucas; horas; jogadores; desconfiar}",
+    fala: "Em poucas horas, muitos jogadores começaram a desconfiar da história.",
+  },
+  {
+    familia: "cena", nome: "lupa",
+    oque: "Lupa passando por cartões; cada um ganha um \"?\" vermelho.",
+    como: "`itens` (SKINS, PLACAS e MENUS têm desenho) · `tempos`: um por item, e um a mais acende todos",
+    cena: "[cena: Lupa | pose: leitura]\n{lupa | itens: SKINS?; PLACAS?; MENUS? | tempos: roupas; placas; menu; tudo | y: 740}",
+    fala: "Olharam as roupas, as placas, até o menu. Tudo parecia estranho.",
+  },
+  {
+    familia: "cena", nome: "selo",
+    oque: "Selo de cera que desce, trava no meio e some: algo que não se confirmou.",
+    como: "`sub`: título do documento · `tempos`: quando some",
+    cena: "[cena: Selo | pose: defesa-bracos-abertos]\n{selo: CONFIRMADO | sub: SERÁ? | tempos: nada}",
+    fala: "Calma, porque até agora ninguém confirmou nada disso oficialmente.",
+    foto: "confirmou",
+  },
+  {
+    familia: "cena", nome: "microfone + ficha",
+    oque: "Microfone com canhão de luz e mesa de aposta com a ficha empurrada ao centro.",
+    como: "cada um funciona sozinho · `ficha`: texto · `tempos`: empurrão",
+    cena: "[cena: Aposta | pose: maos-abertas]\n{microfone | y: 520 | escala: 0.8}\n{ficha: TUDO | tempos: tudo | y: 960}",
+    fala: "O chefe disse que a empresa vai apostar tudo nessa ideia.",
+  },
+  {
+    familia: "cena", nome: "pincel + pensamento",
+    oque: "Pincel que paira e cai; balão de pensamento em nuvem.",
+    como: "cada um funciona sozinho · `pincel` com `tempos`: queda · `pensamento` com `estilo: direita`",
+    cena: "[cena: Ideia | pose: reflexao]\n{pensamento: E SE / FOSSE EU? | em: sonha | x: 520 | y: 620}\n{pincel | tempos: noite | x: 940 | y: 860}",
+    fala: "Será que o artista sonha com isso à noite também?",
+    foto: "também",
+  },
+  {
+    familia: "cena", nome: "comentarios",
+    oque: "Chuva de comentários.",
+    como: "`itens`",
+    cena: "[cena: Comentários | pose: irritado]\n{comentarios | itens: SEM ALMA; SÉRIO?; CADÊ OS ARTISTAS?; QUE DECEPÇÃO; EU GOSTEI; DE NOVO NÃO!}",
+    fala: "E aí choveu comentário de tudo quanto é lado do reino.",
+  },
+  {
+    familia: "cena", nome: "abaixo-assinado",
+    oque: "Pergaminho com assinaturas sendo escritas e um contador.",
+    como: "texto: título · `sub` · `valor`: número (ex.: +1.500)",
+    cena: "[cena: Abaixo-assinado | pose: irritado]\n{abaixo-assinado: ABAIXO-ASSINADO | sub: Motivo do pedido | valor: +1.500 | em: até}",
+    fala: "Teve até abaixo-assinado pedindo mudança, com muita gente assinando.",
+  },
+  {
+    familia: "cena", nome: "fogo",
+    oque: "Palavra pegando fogo.",
+    como: "`tremor`",
+    cena: "[cena: Fogo | pose: posicao-de-combate]\n{fogo: ACABOU | em: acabou | y: 560 | tremor: 10}",
+    fala: "E então, de uma hora para outra, acabou para sempre.",
+  },
+  {
+    familia: "cena", nome: "contador + silencio",
+    oque: "A cena escurece e a trilha baixa; o número dispara, trava e vira um resumo.",
+    como: "`contador`: resumo · `valor`: número exato · `itens`: texto durante a contagem · `sub`: legenda · `tempos`: trava · `silencio` com `ate` e `valor` (0 a 1)",
+    cena: "[cena: Recorde | pose: surpreso]\n{silencio | ate: mesmo | valor: 0.6}\n{contador: 19,4 / MILHÕES | valor: 19.436.387 | itens: JOGADORES ONLINE | sub: legenda do número | em: mesmo | tempos: milhões | tremor: 18}",
+    fala: "Só que mesmo assim o jogo passou dos milhões de jogadores.",
+  },
+  {
+    familia: "cena", nome: "botoes",
+    oque: "Dois botões de escolha com \"ou\" no meio.",
+    como: "`itens`: 2 botões · `tempos`: quando surgem (2) e quando são ditos (2)",
+    cena: "[palco: Pergunta | pose: descanso-com-caneca]\n{botoes: E VOCÊ? | itens: PARO DE JOGAR; NEM LIGO | tempos: se; jogo; para; nem | y: 500}",
+    fala: "Me diz: se o jogo mudar, você para de jogar ou nem liga?",
+  },
+  {
+    familia: "cena", nome: "textos na tela",
+    oque: "Placa, fogo, alerta, nome com cargo, data e fonte.",
+    como: "`{texto: … | estilo: placa ou fogo}`, `{alerta: …}`, `{nome: … | sub: cargo}`, `{data: …}`, `{fonte: …}`",
+    cena: "[cena: Textos | pose: apontando-direita]\n{data: 25 DE DEZEMBRO | y: 260}\n{nome: NOME DA PESSOA | sub: Cargo dela | y: 400}\n{texto: TEXTO DE FOGO | estilo: fogo | y: 560}\n{texto: TEXTO NA PLACA | y: 700}\n{alerta: ALERTA IMPORTANTE | y: 850}\n{fonte: Fonte: veículo e data | y: 980}",
+    fala: "Todo tipo de texto pode entrar na hora em que é falado.",
+  },
+];

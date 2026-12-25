@@ -70,19 +70,21 @@ maior parte do tempo (o apresentador fica à esquerda dela).
 | `fact` | sem quadro | número em destaque com contagem |
 | `quote` | com quadro se couber | declaração com autoria (faixa: "Declaração"); longa demais, painel no cenário aberto |
 | `outro` | sem quadro | pergunta final + "Conta nos comentários" |
-| `effects` | sem quadro | animações (`src/effects/`) com placa de título; no gancho, letreiro palavra por palavra |
-| `graphic` | conforme o tipo | gráfico animado desenhado pelo motor (comparação, feed, explosão de comentários, pergaminho, bancada de testes, clima, déjà vu, cartas, escolha final), com textos sincronizados à fala |
-| `motion` | sem quadro | cena de elementos soltos: objetos desenhados (placa, carimbo, lupa, selo, contador…) |
-| `stage` | sem quadro | apresentador grande perto da fogueira com elementos no alto (pergunta final, conversa) |
+| `graphic` | conforme o tipo | animação: cena pronta (comparação, celular, pergaminho, bancada de testes, cartas…) |
+| `effects` | sem quadro | animação com placa de título; no gancho, letreiro palavra por palavra |
+| `motion` | sem quadro | animação montada com peças soltas (placa, carimbo, lupa, selo, contador…) |
+| `stage` | sem quadro | apresentador grande perto da fogueira com peças no alto (pergunta final, conversa) |
 
 Ritmo típico de um Short: gancho (`host`) → contexto com imagens (`frame`) → evidência
 (`headline`/`fact`) → comentário (`host`) → o que é oficial (`frame`/`showcase`) → pergunta.
 Não repetir o mesmo layout em sequência sem motivo.
 
-Elementos animados (`src/elements/`): objetos do mundo da fogueira — madeira entalhada,
+Todas as animações, com foto e como escrever cada uma: `docs/ANIMACOES.md`.
+
+Peças soltas (`src/elements/`): objetos do mundo da fogueira — madeira entalhada,
 pergaminho, cera, ferro e ouro — com entrada de mola, impacto com poeira/tremor e brilho de brasa.
 Roxo/azul de um jogo só no que representa o jogo (ônibus, nome, ícones). Desenho que recria algo real
-(placa do jogo, post de rede social) leva o selo "Ilustração". Lista e opções: `docs/ANIMACOES.md`.
+(placa do jogo, post de rede social) leva o selo "Ilustração".
 
 ## 6. Apresentador oficial — Donecker
 
@@ -110,7 +112,7 @@ nas costas. Esse design é fixo.
 - Selo "Imagem ilustrativa" em tudo que não for registro do fato narrado.
 - Imagens ganham zoom/pan lento (Ken Burns) e uma leve correção quente para integrar ao cenário.
 
-Gráficos animados (`graphic`) seguem as mesmas regras: ferro, brasa, dourado e pergaminho;
+Cenas prontas (`graphic`) seguem as mesmas regras: ferro, brasa, dourado e pergaminho;
 "telas" (celular, scanner) ganham acabamento de ferro e luz de brasa, nunca brilho azul de
 ficção científica. Ilustrações são genéricas (sem logotipos nem arte copiada dos jogos) e levam
 o selo "Imagem ilustrativa".
@@ -131,6 +133,7 @@ o selo "Imagem ilustrativa".
 - Gráficos são proporcionais e com base zero; a barra que "rasga o teto" rasga a moldura do
   gráfico, sem distorcer a proporção. Dados levam fonte no rodapé (`nota`).
 - Impactos (carimbo, selo, estouro) tremem a tela por menos de meio segundo.
+- Todo texto se ajusta ao espaço da peça: usar `useFitSize` (`src/lib/use-fit-size.ts`) em animação nova.
 
 ## 9. Narração e áudio
 

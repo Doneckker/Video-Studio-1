@@ -5,6 +5,7 @@ import { Plaque } from "../components/Plaque";
 import { GRAPHIC_LAYOUTS } from "../config/layout";
 import { COLORS, FONTS, GAME_COLORS, TEXT_SHADOW } from "../config/theme";
 import { clamp } from "../lib/motion";
+import { useFitSize } from "../lib/use-fit-size";
 import type { GraphicProps } from "./common";
 import { Chip, GradientText, SPRINGS, splitTitle, useGraphicClock } from "./common";
 
@@ -75,11 +76,12 @@ export const DejaVu: React.FC<GraphicProps> = ({ graphic, durationInFrames }) =>
   const band = ((t * 1100) % (box.h + 200)) - 100;
   const jitter = rewinding ? Math.sin(t * 60) * 4 : 0;
   const [lead, name] = splitTitle(graphic.title?.text ?? "");
+  const leadSize = useFitSize(lead ?? "", 54, 980, { family: FONTS.body, uppercase: true });
   const tp = pop(graphic.title?.at ?? 1.5, SPRINGS.punch);
 
   return (
     <AbsoluteFill>
-      <Plaque text="Déjà vu" y={box.y - 112} progress={pop(0.25)} />
+      <Plaque oneLine text="Déjà vu" y={box.y - 112} progress={pop(0.25)} />
       <Panel style={{ left: box.x, top: box.y, width: box.w, height: box.h, opacity: enter, transform: `scale(${0.9 + 0.1 * enter})` }}>
         <div style={{ position: "absolute", inset: 0, transform: `translateX(${jitter}px)`, filter: `sepia(${0.35 + 0.4 * rewind}) contrast(1.05)` }}>
           <Western w={box.w - 10} h={box.h - 10} />
@@ -116,7 +118,7 @@ export const DejaVu: React.FC<GraphicProps> = ({ graphic, durationInFrames }) =>
       </div>
       {/* título */}
       <div style={{ position: "absolute", left: 0, right: 0, top: box.y + box.h + 22, display: "flex", flexDirection: "column", alignItems: "center", opacity: Math.min(1, tp * 1.4), transform: `translateY(${(1 - tp) * 40}px)` }}>
-        <div style={{ fontFamily: FONTS.body, fontWeight: 900, fontSize: 54, color: COLORS.text, textShadow: TEXT_SHADOW.strong, textTransform: "uppercase" }}>{lead}</div>
+        <div style={{ fontFamily: FONTS.body, fontWeight: 900, whiteSpace: "nowrap", fontSize: leadSize, color: COLORS.text, textShadow: TEXT_SHADOW.strong, textTransform: "uppercase" }}>{lead}</div>
         {name ? (
           <GradientText size={112} style={{ transform: `scale(${0.7 + 0.3 * tp})` }}>
             {name}

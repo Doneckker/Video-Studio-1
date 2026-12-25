@@ -1,6 +1,7 @@
 import { interpolate, random } from "remotion";
 import { COLORS, FONTS, GAME_COLORS, GRADIENTS, MOTION, PROP_COLORS, TEXT_SHADOW, TYPE } from "../config/theme";
 import { norm } from "../lib/text";
+import { useFitSize } from "../lib/use-fit-size";
 import type { ElementProps } from "./core";
 import { At, BOUNCE, clamp01, lines, progress } from "./core";
 
@@ -128,6 +129,8 @@ export const GameTitleElement: React.FC<ElementProps> = ({ g, x, y, scale, t, ou
   const sub = springAt(g.at + 0.35);
   const extra = springAt(g.at + 0.6);
   const glow = 0.6 + Math.sin(t * 4) * 0.2;
+  const size = useFitSize((g.text ?? "").split(/\s+/), 150, 860, { tracking: 4 });
+  const subSize = useFitSize(g.sub ?? "", 54, 780, { tracking: 3 });
   return (
     <At x={x} y={y} scale={scale} opacity={out}>
       <div style={{ position: "relative", width: 900, height: 520, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
@@ -140,7 +143,8 @@ export const GameTitleElement: React.FC<ElementProps> = ({ g, x, y, scale, t, ou
           style={{
             fontFamily: FONTS.title,
             fontWeight: 900,
-            fontSize: 150,
+            fontSize: size,
+            textAlign: "center",
             lineHeight: 1,
             letterSpacing: 4,
             backgroundImage: `linear-gradient(180deg, #ffffff 0%, ${GAME_COLORS.fortnite.blueLight} 30%, ${GAME_COLORS.fortnite.blue} 62%, ${GAME_COLORS.fortnite.purple} 100%)`,
@@ -163,7 +167,7 @@ export const GameTitleElement: React.FC<ElementProps> = ({ g, x, y, scale, t, ou
                 background: `linear-gradient(180deg, ${COLORS.blood} 0%, #6e0b0f 100%)`,
                 fontFamily: FONTS.title,
                 fontWeight: 900,
-                fontSize: 54,
+                fontSize: subSize,
                 color: COLORS.goldPale,
                 letterSpacing: 3,
                 textShadow: TEXT_SHADOW.strong,
@@ -337,6 +341,7 @@ export const MagnifierElement: React.FC<ElementProps> = ({ g, x, y, scale, scene
   const items = g.items ?? [];
   const n = items.length;
   const GAP = 300;
+  const nameSize = useFitSize(items.map((label) => `${(lines(label)[0] ?? "").replace(/\?+$/, "")}?`), 50, GAP - 20);
   const when = items.map((_, i) => timeOf(i, g.at + 0.4 + i * 1.5));
   const allAt = timeOf(n, Infinity);
   const cardX = (i: number) => (i - (n - 1) / 2) * GAP;
@@ -432,7 +437,7 @@ export const MagnifierElement: React.FC<ElementProps> = ({ g, x, y, scale, scene
                   textAlign: "center",
                   fontFamily: FONTS.title,
                   fontWeight: 900,
-                  fontSize: 50,
+                  fontSize: nameSize,
                   color: COLORS.text,
                   textShadow: TEXT_SHADOW.strong,
                   whiteSpace: "nowrap",

@@ -3,6 +3,7 @@ import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, FONTS, GRADIENTS, MOTION } from "../config/theme";
 import { clamp, exitFactor } from "../lib/motion";
 import type { Graphic, Scene } from "../types";
+import { useFitSize } from "../lib/use-fit-size";
 
 export type GraphicProps = { scene: Scene; graphic: Graphic; durationInFrames: number };
 
@@ -60,28 +61,33 @@ export const GradientText: React.FC<{
   gradient?: string;
   family?: string;
   glow?: string;
+  /** Largura disponível: texto maior que isso diminui até caber. */
+  maxWidth?: number;
   style?: CSSProperties;
-}> = ({ children, size, gradient = GRADIENTS.fireText, family = FONTS.title, glow = "rgba(255,110,30,0.55)", style }) => (
-  <span
-    style={{
-      fontFamily: family,
-      fontWeight: 900,
-      fontSize: size,
-      lineHeight: 1.05,
-      textTransform: "uppercase",
-      backgroundImage: gradient,
-      backgroundClip: "text",
-      WebkitBackgroundClip: "text",
-      color: "transparent",
-      filter: `drop-shadow(0 5px 0 rgba(0,0,0,0.9)) drop-shadow(0 0 22px ${glow})`,
-      display: "inline-block",
-      whiteSpace: "nowrap",
-      ...style,
-    }}
-  >
-    {children}
-  </span>
-);
+}> = ({ children, size, gradient = GRADIENTS.fireText, family = FONTS.title, glow = "rgba(255,110,30,0.55)", maxWidth = 980, style }) => {
+  const fontSize = useFitSize(typeof children === "string" ? children : "", size, maxWidth, { family, uppercase: true });
+  return (
+    <span
+      style={{
+        fontFamily: family,
+        fontWeight: 900,
+        fontSize,
+        lineHeight: 1.05,
+        textTransform: "uppercase",
+        backgroundImage: gradient,
+        backgroundClip: "text",
+        WebkitBackgroundClip: "text",
+        color: "transparent",
+        filter: `drop-shadow(0 5px 0 rgba(0,0,0,0.9)) drop-shadow(0 0 22px ${glow})`,
+        display: "inline-block",
+        whiteSpace: "nowrap",
+        ...style,
+      }}
+    >
+      {children}
+    </span>
+  );
+};
 
 /** Carimbo de tinta que bate na tela (`progress` 0..1 vindo de uma mola rápida). */
 export const Stamp: React.FC<{
@@ -90,9 +96,12 @@ export const Stamp: React.FC<{
   x: number;
   y: number;
   size?: number;
+  /** Largura disponível para o carimbo inteiro. */
+  maxWidth?: number;
   color?: string;
   rotate?: number;
-}> = ({ text, progress, x, y, size = 120, color = COLORS.crimson, rotate = -12 }) => {
+}> = ({ text, progress, x, y, size: maxSize = 120, maxWidth = 920, color = COLORS.crimson, rotate = -12 }) => {
+  const size = useFitSize(text, maxSize, maxWidth - maxSize * 0.7, { tracking: maxSize * 0.04 });
   if (progress <= 0.001) return null;
   const scale = interpolate(progress, [0, 1], [2.4, 1]);
   return (

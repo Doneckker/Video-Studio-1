@@ -1,6 +1,25 @@
 import { COLORS, FONTS, GRADIENTS, TEXT_SHADOW, TYPE } from "../config/theme";
+import { useFitSize } from "../lib/use-fit-size";
 import type { ElementProps } from "./core";
-import { At, BOUNCE, clamp01, lines, progress } from "./core";
+import { At, BOUNCE, clamp01, lines, progress, roomAt } from "./core";
+
+/** Medida do texto de cada estilo (argumentos de useFitSize): uma linha só, menor quando é comprida. */
+const labelFit = (variant: string, text: string, room: number): Parameters<typeof useFitSize> => {
+  switch (variant) {
+    case "placa":
+      return [text, Math.min(TYPE.plaque, Math.floor(860 / Math.max(1, text.length * 0.72))), room - 80, { weight: 800, tracking: 2, uppercase: true }];
+    case "fogo":
+      return [text.split(/\s+/), 104, room, { uppercase: true }];
+    case "alerta":
+      return [text, 58, room - 170, { tracking: 2 }];
+    case "nome":
+      return [text, 46, room - 80, { tracking: 2 }];
+    case "data":
+      return [text, 38, room - 60, { tracking: 2 }];
+    default:
+      return [text, TYPE.credit + 4, room - 40, { family: FONTS.body, weight: 700 }];
+  }
+};
 
 /**
  * Texto na tela. Estilos (`variant`): "placa" (padrão, faixa vermelha com borda dourada),
@@ -11,10 +30,9 @@ export const LabelElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out, s
   const variant = g.variant ?? "placa";
   const p = springAt(g.at);
   const text = g.text ?? "";
+  const size = useFitSize(...labelFit(variant, text, roomAt(x, scale)));
 
   if (variant === "placa") {
-    // uma linha só: a fonte diminui para textos longos (mesmo visual da Plaque)
-    const size = Math.min(TYPE.plaque, Math.floor(860 / Math.max(1, text.length * 0.72)));
     return (
       <At x={x} y={y + (1 - p) * -40} scale={scale * (0.9 + 0.1 * p)} opacity={p * out}>
         <div style={{ padding: 4, borderRadius: 14, background: GRADIENTS.ironBorder, boxShadow: "0 0 30px rgba(255,110,30,0.4)" }}>
@@ -57,7 +75,7 @@ export const LabelElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out, s
                       display: "inline-block",
                       fontFamily: FONTS.title,
                       fontWeight: 900,
-                      fontSize: r === 0 ? 104 : 72,
+                      fontSize: r === 0 ? size : size * 0.69,
                       lineHeight: 1.1,
                       padding: "0.12em 0.04em 0",
                       marginTop: "-0.12em",
@@ -98,7 +116,7 @@ export const LabelElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out, s
               background: `linear-gradient(180deg, ${COLORS.crimson} 0%, ${COLORS.blood} 70%, #6e0b0f 100%)`,
               fontFamily: FONTS.title,
               fontWeight: 900,
-              fontSize: 58,
+              fontSize: size,
               color: "#fff",
               letterSpacing: 2,
               textShadow: TEXT_SHADOW.strong,
@@ -133,7 +151,7 @@ export const LabelElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out, s
       <At x={x} y={y} scale={scale} opacity={clamp01(p * 2) * out}>
         <div style={{ transform: `translateX(${(1 - p) * -160}px)`, padding: 4, borderRadius: 14, background: GRADIENTS.ironBorder, boxShadow: "0 14px 30px rgba(0,0,0,0.7)" }}>
           <div style={{ padding: "12px 30px", borderRadius: 11, background: GRADIENTS.ironPanel, borderLeft: `8px solid ${COLORS.blood}`, whiteSpace: "nowrap" }}>
-            <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: 46, color: COLORS.goldPale, letterSpacing: 2 }}>{text}</div>
+            <div style={{ fontFamily: FONTS.title, fontWeight: 900, fontSize: size, color: COLORS.goldPale, letterSpacing: 2 }}>{text}</div>
             {g.sub ? <div style={{ fontFamily: FONTS.body, fontWeight: 800, fontSize: 30, color: COLORS.textMuted, textTransform: "uppercase", letterSpacing: 1.5 }}>{g.sub}</div> : null}
           </div>
         </div>
@@ -152,7 +170,7 @@ export const LabelElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out, s
               background: `linear-gradient(180deg, ${COLORS.blood}, #6e0b0f)`,
               fontFamily: FONTS.title,
               fontWeight: 900,
-              fontSize: 38,
+              fontSize: size,
               color: COLORS.goldPale,
               letterSpacing: 2,
               whiteSpace: "nowrap",
@@ -177,7 +195,7 @@ export const LabelElement: React.FC<ElementProps> = ({ g, x, y, scale, t, out, s
           color: COLORS.textMuted,
           fontFamily: FONTS.body,
           fontWeight: 700,
-          fontSize: TYPE.credit + 4,
+          fontSize: size,
           whiteSpace: "nowrap",
         }}
       >

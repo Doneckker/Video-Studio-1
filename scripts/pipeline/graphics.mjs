@@ -1,4 +1,4 @@
-// Gráficos animados (src/graphics): leitura no roteiro e tempos na montagem.
+// Cenas prontas, [grafico: …] (src/graphics): leitura no roteiro e tempos na montagem.
 //
 //   [grafico: tipo | titulo: TEXTO@palavra | itens: A@palavra; B@palavra | rotulos: X; Y |
 //    carimbo: TEXTO@palavra | nota: crédito]
@@ -18,6 +18,9 @@ const beats = (v) => v.split(";").map((s) => s.trim()).filter(Boolean).map(beat)
 /** Opções de `[grafico: tipo | …]` → textos com marcas. */
 export function parseGraphic(type, o) {
   const g = { type: norm(type) };
+  if (!GRAPHIC_SFX[g.type]) {
+    throw new Error(`[grafico: ${type}] não existe. Tipos: ${Object.keys(GRAPHIC_SFX).join(", ")} (docs/ANIMACOES.md).`);
+  }
   if (o.titulo) g.title = beat(o.titulo);
   if (o.itens) g.items = beats(o.itens);
   if (o.rotulos) g.labels = beats(o.rotulos);

@@ -1,23 +1,9 @@
 import { Easing, interpolate, spring } from "remotion";
 import { COLORS, FONTS, TYPE } from "../config/theme";
 import { clamp } from "../lib/motion";
+import { twoLines } from "../lib/text";
+import { useFitSize } from "../lib/use-fit-size";
 import type { EffectProps } from "./types";
-
-/** Divide um texto curto em duas linhas de tamanho parecido. */
-export const twoLines = (text: string) => {
-  const words = text.split(/\s+/).filter(Boolean);
-  if (words.length < 2) return [text];
-  let best = 1;
-  let diff = Infinity;
-  for (let i = 1; i < words.length; i++) {
-    const d = Math.abs(words.slice(0, i).join(" ").length - words.slice(i).join(" ").length);
-    if (d < diff) {
-      diff = d;
-      best = i;
-    }
-  }
-  return [words.slice(0, best).join(" "), words.slice(best).join(" ")];
-};
 
 /** Textura de tinta gasta (ruído), usada como máscara do carimbo. */
 export const INK_MASK =
@@ -26,13 +12,14 @@ export const INK_MASK =
 /** Carimbo vermelho que bate na tela em `at` (a tela treme no impacto). */
 export const Stamp: React.FC<EffectProps> = ({ fx, box, t, frame, fps }) => {
   const fall = 0.14;
+  const lines = twoLines(fx.text ?? "");
+  const size = useFitSize(lines, TYPE.stamp, box.w - 160, { tracking: 5 });
   if (t < fx.at - fall) return null;
   const k = interpolate(t, [fx.at - fall, fx.at], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
   const hitF = Math.round(fx.at * fps);
   const settle = frame >= hitF ? spring({ frame: frame - hitF, fps, config: { damping: 10, stiffness: 300 } }) : 0;
   const scale = frame >= hitF ? interpolate(settle, [0, 1], [0.94, 1]) : interpolate(k, [0, 1], [2.4, 1]);
   const flash = frame >= hitF ? interpolate(frame - hitF, [0, 10], [1, 0], clamp) : 0;
-  const lines = twoLines(fx.text ?? "");
   return (
     <div
       style={{
@@ -74,7 +61,7 @@ export const Stamp: React.FC<EffectProps> = ({ fx, box, t, frame, fps }) => {
             padding: "14px 40px",
             fontFamily: FONTS.title,
             fontWeight: 900,
-            fontSize: TYPE.stamp,
+            fontSize: size,
             lineHeight: 1.02,
             letterSpacing: 5,
             textAlign: "center",
