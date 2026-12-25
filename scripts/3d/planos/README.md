@@ -23,6 +23,7 @@ O `estudio.py nova` monta a cena. Momento que não for dito fica na mesma propor
 - Trocar o som: preencher `EV['caminhos']`.
 
 Depois de cada vídeo aprovado, `python3 scripts/3d/estudio.py planos <slug>` coloca as cenas novas aqui.
+Se uma cena nova fizer o mesmo que uma daqui, fica só a melhor: ver "No fim de cada vídeo" no [README do 3D](../README.md).
 
 ## quarenta-e-oito
 

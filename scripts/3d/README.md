@@ -12,7 +12,7 @@ roteiro, nesta ordem:
 1. **Cena pronta:** se alguma de `planos/` conta a mesma ação, usar `usa('cena', ...)` com as palavras novas. Vêm junto
    câmera, luz e som. Mudar `giro`, `perto` e os textos, para não ficar igual ao outro vídeo.
 2. **Peças prontas:** se a ação é outra, montar com personagens, cenários e efeitos de `catalogo.png`.
-3. **Do zero:** só o que ainda não existe. Ao terminar, a peça nova vai para `pecas.py` e a cena, para `planos/`.
+3. **Do zero:** só o que ainda não existe. No fim, tudo que for novo é guardado: ver "No fim de cada vídeo".
 
 Recomendação nossa, que o dono pode mudar: gancho sempre novo e nenhuma cena repetida em dois vídeos seguidos.
 Antes de produzir, dizer ao dono quais cenas serão reaproveitadas e quais serão novas.
@@ -48,32 +48,53 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
 5. Revisar o movimento nas folhas de quadros da prévia. Mudou só uma cena? `previa <slug> cena` ou `final <slug> cena`
    refaz só ela.
 6. Escrever `checagem.md`, com a fonte de cada afirmação e o que é interpretação nossa.
-7. Vídeo aprovado: preencher `MOMENTO` no arquivo do vídeo (o que cada palavra dispara) e rodar
-   `estudio.py planos <slug>`, para as cenas novas entrarem no catálogo.
+7. Vídeo aprovado: seguir "No fim de cada vídeo", logo abaixo.
 
 Numa máquina de 4 núcleos, para 2min15 de vídeo: a prévia leva 1 a 2 minutos e o final, de 8 a 11.
 Sem áudio, pule o `align.py`: o vídeo sai com tempos estimados e a boca parada.
 O `align.py` funciona sem internet nem créditos. Ele grava `productions/<slug>/video3d.json`, separado do `video.json`
 que o Studio 2D lê.
 
+## No fim de cada vídeo
+
+Pedido do dono do canal: todo vídeo aprovado deixa o código guardado para o próximo sair mais rápido. **Fazer sempre, sem
+esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens delas.
+
+1. **Guardar o que é novo.** Preencher `MOMENTO` no arquivo do vídeo (o que cada palavra dispara) e rodar
+   `estudio.py planos <slug>`. Peça que serve para outros vídeos vai para `pecas.py`, com foto em `catalogo.py`.
+2. **Procurar repetidos.** Para cada função nova, ver em `pecas.py`, `catalogo.png` e `planos/` se já existe uma que faz o mesmo.
+3. **Trocar pelo mais eficiente.** Se a nova faz o mesmo e é melhor, o código dela entra no lugar do antigo, **com o mesmo
+   nome e os mesmos parâmetros**, para tudo que já usava ganhar a melhora. O antigo é apagado, sem deixar duas versões:
+   o histórico do git guarda. Se a antiga for melhor, é a nova que sai.
+4. **Medir, não achar.** `estudio.py compara` (cerca de 1 minuto) desenha todas as cenas prontas com o código do GitHub e
+   com o seu, e mostra tempo, diferença de imagem e o que quebrou. Com nomes, `compara escolha soma` mede só elas, com
+   mais precisão. Só fica a troca que:
+   - faz a mesma ação e aceita os mesmos momentos e ajustes;
+   - tem imagem igual ou melhor (olhar `out/compara.png`): nunca trocar qualidade por velocidade;
+   - é mais rápida ou, com o mesmo tempo, mais curta e simples. Numa cena só, menos de 25% costuma ser oscilação da máquina;
+   - não quebra nenhuma cena pronta. Movimento e som o `compara` não vê: conferir na prévia.
+5. **Anotar.** O que aprendemos e os pedidos novos entram neste README; pedido já atendido sai da lista.
+6. **Salvar no GitHub.** Commit, push e pull request só com o que é do vídeo 3D. Contar ao dono, em linguagem simples, o que foi
+   guardado e o que foi trocado, com o ganho medido, e perguntar se pode juntar. Só juntar depois do sim dele: conversa nova
+   começa do projeto principal e não enxerga o que ficou parado em um branch.
+
 ## Arquivos
 
 | Arquivo | Função |
 | --- | --- |
-| `estudio.py` | Atalhos: rascunho das cenas, prévia, final, folhas de quadros e conferência |
+| `estudio.py` | Atalhos: rascunho das cenas, prévia, final, folhas de quadros, conferência, catálogo e comparação com o GitHub |
 | `cenas/<slug>.py` | Tudo que é de um vídeo só: cenas (`SC`), emoções (`EMO`), textos (`titulos`) e som (`EV`, `curvas`, `CORTE`) |
 | `planos/` | Catálogo das cenas prontas de cada vídeo, com fotos, momentos e som (gerado por `estudio.py planos`) |
 | `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes |
 | `don.py` | O boneco: corpo, juntas, capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
 | `film.py` | Motor: fala, piscar, gestos, legendas e render |
-| `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso |
+| `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso e sempre que muda |
 | `align.py` | Alinha o áudio da narração ao roteiro e mede a abertura da boca |
 | `mix.py` | Junta vídeo, narração, trilha e efeitos, e acerta o volume final |
 | `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/` e o piano original |
 | `modelo.py`, `catalogo.py` | Geram `modelo.png` e `catalogo.png` |
 
-Peça que nasceu em um vídeo e serve para outros deve ir para `pecas.py` e ganhar uma foto em `catalogo.py`.
-Também dá para usar a de outro vídeo: `from cenas.dark_souls_lenha import templo`.
+Também dá para usar uma peça que ficou no arquivo de outro vídeo: `from cenas.dark_souls_lenha import templo`.
 
 ## Escrever uma cena
 
