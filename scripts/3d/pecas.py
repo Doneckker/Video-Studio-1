@@ -161,7 +161,7 @@ G=dict(
  neve=dict(sun=(-.5,.7,-.3),sunc=(.45,.55,.85,.4),amb=((.14,.16,.22),(.22,.26,.38)),fog=((.20,.25,.36),.021,(.07,.09,.16),.9),expo=1.25,bloom=.55))
 W=H=SS=0
 def cam(q,eye,at,fov,mood,fires=(),cen=(0,4,0),ext=20,shake=0,t=0,**k):
-    a=dict(G[mood]);a.update(k);s=np.array([math.sin(t*61),math.cos(t*53),math.sin(t*47)])*shake
+    eye=olhar(eye,at);a=dict(G[mood]);a.update(k);s=np.array([math.sin(t*61),math.cos(t*53),math.sin(t*47)])*shake
     return render(*q,W,H,np.array(eye,float)+s,np.array(at,float)+s*.7,fov,fires=fires,ext=ext,cen=cen,ss=SS,**a)
 FIRE=lambda t,k=1:[(2.9,2.2,2.6,3.1*k*(1+.13*math.sin(t*11)+.08*math.sin(t*23+1)),1.35*k,.42*k,5.2)]
 def idle(t,**k):
@@ -180,8 +180,47 @@ def fallpose(k): return {'root':(-86*k,0,0),'armL':(-60*k,0,50*k),'armR':(-60*k,
 FALAS={}   # cena -> [(palavra sem pontuacao, inicio, fim)], preenchido por timeline()
 def em(cena,pref,n=0,fim=False):
     """segundo, dentro da cena, em que a n-esima palavra que comeca com pref e falada"""
-    q=[w for w in FALAS.get(cena,[]) if w[0].startswith(pref)];return q[min(n,len(q)-1)][2 if fim else 1] if q else 0
-def rampa(u,a,b): return sm((u-a)/(b-a))
+    if USO and USO[-1].cena==cena: return USO[-1].quando(pref,n,fim)
+    return _em(cena,pref,n,fim)
+def _em(cena,pref,n=0,fim=False):
+    q=[w for w in FALAS.get(cena,[]) if w[0].startswith(pref)]
+    if not q and cena in FALAS: raise ValueError(f'cena "{cena}": nenhuma palavra da fala comeca com "{pref}"')
+    return q[min(n,len(q)-1)][2 if fim else 1] if q else 0
+# ---- cenas prontas: reaproveitar em outro video uma cena que ja existe
+PLANOS={}  # cena -> f, som, titulos, emo, video de origem, dur e fr (momento -> fracao da duracao); preenchido por film.carrega
+USO=[]     # cena emprestada que esta sendo desenhada
+class usa:
+    """cena ja feita, com camera, acao, luz e som, dentro de outro video. Em SC:
+      'caminhos':usa('escolha',acender='ficar',ou='partir',jogo=.8,textos={'ACENDER':'FICAR','DEIXAR APAGAR':'PARTIR'},giro=12,perto=1.1)
+    Cada momento (lista em planos/README.md) recebe o comeco da palavra nova que dispara a acao, (palavra, repeticao, fim)
+    ou uma fracao da cena, de 0 a 1. O que nao for dito fica na mesma proporcao da cena original.
+    textos: troca os textos grandes; {} mantem os originais e None (padrao) nao mostra nenhum. giro (graus) e perto mudam a camera."""
+    def __init__(s,cena,textos=None,giro=0,perto=1,**m): s.chave,s.cena,s.textos,s.giro,s.perto,s.m,s.nome,s.D=cena,cena.split('/')[-1],textos,giro,perto,m,None,1   # 'video/cena' quando o nome se repete
+    def liga(s,nome):
+        if s.chave not in PLANOS: raise ValueError(f'"{nome}" usa a cena "{s.chave}", que nao existe (ver planos/README.md)')
+        s.nome,s.p=nome,PLANOS[s.chave];x=set(s.m)-set(s.p['fr'])
+        if x: raise ValueError(f'"{nome}": a cena "{s.cena}" nao tem o momento {", ".join(sorted(x))}. Momentos: {", ".join(s.p["fr"]) or "nenhum"}')
+        return s
+    def quando(s,pref,n=0,fim=False):
+        k=pref+(f'_{n}' if n else '')+('_fim' if fim else '');v=s.m.get(k,s.p['fr'].get(k,0))
+        return v*s.D if isinstance(v,(int,float)) else _em(s.nome,*((v,) if isinstance(v,str) else v))
+    def tempos(s,D):
+        """[(momento, segundo)] na ordem da cena original"""
+        s.D=D;L=[]
+        for k in sorted(s.p['fr'],key=s.p['fr'].get): q=re.fullmatch(r'(.+?)(?:_(\d+))?(_fim)?',k);L.append((k,s.quando(q[1],int(q[2] or 0),bool(q[3]))))
+        return L
+    def _faz(s,f,D,*a):
+        s.D=D;USO.append(s)
+        try: return f(*a)
+        finally: USO.pop()
+    def __call__(s,u,D,t): return s._faz(s.p['f'],D,u,D,t)
+    def som(s,d): return s._faz(s.p['som'],d,d) if s.p['som'] else []
+    def titulos(s,a,name,u,D,t): return a if s.textos is None or not s.p['titulos'] else s._faz(s.p['titulos'],D,a,s.cena,u,D,t)
+def olhar(eye,at):
+    """camera da cena emprestada: gira em volta do alvo e chega perto"""
+    if not USO or (USO[-1].giro==0 and USO[-1].perto==1): return eye
+    a=np.array(at,float);e=a+(np.array(eye,float)-a)@rot('y',USO[-1].giro).T/USO[-1].perto;e[1]=max(e[1],.6);return e
+def rampa(u,a,b): return sm((u-a)/(b-a)) if a!=b else float(u>=a)
 def pm(a,b,k): return {j:(a.get(j,0)*(1-k)+b.get(j,0)*k if j=='bob' else tuple(mix(a.get(j,(0,0,0)),b.get(j,(0,0,0)),k))) for j in set(a)|set(b)}
 def clima(a,b,k):
     f=lambda x,y:x*(1-k)+y*k if isinstance(x,(int,float)) else tuple(f(p,q) for p,q in zip(x,y));return {q:f(G[a][q],G[b][q]) for q in G[a]}
@@ -435,7 +474,7 @@ def tela(q,eye,at,fov,mood,fires=(),v=.42,luz=(),**k):
     """cam + luzes suaves + vinheta. luz: (poligono 3D, cor, forca, borda)"""
     G['_']=mood if isinstance(mood,dict) else G[mood];im=cam(q,eye,at,fov,'_',fires,**k)
     for P,c,a,b in luz:
-        if a>.01: im=clarao(im,proj(eye,at,fov,P),c,a,b)
+        if a>.01: im=clarao(im,proj(olhar(eye,at),at,fov,P),c,a,b)
     return lente(im,v)
 def disco(a,c,r,e,incl=0,R=165):
     o=np.array([-math.cos(a)*62,14+math.sin(a)*66,-R]);f=o/np.linalg.norm(o);x=np.cross(f,[0,1,0]);x/=np.linalg.norm(x);y=np.cross(x,f);m=M()
@@ -482,6 +521,7 @@ def mao_aberta():
     R=Rz@rot('x',46);p=f(-.05,-.02,.30);box(m,p+R@np.array([0,-.14,.02]),(.19,.30,.17),'x','dark',R);R2=Rz@rot('x',24);q=p+R@np.array([0,-.28,.02]);box(m,q+R2@np.array([0,-.11,0]),(.16,.26,.14),'x','skin',R2);return static(m)
 FT=lambda n,s:ImageFont.truetype(os.path.join(ROOT,'public/fonts',n),int(s*W/1080))
 def text(im,lines,cy,font,colors,stroke=7,alpha=1):
+    if USO: lines=[[(USO[-1].textos or {}).get(w,w) for w in L] for L in lines]
     lay=Image.new('RGBA',im.size,(0,0,0,0));d=ImageDraw.Draw(lay);k=W/1080;sp=font.getlength(' ');hh=font.size*1.05;y=cy*k-hh*len(lines)/2+hh/2;n=0
     for L in lines:
         x=W/2-(sum(font.getlength(w) for w in L)+sp*(len(L)-1))/2
@@ -493,6 +533,7 @@ CZ=lambda s:(lambda f:(f.set_variation_by_axes([900]),f)[1])(ImageFont.truetype(
 _mk={}
 def mascara(txt,cy,s,larg=None):
     """texto Cinzel como mascara 0..1 do tamanho do quadro, e o contorno escuro"""
+    if USO: txt=(USO[-1].textos or {}).get(txt,txt);s=min(s,s*980*W/1080/max(1,CZ(s).getlength(txt)))   # texto trocado: encolhe se nao couber
     k=(txt,cy,s,W)
     if k not in _mk:
         f=CZ(s);a=[]

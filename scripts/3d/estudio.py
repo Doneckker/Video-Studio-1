@@ -1,9 +1,11 @@
 """Atalhos do video 3D. uso, na raiz do projeto:
-  python3 scripts/3d/estudio.py nova <slug>                   cria cenas/<slug>.py com uma cena inicial para cada cena3d do roteiro
+  python3 scripts/3d/estudio.py nova <slug>                   cria cenas/<slug>.py com uma cena inicial para cada cena3d do roteiro;
+                                                              "<!-- 3D: usa escolha: ... -->" aproveita uma cena pronta (ver planos/README.md)
   python3 scripts/3d/estudio.py previa <slug> [cena ...]      video inteiro em baixa, com som, e folhas de quadros (1 a 2 min)
   python3 scripts/3d/estudio.py final <slug> [cena ...]       video em 1080x1920; com nomes de cena, refaz so elas
   python3 scripts/3d/estudio.py folhas <slug> [video.mp4]     folhas de quadros de um video pronto
   python3 scripts/3d/estudio.py confere <slug> [--fala] [video.mp4]   confere quadros, laco e volume; --fala transcreve e compara com o roteiro
+  python3 scripts/3d/estudio.py planos <slug>                 depois do video pronto: poe as cenas dele no catalogo planos/
 Os arquivos saem em out/<slug>/."""
 import sys,os,re,subprocess,time,json,numpy as np
 from concurrent.futures import ThreadPoolExecutor
@@ -13,6 +15,7 @@ def quadros_de(v): return int(subprocess.run(['ffprobe','-v','error','-select_st
 def tempos(slug):
     import film;film.carrega(slug);cs,sc,ws=film.timeline(slug);falta=[c for c in cs if c not in film.SC]
     if falta: sys.exit(f"cenas sem funcao em cenas/: {', '.join(falta)}")
+    film.valida(cs,sc)
     N=int(sum(sc[-1])*film.FPS);return cs,sc,[len(film.quadros(sc,N,i)) for i in range(len(cs))]
 def nova(slug):
     txt=open(f'{ROOT}/productions/{slug}/roteiro.md').read();out=f"{AQUI}/cenas/{slug.replace('-','_')}.py"
@@ -22,18 +25,28 @@ def nova(slug):
         if m[1] is not None: desc=re.sub(r'\s+',' ',m[1][3:]).strip() if m[1].startswith('3D:') else desc
         else: L.append((m[2],desc));desc=''
     if not L: sys.exit('o roteiro nao tem nenhum "cena3d: nome"')
+    import film;film.carrega();U={}
+    for c,d in L:   # "usa <cena>: descricao" ou "usa <cena> (momento=palavra, ...): descricao"
+        m=re.match(r'usa\s+([\w/-]+)\s*(?:\(([^)]*)\))?\s*[:.]?\s*(.*)',d)
+        if not m: continue
+        if m[1] not in film.PLANOS: sys.exit(f'{c}: a cena "{m[1]}" nao existe. Ver scripts/3d/planos/README.md')
+        P=film.PLANOS[m[1]];q=dict(x.split('=') for x in re.split(r'\s*,\s*',m[2].strip())) if m[2] else {};q={a.strip():b.strip() for a,b in q.items()};ruim=set(q)-set(P['fr'])
+        if ruim: sys.exit(f'{c}: "{m[1]}" nao tem o momento {", ".join(ruim)}. Momentos: {", ".join(P["fr"])}')
+        U[c]=f"usa('{m[1]}'"+''.join(f",{k}={q[k]!r}" if k in q else f",{k}={v}" for k,v in P['fr'].items())+')'+f",   # {m[3] or 'cena pronta'}"
     f=lambda c:'s_'+re.sub(r'\W','_',c);tit=re.search(r'^titulo:\s*(.+)$',txt,re.M)
     s=f'"""{tit[1].strip() if tit else slug} (productions/{slug})"""\nfrom pecas import *\n'
-    for c,d in L: s+=f'''def {f(c)}(u,D,t):
+    for c,d in L:
+        if c not in U: s+=f'''def {f(c)}(u,D,t):
     """{d.replace('"',"'") or 'descrever a cena'}"""
     z=sm(u/D);q=DN(idle(t,**gesto(t,1)),None,t=t)
     return tela(join(q,forno(),bacia(),fogueira(t),motes(t,60,(0,7,0),(15,14,12),8,'#ff9a40',.06,2.2)),(2.2-1.6*z,6.8,21-2*z),(0,6.4,0),42,'forno',[luzf(t)],t=t)
 '''
-    s+='SC={'+','.join(f"'{c}':{f(c)}" for c,_ in L)+'}\n'
+    if U: s+='# cena pronta: cada momento e o comeco da palavra que dispara a acao, ou uma fracao da cena (0 a 1). Ver usa() em pecas.py\n'
+    s+='SC={\n'+''.join(f" '{c}':{U.get(c,f(c)+',')}\n" for c,_ in L)+'}\n'
     s+='EMO={}   # cena: uma expressao por frase, ex. \'curioso serio\' (nomes em don.EX)\n'
     s+='# def titulos(a,name,u,D,t): ...        textos grandes na tela (ver dark_souls_lenha.py)\n'
     s+="# ---- som: EV[cena] = lambda duracao: [(arquivo em public/audio/sfx, instante na cena, volume)]\nCORTE=.35   # sopro em cada troca de cena\nEV={}\n"
-    open(out,'w').write(s);print(f'{os.path.relpath(out,ROOT)}: {len(L)} cenas iniciais. Ja da para rodar: estudio.py previa {slug}')
+    open(out,'w').write(s);print(f'{os.path.relpath(out,ROOT)}: {len(L)} cenas iniciais, {len(U)} aproveitadas de outros videos. Ja da para rodar: estudio.py previa {slug}')
 def voz(slug):
     """o WAV da narracao nao vai para o git; refaz a partir do MP3 quando falta"""
     V=f'{ROOT}/public/productions/{slug}/voice/narracao'
@@ -84,6 +97,28 @@ def transcreve(slug,v):
         a=s['start'];st=R.create_stream();st.accept_waveform(16000,x[int(a*16000):int((a+s['duration'])*16000)]);R.decode_stream(st);A,B=lim(s['text']),lim(st.result.text);k=difflib.SequenceMatcher(None,A,B);bom=k.ratio()>.8;ok&=bom
         print(('ok    ' if bom else 'VER   ')+f"fala {s['id']} {k.ratio():.2f}",[(' '.join(A[i:j]),' '.join(B[p:q])) for o,i,j,p,q in k.get_opcodes() if o!='equal'] or '',flush=True)
     return ok
+def planos(slug):
+    """fotos e tabela das cenas do video em planos/, para reaproveitar depois"""
+    import film,cv2;from pecas import semente,usa,PLANOS,VOZ;P=film.pecas;P.W,P.H,P.SS=150,267,1.5;D=AQUI+'/planos';os.makedirs(D,exist_ok=True);film.carrega();M=__import__('cenas.'+slug.replace('-','_'),fromlist=['x']);cs=[c for c,f in M.SC.items() if not isinstance(f,usa)];tem=os.path.exists(f'{ROOT}/productions/{slug}/roteiro.md');T={};K=[]
+    if tem:
+        ordem,sc,ws=film.timeline(slug);T=dict(zip(ordem,sc));cs=[c for c in ordem if c in cs];txt=open(f'{ROOT}/productions/{slug}/roteiro.md').read();DE={m[2]:re.sub(r'\s+',' ',m[1]) for m in re.finditer(r'<!--\s*3D:\s*([^>]*?)\s*-->\s*\[[^\]]*cena3d:\s*([\w-]+)',txt)}
+    else: DE={}
+    DE={c:d[:1].upper()+d[1:] for c,d in {**DE,**getattr(M,'DESC',{})}.items()};MO=getattr(M,'MOMENTO',{});nome=film.pecas.ImageFont.truetype(ROOT+'/public/fonts/AlegreyaSans-Black.ttf',17)
+    for c in cs:
+        a,d=T.get(c,(3,5.))
+        for x in(.2,.55,.9):
+            t=a+x*d
+            if tem: film.voz(t,sc,ordem,ws,film.MOUTH)
+            else: VOZ.update(expr=film.expr((film.EMO.get(c) or 'curioso').split()[0]),ab=.3)
+            semente(7);im=film.Image.fromarray(film.overlay(film.SC[c](x*d,d,t),c,x*d,d,t,[]))
+            if x==.2: film.ImageDraw.Draw(im).text((6,5),c,font=nome,fill=(255,255,255),stroke_width=2,stroke_fill=(0,0,0))
+            K.append(np.array(im))
+    n=12;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(f'{D}/{slug}.png',np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1])
+    s=f'## {slug}\n\n![Tres momentos de cada cena]({slug}.png)\n\n| Cena | O que acontece | Segundos | Momentos, na ordem, e o que disparam | Som |\n| --- | --- | --- | --- | --- |\n'
+    for c in cs: p=PLANOS[f'{slug}/{c}'];s+=f"| `{c}` | {DE.get(c,'')} | {p['dur'] or 'livre'} | {'<br>'.join(f'`{k}`: {MO.get(c,{}).get(k,"?")}' for k in p['fr']) or 'nenhum: acompanha a duração'} | {'sim' if p['som'] else 'só trilha'} |\n"
+    falta=[f'{c}: {k}' for c in cs for k in PLANOS[f'{slug}/{c}']['fr'] if k not in MO.get(c,{})]
+    if falta: print('falta dizer em MOMENTO, no arquivo do video, o que cada um dispara: '+', '.join(falta))
+    F=D+'/README.md';v=open(F).read() if os.path.exists(F) else '';v=re.sub(rf'(?ms)^## {re.escape(slug)}\n.*?(?=^## |\Z)','',v).rstrip()+'\n\n'+s;open(F,'w').write(v);print(f'{len(cs)} cenas de {slug} em scripts/3d/planos/')
 if __name__=='__main__':
     if len(sys.argv)<3: sys.exit(__doc__)
     cmd,slug,*r=sys.argv[1:];fim=f'{ROOT}/out/{slug}/{slug}.mp4';vid=next((a for a in r if a.endswith('.mp4')),fim)
@@ -91,5 +126,6 @@ if __name__=='__main__':
     elif cmd=='previa': v=monta(slug,'270x480','1','partes-previa',f'{ROOT}/out/{slug}/previa.mp4',r);folhas(slug,v)
     elif cmd=='final': confere(slug,monta(slug,'1080x1920','1.5','partes',fim,r))
     elif cmd=='folhas': folhas(slug,vid)
+    elif cmd=='planos': planos(slug)
     elif cmd=='confere': sys.exit(0 if confere(slug,vid,'--fala' in r) else 1)
     else: sys.exit(__doc__)

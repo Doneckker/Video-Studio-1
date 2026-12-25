@@ -5,9 +5,10 @@ Le productions/<slug>/video3d.json (voz pronta) ou plan.json (tempos estimados).
 As cenas ficam em cenas/ (um arquivo por video) e as pecas reaproveitaveis em pecas.py."""
 import glob,importlib,pecas
 from pecas import *
-SC={};EMO={};TIT={};MOD={}   # cena -> funcao, emocoes por frase, textos na tela, arquivo de origem
+SC={};EMO={};TIT={};MOD={};DONO=None   # cena -> funcao, emocoes por frase, textos na tela, arquivo de origem; DONO = arquivo do proprio video
 def carrega(slug=''):
-    """junta as cenas de cenas/*.py; se o nome se repetir, vale a do proprio video"""
+    """junta as cenas de cenas/*.py. As do proprio video valem como estao; as dos outros entram como usa(cena)"""
+    global DONO;DONO=None;[d.clear() for d in(SC,EMO,TIT,MOD)]
     dele=slug.replace('-','_');A=[os.path.basename(f)[:-3] for f in sorted(glob.glob(os.path.dirname(os.path.abspath(__file__))+'/cenas/[a-z]*.py'))]
     for n in sorted(A,key=lambda n:n==dele):
         m=importlib.import_module('cenas.'+n)
@@ -15,6 +16,35 @@ def carrega(slug=''):
             SC[c]=f;MOD[c]=m;EMO.pop(c,0);TIT.pop(c,0)
             if c in getattr(m,'EMO',{}): EMO[c]=m.EMO[c]
             if hasattr(m,'titulos'): TIT[c]=m.titulos
+        if n==dele: DONO=m
+        P=momentos(m)
+        for c,f in m.SC.items():
+            if not isinstance(f,usa): PLANOS[c]=PLANOS[n.replace('_','-')+'/'+c]=dict(f=f,som=getattr(m,'EV',{}).get(c),titulos=TIT.get(c),emo=EMO.get(c),video=n.replace('_','-'),dur=P[c][0],fr=P[c][1])
+    if slug:
+        for c in list(SC):
+            f=SC[c]
+            if MOD[c] is not DONO: f=SC[c]=usa(c) if not isinstance(f,usa) else f
+            if isinstance(f,usa) and (MOD[c] is DONO or f.cena==c): f.liga(c);EMO.setdefault(c,f.p['emo'] or 'neutro');q=TIT.get(c) if MOD[c] is DONO else None;TIT[c]=lambda a,*k,f=f,q=q:(q(f.titulos(a,*k),*k) if q else f.titulos(a,*k))
+def momentos(m):
+    """cena -> (duracao, {momento: fracao}) no video de origem: as palavras que a cena consulta com em()"""
+    global MOUTH;s=open(m.__file__).read();slug=m.__name__.split('.')[-1].replace('_','-');R={c:(None,{}) for c in m.SC};g=MOUTH
+    try: cs,sc,ws=tempos(slug)
+    except FileNotFoundError: return R
+    MOUTH=g
+    for c,(a,d) in zip(cs,sc):
+        fr={};F=[(re.sub(r'[^\w]','',w.lower()),b-a,e-a) for w,b,e in ws if a-1e-3<=b<a+d]
+        for p,n,f in re.findall(rf"em\('{re.escape(c)}','([^']+)'(?:,(\d+))?(,fim=True)?\)",s):
+            q=[w for w in F if w[0].startswith(p)]
+            if q: fr[p+(f'_{n}' if int(n or 0) else '')+('_fim' if f else '')]=round(q[min(int(n or 0),len(q)-1)][2 if f else 1]/d,3)
+        if c in R: R[c]=(round(d,1),dict(sorted(fr.items(),key=lambda k:k[1])))
+    return R
+def valida(cs,sc):
+    """confere as cenas emprestadas antes de renderizar: palavra que falta e erro; ordem trocada e aviso"""
+    for c,(a,D) in zip(cs,sc):
+        if isinstance(SC.get(c),usa):
+            L=SC[c].tempos(D)
+            for (p,x),(q,y) in zip(L,L[1:]):
+                if y<x+.1 and SC[c].p['fr'][q]-SC[c].p['fr'][p]>.02: print(f'AVISO {c}: "{q}" ({y:.1f}s) deveria vir depois de "{p}" ({x:.1f}s), como em "{SC[c].chave}"')
 def voz(t,sc,cs,ws,mouth):
     i=max(j for j,(a,_) in enumerate(sc) if t>=a-1e-6);a,D=sc[i];F=[];ini=None
     for w,b,e in ws:

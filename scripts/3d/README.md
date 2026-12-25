@@ -2,7 +2,20 @@
 
 Modelo oficial do Donecker em 3D, feito a partir das poses em `public/assets/presenter`.
 O modelo é código: não depende de Blender nem de arquivo externo. Veja `modelo.png` (o boneco) e
-`catalogo.png` (personagens, efeitos e cenários prontos).
+`catalogo.png` (personagens, efeitos e cenários prontos). As cenas prontas, com fotos, estão em [`planos/`](planos/README.md).
+
+## Primeiro reaproveitar, depois criar
+
+Pedido do dono do canal: o que já foi feito em um vídeo serve para os próximos, sem gerar tudo de novo. Para cada cena do
+roteiro, nesta ordem:
+
+1. **Cena pronta:** se alguma de `planos/` conta a mesma ação, usar `usa('cena', ...)` com as palavras novas. Vêm junto
+   câmera, luz e som. Mudar `giro`, `perto` e os textos, para não ficar igual ao outro vídeo.
+2. **Peças prontas:** se a ação é outra, montar com personagens, cenários e efeitos de `catalogo.png`.
+3. **Do zero:** só o que ainda não existe. Ao terminar, a peça nova vai para `pecas.py` e a cena, para `planos/`.
+
+Recomendação nossa, que o dono pode mudar: gancho sempre novo e nenhuma cena repetida em dois vídeos seguidos.
+Antes de produzir, dizer ao dono quais cenas serão reaproveitadas e quais serão novas.
 
 ## Pedidos do dono do canal para os próximos vídeos
 
@@ -27,13 +40,16 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
     python3 scripts/3d/estudio.py confere <slug> --fala            # transcreve o vídeo e compara com o roteiro
 
 1. No `roteiro.md`, cada cena tem `cena3d: nome` e, antes, `<!-- 3D: o que aparece -->`. O Studio 2D ignora esse campo.
+   Para reaproveitar uma cena: `<!-- 3D: usa escolha (acender=ficar, ou=partir): o que aparece -->`.
 2. Guardar a narração em `public/productions/<slug>/voice/narracao.mp3` e versionar. O WAV é refeito a partir dela.
-3. O `nova` já deixa um rascunho que roda: Donecker falando perto da fogueira em toda cena, com a descrição do roteiro
-   em cada função. A partir daí, trocar uma cena por vez, escolhendo peças em `catalogo.png`.
+3. O `nova` já deixa um rascunho que roda: as cenas com `usa` já montadas e, nas outras, o Donecker falando perto da
+   fogueira, com a descrição do roteiro em cada função. A partir daí, trocar uma cena por vez, escolhendo peças em `catalogo.png`.
 4. Testar quadros soltos: `python3 scripts/3d/film.py <slug> stills 360x640 1.5 teste.png cena:0.1 cena:0.5`.
 5. Revisar o movimento nas folhas de quadros da prévia. Mudou só uma cena? `previa <slug> cena` ou `final <slug> cena`
    refaz só ela.
 6. Escrever `checagem.md`, com a fonte de cada afirmação e o que é interpretação nossa.
+7. Vídeo aprovado: preencher `MOMENTO` no arquivo do vídeo (o que cada palavra dispara) e rodar
+   `estudio.py planos <slug>`, para as cenas novas entrarem no catálogo.
 
 Numa máquina de 4 núcleos, para 2min15 de vídeo: a prévia leva 1 a 2 minutos e o final, de 8 a 11.
 Sem áudio, pule o `align.py`: o vídeo sai com tempos estimados e a boca parada.
@@ -46,6 +62,7 @@ que o Studio 2D lê.
 | --- | --- |
 | `estudio.py` | Atalhos: rascunho das cenas, prévia, final, folhas de quadros e conferência |
 | `cenas/<slug>.py` | Tudo que é de um vídeo só: cenas (`SC`), emoções (`EMO`), textos (`titulos`) e som (`EV`, `curvas`, `CORTE`) |
+| `planos/` | Catálogo das cenas prontas de cada vídeo, com fotos, momentos e som (gerado por `estudio.py planos`) |
 | `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes |
 | `don.py` | O boneco: corpo, juntas, capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
 | `film.py` | Motor: fala, piscar, gestos, legendas e render |

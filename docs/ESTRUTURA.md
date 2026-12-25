@@ -42,7 +42,8 @@ scripts/
                                 da voz), ai-emotion, elevenlabs, voice, build, render
   3d/                           Donecker em 3D low poly: modelo, peças prontas, sincronia da boca, mixagem
     cenas/                      um arquivo por vídeo 3D: cenas, emoções, textos e som
-    estudio.py                  atalhos: nova, previa, final, folhas, confere
+    planos/                     catálogo das cenas prontas, para usar em outros vídeos
+    estudio.py                  atalhos: nova, previa, final, folhas, confere, planos
   tts/edge_tts_words.py         voz neural com tempos por palavra
   audio/generate-audio.mjs      síntese da trilha e dos efeitos
   lib/                          utilidades (PNG, tamanho de imagem, ffmpeg/navegador)

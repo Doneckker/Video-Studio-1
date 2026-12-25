@@ -371,6 +371,26 @@ def s_fogoescuro(u,D,t):
     e0=mix((1.0,7.9,17.0),(.3,8.1,14.2),z);a0=mix((.2,8.6,0),(0,8.9,0),z);C0,A0,F0=CAM0;fs=[tuple(mix((*sd,l,l*.42,l*.12,4.6),luzf(tt,1.1),cl)),(1.4,7.5,3.2,2.6*ig,1.1*ig,.32*ig,5),(-6,9,-4,.20*(1-cl),.26*(1-cl),.50*(1-cl),9)]
     return tela(n,mix(e0,C0,cl),mix(a0,A0,cl),40+(F0-40)*cl,cc,fs,shake=.012*cl,t=tt,expo=cc['expo'])
 SC={'lenha':s_lenha,'festa':s_festa,'faisca':s_faisca,'reino':s_reino,'medo-do-rei':s_medo,'mil-anos':s_milanos,'proxima':s_proxima,'profecia':s_profecia,'outra-voz':s_outravoz,'cinzas':s_cinzas,'espelho':s_espelho,'escolha':s_escolha,'soma':s_soma,'chapeu':s_chapeu,'todo-mundo':s_todomundo,'coragem':s_coragem,'volta':s_volta,'fogo-ou-escuro':s_fogoescuro}
+# o que cada momento dispara (aparece em planos/README.md)
+MOMENTO={
+ 'lenha':dict(venceu='a primeira palavra gigante queima',virou='ele olha para o público, já carvão',lenha='a segunda palavra bate'),
+ 'festa':dict(acendi='a fogueira acende',fiquei='ele abre os braços e olha em volta',fogo='o fogo sobe pelo braço'),
+ 'faisca':dict(começo='ele some e a câmera vai para o centro',nasceu='a chama nasce e a cor se espalha',quem='as pessoas chegam perto do fogo',virou='o rei surge gigante atrás'),
+ 'reino':dict(fogo='o rei ergue a mão em chamas e as torres sobem',ergueu='fim do gesto',ele_1='as luzes piscam e apagam'),
+ 'medo-do-rei':dict(porque='o rei começa a recuar',nossa='as sombras ficam maiores que ele',então='corte para o rosto do rei',usou='ele anda até a fogueira',lenha='ele entra no fogo'),
+ 'mil-anos':dict(fogo='as chamas crescem',voltou='clarão',ficou='o céu gira, as torres caem e o contador sobe'),
+ 'proxima':dict(maldição='corte para as pessoas de pé',morre='todas caem',levanta='levantam com os olhos em brasa',fogo='corte para a brasa com ele ao fundo',aqui='ele se vira, surpreso',você='aponta para si mesmo'),
+ 'profecia':dict(escolhido='a coroa desce',rei='a coroa pousa no chapéu',bonito='ele sorri, câmera perto',preço='a câmera sobe e mostra a sombra em chamas'),
+ 'outra-voz':dict(outra='os olhos se abrem',apagaram='os olhos piscam',planos='as correntes puxam os pulsos'),
+ 'cinzas':dict(encontra_1='corte da porta para o velho de perto',música='corte para os dois frente a frente, sol vermelho'),
+ 'espelho':dict(futuro='o fogo passa e o velho vira o Donecker',esperando_fim='o fogo passa e volta ao velho'),
+ 'escolha':dict(acender='o lado do fogo cresce, ele olha para lá',ou='o fogo baixa, ele olha para o escuro',jogo='a câmera recua, ele olha os dois lados'),
+ 'soma':dict(sabe_fim='livre',terceiro='o guerreiro se levanta',soma='silhuetas correm para dentro dele',alimentou='ele fica maior e brilha',troca='golpe de espada',estilo='golpe de lança',luta='golpe de cajado, com explosão'),
+ 'chapeu':dict(fogueira='o som da rachadura cresce',tem='o elmo se parte'),
+ 'todo-mundo':dict(tentando='corte para uma pessoa olhando as mãos em brasa'),
+ 'coragem':dict(deixar='o fogo baixa',descobrir='ele olha para cima e as estrelas aparecem'),
+ 'volta':dict(derrotei='corte: o velho vira cinza e a coroa cai',piano='corte: tudo congela em volta dele',estendi='corte: a mão se aproxima do fogo',parei='corte: close nos olhos'),
+ 'fogo-ou-escuro':dict(você='ele termina de se virar',acende='o lado do fogo cresce',vai='o lado escuro cresce',fogo='entra o primeiro texto',ou_1='entra o "OU"',escuro='entra o segundo texto',aqui='ele aponta para baixo',embaixo_fim='ele ergue o braço em chamas e emenda no gancho')}
 EMO={'lenha':'serio','faisca':'curioso','profecia':'curioso confiante feliz ironico','outra-voz':'medo surpreso medo triste ironico','coragem':'sereno serio sereno','volta':'serio','fogo-ou-escuro':'curioso ironico sereno'}
 def titulos(a,name,u,D,t):
     """textos grandes de 'voce virou lenha', sincronizados com a fala"""
@@ -391,7 +411,7 @@ def titulos(a,name,u,D,t):
         if f1>.02: im=brasa_txt(im,'ACENDER',380,150,t,f1,0,min(1,f1*1.6))
         if f2>.02: o=mascara('DEIXAR APAGAR',380,104);im=pinta(pinta(im,o[1],(4,3,6),.85*f2),o[0],(150,158,186),f2*(.80+.2*math.sin(t*3)))
     elif name=='fogo-ou-escuro':
-        fg=em(name,'fogo');es=em(name,'escuro');ou=em(name,'ou',1);fm=em(name,'embaixo',fim=True);al=1-rampa(u,fm-.05,fm+.22)
+        fg=em('fogo-ou-escuro','fogo');es=em('fogo-ou-escuro','escuro');ou=em('fogo-ou-escuro','ou',1);fm=em('fogo-ou-escuro','embaixo',fim=True);al=1-rampa(u,fm-.05,fm+.22)
         if u<fg-.05 or al<=.01: return a
         k=rampa(u,fg-.05,fg+.18);im=zoom(lambda i:brasa_txt(i,'FOGO',300,196,t,k,.8*max(0,1-(u-fg)/.4),al),im,1+.2*max(0,1-(u-fg)/.15),300)
         if u>ou-.03: m=mascara('OU',412,66);im=pinta(pinta(im,m[1],(8,4,4),.85*al),m[0],(251,243,230),al)

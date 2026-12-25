@@ -48,6 +48,8 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
 
 - Vídeo 3D: seguir os comandos de `scripts/3d/README.md` (`estudio.py nova`, `previa`, `final`, `confere`). As cenas de
   cada vídeo ficam em `scripts/3d/cenas/<slug>.py`; peças prontas em `pecas.py`, com fotos em `catalogo.png`.
+  **Reaproveitar antes de criar:** olhar `scripts/3d/planos/README.md` e usar as cenas prontas com `usa()`; criar do zero só
+  o gancho e o que ainda não existe. Depois do vídeo aprovado, `estudio.py planos <slug>` cataloga as cenas novas.
   Pedido ou correção do dono que valha para outros vídeos entra no README do 3D na mesma hora.
 - Novo vídeo 2D: `npm run studio -- new <slug>`, escrever `productions/<slug>/roteiro.md`,
   depois `npm run studio -- make <slug>` (ou etapa por etapa; ver `docs/PRODUCAO.md`).

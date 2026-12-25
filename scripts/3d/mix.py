@@ -10,7 +10,7 @@ def le(p):
 def curva(p,n): x=np.arange(0,n,64)/R;g=np.interp(x,*zip(*p));return np.repeat(g,64)[:n,None]
 def mistura(slug,camadas=None):
     """devolve o audio pronto (n,2); camadas: dict opcional que recebe voz, fundo e efeitos separados"""
-    film.carrega(slug);cs,sc,ws=film.timeline(slug);M=film.MOD[cs[0]];tot=sc[-1][0]+sc[-1][1];n=int(tot*R);S=dict(zip(cs,sc));narr=os.path.join(film.ROOT,'public/productions',slug,'voice/narracao.wav');nv=os.path.exists(narr);voz,fun,efe=(np.zeros((n,2)) for _ in range(3))
+    film.carrega(slug);cs,sc,ws=film.timeline(slug);M=film.DONO;tot=sc[-1][0]+sc[-1][1];n=int(tot*R);S=dict(zip(cs,sc));narr=os.path.join(film.ROOT,'public/productions',slug,'voice/narracao.wav');nv=os.path.exists(narr);voz,fun,efe=(np.zeros((n,2)) for _ in range(3))
     def poe(alvo,x,t,v):
         i=int(t*R)
         if i<0: x=x[-i:];i=0
@@ -23,7 +23,7 @@ def mistura(slug,camadas=None):
     for a,b,v in pi:
         x=le(A+'music/piano-das-cinzas.mp3')[:int((b-a)*R)].copy();q=min(len(x),int((1.6 if b-a>5 else .07)*R));x[-q:]*=np.linspace(1,0,q)[:,None]**2;poe(fun,x,a,v)
     for i,(c,(a,d)) in enumerate(S.items()):
-        L=getattr(film.MOD[c],'EV',{}).get(c,lambda d:[])(d);v=getattr(M,'CORTE',0)
+        f=film.SC[c];L=(f.som if isinstance(f,film.usa) and c not in getattr(M,'EV',{}) else getattr(film.MOD[c],'EV',{}).get(c,lambda d:[]))(d);v=getattr(M,'CORTE',0)
         if i and v: L=L+[('whoosh',0,v)]
         for s,t,v in L: poe(efe,le(f'{A}sfx/{s}.wav'),a+t,v*(.55 if nv else 1))
     if nv:   # fundo e efeitos abaixam um pouco enquanto ele fala
