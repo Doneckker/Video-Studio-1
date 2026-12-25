@@ -35,7 +35,7 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
    refaz só ela.
 6. Escrever `checagem.md`, com a fonte de cada afirmação e o que é interpretação nossa.
 
-Numa máquina de 4 núcleos, para 2min15 de vídeo: a prévia leva 1 a 2 minutos e o final, cerca de 8.
+Numa máquina de 4 núcleos, para 2min15 de vídeo: a prévia leva 1 a 2 minutos e o final, de 8 a 11.
 Sem áudio, pule o `align.py`: o vídeo sai com tempos estimados e a boca parada.
 O `align.py` funciona sem internet nem créditos. Ele grava `productions/<slug>/video3d.json`, separado do `video.json`
 que o Studio 2D lê.
