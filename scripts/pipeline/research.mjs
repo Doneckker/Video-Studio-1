@@ -9,6 +9,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { formatDateBR, httpGet, log, norm, paths, readJson, warn, writeJson } from "../lib/common.mjs";
 import { imageSize } from "../lib/image-size.mjs";
+import { fitFor } from "../lib/media-fit.mjs";
 import { extractEntities } from "./plan.mjs";
 import { searchImages, searchNews, wikiSummary } from "./sources.mjs";
 
@@ -88,7 +89,11 @@ export async function researchProduction(slug, { refresh = false, ai = false } =
 
   // 4) Imagens
   research.images ??= [];
-  const used = new Set(plan.scenes.flatMap((s) => (s.media ?? []).map((m) => m.sourceUrl ?? m.src)));
+  // Chave de cada imagem: página de origem + arquivo (a Steam usa a mesma página para várias
+  // capturas). As imagens já no plano são identificadas pelo registro da pesquisa.
+  const keyOf = (x) => x.sourceUrl + x.url;
+  const keyByFile = new Map(research.images.map((r) => [r.file, keyOf(r)]));
+  const used = new Set(plan.scenes.flatMap((s) => (s.media ?? []).map((m) => keyByFile.get(m.src) ?? m.src)));
   const mediaDir = join(P.publicDir, "media");
   for (const s of plan.scenes) {
     if (!s.imageQueries?.length || (s.media?.length ?? 0) >= IMAGES_PER_SCENE) continue;
@@ -98,18 +103,18 @@ export async function researchProduction(slug, { refresh = false, ai = false } =
       const results = await searchImages(q, { want: 4 });
       for (const item of results) {
         if ((s.media?.length ?? 0) >= IMAGES_PER_SCENE) break;
-        if (used.has(item.sourceUrl + item.url)) continue;
+        if (used.has(keyOf(item))) continue;
         try {
           const n = (s.media?.length ?? 0) + 1;
           const got = await download(item, mediaDir, `${s.id}-${n}`);
-          used.add(item.sourceUrl + item.url);
+          used.add(keyOf(item));
           const media = {
             src: `${P.publicRel}/media/${got.file}`,
             credit: item.credit,
             license: item.license,
             sourceUrl: item.sourceUrl,
             illustrative: s.illustrative ?? !item.official,
-            fit: got.width / got.height < 1.2 ? "contain" : "cover",
+            fit: fitFor(got.width, got.height),
           };
           s.media = [...(s.media ?? []), media];
           research.images.push({ scene: s.id, query: q, file: media.src, width: got.width, height: got.height, ...item });

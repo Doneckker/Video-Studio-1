@@ -1,0 +1,74 @@
+{
+  "news": [],
+  "newsQuery": "Fortnite Infinite AI backlash Epic Games",
+  "searchedAt": "2026-12-13T04:39:20.160Z",
+  "context": [
+    {
+      "term": "Reddit",
+      "lang": "pt",
+      "title": "Reddit",
+      "extract": "Reddit é uma plataforma estadunidense de software proprietário que combina agregação de notícias sociais, fórum de discussão e mídia social. Usuários cadastrados, chamados com frequência de \"redditors\", enviam conteúdo ao site, como hiperlinks, textos, imagens e vídeos, que recebem votos positivos ou negativos de outros membros. As publicações são organizadas por assunto em comunidades criadas pelos usuários, chamadas \"subreddits\". Publicações com mais votos positivos sobem na classificação de seu subreddit e, quando recebem votos suficientes, podem chegar à página inicial do site. Administradores do Reddit supervisionam as comunidades. Cada subreddit também pode ter seus próprios moderadores, que trabalham como voluntários não remunerados. O serviço é operado pela Reddit, Inc., sediada em São Francisco.",
+      "url": "https://pt.wikipedia.org/wiki/Reddit"
+    },
+    {
+      "term": "Skins",
+      "lang": "pt",
+      "title": "Skins",
+      "extract": "Skins é uma série de televisão britânica do gênero drama adolescente que acompanhava as vidas de um grupo de adolescentes em Bristol, Sudoeste da Inglaterra, pelos dois últimos anos do ensino médio. Suas histórias polêmicas têm explorado questões como famílias disfuncionais, transtorno mental, sexualidade na adolescência, abuso de drogas e morte. Por tais temas, a série é considerada imprópria para menores de 18 anos. A série foi criada pelos escritores pai e filho Bryan Elsley e Jamie Brittain para a Company Pictures, e estreou na rede de TV britânica E4 em 25 de Janeiro de 2007. A série passou a ser um sucesso de crítica bem como de audiência em seu público alvo. Como um programa serial contínuo, Skins é atípica já que ela substituiu o seu elenco principal a cada dois anos. Em 2009, os produtores anunciaram que um filme de SKINS estava sendo discutido, mas com o anúncio do cancelamento da série em 2012, nenhum desses planos sucedeu. Uma sétima temporada foi ao ar em 2013 contando com os elencos das transmissões dos anos 2007-10. No entanto dia 22 de julho de 2016 o co-criador da série posta uma foto em seu twitter com os dizeres \"skins 8?\" e apagou momentos depois, criando rumores sobre uma oitava temporada.",
+      "url": "https://pt.wikipedia.org/wiki/Skins"
+    }
+  ],
+  "images": [
+    {
+      "scene": "c02",
+      "query": "Fortnite",
+      "file": "productions/fortnite-infinite-ia/media/c02-1.jpg",
+      "width": 1920,
+      "height": 1886,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Fortnite_cosplayers_at_Gamescom_2017_%283%29.jpg/1920px-Fortnite_cosplayers_at_Gamescom_2017_%283%29.jpg",
+      "fallbackUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Fortnite_cosplayers_at_Gamescom_2017_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "Fortnite cosplayers at Gamescom 2017 (3)",
+      "author": "Sergey Galyonkin from Berlin, Germany",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fortnite_cosplayers_at_Gamescom_2017_(3).jpg",
+      "provider": "Wikimedia Commons",
+      "official": false,
+      "credit": "Sergey Galyonkin from Berlin, Germany · Wikimedia Commons (CC BY-SA 2.0)"
+    },
+    {
+      "scene": "c03",
+      "query": "Fortnite skins",
+      "file": "productions/fortnite-infinite-ia/media/c03-1.jpg",
+      "width": 1920,
+      "height": 1280,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Fortnite_Battle_Royale_at_GDC_2018.jpg/1920px-Fortnite_Battle_Royale_at_GDC_2018.jpg",
+      "fallbackUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Fortnite_Battle_Royale_at_GDC_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "Fortnite Battle Royale at GDC 2018",
+      "author": "Official GDC",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fortnite_Battle_Royale_at_GDC_2018.jpg",
+      "provider": "Wikimedia Commons",
+      "official": false,
+      "credit": "Official GDC · Wikimedia Commons (CC BY 2.0)"
+    },
+    {
+      "scene": "c09",
+      "query": "Unreal Editor for Fortnite",
+      "file": "productions/fortnite-infinite-ia/media/c09-1.png",
+      "width": 1920,
+      "height": 513,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/UNREAL_EDITOR_FOR_FORTNITE_Logo.png/1920px-UNREAL_EDITOR_FOR_FORTNITE_Logo.png",
+      "fallbackUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/UNREAL_EDITOR_FOR_FORTNITE_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "UNREAL EDITOR FOR FORTNITE Logo",
+      "author": "Epic Games",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:UNREAL_EDITOR_FOR_FORTNITE_Logo.png",
+      "provider": "Wikimedia Commons",
+      "official": false,
+      "credit": "Epic Games · Wikimedia Commons (CC0)"
+    }
+  ]
+}

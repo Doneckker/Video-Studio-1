@@ -38,6 +38,11 @@ export type Scene = {
   id: string;
   layout: Layout;
   background: BackgroundId;
+  /**
+   * Fundo escolhido no roteiro (`fundo:`). Sem ele, manchete sem imagem e citação vão para o
+   * cenário com quadro quando o texto cabe na janela (ver src/lib/frame-text.ts).
+   */
+  backgroundLocked?: boolean;
   start: number;
   duration: number;
   text: string;

@@ -1,0 +1,224 @@
+{
+  "slug": "fortnite-infinite-ia",
+  "title": "A Epic admitiu - Fortnite agora é \"all in\" em IA",
+  "tema": "Polêmica de IA em Fortnite Infinite",
+  "pesquisa": "Fortnite Infinite AI backlash Epic Games",
+  "createdAt": "2026-12-13T04:35:01.963Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "A skin que você comprou… pode ter sido feita por IA?",
+      "script": "[dramatic] A skin que você comprou… pode ter sido feita por IA?",
+      "title": "Sua skin pode ser IA",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "frame",
+      "text": "No dia cinco de dezembro, o Fortnite Infinite estreou logo depois do show do Drake. Em poucas horas, o X e o Reddit se encheram de prints.",
+      "title": "Fortnite Infinite",
+      "imageQueries": [
+        "Fortnite"
+      ],
+      "emotion": "curious",
+      "background": "frame",
+      "poseLocked": false,
+      "pose": "apontando-direita",
+      "keywords": [
+        "Fortnite Infinite",
+        "Drake",
+        "Reddit"
+      ],
+      "media": [
+        {
+          "src": "productions/fortnite-infinite-ia/media/c03-1.jpg",
+          "credit": "Official GDC · Wikimedia Commons (CC BY 2.0)",
+          "license": "CC BY 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fortnite_Battle_Royale_at_GDC_2018.jpg",
+          "illustrative": true,
+          "fit": "cover"
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "layout": "frame",
+      "text": "Skins como Asher e Aria viraram o alvo: realistas demais, genéricas demais. Até as placas do mapa entraram na lista.",
+      "title": "Skins na mira",
+      "imageQueries": [
+        "Fortnite skins"
+      ],
+      "pose": "maos-abertas",
+      "illustrative": true,
+      "background": "frame",
+      "poseLocked": true,
+      "keywords": [
+        "Skins",
+        "Asher",
+        "Aria",
+        "Até"
+      ],
+      "media": [
+        {
+          "src": "productions/fortnite-infinite-ia/media/c02-1.jpg",
+          "credit": "Sergey Galyonkin from Berlin, Germany · Wikimedia Commons (CC BY-SA 2.0)",
+          "license": "CC BY-SA 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fortnite_cosplayers_at_Gamescom_2017_(3).jpg",
+          "illustrative": true,
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "id": "c04",
+      "layout": "headline",
+      "text": "No dia sete, ao vivo, o diretor Chris Yu disse que o assunto estava sendo discutido internamente.",
+      "script": "[curious] No dia sete, ao vivo, o diretor Chris Yu disse que o assunto estava sendo discutido internamente.",
+      "headline": {
+        "title": "Fortnite lead says AI use is being \"discussed internally\" following backlash to new season, but CEO Tim Sweeney isn't having it: \"Epic is all in on AI\"",
+        "source": "GamesRadar",
+        "date": "07/12/2026",
+        "url": ""
+      },
+      "imageQueries": [
+        "Fortnite Infinite"
+      ],
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Chris Yu"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "quote",
+      "text": "Aí o chefe da Epic, Tim Sweeney, respondeu com duas palavras: não estamos.",
+      "script": "[surprised] Aí o chefe da Epic, Tim Sweeney, respondeu com duas palavras: não estamos.",
+      "quote": {
+        "text": "No we're not.",
+        "author": "Tim Sweeney, CEO da Epic Games"
+      },
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Epic",
+        "Tim Sweeney"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "quote",
+      "text": "E completou: a Epic está all in em IA. Tudo que der pra fazer melhor e mais rápido com IA, eles vão fazer.",
+      "script": "[serious] E completou: a Epic está all in em IA. Tudo que der pra fazer melhor e mais rápido com IA, eles vão fazer.",
+      "quote": {
+        "text": "Epic is all in on AI, as we've said many times in recent months.",
+        "author": "Tim Sweeney, CEO da Epic Games"
+      },
+      "pose": "bracos-cruzados",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Epic"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "headline",
+      "text": "O cofundador Mark Rein partiu pra briga: rebateu cinco jogadores em doze horas. Disse que se ofende quando chamam de slop o trabalho de mais de quatro mil pessoas.",
+      "headline": {
+        "title": "Epic Games Senior Staff Are Attempting To Run Damage Control On Fortnite AI Controversy By Beefing With Random People On X",
+        "source": "Kotaku",
+        "date": "09/12/2026",
+        "url": ""
+      },
+      "imageQueries": [
+        "Fortnite Infinite"
+      ],
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Mark Rein",
+        "Disse"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "E ainda se gabou de quantas picaretas tem.",
+      "script": "[sarcastic] E ainda se gabou de quantas picaretas tem.",
+      "title": "E as picaretas?",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "frame",
+      "text": "Detalhe: a própria Epic já deixa você gerar skins com IA no modo criativo.",
+      "title": "IA no modo criativo",
+      "imageQueries": [
+        "Unreal Editor for Fortnite"
+      ],
+      "illustrative": true,
+      "background": "frame",
+      "poseLocked": false,
+      "pose": "leitura",
+      "keywords": [
+        "Detalhe",
+        "Epic"
+      ],
+      "media": [
+        {
+          "src": "productions/fortnite-infinite-ia/media/c09-1.png",
+          "credit": "Epic Games · Wikimedia Commons (CC0)",
+          "license": "CC0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:UNREAL_EDITOR_FOR_FORTNITE_Logo.png",
+          "illustrative": true,
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "Mas atenção, viajante: a Epic não confirmou qual skin, se alguma, foi feita por IA. Ela diz que a IA só ajuda, e quem decide são os desenvolvedores.",
+      "script": "[serious] Mas atenção, viajante: a Epic não confirmou qual skin, se alguma, foi feita por IA. Ela diz que a IA só ajuda, e quem decide são os desenvolvedores.",
+      "title": "Não confirmado",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Epic"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "outro",
+      "text": "Esse vídeo também foi feito com IA, e eu tô te contando. Então me diz: se a skin é bonita, importa quem fez? Comenta: arte ou slop.",
+      "script": "[curious] Esse vídeo também foi feito com IA, e eu tô te contando. Então me diz: se a skin é bonita, importa quem fez? Comenta: arte ou slop.",
+      "title": "Se a skin é bonita, importa se foi feita por IA? Arte ou slop?",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Comenta"
+      ],
+      "media": []
+    }
+  ]
+}

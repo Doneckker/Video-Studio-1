@@ -9,6 +9,19 @@ export type PresenterSpot = { x: number; y: number; height: number };
 export const FRAME_WINDOW: Rect = { x: 128, y: 532, w: 824, h: 474 };
 /** Faixa vermelha no topo do quadro (título da cena). */
 export const FRAME_BANNER: Rect = { x: 262, y: 418, w: 548, h: 60 };
+/** Margem do título até as pontas da faixa. */
+export const FRAME_BANNER_PAD_X = 16;
+/** Margem do texto (manchete, citação) dentro da janela do quadro. */
+export const FRAME_TEXT_PAD = { x: 48, y: 36 } as const;
+/**
+ * Centro vertical da moldura do quadro no cenário (y≈380 a 1080, sem as fitas): o "meio" da tela.
+ * Painéis no cenário aberto (manchete, citação) ficam centrados nessa altura.
+ */
+export const FRAME_CENTER_Y = 730;
+
+/** Mesma área com o mesmo topo, estendida para ficar centrada na altura do quadro. */
+export const centeredOnFrame = (box: Rect): Rect => ({ ...box, h: 2 * (FRAME_CENTER_Y - box.y) });
+
 /** Centro da fogueira (luz e brasas). */
 export const FIRE = { x: 540, y: 1580 } as const;
 

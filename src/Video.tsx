@@ -1,11 +1,14 @@
-import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
+import { useMemo } from "react";
+import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { AudioTrack } from "./components/AudioTrack";
 import { Captions } from "./components/Captions";
-import { useChannelFonts } from "./components/FontLoader";
+import { useChannelFonts, useChannelFontsReady } from "./components/FontLoader";
 import { PresenterTrack } from "./components/Presenter";
 import { SafeZones } from "./components/SafeZones";
 import { SceneFlash } from "./components/SceneFlash";
 import { Scenery } from "./components/Scenery";
+import { placeScenes } from "./lib/frame-text";
+import { sceneryCamera } from "./lib/motion";
 import { SceneRenderer } from "./scenes";
 import type { VideoData } from "./types";
 
@@ -15,22 +18,29 @@ import type { VideoData } from "./types";
  */
 export const Video: React.FC<{ data: VideoData }> = ({ data }) => {
   useChannelFonts();
-  const { fps } = useVideoConfig();
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  // Manchete e citação vão para o cenário com quadro quando o texto cabe (medido com as fontes).
+  const fontsReady = useChannelFontsReady();
+  const scenes = useMemo(() => (fontsReady ? placeScenes(data.scenes) : data.scenes), [fontsReady, data.scenes]);
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <Scenery scenes={data.scenes} />
-      {data.scenes.map((scene) => {
-        const from = Math.round(scene.start * fps);
-        const dur = Math.max(1, Math.round(scene.duration * fps));
-        return (
-          <Sequence key={scene.id} from={from} durationInFrames={dur} name={`${scene.id} · ${scene.layout}`}>
-            <SceneRenderer scene={scene} durationInFrames={dur} />
-          </Sequence>
-        );
-      })}
-      <PresenterTrack scenes={data.scenes} envelope={data.voiceEnvelope} />
-      <Captions words={data.words} scenes={data.scenes} />
-      <SceneFlash scenes={data.scenes} />
+      <Scenery scenes={scenes} />
+      {/* O conteúdo das cenas acompanha o zoom do cenário (fica alinhado ao quadro e à faixa). */}
+      <AbsoluteFill style={sceneryCamera(frame, durationInFrames)}>
+        {scenes.map((scene) => {
+          const from = Math.round(scene.start * fps);
+          const dur = Math.max(1, Math.round(scene.duration * fps));
+          return (
+            <Sequence key={scene.id} from={from} durationInFrames={dur} name={`${scene.id} · ${scene.layout}`}>
+              <SceneRenderer scene={scene} durationInFrames={dur} />
+            </Sequence>
+          );
+        })}
+      </AbsoluteFill>
+      <PresenterTrack scenes={scenes} envelope={data.voiceEnvelope} />
+      <Captions words={data.words} scenes={scenes} />
+      <SceneFlash scenes={scenes} />
       <AudioTrack data={data} />
       {data.showSafeZones ? <SafeZones /> : null}
     </AbsoluteFill>

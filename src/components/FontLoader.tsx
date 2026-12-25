@@ -3,6 +3,7 @@ import { continueRender, delayRender, staticFile } from "remotion";
 import { FONT_FILES } from "../config/theme";
 
 let loaded: Promise<void> | null = null;
+let ready = false;
 
 const loadAll = () => {
   if (!loaded) {
@@ -12,7 +13,9 @@ const loadAll = () => {
         await face.load();
         document.fonts.add(face);
       }),
-    ).then(() => undefined);
+    ).then(() => {
+      ready = true;
+    });
   }
   return loaded;
 };
@@ -28,4 +31,23 @@ export const useChannelFonts = () => {
         continueRender(handle);
       });
   }, [handle]);
+};
+
+/**
+ * true quando as fontes do canal já estão carregadas. Use antes de medir texto: até lá o
+ * quadro fica segurado (delayRender) e o componente renderiza de novo quando elas chegam.
+ */
+export const useChannelFontsReady = (): boolean => {
+  const [isReady, setReady] = useState(ready);
+  useEffect(() => {
+    if (isReady) return;
+    const handle = delayRender("Medindo texto com as fontes do canal");
+    loadAll()
+      .catch((err) => console.error(err))
+      .then(() => {
+        setReady(true);
+        continueRender(handle);
+      });
+  }, [isReady]);
+  return isReady;
 };

@@ -46,15 +46,17 @@ scripts/
     estudio.py                  atalhos: nova, previa, final, folhas, confere, planos
   tts/edge_tts_words.py         voz neural com tempos por palavra
   audio/generate-audio.mjs      síntese da trilha e dos efeitos
-  lib/                          utilidades (PNG, tamanho de imagem, ffmpeg/navegador)
+  lib/                          utilidades (PNG, tamanho e enquadramento de imagem,
+                                ffmpeg/navegador)
 
 src/                            Motor de vídeo (Remotion + React)
   config/                       video.ts (formato), theme.ts (identidade), layout.ts (posições)
   components/                   Scenery, Embers, Presenter, Captions, MediaView, Panel, Plaque,
-                                AudioTrack, SceneFlash, SafeZones, FontLoader
+                                AudioTrack, SceneFlash, SafeZones, FontLoader, FrameParts
   scenes/                       um componente por layout (Host, Frame, Showcase, Headline,
                                 Fact, Quote, Outro)
-  lib/                          catálogo, linha do tempo, movimento, assets
+  lib/                          catálogo, linha do tempo, movimento, assets, ajuste de texto,
+                                texto no quadro (frame-text)
   Video.tsx                     ordem das camadas
   Root.tsx, productions.ts      registra uma composição por productions/<slug>/video.json
   preview.ts                    composição "preview-layouts" com todos os layouts

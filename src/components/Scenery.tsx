@@ -1,7 +1,7 @@
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { FIRE } from "../config/layout";
 import { MOTION } from "../config/theme";
-import { clamp, flicker } from "../lib/motion";
+import { clamp, flicker, sceneryCamera } from "../lib/motion";
 import type { BackgroundId, Scene } from "../types";
 import { Embers } from "./Embers";
 
@@ -38,13 +38,11 @@ export const Scenery: React.FC<{ scenes: Scene[] }> = ({ scenes }) => {
     }
   }
 
-  const zoom = 1 + MOTION.sceneryZoom * interpolate(frame, [0, durationInFrames], [0, 1], clamp);
   const glow = flicker(t);
-  const origin = `${FIRE.x}px ${FIRE.y - 300}px`;
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
-      <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: origin }}>
+      <AbsoluteFill style={sceneryCamera(frame, durationInFrames)}>
         <Img src={staticFile(SRC.open)} style={{ width: "100%", height: "100%" }} />
         <AbsoluteFill style={{ opacity: frameOpacity }}>
           <Img src={staticFile(SRC.frame)} style={{ width: "100%", height: "100%" }} />

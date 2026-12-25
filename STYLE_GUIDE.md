@@ -32,14 +32,18 @@ x > 930 entre y 1000–1700) não recebem texto importante. Revise com `--safe-z
 
 Dois arquivos, usados em todos os vídeos, sem modificação:
 
-- **Com quadro** (`background-with-frame.png`): o quadro de ferro exibe a mídia da notícia.
+- **Com quadro** (`background-with-frame.png`): o quadro de ferro exibe a mídia da notícia e
+  também manchetes sem imagem e declarações, quando o texto cabe na janela.
   Área interna medida: x 128, y 532, 824 × 474 (`FRAME_WINDOW`). A faixa vermelha recebe o
   título da cena (`FRAME_BANNER`).
 - **Sem quadro** (`background-without-frame.png`): céu, ruínas e fogueira livres para o
-  apresentador, cartões flutuantes, manchetes e números.
+  apresentador, cartões flutuantes, manchetes com imagem e números. Painéis de manchete e
+  citação no cenário aberto ficam centrados na altura do quadro (`FRAME_CENTER_Y`), nunca
+  colados no topo com um vazio no meio da tela.
 
 O motor só adiciona camadas: pulsação da luz da fogueira, brasas subindo, vinheta e um zoom
-muito lento. A troca entre os dois cenários é uma fusão suave. A fogueira deve ficar visível na
+muito lento. O conteúdo das cenas (mídia no quadro, faixa, painéis) acompanha esse zoom para
+continuar alinhado ao cenário; apresentador e legendas ficam fixos. A troca entre os dois cenários é uma fusão suave. A fogueira deve ficar visível na
 maior parte do tempo (o apresentador fica à esquerda dela).
 
 ## 4. Tipografia
@@ -57,9 +61,9 @@ maior parte do tempo (o apresentador fica à esquerda dela).
 | `host` | sem quadro | gancho com título de impacto; comentários do apresentador |
 | `frame` | com quadro | imagens/capturas da notícia dentro do quadro oficial |
 | `showcase` | sem quadro | imagem grande em cartão de ferro flutuante |
-| `headline` | sem quadro | manchete real: veículo, data e título (+ imagem) |
+| `headline` | com quadro se couber | manchete real: veículo na faixa, data e título na janela; com imagem, painel no cenário aberto |
 | `fact` | sem quadro | número em destaque com contagem |
-| `quote` | sem quadro | declaração com autoria |
+| `quote` | com quadro se couber | declaração com autoria (faixa: "Declaração"); longa demais, painel no cenário aberto |
 | `outro` | sem quadro | pergunta final + "Conta nos comentários" |
 
 Ritmo típico de um Short: gancho (`host`) → contexto com imagens (`frame`) → evidência
