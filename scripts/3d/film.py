@@ -63,7 +63,7 @@ def voz(t,sc,cs,ws,mouth):
             break
     VOZ['ab']=.6*VOZ.get('_a',0)*(abs(t-VOZ.get('_t',-9))<.05)+(.4 if abs(t-VOZ.get('_t',-9))<.05 else 1)*m;VOZ['_a']=VOZ['ab'];VOZ['forma']=.6*VOZ['forma']+.4*fo;VOZ['_t']=t
     c=int(t/2.7);h=(math.sin(c*91.7)*.5+.5)*1.9+.2;VOZ['pisca']=max(0,1-abs(t-c*2.7-h)/.075)
-    b,e=F[n];am=sm((t-b)/.3)*(1-sm((t-e+.1)/.35))*(.72+.28*math.sin(t*5.2));p=n%3;GS[:]=[am*(p!=1),am*(p!=0),0]
+    b,e=F[n];am=sm((t-b)/.3)*(1-sm((t-e+.1)/.35))*(.72+.28*math.sin(t*5.2));p=n%3;GS[:]=[am*(p!=1),am*(p!=0),0];VOZ['maos']=(GS[0],GS[1])
 # ---- tempos e legendas
 MOUTH=None
 def falas(cs,sc,ws):

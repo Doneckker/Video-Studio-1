@@ -1,7 +1,8 @@
 """Folha das pecas prontas de pecas.py e dos cenarios de cada video. uso: python3 scripts/3d/catalogo.py [saida.png]"""
 import sys,os,pecas
 from pecas import *
-from cenas import dark_souls_lenha as ds,quarenta_e_oito as qo
+from cenas import dark_souls_lenha as ds,quarenta_e_oito as qo,bloodborne_monstro as bb
+from povo import *
 W,H=pecas.W,pecas.H=300,400;pecas.SS=1.5;t=2.3;K=[]
 def foto(nome,q,eye,at,fov=42,mood='forno',fires=(),**k):
     semente(7);im=tela(q,eye,at,fov,mood,fires,**k);im=Image.fromarray(im);ImageDraw.Draw(im).text((8,8),nome,font=ImageFont.truetype(os.path.join(ROOT,'public/fonts/AlegreyaSans-Black.ttf'),19),fill=(255,255,255),stroke_width=2,stroke_fill=(0,0,0));K.append(np.array(im))
@@ -15,4 +16,14 @@ foto('ardendo(Wm,t,k)',join(chao(),D,ardendo(Wm,t,1)),(2,7,22),(0,6,0),42);foto(
 foto('sombra(q,L,n,d)',join(ds.paredao(),put(D,(1,0,-2)),sombra(put(D,(1,0,-2)),(3,3,16),(0,0,1),-9.7)),(-2,8,24),(0,9,-6),50,'salao',[(3,4,18,2.2,1.2,.5,30)])
 foto('olho() + corrente()',join(ds.poco(),D,olho((-4,14,-6),3.2,1,0,-.3,-1,t),olho((4,14,-6),3.2,1,0,-.3,1,t),corrente((-2,5,1),(-5,24,-3),1,t),corrente((2,5,1),(5,24,-3),1,t)),(1,5,25),(0,9,-2),46,'vigilia',[(0,13,-3,1.5,.5,.12,8),(-5,10,9,.8,.8,1.,9)])
 for n,q,e,a,f,m,l in(('forno() bacia() fogueira()',join(forno(),bacia(),fogueira(t)),(2,8,30),(1,6,0),46,'forno',[luzf(t)]),('ds.terra()',ds.terra()[:3],(5,8,34),(0,9,0),50,'nevoa',()),('ds.cidade()',join(ds.chao_reino(),*[x for c in ds.cidade() for x in c[:2]]),(4,8,44),(0,24,-20),60,'ouro',()),('ds.templo()',ds.templo(),(3,10,26),(0,8,0),52,'salao',[(0,9,6,3,2,1,14)]),('ds.portal()',ds.portal()[0],(2,8,34),(0,12,0),52,'salao',[(3,9,14,3,2,1.2,16)]),('ds.sala2()',ds.sala2(),(0,8,24),(0,8,-6),52,'salao',[(-5,4,-12,3,1.4,.5,9),(3,8,10,1.6,1.,.6,14)]),('ds.campo()',ds.campo(),(6,12,34),(0,3,-6),48,'vigilia',[(5,14,18,1.5,1.1,.9,15)]),('CAMP',join(CAMP,flame((2.9,.5,2.2),t)),(4,8,26),(0,4,0),46,'fogo',FIRE(t)),('RUIN',RUIN,(4,9,40),(0,6,0),50,'lua',()),('SNOW + TREES + MOON',join(SNOW,TREES,MOON),(-2,9,-26),(4,14,40),54,'neve',()),('CAR',join(chao(),CAR),(9,7,17),(0,2,0),44,'lua',L1),('estrelas(1)',join(chao(),estrelas(1),D),(0,4,26),(0,13,0),56,'vigilia',L1)): foto(n,q,e,a,f,m,l)
+for n in MAOS:
+    q=posed(idle(t),'neutro',t=t,maos=n,hand=('L',(1.6,6.6,2.0)),pulso={'L':((0,1,0),(0,0,1))});c=palma(q[3],'L')[0];foto(f"maos='{n}'",q[:3],c+np.array([-2.2,.4,3.6]),c+np.array([0,.12,0]),26,'forno',[(4,8,8,1.6,1.1,.7,9)])
+OB=dict(bone='tocha',velho='forcado',ferreiro='tocha',pai='machado',curandeira='lampiao')
+for i in range(0,len(NOMES),3):
+    X=[]
+    for j,n in enumerate(NOMES[i:i+3]): o=OB.get(n);q,I_=morador(n,None,('bravo','medo','feliz','triste','serio')[(i+j)%5],((j-1)*4.4,0,0),0,t,k=j,obj=(o,'R',(-.1,1,.25)) if o else None,hand=('R',(-1.9,5.6,1.6)) if o else None);X+=[q,chama(I_['ponta'],t) if o=='tocha' else None]
+    foto(' '.join(NOMES[i:i+3]),join(chao(),*X),(0,6.6,27),(0,5.2,0),36,'salao',[(5,9,12,2.4,1.7,1.1,14)])
+foto('bb.fera_som(...) em sombra',join(ds.paredao(),sombra(put(bb.fera_som(idle(t,armL=(-14,0,60),armR=(-14,0,-58),foreL=(-10,0,52),foreR=(-10,0,-44),head=(-14,-62,0)),1,t),(0,0,-2)),(0,4,18),(0,0,1),-9.7)),(0,8,24),(0,8,-6),50,'salao',[(3,6,18,2.2,1.4,.8,30)])
+for n,q,e,a,f_,m,l in(('bb.rua()',join(*bb.rua()),(0,6,24),(0,8,0),52,'noite',[(0,9,10,1.6,1.0,.5,12)]),('bb.paredes_janela(x,acesa)',bb.paredes_janela(0,1),(-3,7,18),(0,7,0),42,'noite',[(0,7,3,2.4,1.4,.6,7)]),('bb.cemiterio()',bb.cemiterio(),(5,9,22),(0,6,-4),48,'tumba',[(5,9,14,.6,.6,.8,12)]),('bb.telhado()',join(bb.cemiterio(),bb.telhado()),(-6,19,18),(7,12,0),46,'tumba',[(0,20,10,.6,.6,.8,14)]),('bb.escadaria()',join(*(lambda x:x if isinstance(x[0],tuple) else (x,))(bb.escadaria())),(-3,8,30),(0,9,-4),50,'festa',[]),
+    ('bb.caixinha(giro,man)',put(bb.caixinha(20,60),(0,0,0),-20,2.4),(0,8,13),(0,4.4,0),44,'macro',[(4,9,8,2.4,1.6,.9,12)]),('bb.frasco()',bb.frasco(),(0,1.8,5),(0,1.0,0),32,'macro',[(1,2,2,1.4,.3,.3,3)]),('bb.broche()',bb.broche((0,0,0)),(.6,.4,3),(0,0,0),30,'macro',[(1,1,2,1.2,.7,.5,3)])): foto(n,q,e,a,f_,m,l,t=t)
 n=8;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalogo.png'),np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1])

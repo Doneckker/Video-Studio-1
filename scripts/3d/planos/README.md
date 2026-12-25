@@ -21,6 +21,8 @@ O `estudio.py nova` monta a cena. Momento que não for dito fica na mesma propor
 - `giro` (graus, de -15 a 15) e `perto` (de 0.9 a 1.2) mudam a câmera, para a cena não ficar igual à do outro vídeo.
 - A expressão de cada frase vem da cena original; para trocar, preencher `EMO['caminhos']`.
 - Trocar o som: preencher `EV['caminhos']`.
+- `ator`, `com`, `clima` e `alto` trocam os personagens, somam cenário e luz, mudam o clima e sobem a câmera: ver
+  "Figurantes" no [README do 3D](../README.md).
 
 Depois de cada vídeo aprovado, `python3 scripts/3d/estudio.py planos <slug>` coloca as cenas novas aqui.
 Se uma cena nova fizer o mesmo que uma daqui, fica só a melhor: ver "No fim de cada vídeo" no [README do 3D](../README.md).

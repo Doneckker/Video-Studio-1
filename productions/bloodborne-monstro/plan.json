@@ -1,0 +1,249 @@
+{
+  "slug": "bloodborne-monstro",
+  "title": "Em Bloodborne, o monstro é você",
+  "tema": "Bloodborne",
+  "pesquisa": "Bloodborne Yharnam",
+  "createdAt": "2026-12-25T11:29:15.055Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Em Bloodborne, o monstro não está atrás de você. O monstro é você.",
+      "script": "[dramatic] Em Bloodborne, o monstro não está atrás de você. [serious] O monstro é você.",
+      "title": "O monstro é você",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Bloodborne"
+      ],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Eu cheguei na cidade todo simpático. Levantei a mão pra dar oi. E a rua inteira veio pra cima de mim, com tocha e forcado.",
+      "script": "[amused] Eu cheguei na cidade todo simpático. Levantei a mão pra dar oi. [fearful] E a rua inteira veio pra cima de mim, com tocha e forcado.",
+      "title": "Cheguei simpático",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Levantei"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "Mas presta atenção no que eles gritam. Sai daqui! Você não é bem-vindo! É tudo culpa sua! Fera! Fera imunda! E estão falando comigo.",
+      "script": "[curious] Mas presta atenção no que eles gritam. Sai daqui! Você não é bem-vindo! É tudo culpa sua! [dramatic] Fera! Fera imunda! E estão falando comigo.",
+      "title": "O que eles gritam",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Sai",
+        "Fera"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "Pra eles, não tem herói nenhum chegando. Tem um estranho armado, no meio da noite, derrubando os vizinhos um por um.",
+      "script": "[serious] Pra eles, não tem herói nenhum chegando. Tem um estranho armado, no meio da noite, derrubando os vizinhos um por um.",
+      "title": "O lado deles",
+      "pose": "espada-sobre-ombro",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pra",
+        "Tem"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "E tudo começou com uma cura. Aquela cidade tinha um sangue que prometia curar qualquer doença. Vinha gente de longe só pra receber.",
+      "script": "[curious] E tudo começou com uma cura. Aquela cidade tinha um sangue que prometia curar qualquer doença. Vinha gente de longe só pra receber.",
+      "title": "A cura",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Vinha"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "Só que esse sangue cobrava depois. O corpo mudava. A cabeça ia embora. E todo vizinho começava a parecer um inimigo.",
+      "script": "[sad] Só que esse sangue cobrava depois. O corpo mudava. A cabeça ia embora. E todo vizinho começava a parecer um inimigo.",
+      "title": "O preço",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "Aqueles homens na rua estão caçando feras. Só não perceberam que já estão virando uma.",
+      "script": "[dramatic] Aqueles homens na rua estão caçando feras. [serious] Só não perceberam que já estão virando uma.",
+      "title": "Caçando feras",
+      "pose": "posicao-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Aqueles"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "E adivinha o que você usa pra se curar, luta após luta? O mesmo sangue.",
+      "script": "[sarcastic] E adivinha o que você usa pra se curar, luta após luta? [dramatic] O mesmo sangue.",
+      "title": "O mesmo sangue",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "Aí você encontra uma janela acesa. Do outro lado, uma menina. Os pais dela saíram, e não voltaram. Ela te pede ajuda, e te entrega uma caixinha de música.",
+      "script": "[curious] Aí você encontra uma janela acesa. Do outro lado, uma menina. Os pais dela saíram, e não voltaram. Ela te pede ajuda, e te entrega uma caixinha de música.",
+      "title": "A janela acesa",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "O pai dela é caçador, e às vezes ele esquece da própria família. Quando isso acontece, elas tocam a música, e ele lembra. Só que naquela noite, a mãe saiu pra buscar ele... e esqueceu a caixinha.",
+      "script": "[serious] O pai dela é caçador, e às vezes ele esquece da própria família. Quando isso acontece, elas tocam a música, e ele lembra. [sad] Só que naquela noite, a mãe saiu pra buscar ele... e esqueceu a caixinha.",
+      "title": "Pra ele lembrar",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "Eu achei o pai. Num cemitério, sozinho, de machado na mão. Já quase não tinha ninguém ali dentro.",
+      "script": "[dramatic] Eu achei o pai. Num cemitério, sozinho, de machado na mão. Já quase não tinha ninguém ali dentro.",
+      "title": "O pai",
+      "pose": "posicao-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Num"
+      ],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "Então eu toquei a música. Ele parou. Levou as mãos à cabeça. Por uns segundos, ele lembrou. E depois a fera voltou.",
+      "script": "[sad] Então eu toquei a música. Ele parou. Levou as mãos à cabeça. Por uns segundos, ele lembrou. [dramatic] E depois a fera voltou.",
+      "title": "Ele lembrou",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Levou"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "Quando acabou, eu achei a mãe, no telhado do lado. Com o broche vermelho que a menina tinha descrito. O jogo só dá a entender quem foi. Mas você sabe.",
+      "script": "[serious] Quando acabou, eu achei a mãe, no telhado do lado. Com o broche vermelho que a menina tinha descrito. O jogo só dá a entender quem foi. Mas você sabe.",
+      "title": "O broche vermelho",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "Agora volta lá na janela. Ela pergunta se você achou a mãe dela. E aí? O que você fala?",
+      "script": "[curious] Agora volta lá na janela. Ela pergunta se você achou a mãe dela. E aí? O que você fala?",
+      "title": "O que você fala?",
+      "pose": "bracos-cruzados",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c15",
+      "layout": "host",
+      "text": "Se você entrega o broche, ela chora. Se você manda ela pra um lugar seguro, ela agradece. Só que, nos dois casos, um dia você volta, e ela não está mais lá.",
+      "script": "[sad] Se você entrega o broche, ela chora. Se você manda ela pra um lugar seguro, ela agradece. [serious] Só que, nos dois casos, um dia você volta, e ela não está mais lá.",
+      "title": "A janela vazia",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c16",
+      "layout": "host",
+      "text": "Então quem era o monstro naquela noite? O pai, que esqueceu? A cidade, que atacou um estranho? Ou eu, que tentei ajudar?",
+      "script": "[curious] Então quem era o monstro naquela noite? O pai, que esqueceu? A cidade, que atacou um estranho? [dramatic] Ou eu, que tentei ajudar?",
+      "title": "Quem era o monstro?",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c17",
+      "layout": "host",
+      "text": "Pra mim, Bloodborne não é sobre matar feras. É sobre não virar uma. E sobre ter alguém que toque a música quando você esquecer quem é.",
+      "script": "[confident] Pra mim, Bloodborne não é sobre matar feras. É sobre não virar uma. E sobre ter alguém que toque a música quando você esquecer quem é.",
+      "title": "Alguém que toque a música",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pra",
+        "Bloodborne"
+      ],
+      "media": []
+    },
+    {
+      "id": "c18",
+      "layout": "outro",
+      "text": "E você? Contou a verdade, ou mentiu pra ela? Escreve verdade ou mentira aqui embaixo.",
+      "script": "[curious] E você? Contou a verdade, ou mentiu pra ela? Escreve verdade ou mentira aqui embaixo.",
+      "title": "Verdade ou mentira?",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Contou",
+        "Escreve"
+      ],
+      "media": []
+    }
+  ]
+}

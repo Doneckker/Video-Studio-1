@@ -19,14 +19,8 @@ Antes de produzir, dizer ao dono quais cenas serão reaproveitadas e quais serã
 
 ## Pedidos do dono do canal para os próximos vídeos
 
-Aplicar já no próximo vídeo 3D e riscar daqui quando estiver feito:
-
-1. **Dedos do Donecker com mais movimento.** Hoje a mão é uma peça só, fechada (`handL` e `handR` em `don.py`);
-   a única mão aberta é `mao_aberta()`, parada. Caminho: juntas para o polegar, o indicador e os outros dedos, poses
-   prontas (punho, aberta, apontar, segurar, contar), um movimento leve quando ele está parado e gestos na fala.
-   Cor, tamanho e desenho da mão continuam os mesmos.
-2. **Figurantes mais trabalhados.** Hoje `gente()` tem um corpo simples e um rosto parado. Caminho: piscar e mudar de
-   expressão, mãos e pernas que se movem, roupas, cabelos e objetos variados, e cada um com seu próprio ritmo.
+Aplicar já no próximo vídeo 3D e riscar daqui quando estiver feito. Lista vazia agora: os dedos que se movem e os
+figurantes trabalhados entraram no vídeo do Bloodborne e valem para todos (ver "Mãos" e "Figurantes").
 
 ## Fazer um vídeo
 
@@ -85,13 +79,14 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `estudio.py` | Atalhos: rascunho das cenas, prévia, final, folhas de quadros, conferência, catálogo e comparação com o GitHub |
 | `cenas/<slug>.py` | Tudo que é de um vídeo só: cenas (`SC`), emoções (`EMO`), textos (`titulos`) e som (`EV`, `curvas`, `CORTE`) |
 | `planos/` | Catálogo das cenas prontas de cada vídeo, com fotos, momentos e som (gerado por `estudio.py planos`) |
+| `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão e corpo virando fera |
 | `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes |
-| `don.py` | O boneco: corpo, juntas, capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
+| `don.py` | O boneco: corpo, juntas, dedos (`MAOS`), capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
 | `film.py` | Motor: fala, piscar, gestos, legendas e render |
 | `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso e sempre que muda |
 | `align.py` | Alinha o áudio da narração ao roteiro e mede a abertura da boca |
 | `mix.py` | Junta vídeo, narração, trilha e efeitos, e acerta o volume final |
-| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/` e o piano original |
+| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha e o piano original. `sons.py toc vidro` refaz só esses |
 | `modelo.py`, `catalogo.py` | Geram `modelo.png` e `catalogo.png` |
 
 Também dá para usar uma peça que ficou no arquivo de outro vídeo: `from cenas.dark_souls_lenha import templo`.
@@ -109,8 +104,31 @@ Também dá para usar uma peça que ficou no arquivo de outro vídeo: `from cena
 - `tela(malha, olho, alvo, abertura, clima, luzes)` é a câmera. Os climas estão em `G`, e `clima(a,b,k)` mistura dois.
 - `rampa(u,a,b)` vai de 0 a 1 entre dois instantes; `mix(a,b,k)` e `pm(pose1,pose2,k)` misturam pontos e poses.
 - Cenário novo: função com `@unico` que começa com `semente(n)`. Assim ele é montado uma vez e sai sempre igual.
-- `EV['cena']` lista `(som, instante, volume)`. `curvas()` traz os volumes da trilha, da fogueira e do piano.
+- `EV['cena']` lista `(som, instante, volume[, segundos])`; o último valor corta o som com saída suave. `curvas()` traz os volumes da trilha, da fogueira e do piano.
 - `align.py`: `INI` é o silêncio antes da primeira palavra e `EX`, os respiros no fim de cada cena.
+
+### Mãos
+
+Parado, o Donecker mexe os dedos sozinho, e a mão abre nos gestos da fala. Para um gesto certo:
+
+    q=posed(pose,None,t=t,hand=(('R',(-1.5,6.4,2.2)),),maos={'R':'um'},pulso={'R':((-.1,1,.1),(0,0,1))})
+
+- `hand`: onde o pulso fica, no espaço do peito (x para a esquerda dele, y para cima, z para a frente). Um lado ou os dois.
+- `maos`: pose dos dedos, uma de `MAOS` (`punho`, `aberta`, `reta`, `solta`, `apontar`, `segurar`, `pinca`, `garra`, `um`,
+  `dois`, `tres`, `bater`) ou `(pose, pose, mistura)`. Vale para as duas mãos ou por lado.
+- `pulso`: para onde apontam os dedos e para onde olha a palma. Sem isso, a mão segue o antebraço.
+- `palma(W,'R',p,f,th)` devolve o ponto onde o objeto encosta na mão. `peito(ponto,lugar,giro)`, no arquivo do Bloodborne,
+  leva um ponto do cenário para o espaço do peito, para a mão alcançar um objeto parado.
+
+### Figurantes
+
+    q,I_=morador('mulher',vive('mulher',t,i),'medo',(3,0,-4),-20,t,k=i,obj=('tocha','R',(-.1,1,.3)),voz=.4)
+
+- `morador()` devolve a malha e um dict com as juntas (`W`), `g` (leva um ponto dele para o mundo) e `ponta` (do objeto).
+- `k` muda o ritmo: dois moradores iguais com `k` diferente não piscam nem balançam juntos. `voz` abre a boca, `fera` de 0 a 1
+  transforma o rosto, e `pelo(W,k)` acrescenta focinho, orelhas e garras, bom para projetar em sombra.
+- Em cena pronta, `usa('cena',ator=f)` troca quem aparece, `com=f` acrescenta malha e luz, `clima='nome'` troca o clima e
+  `alto=(a,b)` sobe a câmera. Exemplos em `cenas/bloodborne_monstro.py` (`ator_fila`, `ator_cacadores`, `com_pedra`).
 
 ## O que aprendemos
 
@@ -123,6 +141,13 @@ Também dá para usar uma peça que ficou no arquivo de outro vídeo: `from cena
 - **Close de olhos:** `VOZ['pisca']=0`, para ele não piscar bem na hora.
 - **Som:** a voz precisa ficar pelo menos 8 dB acima do fundo; o `confere` mede por cena. No vídeo do Dark Souls, o piano
   de "espelho" ficou a 4 dB e a trilha de "mil-anos" a 7: baixar um pouco nos próximos.
+- **Sombra conta a história sem mostrar violência.** Para ler como fera: cabeça de perfil, braços abertos e poucas sombras por
+  vez. Dez juntas viram uma mancha preta.
+- **Gola e chapéu escondem o rosto.** Com ele ajoelhado ou de cabeça baixa, descer a câmera até a altura do peito.
+- **Objeto na mão:** virar a frente dele para a câmera e segurar abaixo do queixo. De costas, a tampa tapa o rosto.
+- **Primeira pessoa:** `sem` com `head` e `cape` deixa só os braços. Foi assim que ele tocou a caixinha.
+- **Neblina e câmera longe não combinam.** Quando `perto` ou `alto` afastam a câmera, usar um clima com menos neblina.
+- **Legenda fica a 72% da altura.** O que importa na cena precisa estar acima disso.
 - **Música do jogo não entra.** Compor uma melodia própria em `sons.py` com a mesma emoção.
 
 ## Regras

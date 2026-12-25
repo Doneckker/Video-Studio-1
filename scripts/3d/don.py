@@ -155,6 +155,7 @@ def donecker(face='neutro'):
         for z in(-1,1): lathe(m,[(0,.13),(.08,.07)],'sword','buck',f(x,1.72,z*.2),Rw@rot('x',90*z),seg=6)
     lathe(m,[(1.94,.14),(3.85,.125)],'sword','wood',o,Rw,seg=7);lathe(m,[(3.85,.21),(4.17,.21)],'sword','steel2',o,Rw,seg=8)
     for q in range(8): lathe(m,[(2.05+q*.23,.165),(2.13+q*.23,.165)],'sword','belt',o,Rw,seg=7)
+    for n_ in 'RL': box(m,(0,0,0),(1,1,1),'hand'+n_,'dark')   # base do polegar: a posicao vem de mao()
     T=np.array(m.t);C=np.array(m.c);E=np.array(m.e,float);jj=np.array(m.j);k=np.isin(jj,['head','hat']);pv=np.array([0,6.95,0]);T[k]=(T[k]-pv)*1.14+pv
     return T,C,np.array(m.j),E
 J={'root':(None,(0,0,0)),'hips':('root',(0,4.6,0)),'spine':('hips',(0,4.7,0)),'head':('spine',(0,6.95,0)),'hat':('head',(0,8.7,0)),'sword':('spine',(0,5.12,0)),
@@ -185,6 +186,52 @@ def reach(W,n,T):
     p=Rs@np.array([s*1.,-.8,-.3]);p-=v*(p@v);p/=np.linalg.norm(p);E=S+v*x+p*hh;T=S+v*L
     R1=align(Rs@d0,E-S)@Rs;W['arm'+n]=(R1,S-R1@S0);R2=align(R1@d0,T-E)@R1;pe=S0+d0*a
     W['fore'+n]=W['hand'+n]=(R2,E-R2@pe)
+# ---------- maos: dedos com juntas. Punho fechado = o desenho original da folha modelo.png
+# pose: [indicador 1a e 2a junta, medio, anelar, mindinho (graus: 0 esticado, 90 dobrado)], leque dos dedos (graus) e polegar (meio, ponta)
+# polegar: x = para o lado da palma, y = para o pulso, z = para fora
+_PL=dict(fechado=((.20,.184,.374),(.20,-.144,.286)),aberto=((.07,.02,.44),(.05,-.17,.70)),solto=((.13,.03,.41),(.20,-.25,.43)),pinca=((.24,.02,.42),(.45,-.28,.25)),segura=((.24,.05,.44),(.43,-.16,.38)),dentro=((.24,.06,.36),(.36,-.16,.06)))
+_mp=lambda d,l,p:np.array([*d,l,*sum(_PL[p],())],float)
+MAOS={'punho':_mp((90,)*8,0,'fechado'),'aberta':_mp((4,6,2,5,3,6,6,8),9,'aberto'),'reta':_mp((0,)*8,0,'solto'),'solta':_mp((30,36,40,42,48,46,54,50),2,'solto'),'apontar':_mp((2,4)+(90,)*6,0,'fechado'),
+ 'segurar':_mp((58,62,62,62,66,62,70,62),0,'segura'),'pinca':_mp((65,60,46,40,34,34,24,30),4,'pinca'),'garra':_mp((-12,62,-14,64,-12,62,-8,58),13,'aberto'),
+ 'um':_mp((2,4)+(90,)*6,0,'dentro'),'dois':_mp((2,4,2,4)+(90,)*4,7,'dentro'),'tres':_mp((2,4,2,4,2,4,90,90),8,'dentro'),'bater':_mp((78,92,80,92,84,92,88,92),0,'fechado')}
+_IB=[(p,q) for f in((0,1,2,3),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)) for p in((f[0],f[1],f[2]),(f[0],f[2],f[3])) for q in p];_IB=np.array([q for _,q in _IB]).reshape(12,3)
+_CB=np.array([(a,b,d) for b in(-1,1) for a,d in((-1,-1),(1,-1),(1,1),(-1,1))],float)/2
+def _cx(o,sz,R=I,tap=(1,1)): p=_CB*np.array(sz);k=_CB[:,1]>0;p[k]*=[tap[0],1,tap[1]];return (p@np.asarray(R).T+np.array(o))[_IB]
+def dedos(p,t=0,vivo=0,fase=0):
+    """pose de mao pelo nome, ou (pose, pose, mistura); vivo = quanto os dedos se mexem sozinhos"""
+    if isinstance(p,str): p=MAOS[p]
+    elif isinstance(p,tuple): p=dedos(p[0])*(1-p[2])+dedos(p[1])*p[2]
+    p=np.array(p,float)
+    if vivo: q=np.arange(8)//2;p[:8]+=vivo*(6*np.sin(t*1.5+q*.75+fase)+3*np.sin(t*2.7+q*1.3+fase*2));p[12]+=.02*vivo*math.sin(t*1.7+fase)
+    return p
+def mao(s,p):
+    """malha da mao em repouso (144 triangulos, na ordem do boneco), e a ponta e a direcao de cada dedo. s: 1 esquerda, -1 direita"""
+    Rz=rot('z',s*13);c=np.array([s*1.12,6.3,0])+Rz@np.array([0,-2.46,0]);ab=1-min(1,max(0,p[:8].mean()/90));L=[_cx((0,0,0),(.50-.17*ab,.52,.56+.03*ab),I,(.9,.9))];tips=[]
+    for i in range(4):   # do mindinho ao indicador
+        a,b=p[(3-i)*2],p[(3-i)*2+1];z=-.2+i*.135;R=rot('x',(i-1.5)*-p[8]*(1-min(1,max(0,a)/90)))@rot('z',-s*a);R2=R@rot('z',-s*b);k=np.array([s*.02,-.30,z]);g=.06*(1-min(1,max(0,a)/90));l2=.2+.10*(1-min(1,max(0,b)/90))
+        L.append(_cx(k+R@np.array([0,(g-.32)/2,0]),(.17,.32+g,.125),R));j=k+R@np.array([0,-.32,0]);L.append(_cx(j+R2@np.array([0,.02-l2/2,0]),(.12,l2,.12),R2));tips.append((j+R2@np.array([0,.02-l2,0]),R2@np.array([0,-1.,0])))
+    B=np.array([-s*.08,.14,.20]);mi=p[9:12]*[-s,1,1];pt=p[12:15]*[-s,1,1];d=pt-mi;n=np.linalg.norm(d);L.append(_cx((mi+pt)/2,(.17,n,.16),align(np.array([0,-1.,0]),d)));tips.append((pt,d/n))
+    L.append(_cx((s*(.24-.085*ab),.02,0),(.07,.38,.4)));d=mi-B;n=np.linalg.norm(d);L.append(_cx((B+mi)/2,(.17,n+.08,.19),align(np.array([0,-1.,0]),d)))
+    return np.concatenate(L)@Rz.T+c,[(c+Rz@a,Rz@b) for a,b in tips]
+def base_mao(s): Rz=rot('z',s*13);return np.stack([Rz@np.array([0,-1.,0]),Rz@np.array([-s,0,0.]),np.array([0,0,1.])],1)   # colunas: dedos, palma, polegar
+def vira(W,n,dedo,palma,k=1.,mundo=False):
+    """gira o pulso: para onde apontam os dedos e a palma, no espaco do personagem (x = esquerda dele, z = frente). k mistura com a pose natural"""
+    s=1 if n=='L' else -1;Q=I if mundo else W['root'][0];f=np.array(dedo,float);f/=np.linalg.norm(f);p=np.array(palma,float);p-=f*(p@f);p/=np.linalg.norm(p);th=np.cross(p,f)*s;R=Q@np.stack([f,p,th],1)@base_mao(s).T;R0=W['hand'+n][0]
+    if k<1: u,_,v=np.linalg.svd(R0*(1-k)+R*k);R=u@np.diag([1,1,np.linalg.det(u@v)])@v
+    pv=np.array(J['hand'+n][1],float);W['hand'+n]=(R,R0@pv+W['hand'+n][1]-R@pv)
+def empunha(W,n,eixo):
+    """fecha a mao em volta de um cabo com a direcao eixo (o polegar aponta para ela)"""
+    s=1 if n=='L' else -1;Q=W['root'][0];a=np.array(eixo,float);a/=np.linalg.norm(a);f=Q.T@W['fore'+n][0]@base_mao(s)[:,0];f=f-a*(f@a);f/=np.linalg.norm(f);vira(W,n,f,np.cross(f,a)*s)
+def palma(W,n,p=0.,f=0.,th=0.):
+    """ponto junto da mao: p para fora da palma, f na direcao dos dedos, th para o polegar; e a rotacao da mao (colunas: dedos, palma, polegar)"""
+    s=1 if n=='L' else -1;R,b=W['hand'+n];B=R@base_mao(s);Rz=rot('z',s*13);c=np.array([s*1.12,6.3,0])+Rz@np.array([0,-2.46,0]);return R@c+b+B@np.array([f,p,th],float),B
+def maos_de(maos,t,sword=None,vivo=.55):
+    """poses das duas maos. None = soltas, com vida propria, e abrindo nos gestos da fala; na espada, punho"""
+    r={}
+    for n,i in(('L',0),('R',1)):
+        q=maos.get(n) if isinstance(maos,dict) else maos
+        r[n]=dedos(q,t,vivo*.35,i*2.1) if q is not None else MAOS['punho'] if sword else dedos(('solta','aberta',min(1,VOZ['maos'][i]*.95)),t,vivo,i*2.1)
+    return r
 JAG=np.random.default_rng(9).uniform(0,1,64)
 def cape(W,t=0,wind=.25,back=0):
     """cloth sheet attached to the shoulders, waves with time"""
@@ -230,14 +277,14 @@ def strip(m,top,bot,c,eps):
     k=col(c,0) if isinstance(c,str) else c;f=lambda p:np.array([p[0],p[1],fz(*p)+eps])
     for i in range(len(top)-1):
         a,b,d,e=f(top[i]),f(top[i+1]),f(bot[i+1]),f(bot[i]);m.tri(a,b,d,k,'head');m.tri(a,d,e,k,'head')
-def rosto(e,ab=0,forma=0):
-    """ab: abertura 0..1; forma: -1 bico (o,u) .. 1 larga (i,e)"""
-    m=M();S=P['skin']
+def rosto(e,ab=0,forma=0,pele=None,iris=None,sobr=None,mm=None):
+    """ab: abertura 0..1; forma: -1 bico (o,u) .. 1 larga (i,e). pele, iris, sobr: cores de outros personagens"""
+    m=mm or M();S=P['skin'] if pele is None else pele;iris=P['iris'] if iris is None else iris;sobr=P['blk'] if sobr is None else sobr
     for s,L in((-1,'R'),(1,'L')):
         x=s*.47;y=8.02;z=e['olho'];rx,ry=.27*z,.33*z;ab_=e['pal']<.86
         if ab_: decal(m,ell(x,y,rx+.035,ry+.035,12),'blk',.03);decal(m,ell(x,y-.01,rx,ry,12),'white',.045)
         ir=.165*e['iris'],.23*e['iris'];dx=.045-s*.03+e['ox']*1.3;dy=-.02+e['oy']*1.3
-        if ab_: decal(m,ell(x+dx,y+dy,*ir,10),'iris',.06);decal(m,ell(x+dx,y+dy+.02,ir[0]*.55,ir[1]*.6,8),'blk',.072);decal(m,ell(x+dx-.05,y+dy+.12*e['iris'],.05,.06,6),'white',.085)
+        if ab_: decal(m,ell(x+dx,y+dy,*ir,10),iris,.06);decal(m,ell(x+dx,y+dy+.02,ir[0]*.55,ir[1]*.6,8),'blk',.072);decal(m,ell(x+dx-.05,y+dy+.12*e['iris'],.05,.06,6),'white',.085)
         xs=np.linspace(-1,1,7)*(rx+.055);w=rx+.055
         h=y+ry*1.05-2.0*ry*min(1,e['pal']);ln=[(x+q,h+s*q/w*e['inc']*.30*(1-.6*max(0,e['pal']-.6)/.4)+(.05*(1-(q/w)**2))*(1-2*(e['pal']>.8))) for q in xs]
         if e['pal']>.03 or abs(e['inc'])>.1:
@@ -249,7 +296,7 @@ def rosto(e,ab=0,forma=0):
             g=[(x+q,y-ry-.05+(2*ry)*e['baixo']+.06*(1-(q/w)**2)) for q in xs];strip(m,g,[(x+q,min(l[1],y-(ry+.07)*math.sqrt(max(0,1-(q/w)**2*.93)))) for q,l in zip(xs,g)],S,.09)
             if e['pal']<.9: strip(m,[(a,b+.018) for a,b in g],[(a,b-.018) for a,b in g],'blk',.095)
         an=s*e['ang'+L];by=y+.37+e['alt'+L];c,si=math.cos(an),math.sin(an)
-        p=[(-.34,-.05),(0,-.07),(.34,-.05),(.36,.05),(0,.1),(-.36,.05)];decal(m,[(x+a*c-b*si,by+a*si+b*c) for a,b in p],'blk',.2)
+        p=[(-.34,-.05),(0,-.07),(.34,-.05),(.36,.05),(0,.1),(-.36,.05)];decal(m,[(x+a*c-b*si,by+a*si+b*c) for a,b in p],sobr,.2)
     ab=max(ab,e['ab']);w=.27*e['larg']*(1+.22*forma)*(1-.10*ab);y0=7.43+.05*ab;us=np.linspace(-1,1,9);t=[];b=[]
     for u in us:
         k=(1-u*u);cv=y0+.10*e['sorr']*(u*u-.35)+.05*e['tor']*u;t.append((u*w,cv+(.012+.07*ab)*k**.6));b.append((u*w,cv-(.012+(.25-.04*forma)*ab)*k**.6))
@@ -259,20 +306,26 @@ def rosto(e,ab=0,forma=0):
         th=min(.075,.32*ab);tb=[(a,max(q-th,r)) for (a,q),(_,r) in zip(t,b)];strip(m,t[1:-1],tb[1:-1],'white',.072)
         if ab>.32: strip(m,[(a,min(q,r+.09*ab+.02)) for (a,q),(_,r) in zip(t,b)][2:-2],b[2:-2],srgb('#d0504a'),.07)
     T=np.array(m.t);pv=np.array([0,6.95,0]);return (T-pv)*1.14+pv,np.array(m.c)
-VOZ=dict(ab=0,forma=0,pisca=0,expr=None)   # preenchido pelo filme a cada quadro
+VOZ=dict(ab=0,forma=0,pisca=0,expr=None,maos=(0,0))   # preenchido pelo filme a cada quadro
 _c={}
-def posed(pose,face='neutro',move=(0,0,0),yaw=0,t=0,wind=.25,back=0,sword=None,hand=None,fala=True,sem=()):
-    """face: nome ou dict de expressao; None usa a emocao da narracao. sem: juntas escondidas"""
+def posed(pose,face='neutro',move=(0,0,0),yaw=0,t=0,wind=.25,back=0,sword=None,hand=None,fala=True,sem=(),maos=None,pulso=None):
+    """face: nome ou dict de expressao; None usa a emocao da narracao. sem: juntas escondidas
+    hand: (lado, ponto) ou varios, no espaco do peito. maos: pose dos dedos, para as duas ou {'L':..,'R':..}; ver MAOS e maos_de()
+    pulso: {'R':(para onde apontam os dedos, para onde olha a palma[, mistura])}"""
     global rng
     if 'b' not in _c: v=rng;rng=np.random.default_rng(4);_c['b']=donecker();rng=v   # sorteio fixo: sempre o boneco da folha modelo.png
     T,C,Jn,E=_c['b'];W=mats(pose,move,yaw)
     if sword: grip(W,*sword)
-    if hand: reach(W,hand[0],W['spine'][0]@np.array(hand[1],float)+W['spine'][1])
+    for h in(() if not hand else (hand,) if isinstance(hand[0],str) else hand): reach(W,h[0],W['spine'][0]@np.array(h[1],float)+W['spine'][1])
+    for n,v in(pulso or {}).items(): vira(W,n,*v)
     e=dict((VOZ['expr'] or expr('neutro')) if face is None else expr(face) if isinstance(face,str) else face)
     if e['pal']<.9: e['pal']=e['pal']+(1-e['pal'])*VOZ['pisca']
-    ft,fc=rosto(e,VOZ['ab'] if fala else 0,VOZ['forma'] if fala else 0);o=np.empty_like(T);keep=~np.isin(Jn,list(sem))
-    for k in W:
+    ft,fc=rosto(e,VOZ['ab'] if fala else 0,VOZ['forma'] if fala else 0);o=np.empty_like(T);keep=~np.isin(Jn,list(sem));W['maos']=mp=maos_de(maos,t,sword)
+    for k in J:
         s=Jn==k
-        if s.any(): o[s]=T[s]@W[k][0].T+W[k][1]
+        if s.any(): o[s]=(mao(1 if k=='handL' else -1,mp[k[-1]])[0] if k[:4]=='hand' else T[s])@W[k][0].T+W[k][1]
     ft=ft@W['head'][0].T+W['head'][1]
-    a,b,c=cape(W,t,wind,back);a[...,1]=np.maximum(a[...,1],.06);return np.concatenate([o[keep],ft,a]),np.concatenate([C[keep],fc,b]),np.concatenate([E[keep],np.zeros(len(ft)),c]),W
+    a,b,c=cape(W,t,wind,back);a[...,1]=np.maximum(a[...,1],.06)
+    if 'head' in sem: ft,fc=ft[:0],fc[:0]   # primeira pessoa: sem rosto
+    if 'cape' in sem: a,b,c=a[:0],b[:0],c[:0]
+    return np.concatenate([o[keep],ft,a]),np.concatenate([C[keep],fc,b]),np.concatenate([E[keep],np.zeros(len(ft)),c]),W

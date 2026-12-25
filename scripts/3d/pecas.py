@@ -161,7 +161,9 @@ G=dict(
  neve=dict(sun=(-.5,.7,-.3),sunc=(.45,.55,.85,.4),amb=((.14,.16,.22),(.22,.26,.38)),fog=((.20,.25,.36),.021,(.07,.09,.16),.9),expo=1.25,bloom=.55))
 W=H=SS=0
 def cam(q,eye,at,fov,mood,fires=(),cen=(0,4,0),ext=20,shake=0,t=0,**k):
-    eye=olhar(eye,at);a=dict(G[mood]);a.update(k);s=np.array([math.sin(t*61),math.cos(t*53),math.sin(t*47)])*shake
+    eye=olhar(eye,at);z=USO[-1] if USO else None;a=dict(G[z.clima if z and z.clima else mood]);a.update(k);
+    if z and z.com: q,fires=z.com(z,q,fires)
+    s=np.array([math.sin(t*61),math.cos(t*53),math.sin(t*47)])*shake
     return render(*q,W,H,np.array(eye,float)+s,np.array(at,float)+s*.7,fov,fires=fires,ext=ext,cen=cen,ss=SS,**a)
 FIRE=lambda t,k=1:[(2.9,2.2,2.6,3.1*k*(1+.13*math.sin(t*11)+.08*math.sin(t*23+1)),1.35*k,.42*k,5.2)]
 def idle(t,**k):
@@ -174,7 +176,18 @@ def stance(am=1,low=0,**k):
 def sitp(t,**k):
     d={'bob':-3.05+.03*math.sin(t*2),'spine':(10,0,0),'head':(6+2*math.sin(t*.8),14,0),'thighL':(-78,0,7),'thighR':(-78,0,-7),'shinL':(74,0,0),'shinR':(74,0,0),'armL':(-28,0,3),'armR':(-28,0,-3),'foreL':(-42,0,0),'foreR':(-42,0,0)};d.update(k);return d
 GUARD=((-.05,4.75,1.55),(-.12,.80,.55))
-DN=lambda *a,**k:posed(*a,**k)[:3]
+def DN(*a,**k):
+    """malha do Donecker. Numa cena emprestada com usa(ator=...), quem entra no lugar dele vem de la"""
+    if USO and USO[-1].ator:
+        s=USO[-1];s.n+=1;q=s.ator(s,s.n-1,*a,**k)
+        if q is not None: return q
+    return posed(*a,**k)[:3]
+def figurante(i,q,*a,**k):
+    """put() de um figurante que usa(ator=...) pode trocar; no ator, o numero dele chega como 'f0', 'f1'..."""
+    if USO and USO[-1].ator:
+        s=USO[-1];x=s.ator(s,f'f{i}',q,*a,**k)
+        if x is not None: return x
+    return put(q,*a,**k)
 def fallpose(k): return {'root':(-86*k,0,0),'armL':(-60*k,0,50*k),'armR':(-60*k,0,-50*k),'thighL':(-20*k,0,0),'shinL':(35*k,0,0),'head':(-14*k,0,0)}
 # ---- tempo da fala, luz e fogo
 FALAS={}   # cena -> [(palavra sem pontuacao, inicio, fim)], preenchido por timeline()
@@ -194,8 +207,10 @@ class usa:
       'caminhos':usa('escolha',acender='ficar',ou='partir',jogo=.8,textos={'ACENDER':'FICAR','DEIXAR APAGAR':'PARTIR'},giro=12,perto=1.1)
     Cada momento (lista em planos/README.md) recebe o comeco da palavra nova que dispara a acao, (palavra, repeticao, fim)
     ou uma fracao da cena, de 0 a 1. O que nao for dito fica na mesma proporcao da cena original.
-    textos: troca os textos grandes; {} mantem os originais e None (padrao) nao mostra nenhum. giro (graus) e perto mudam a camera."""
-    def __init__(s,cena,textos=None,giro=0,perto=1,**m): s.chave,s.cena,s.textos,s.giro,s.perto,s.m,s.nome,s.D=cena,cena.split('/')[-1],textos,giro,perto,m,None,1   # 'video/cena' quando o nome se repete
+    textos: troca os textos grandes; {} mantem os originais e None (padrao) nao mostra nenhum. giro (graus) e perto mudam a camera.
+    ator(s,n,pose,rosto,lugar,giro,**k): poe outra malha no lugar do n-esimo Donecker da cena (com a mesma pose, por exemplo um morador()) ou do
+    figurante 'f0', 'f1'...; None deixa como esta. com(s,malha,luzes): acrescenta coisas e luzes a cena pronta. clima: troca o clima. alto=(a,b): sobe a camera, de a no comeco ate b no fim. Em s: u, D e t."""
+    def __init__(s,cena,textos=None,giro=0,perto=1,ator=None,com=None,clima=None,alto=(0,0),**m): s.ator,s.com,s.clima,s.alto,s.n,s.u,s.t=ator,com,clima,alto,0,0,0;s.chave,s.cena,s.textos,s.giro,s.perto,s.m,s.nome,s.D=cena,cena.split('/')[-1],textos,giro,perto,m,None,1   # 'video/cena' quando o nome se repete
     def liga(s,nome):
         if s.chave not in PLANOS: raise ValueError(f'"{nome}" usa a cena "{s.chave}", que nao existe (ver planos/README.md)')
         s.nome,s.p=nome,PLANOS[s.chave];x=set(s.m)-set(s.p['fr'])
@@ -213,13 +228,13 @@ class usa:
         s.D=D;USO.append(s)
         try: return f(*a)
         finally: USO.pop()
-    def __call__(s,u,D,t): return s._faz(s.p['f'],D,u,D,t)
+    def __call__(s,u,D,t): s.n,s.u,s.t=0,u,t;return s._faz(s.p['f'],D,u,D,t)
     def som(s,d): return s._faz(s.p['som'],d,d) if s.p['som'] else []
     def titulos(s,a,name,u,D,t): return a if s.textos is None or not s.p['titulos'] else s._faz(s.p['titulos'],D,a,s.cena,u,D,t)
 def olhar(eye,at):
     """camera da cena emprestada: gira em volta do alvo e chega perto"""
-    if not USO or (USO[-1].giro==0 and USO[-1].perto==1): return eye
-    a=np.array(at,float);e=a+(np.array(eye,float)-a)@rot('y',USO[-1].giro).T/USO[-1].perto;e[1]=max(e[1],.6);return e
+    if not USO or (USO[-1].giro==0 and USO[-1].perto==1 and USO[-1].alto==(0,0)): return eye
+    a=np.array(at,float);e=a+(np.array(eye,float)-a)@rot('y',USO[-1].giro).T/USO[-1].perto;a_,b_=USO[-1].alto;e[1]=max(e[1]+a_+(b_-a_)*sm(USO[-1].u/USO[-1].D),.6);return e
 def rampa(u,a,b): return sm((u-a)/(b-a)) if a!=b else float(u>=a)
 def pm(a,b,k): return {j:(a.get(j,0)*(1-k)+b.get(j,0)*k if j=='bob' else tuple(mix(a.get(j,(0,0,0)),b.get(j,(0,0,0)),k))) for j in set(a)|set(b)}
 def clima(a,b,k):
