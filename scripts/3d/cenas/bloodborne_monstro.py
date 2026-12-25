@@ -11,7 +11,6 @@ G.update(
  fila=dict(sun=(.35,.55,.75),sunc=(.62,.50,.42,.55),amb=((.08,.07,.075),(.17,.155,.18)),fog=((.085,.075,.09),.0055,(.03,.026,.036),.9),expo=1.25,bloom=.5),
  caca=dict(sun=(.4,.8,-.5),sunc=(.50,.54,.74,.6),amb=((.07,.07,.085),(.17,.175,.24)),fog=((.10,.11,.16),.0085,(.035,.036,.06),.9),expo=1.3,bloom=.55),
  macro=dict(sun=(-.5,.7,.4),sunc=(.30,.24,.20,.4),amb=((.05,.04,.045),(.09,.08,.10)),fog=((.035,.028,.04),.006,(.012,.010,.018),.9),expo=1.25,bloom=.6))
-em_=lambda c:(lambda p,n=0,fim=False:em(c,p,n,fim))
 # ---- cenarios
 def blocos(m,x0,x1,y0,y1,z,cor,seed=1,furo=None,h=(1.5,2.1),w=(2.4,4.2),junta=.05):
     """parede de pedra no plano z, virada para +z. furo=(x0,x1,y0,y1) fica aberto"""
@@ -123,7 +122,7 @@ def incha(q,k,pe=(0,0,0)): pe=np.array(pe,float);return (q[0]-pe)*k+pe,q[1],q[2]
 def s_monstro(u,D,t): return gancho(u,D,t)
 def gancho(u,D,t,laco=0):
     """u<0: preparacao do laco no fim do video (a porta ainda esta fechada, so a luz da rua)"""
-    e_=em_('monstro');v2=em('monstro','monstro',1);vo=em('monstro','você',1);ab=rampa(u,-.30,.30);k=rampa(u,1.25,2.45);ol=rampa(u,1.75,2.25);fi=rampa(u,vo-.25,vo+.10);susto=rampa(u,-.05,.22)*(1-rampa(u,1.15,1.7))
+    vo=9. if laco else em('monstro','você',1);ab=rampa(u,-.30,.30);k=rampa(u,1.25,2.45);ol=rampa(u,1.75,2.25);fi=rampa(u,vo-.25,vo+.10);susto=rampa(u,-.05,.22)*(1-rampa(u,1.15,1.7))
     # corpo: protege os olhos da luz, depois ergue a mao e olha para ela
     p=idle(t,spine=(-7*susto+3*ol,-12*susto+8*ol,0),head=(-4*susto+12*ol*(1-fi)-2*fi,-14*susto-24*ol*(1-fi)+2*fi,5*ol*(1-fi)),bob=-.10*susto)
     h=mix(mix((-1.75,4.1,.4),(-.75,7.35,2.1),susto),(-2.35,6.75,1.75),ol);h=mix(h,(-1.95,6.7,2.0),fi);pw=max(susto,ol)
@@ -252,11 +251,9 @@ def outro_lado():
     for i,(x,h) in enumerate(((-13,15),(-4.2,12.5),(4.8,16),(13.6,13))): a,b=casa(8.6,h,31+i,1);L+=[put(a,(x,-1.4,-19.5)),put((b[0],b[1]*.5,b[2]*.6),(x,-1.4,-19.5))]
     return join(*L)
 def s_fresta(u,D,t):
-    e=em_('fresta');es=e('tem')-.05 if False else e('estranho')-.35;de=e('derrubando')-.1;um=e('um')-.05;k=.30+.70*rampa(u,.15,es);fc=rampa(u,D-.34,D-.04);k*=1-fc*1.0;x=mix(7.6,.10,rampa(u,es-.2,de+.55));pr=rampa(u,um-.35,um+.15);X=[outro_lado()]
+    e=em_('fresta');es=e('estranho')-.35;de=e('derrubando')-.1;um=e('um')-.05;k=.30+.70*rampa(u,.15,es);fc=rampa(u,D-.34,D-.04);k*=1-fc*1.0;x=mix(7.6,1.95,rampa(u,es-.2,de+.55));pr=rampa(u,um-.35,um+.15);X=[outro_lado()]
     p=pm(walk(u*5.6,.7,spine=(6,0,0)),idle(t,spine=(4,0,0)),rampa(u,de+.35,de+.75));p['head']=(4-4*pr,72*pr,0);q=posed(p,'vazio',(x,-1.4,-6.5),-90,t=t,wind=.45,back=.5,sword=((-.55,4.9,1.2),(-.35,.55,-.75)),fala=False);sil=(q[0],q[1].mean(1,keepdims=True)*np.array([.012,.014,.022])+.001,np.full(len(q[2]),2.));X.append(sil)
-    hd=q[3]['head']
-    if pr>.4:   # so os olhos brilham, olhando para dentro
-        m=M();[box(m,hd[0]@np.array([s*.52,8.22,1.42])+hd[1],(.26,.24,.10),'x',srgb('#ffe6b0'),hd[0]) for s in(-1,1)];X.append(lum(static(m),2.6*(pr-.4)/.6))
+    if pr>.4: X.append(olhos_acesos(q[3],expr('serio',pal=.30-.12*pr),k=1.7*(pr-.4)/.6))   # so os olhos brilham, olhando para dentro
     L=[(0,9,2.5,.05,.05,.07,6)]
     for i,(a,z) in enumerate(((4.6,-9.5),(1.2,-12),(-3.4,-9),(6.6,-13),(-1.6,-14),(-5.4,-12.5))):   # tochas caidas: apagam uma por uma depois que ele passa
         t0=(.5,1.1,um-.1,1.7,um+.12,um+.32)[i];s=1-rampa(u,t0,t0+.35);o=np.array([a,-1.2,z]);X.append(put(tocha()[0],o,R=rot('y',37*i)@rot('z',86)));pt=o+rot('y',37*i)@rot('z',86)@np.array([0,1.9,0])
@@ -410,7 +407,7 @@ def menina_vidro(t,u=0,o=(-.5,1.15,-1.7),giro=8,pose=None,face='triste',esc=.10,
     """a menina atras do vidro: silhueta escura contra a sala acesa; o que passa pela grade ganha cor"""
     q,I_=morador('menina',pose,face,o,giro,t,s=s,hand=hand,maos=maos,pulso=pulso,voz=voz);z=q[0].mean(1)[:,2:3];k=np.clip((z+.15)/.35,0,1);C=q[1]*(esc+(1-esc)*k)+np.array([.010,.004,.002])*(1-k);E=np.where(k[:,0]<.5,.9,0);return (q[0],C,E),I_
 def s_janela(u,D,t):
-    e=em_('janela');ba=e('do')-.62;me=e('menina')-.55;pa=e('pais')-.1;pe=e('pede')-.1;en=e('entrega')-.15;cx=e('caixinha')+.1;ch=sm(u/(ba-.1));DP=np.array([3.55+6.2*(1-ch),0,2.7+.9*(1-ch)]);gy=-104;w=1-rampa(u,ba-.35,ba);ab=rampa(u,pa,pa+.6)
+    e=em_('janela');ba=e('do')-.62;me=e('menina')-.55;pa=e('pais')-.1;en=e('entrega')-.15;cx=e('caixinha')+.1;ch=sm(u/(ba-.1));DP=np.array([3.55+6.2*(1-ch),0,2.7+.9*(1-ch)]);gy=-104;w=1-rampa(u,ba-.35,ba);ab=rampa(u,pa,pa+.6)
     kn=sum(max(0,1-abs(u-ba-.10-.20*i)/.075) for i in range(3));bt=rampa(u,ba-.25,ba)*(1-rampa(u,ba+.7,ba+1.0));re=rampa(u,en-.35,en+.25);pg=rampa(u,cx,cx+.35)
     p=pm(idle(t,spine=(5*ab,0,0),head=(-2+6*ab,30*(1-w),0)),walk(u*6.4,.8),w)
     X=[paredes_janela(0,1)];cxp=mix((.75,5.1,-.7),(1.15,5.05,1.55),rampa(u,en,cx))
@@ -540,7 +537,7 @@ def s_broche(u,D,t):
     return tela(join(*X,motes(t,50,(2,12,4),(26,20,26),5,'#aab4cc',.05,.2,.8)),eye,at,fv,'tumba',L,t=t,cen=(2,7,0),ext=22,v=.5)
 # ---- 14. o que voce fala?
 def s_mentira(u,D,t):
-    e=em_('mentira');ai=e('e')-.10 if False else e('aí')-.22;v=u-ai;X=[]
+    e=em_('mentira');ai=e('aí')-.22;v=u-ai;X=[]
     if v<0:   # de costas: o broche escondido, a mao dela no vidro
         z=sm(u/ai);DP=(1.75,0,4.4);gy=190;ap=rampa(u,ai-1.3,ai-.8)+.25*math.sin(t*9)*rampa(u,ai-1.0,ai-.6);mh=rampa(u,.3,.8);X.append(paredes_janela(0,1));p=idle(t,spine=(0,0,0),head=(-2,8+6*math.sin(t*1.1),0))
         q=posed(p,'triste',DP,gy,t=t,wind=.10,back=-.35,hand=(('L',(1.95,4.35,-2.15)),),maos={'L':('segurar','punho',min(1,max(0,ap)))},pulso={'L':((-.55,.45,-.6),(.25,.25,-1))},sem=('sword',));X.append(q[:3]);c,B=palma(q[3],'L',.42,.14,.0);pk=.8+.2*math.sin(t*4);X.append(broche(c,.66,rot('y',6)@rot('z',14),1.3*pk))
@@ -658,4 +655,19 @@ def curvas(S,tot):
     cala(a('musica','toque')-.2,z('musica')-.1,.45);tr+=[(tot-1.,.5),(tot-.05,.06)]
     fo=[(0,.0),(f('oi')+4,.0),(f('oi')+5.5,.45),(z('gritos')-.2,.5),(f('fresta')+.3,.10),(f('cura'),.05),(f('cacadores'),.05),(f('cacadores')+.3,.5),(z('cacadores'),.4),(f('frasco')+.3,.04),(f('suspeitos'),.04),(f('suspeitos')+.5,.35),(f('musica'),.35),(f('musica')+.4,1.1),(z('musica')-.1,1.1),(z('musica')+.4,.05),(tot,.0)]
     return sorted(tr,key=lambda p:p[0]),fo,[],.03
+MOMENTO={
+ 'monstro':dict(monstro_1='só o som: a fera rosna',você_1='ele ergue o rosto para a câmera, que chega perto'),
+ 'oi':dict(levantei='ele para e levanta a mão, dando tchau',rua='o sorriso some, as portas se abrem e a câmera recua',inteira='só o som: porta',veio='só o som: outra porta',tocha='as tochas acendem e ele levanta as duas mãos',forcado='os forcados apontam para ele'),
+ 'gritos':dict(presta='antes dos gritos: ele leva a mão à orelha',sai='corte: o homem de boné manda sair',você='corte: a mulher acusa com o dedo',é_1='só o som: batida',tudo='corte: o velho aponta',fera='corte: o ferreiro grita de perto e os olhos acendem',fera_1='corte: todos apontam e a câmera foge para trás',estão='corte: o Donecker aponta para si mesmo'),
+ 'fresta':dict(estranho='o vulto entra na janela',derrubando='golpe de espada (som) e ele para',um='os olhos dele acendem e viram para dentro; a mãe puxa o filho',um_1='só o som: batida',um_2='só o som: outra batida'),
+ 'cura':dict(sangue='o frasco é oferecido',curar='clarão: o doente larga a bengala e fica de pé',vinha='a câmera desce e mostra a fila inteira'),
+ 'frasco':dict(mesmo='o frasco para de girar e a fera aparece no vidro'),
+ 'janela':dict(do='três batidas na janela, um pouco antes',menina='a menina aparece atrás da grade',pais='os dois ficam tristes',entrega='ela passa a caixinha pela grade',caixinha='ele pega e a tampa abre'),
+ 'caixinha':dict(esquece='o boneco do pai se afasta e fica de costas',elas='só o som: a manivela',tocam='a música começa e as luzes giram',lembra='o pai volta para perto das duas',naquela='a luz esfria, a música para e o pai some',saiu='a mãe sai pela porta do fundo',esqueceu='a vela apaga e a porta quase fecha'),
+ 'cemiterio':dict(machado='corte: as costas dele, o machado raspa no chão',já='corte: ele vira o rosto devagar',quase='só o som: coração',ninguém='só o som: rosnado, com os olhos já acesos'),
+ 'lembrou':dict(parou='corte: ele arregala os olhos e solta o machado',levou='as mãos vão à cabeça',lembrou='na parede, a sombra dele de mãos dadas com a filha',depois='a luz esfria e a sombra vira fera',fera='a câmera chega perto e os olhos acendem'),
+ 'broche':dict(telhado='corte: ele sobe no telhado e se ajoelha',broche='a mão alcança o broche',vermelho='só o som: brilho',menina='ele ergue o broche e olha',jogo='a câmera chega mais perto',mas='ele olha para a câmera',sabe='só o som: batida'),
+ 'mentira':dict(aí='corte: close nos olhos, antes disso a mão quase abre',você_1='ele encara a câmera'),
+ 'vazia':dict(broche='só o som: brilho',chora='lado esquerdo: ela chora',manda='lado direito: ele aponta o caminho',agradece='lado direito: ela sorri e dá tchau',só='os dois lados ficam iguais',dois='a luz apaga nos dois e a tela vira uma janela só',dia='só o som: vento',volta='ele chega à janela',não='ele baixa a cabeça e a câmera vai até a caixinha',ela_3='só o som: a caixinha perde a corda'),
+ 'verdade-ou-mentira':dict(verdade='a mão com o broche sobe',mentiu='o outro punho sobe',verdade_1='entra o primeiro texto',mentira='entra o segundo texto',contou='as mãos se abrem na frente dele',aqui='ele aponta para baixo')}
 DESC={'monstro':'A porta se abre com violência e a luz bate no Donecker. A sombra dele na parede vira uma fera, ele olha a própria mão e a palavra "MONSTRO" aparece rasgada.','oi':'Ele entra na rua de pedra acenando e os moradores saem das casas com tochas e forcados.','gritos':'Moradores gritam direto para a câmera, cada um com gesto e rosto próprios.','fresta':'Visto de dentro de uma casa, pela fresta da cortina: um estranho armado do lado de fora.','cura':'Em luz dourada, moradores fazem fila na escadaria da igreja para receber o frasco.','frasco':'Ele gira o frasco entre os dedos e vê no vidro os olhos de uma fera.','janela':'Janela acesa com grade: ele bate, a menina aparece em silhueta e entrega a caixinha de música.','caixinha':'Dentro da caixinha, pai, mãe e filha giram. O pai escurece, volta com a música, e a mãe sai pela porta.','cemiterio':'O pai de costas entre as lápides, arrastando o machado. Ele vira e só os olhos aparecem acima da gola.','lembrou':'Pelos olhos do Donecker: ele gira a manivela, o pai solta o machado, lembra da filha, e a fera volta.','broche':'Sozinho entre as lápides, ele vê um brilho vermelho no telhado e pega o broche com a ponta dos dedos.','mentira':'A mão da menina no vidro. Ele esconde o broche atrás das costas e aperta os dedos.','vazia':'Tela dividida pela janela: entregar o broche ou indicar o caminho. As duas luzes se apagam e só a caixinha fica.','verdade-ou-mentira':'O broche em uma mão, a outra fechada. No fim a porta se abre e a luz emenda no começo do vídeo.'}

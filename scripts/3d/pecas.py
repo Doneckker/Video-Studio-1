@@ -199,6 +199,9 @@ def _em(cena,pref,n=0,fim=False):
     q=[w for w in FALAS.get(cena,[]) if w[0].startswith(pref)]
     if not q and cena in FALAS: raise ValueError(f'cena "{cena}": nenhuma palavra da fala comeca com "{pref}"')
     return q[min(n,len(q)-1)][2 if fim else 1] if q else 0
+def em_(c):
+    """atalho: e=em_('cena'); e('fogo'), e('fogo',1), e('fogo',fim=True)"""
+    return lambda p,n=0,fim=False:em(c,p,n,fim)
 # ---- cenas prontas: reaproveitar em outro video uma cena que ja existe
 PLANOS={}  # cena -> f, som, titulos, emo, video de origem, dur e fr (momento -> fracao da duracao); preenchido por film.carrega
 USO=[]     # cena emprestada que esta sendo desenhada
@@ -331,9 +334,13 @@ def _rei():
     for i in range(9): x=-.6+.15*i;spike(m,F(x,-.38,.86-.4*x*x),F(x*.8,-1.3-.25*(i%2),1.06-.3*x*x),.17,'x',cb*1.06,4,.7)
     for a in range(70,291,17): q=math.radians(a);spike(m,F(.86*math.sin(q),.55,.86*math.cos(q)),F(1.12*math.sin(q),-1.75-.3*(a%2),1.05*math.cos(q)-.15),.36,'x',cb*.93,4,.5)
     lathe(m,[(.35,.96),(.95,.80),(1.2,.3)],'x',cb*.9,(0,10.7,.02),seg=12,cap=(0,1));K['cabeca']=static(m)
-    m=M()
-    for s in(-1,1): box(m,F(s*.35,.14,.90),(.13,.12,.06),'x',srgb('#ffe2a8'),rot('y',s*14))
-    K['olhos']=lum(static(m),1.4)
+    m=M()   # olhos em brasa: enchem a cavidade, em amendoa, com a pupila apagada
+    for s in(-1,1):
+        G=lambda a,b,d:F(s*(.35+a),.135+b+.10*a,.905-.33*a+d);am=[(-.205,-.01),(-.12,.075),(.0,.108),(.12,.085),(.205,.02),(.11,-.075),(.0,-.098),(-.12,-.075)]
+        for ka,kb,d,c,b_ in((1,1,0,'#ffe2a8',1.4),(.36,.50,.022,'#1a0a06',0)):
+            P=[G(a*ka,b*kb,d) for a,b in am];ce=G(0,0,d)
+            for i in range(8): m.tri(ce,P[i],P[(i+1)%8],srgb(c),'x',b_)
+    K['olhos']=static(m)
     for n,a,b in(('bravo',.30,.46),('medo',.60,.36)):
         m=M();[spike(m,F(s*.10,a,.97),F(s*.76,b,.74),.15,'x',cb,4,.6) for s in(-1,1)];K[n]=static(m)
     m=M();lathe(m,[(.52,1.0),(.86,1.04)],'x',ou,(0,10.7,.08),seg=14,cap=(0,0));lathe(m,[(.58,.94),(.86,.98)],'x',ou*.5,(0,10.7,.08),seg=14,cap=(0,0))
@@ -520,7 +527,7 @@ def dirR(d,giro=0): d=np.array(d,float);return align(np.array([0,1.,0]),d)@rot('
 def velho(t,curva=30,cab=(-6,0,0),k=.9,**a):
     """o rei no fim: curvado, em brasa, espada quase caindo da mao"""
     b=1.2*math.sin(t*1.1);q,I_=rei(t,(curva+b,0,-3),cab,(-30-b,0,10),(-34-b,0,-14),(-20,0,0),(-14,0,0),vento=.10,espada=dirR((-.30+.03*math.sin(t*1.3),-.88,.42)),medo=1,**a);T,C,E=q;T[...,1]=np.maximum(T[...,1],.03);K=_rei();n0=sum(len(K[j][2]) for j in('saia','capa','tronco','gema'));n1=n0+sum(len(K[j][2]) for j in('cabeca','medo','olhos'));f=lambda i,j,*r:carvao((T[i:j],C[i:j],E[i:j]),*r)
-    h=f(n0,n1,.80,t,18,.030,False,'#7d6b66');m=len(K['olhos'][2]);h[1][-m:]=srgb('#ffa23a');h[2][-m:]=2.0+.4*math.sin(t*2.1)
+    h=f(n0,n1,.80,t,18,.030,False,'#7d6b66');m=len(K['olhos'][2]);ac=K['olhos'][2]>0;h[1][-m:]=np.where(ac[:,None],srgb('#ffa23a'),K['olhos'][1]);h[2][-m:]=ac*(2.0+.4*math.sin(t*2.1))
     return join(f(0,n0,k,t,17,.13,False,'#31272a'),h,f(n1,len(E),k,t,19,.10,False,'#3b2d28')),I_
 def cortina(eye,at,x,t,larg=.8,d=3.0,n=210,s=.42):
     """parede de fogo passando rente a camera; x = posicao na tela (-1..1)"""

@@ -19,8 +19,13 @@ Antes de produzir, dizer ao dono quais cenas serão reaproveitadas e quais serã
 
 ## Pedidos do dono do canal para os próximos vídeos
 
-Aplicar já no próximo vídeo 3D e riscar daqui quando estiver feito. Lista vazia agora: os dedos que se movem e os
-figurantes trabalhados entraram no vídeo do Bloodborne e valem para todos (ver "Mãos" e "Figurantes").
+Aplicar já no próximo vídeo 3D e riscar daqui quando estiver feito.
+
+- **NPC importante parecido com o original.** Pedido feito ao aprovar o vídeo do Bloodborne, em que o Padre Gascoigne saiu
+  genérico demais. Quem conhece o jogo precisa reconhecer o personagem na hora. Ver "NPCs importantes".
+
+Já atendidos e valendo para todos os vídeos: dedos que se movem ("Mãos"), figurantes trabalhados ("Figurantes") e olhos
+brilhando no tamanho e no formato dos olhos do personagem ("Olhos acesos").
 
 ## Fazer um vídeo
 
@@ -81,7 +86,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `planos/` | Catálogo das cenas prontas de cada vídeo, com fotos, momentos e som (gerado por `estudio.py planos`) |
 | `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão e corpo virando fera |
 | `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes |
-| `don.py` | O boneco: corpo, juntas, dedos (`MAOS`), capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
+| `don.py` | O boneco: corpo, juntas, dedos (`MAOS`), olhos acesos, capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
 | `film.py` | Motor: fala, piscar, gestos, legendas e render |
 | `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso e sempre que muda |
 | `align.py` | Alinha o áudio da narração ao roteiro e mede a abertura da boca |
@@ -103,6 +108,7 @@ Também dá para usar uma peça que ficou no arquivo de outro vídeo: `from cena
   narração mudar, imagem e som acompanham. Cuidado com prefixos iguais ("encontra" também acha "encontrar").
 - `tela(malha, olho, alvo, abertura, clima, luzes)` é a câmera. Os climas estão em `G`, e `clima(a,b,k)` mistura dois.
 - `rampa(u,a,b)` vai de 0 a 1 entre dois instantes; `mix(a,b,k)` e `pm(pose1,pose2,k)` misturam pontos e poses.
+- `e=em_('nome')` é um atalho: depois, `e('fogo')` vale por `em('nome','fogo')`. O catálogo de cenas entende os dois.
 - Cenário novo: função com `@unico` que começa com `semente(n)`. Assim ele é montado uma vez e sai sempre igual.
 - `EV['cena']` lista `(som, instante, volume[, segundos])`; o último valor corta o som com saída suave. `curvas()` traz os volumes da trilha, da fogueira e do piano.
 - `align.py`: `INI` é o silêncio antes da primeira palavra e `EX`, os respiros no fim de cada cena.
@@ -130,6 +136,34 @@ Parado, o Donecker mexe os dedos sozinho, e a mão abre nos gestos da fala. Para
 - Em cena pronta, `usa('cena',ator=f)` troca quem aparece, `com=f` acrescenta malha e luz, `clima='nome'` troca o clima e
   `alto=(a,b)` sobe a câmera. Exemplos em `cenas/bloodborne_monstro.py` (`ator_fila`, `ator_cacadores`, `com_pedra`).
 
+### Olhos acesos
+
+Pedido do dono do canal: olho que brilha tem o mesmo tamanho e formato do olho normal do personagem. **Nunca usar caixinha ou
+quadrado de luz.**
+
+    q=posed(pose,'serio',t=t);X.append(olhos_acesos(q[3],'serio',k=1.5))      # Donecker em silhueta ou no escuro
+
+- `olhos_acesos(W,expressão,cor,k)` desenha o olho inteiro, com pálpebra, íris e pupila, na expressão pedida. `k` é o brilho.
+- Morador: `morador(...,fera=1)` já acende a íris no olho dele. Em silhueta, `olhos_acesos(I_['W'],...)` com os pontos por `I_['g']`.
+- O rei (`rei`, `velho`) já acende o olho inteiro. Os encapuzados antigos (`gente`) têm olho quadrado: para brilhar, usar `morador`.
+- Conferir se nada corta os olhos no quadro, como a barra de uma janela.
+
+### NPCs importantes
+
+Vale para quem tem nome e peso na história (chefe, mercador, família de alguém). Figurante continua sendo `morador()`.
+
+1. **Pesquisar antes de modelar.** Ver imagens oficiais e a wiki do jogo e escrever no `checagem.md`, com a fonte, de 5 a 7 traços:
+   silhueta e altura, chapéu ou cabelo, rosto, roupa, cores, arma ou objeto e jeito de se mexer.
+2. **Modelar os traços, do mais visível para o menor.** Silhueta, cabeça e arma primeiro: são eles que se reconhecem no celular.
+   As cores vêm do original, um pouco apagadas para não competir com o Donecker.
+3. **Construir em código, no nosso low poly.** Parecido, mas feito por nós: não usar modelo, textura ou imagem extraída do jogo.
+4. **Mostrar ao dono antes do render final:** a foto do NPC ao lado da lista de traços.
+5. **Guardar** em `povo.py` com o nome do personagem e foto em `catalogo.py`.
+
+Padre Gascoigne, para quando ele voltar: homem grande, de chapéu, com faixas cobrindo os olhos, machado de caçador em uma mão
+e arma de fogo na outra; com metade da vida, vira fera. Barba, cabelo e lenço ainda precisam ser conferidos em imagem
+oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixinha`, `cemiterio` e `lembrou` em outro vídeo de Bloodborne.
+
 ## O que aprendemos
 
 - **Gancho:** o primeiro quadro já é o impacto, com a ação começada e enchendo a tela. A fala entra em 0,3s.
@@ -155,5 +189,5 @@ Parado, o Donecker mexe os dedos sozinho, e a mão abre nos gestos da fala. Para
 ## Regras
 
 - Não mude rosto, roupa, cores ou proporção do boneco sem o dono do canal pedir.
-- Personagem de jogo é sempre versão original nossa, sem copiar o visual.
+- NPC importante é parecido com o original do jogo, mas modelado por nós em low poly, sem arquivo extraído do jogo.
 - Duração: cerca de 3 palavras por segundo com a voz do canal. Para 2min15, 405 palavras; o limite é 3 minutos.

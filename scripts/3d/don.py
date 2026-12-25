@@ -277,24 +277,28 @@ def strip(m,top,bot,c,eps):
     k=col(c,0) if isinstance(c,str) else c;f=lambda p:np.array([p[0],p[1],fz(*p)+eps])
     for i in range(len(top)-1):
         a,b,d,e=f(top[i]),f(top[i+1]),f(bot[i+1]),f(bot[i]);m.tri(a,b,d,k,'head');m.tri(a,d,e,k,'head')
+def _olho(m,e,s,S,iris,branco='white',preto='blk',up=0):
+    """um olho completo (globo, iris, brilho e palpebras) no lado s; up afasta do rosto"""
+    x=s*.47;y=8.02;z=e['olho'];rx,ry=.27*z,.33*z;ab_=e['pal']<.86
+    if ab_: decal(m,ell(x,y,rx+.035,ry+.035,12),preto,.03+up);decal(m,ell(x,y-.01,rx,ry,12),branco,.045+up)
+    ir=.165*e['iris'],.23*e['iris'];dx=.045-s*.03+e['ox']*1.3;dy=-.02+e['oy']*1.3
+    if ab_: decal(m,ell(x+dx,y+dy,*ir,10),iris,.06+up);decal(m,ell(x+dx,y+dy+.02,ir[0]*.55,ir[1]*.6,8),preto,.072+up);decal(m,ell(x+dx-.05,y+dy+.12*e['iris'],.05,.06,6),branco,.085+up)
+    xs=np.linspace(-1,1,7)*(rx+.055);w=rx+.055
+    h=y+ry*1.05-2.0*ry*min(1,e['pal']);ln=[(x+q,h+s*q/w*e['inc']*.30*(1-.6*max(0,e['pal']-.6)/.4)+(.05*(1-(q/w)**2))*(1-2*(e['pal']>.8))) for q in xs]
+    if e['pal']>.03 or abs(e['inc'])>.1:
+        arc=[(x+q,max(l[1],y+(ry+.075)*math.sqrt(max(0,1-(q/w)**2*.93)))) for q,l in zip(xs,ln)];
+        if ab_:
+            for q0,q1 in((0,.34),(.34,.67),(.67,1)): lp=lambda q:[(a[0],a[1]*(1-q)+l[1]*q) for a,l in zip(arc,ln)];strip(m,lp(q0),lp(q1),S,.092+up)
+        strip(m,[(a,b+.035) for a,b in ln],[(a,b-.035) for a,b in ln],preto,.10+up)
+    if e['baixo']>.03 and ab_:
+        g=[(x+q,y-ry-.05+(2*ry)*e['baixo']+.06*(1-(q/w)**2)) for q in xs];strip(m,g,[(x+q,min(l[1],y-(ry+.07)*math.sqrt(max(0,1-(q/w)**2*.93)))) for q,l in zip(xs,g)],S,.09+up)
+        if e['pal']<.9: strip(m,[(a,b+.018) for a,b in g],[(a,b-.018) for a,b in g],preto,.095+up)
+    return x,y
 def rosto(e,ab=0,forma=0,pele=None,iris=None,sobr=None,mm=None):
     """ab: abertura 0..1; forma: -1 bico (o,u) .. 1 larga (i,e). pele, iris, sobr: cores de outros personagens"""
     m=mm or M();S=P['skin'] if pele is None else pele;iris=P['iris'] if iris is None else iris;sobr=P['blk'] if sobr is None else sobr
     for s,L in((-1,'R'),(1,'L')):
-        x=s*.47;y=8.02;z=e['olho'];rx,ry=.27*z,.33*z;ab_=e['pal']<.86
-        if ab_: decal(m,ell(x,y,rx+.035,ry+.035,12),'blk',.03);decal(m,ell(x,y-.01,rx,ry,12),'white',.045)
-        ir=.165*e['iris'],.23*e['iris'];dx=.045-s*.03+e['ox']*1.3;dy=-.02+e['oy']*1.3
-        if ab_: decal(m,ell(x+dx,y+dy,*ir,10),iris,.06);decal(m,ell(x+dx,y+dy+.02,ir[0]*.55,ir[1]*.6,8),'blk',.072);decal(m,ell(x+dx-.05,y+dy+.12*e['iris'],.05,.06,6),'white',.085)
-        xs=np.linspace(-1,1,7)*(rx+.055);w=rx+.055
-        h=y+ry*1.05-2.0*ry*min(1,e['pal']);ln=[(x+q,h+s*q/w*e['inc']*.30*(1-.6*max(0,e['pal']-.6)/.4)+(.05*(1-(q/w)**2))*(1-2*(e['pal']>.8))) for q in xs]
-        if e['pal']>.03 or abs(e['inc'])>.1:
-            arc=[(x+q,max(l[1],y+(ry+.075)*math.sqrt(max(0,1-(q/w)**2*.93)))) for q,l in zip(xs,ln)];
-            if ab_:
-                for q0,q1 in((0,.34),(.34,.67),(.67,1)): lp=lambda q:[(a[0],a[1]*(1-q)+l[1]*q) for a,l in zip(arc,ln)];strip(m,lp(q0),lp(q1),S,.092)
-            strip(m,[(a,b+.035) for a,b in ln],[(a,b-.035) for a,b in ln],'blk',.10)
-        if e['baixo']>.03 and ab_:
-            g=[(x+q,y-ry-.05+(2*ry)*e['baixo']+.06*(1-(q/w)**2)) for q in xs];strip(m,g,[(x+q,min(l[1],y-(ry+.07)*math.sqrt(max(0,1-(q/w)**2*.93)))) for q,l in zip(xs,g)],S,.09)
-            if e['pal']<.9: strip(m,[(a,b+.018) for a,b in g],[(a,b-.018) for a,b in g],'blk',.095)
+        x,y=_olho(m,e,s,S,iris)
         an=s*e['ang'+L];by=y+.37+e['alt'+L];c,si=math.cos(an),math.sin(an)
         p=[(-.34,-.05),(0,-.07),(.34,-.05),(.36,.05),(0,.1),(-.36,.05)];decal(m,[(x+a*c-b*si,by+a*si+b*c) for a,b in p],sobr,.2)
     ab=max(ab,e['ab']);w=.27*e['larg']*(1+.22*forma)*(1-.10*ab);y0=7.43+.05*ab;us=np.linspace(-1,1,9);t=[];b=[]
@@ -306,6 +310,12 @@ def rosto(e,ab=0,forma=0,pele=None,iris=None,sobr=None,mm=None):
         th=min(.075,.32*ab);tb=[(a,max(q-th,r)) for (a,q),(_,r) in zip(t,b)];strip(m,t[1:-1],tb[1:-1],'white',.072)
         if ab>.32: strip(m,[(a,min(q,r+.09*ab+.02)) for (a,q),(_,r) in zip(t,b)][2:-2],b[2:-2],srgb('#d0504a'),.07)
     T=np.array(m.t);pv=np.array([0,6.95,0]);return (T-pv)*1.14+pv,np.array(m.c)
+def olhos_acesos(W,e='serio',cor='#ffc65a',k=1.5,iris='#ff8a1e',palp='#08080c',up=.12):
+    """olhos em brasa com o tamanho e o formato exatos dos olhos do boneco na expressao e: palpebra, iris e pupila. Para silhueta e escuro.
+    W: juntas que posed() devolve; num morador, passar os pontos por I_['g']. k: brilho; palp: cor da palpebra e do contorno"""
+    e=expr(e) if isinstance(e,str) else e;m=M();c,i_,p=srgb(cor),srgb(iris),srgb(palp)
+    for s in(-1,1): _olho(m,e,s,p,i_,c,p,up)
+    T,C=np.array(m.t),np.array(m.c);pv=np.array([0,6.95,0]);R,o=W['head'];return ((T-pv)*1.14+pv)@R.T+o,C,np.where(np.abs(C-p).max(1)<1e-6,0.,float(k))
 VOZ=dict(ab=0,forma=0,pisca=0,expr=None,maos=(0,0))   # preenchido pelo filme a cada quadro
 _c={}
 def posed(pose,face='neutro',move=(0,0,0),yaw=0,t=0,wind=.25,back=0,sword=None,hand=None,fala=True,sem=(),maos=None,pulso=None):

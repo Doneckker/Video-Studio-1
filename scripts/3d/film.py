@@ -26,14 +26,17 @@ def carrega(slug=''):
             if MOD[c] is not DONO: f=SC[c]=usa(c) if not isinstance(f,usa) else f
             if isinstance(f,usa) and (MOD[c] is DONO or f.cena==c): f.liga(c);EMO.setdefault(c,f.p['emo'] or 'neutro');q=TIT.get(c) if MOD[c] is DONO else None;TIT[c]=lambda a,*k,f=f,q=q:(q(f.titulos(a,*k),*k) if q else f.titulos(a,*k))
 def momentos(m):
-    """cena -> (duracao, {momento: fracao}) no video de origem: as palavras que a cena consulta com em()"""
+    """cena -> (duracao, {momento: fracao}) no video de origem: as palavras que a cena consulta com em() ou com o atalho e=em_(cena)"""
     global MOUTH;s=open(m.__file__).read();slug=m.__name__.split('.')[-1].replace('_','-');R={c:(None,{}) for c in m.SC};g=MOUTH
     try: cs,sc,ws=tempos(slug)
     except FileNotFoundError: return R
     MOUTH=g
     for c,(a,d) in zip(cs,sc):
         fr={};F=[(re.sub(r'[^\w]','',w.lower()),b-a,e-a) for w,b,e in ws if a-1e-3<=b<a+d]
-        for p,n,f in re.findall(rf"em\('{re.escape(c)}','([^']+)'(?:,(\d+))?(,fim=True)?\)",s):
+        K=re.findall(rf"em\('{re.escape(c)}','([^']+)'(?:,(\d+))?(,fim=True)?\)",s)
+        for b in re.split(r'\n(?=def |@)',s):   # atalho e=em_('cena'): vale so dentro da funcao que o criou
+            for v in re.findall(rf"\b(\w+)=em_\('{re.escape(c)}'\)",b): K+=re.findall(rf"\b{v}\('([^']+)'(?:,(\d+))?(,(?:fim=)?True)?\)",b)
+        for p,n,f in K:
             q=[w for w in F if w[0].startswith(p)]
             if q: fr[p+(f'_{n}' if int(n or 0) else '')+('_fim' if f else '')]=round(q[min(int(n or 0),len(q)-1)][2 if f else 1]/d,3)
         if c in R: R[c]=(round(d,1),dict(sorted(fr.items(),key=lambda k:k[1])))
