@@ -1,0 +1,251 @@
+{
+  "slug": "elden-ring-pote",
+  "title": "O cara do pote na cabeça que venceu a Malenia 4 mil vezes",
+  "tema": "Elden Ring",
+  "pesquisa": "Elden Ring Let Me Solo Her",
+  "createdAt": "2026-12-26T19:29:56.427Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Você perdeu cem vezes pro mesmo chefe. Aí você pede ajuda, e aparece isso: um cara pelado, com um pote na cabeça.",
+      "script": "[dramatic] Você perdeu cem vezes pro mesmo chefe. Aí você pede ajuda, e aparece isso: [amused] um cara pelado, com um pote na cabeça.",
+      "title": "Quem é esse cara?",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "O jogo é Elden Ring. E a chefe é a Malenia, a que mais mata jogadores. Cada golpe que ela acerta em você, cura ela! Você tira metade da vida, erra um passo, e ela vai enchendo a vida de novo.",
+      "script": "[serious] O jogo é Elden Ring. E a chefe é a Malenia, a que mais mata jogadores. [angry] Cada golpe que ela acerta em você, cura ela! Você tira metade da vida, erra um passo, e ela vai enchendo a vida de novo.",
+      "title": "A chefe",
+      "pose": "posicao-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Elden Ring",
+        "Malenia"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "Sabe quantas vezes ela foi enfrentada no primeiro ano? Mais de trezentos milhões. E um monte dessas lutas terminou igual: com alguém no chão, igual a você.",
+      "script": "[curious] Sabe quantas vezes ela foi enfrentada no primeiro ano? [dramatic] Mais de trezentos milhões. E um monte dessas lutas terminou igual: com alguém no chão, igual a você.",
+      "title": "Todo mundo apanhou",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Sabe",
+        "Mais"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "Então, em abril de 2022, começa a aparecer esse sujeito. Sem armadura nenhuma. E o nome dele é um recado: deixa que eu enfrento ela sozinho.",
+      "script": "[curious] Então, em abril de 2022, começa a aparecer esse sujeito. Sem armadura nenhuma. E o nome dele é um recado: [confident] deixa que eu enfrento ela sozinho.",
+      "title": "O nome dele",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "2022",
+        "Sem",
+        "2022,"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Você pensa: pronto, é piada. Esse aí morre em dois segundos. Mas você já perdeu tanto que nem discute. Senta e deixa.",
+      "script": "[sarcastic] Você pensa: pronto, é piada. Esse aí morre em dois segundos. Mas você já perdeu tanto que nem discute. Senta e deixa.",
+      "title": "Só pode ser piada",
+      "pose": "bracos-cruzados",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Senta"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "Só que ele não morre. Ele desvia de um. Desvia de outro. Desvia até daquela sequência que te matou a noite inteira! E derruba ela na sua frente, enquanto você só assiste.",
+      "script": "[excited] Só que ele não morre. Ele desvia de um. Desvia de outro. Desvia até daquela sequência que te matou a noite inteira! [happy] E derruba ela na sua frente, enquanto você só assiste.",
+      "title": "Ele não morre",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Desvia"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "Aí ele faz uma reverência, some, e vai ajudar o próximo. E o próximo. E o próximo.",
+      "script": "[amused] Aí ele faz uma reverência, some, e vai ajudar o próximo. E o próximo. E o próximo.",
+      "title": "Próximo",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "Um jogador contou na internet. Outro respondeu: comigo também! Em poucos dias, o cara do pote tinha virado lenda.",
+      "script": "[excited] Um jogador contou na internet. Outro respondeu: comigo também! Em poucos dias, o cara do pote tinha virado lenda.",
+      "title": "Virou lenda",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Outro"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "Ele chegou a mil vitórias contra ela. Depois, passou de quatro mil. Quatro mil!",
+      "script": "[serious] Ele chegou a mil vitórias contra ela. Depois, passou de quatro mil. Quatro mil!",
+      "title": "Quatro mil",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Quatro"
+      ],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "E por que pelado? Ele explicou: pra que armadura, se você não pretende ser acertado? E o pote? O pote dá sorte.",
+      "script": "[curious] E por que pelado? [amused] Ele explicou: pra que armadura, se você não pretende ser acertado? E o pote? O pote dá sorte.",
+      "title": "Por que o pote?",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "A empresa que publica o jogo ficou sabendo. E mandou um presente pra ele: uma espada de verdade.",
+      "script": "[happy] A empresa que publica o jogo ficou sabendo. E mandou um presente pra ele: uma espada de verdade.",
+      "title": "O presente",
+      "pose": "espada-sobre-ombro",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "Aí começou a ser chamado por gente que só queria ver ele de perto. Ele achava legal. Mas dizia que preferia ajudar quem estava sofrendo de verdade.",
+      "script": "[serious] Aí começou a ser chamado por gente que só queria ver ele de perto. Ele achava legal. Mas dizia que preferia ajudar quem estava sofrendo de verdade.",
+      "title": "Quem ele queria ajudar",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "Mas agora vem a parte mais bonita dessa história. Antes de tudo isso, ele também apanhou dela. Foram duzentas e quarenta e duas tentativas até vencer.",
+      "script": "[serious] Mas agora vem a parte mais bonita dessa história. Antes de tudo isso, ele também apanhou dela. [dramatic] Foram duzentas e quarenta e duas tentativas até vencer.",
+      "title": "Antes da lenda",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "E quando ele finalmente venceu, não foi sozinho. Tinha dois jogadores do lado dele, ajudando.",
+      "script": "[sad] E quando ele finalmente venceu, não foi sozinho. Tinha dois jogadores do lado dele, ajudando.",
+      "title": "Ele não venceu sozinho",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Tinha"
+      ],
+      "media": []
+    },
+    {
+      "id": "c15",
+      "layout": "host",
+      "text": "E anos antes, em Dark Souls três, ele quase largou tudo por causa do primeiro chefe. O primeiro!",
+      "script": "[serious] E anos antes, em Dark Souls três, ele quase largou tudo por causa do primeiro chefe. O primeiro!",
+      "title": "Quase largou",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dark Souls"
+      ],
+      "media": []
+    },
+    {
+      "id": "c16",
+      "layout": "host",
+      "text": "O cara do deixa que eu faço sozinho só chegou lá porque alguém ajudou. E aí ele voltou, milhares de vezes, pra ser esse alguém.",
+      "script": "[confident] O cara do deixa que eu faço sozinho só chegou lá porque alguém ajudou. E aí ele voltou, milhares de vezes, pra ser esse alguém.",
+      "title": "Aí ele voltou",
+      "pose": "avanco-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c17",
+      "layout": "host",
+      "text": "Então, se você tá travado num chefe agora, pedir ajuda não é vergonha. Até a lenda pediu.",
+      "script": "[serious] Então, se você tá travado num chefe agora, pedir ajuda não é vergonha. Até a lenda pediu.",
+      "title": "Sua vez",
+      "pose": "joinha",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Até"
+      ],
+      "media": []
+    },
+    {
+      "id": "c18",
+      "layout": "outro",
+      "text": "E você? Qual chefe fez você sofrer mais? Escreve o nome dele aqui embaixo. Vai que o cara do pote lê.",
+      "script": "[curious] E você? Qual chefe fez você sofrer mais? Escreve o nome dele aqui embaixo. [amused] Vai que o cara do pote lê.",
+      "title": "Qual chefe te travou?",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Escreve"
+      ],
+      "media": []
+    }
+  ]
+}

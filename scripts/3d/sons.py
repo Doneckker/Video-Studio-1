@@ -240,10 +240,45 @@ def luz_desce(): # a voz: coro sem palavra e um brilho
     d=3.4;x=sum(voz_(d,f*(1+.003*np.sin(2*np.pi*(4+.3*i)*T(d))),[(0,(400,750,2400)),(d*.5,(730,1090,2440)),(d,(570,840,2410))],.12)*v for i,(f,v) in enumerate(((110,1),(164.8,.8),(220,.7),(329.6,.4))));return fil(eco(x/np.abs(x).max()*env(d,(0,0),(1.,1),(2.2,.8),(3.4,0)),2.8,.7,3600),90,5200)
 def pedra_cai(): # uma estatua desaba no salao
     return eco(soma(1.3,(0,np.tanh(2*np.sin(2*np.pi*54*T(.5))*np.exp(-T(.5)*9))*.9),*[(.02+.9*k**1.4,(_osso(rng.uniform(120,420))+fil(ru(.14),250,3000)*np.exp(-T(.14)*48))*(1-.7*k)*rng.uniform(.5,1)) for k in np.linspace(0,1,18)]),2.0,.42,2600)
+# ---- o homem do pote: barro, golpes de luz, pe descalco, riscos e o tema dele
+def barro(v=1.): # no dos dedos num pote de barro vazio
+    d=.55;t=T(d);x=sum(a*np.sin(2*np.pi*f*t+i)*np.exp(-t*q) for i,(f,a,q) in enumerate(((214,1.,17),(486,.75,24),(803,.5,32),(1290,.32,44),(2110,.16,60))));return eco((x+fil(ru(d),900,6000)*np.exp(-t*190)*.7)*v,.5,.12,4200)
+def corte_luz(d=.62,a=700,b=5200):   # lamina de luz passando perto: ar que sobe e um fio agudo
+    t=T(d);k=np.clip(t/(d*.45),0,1);y=0
+    for i in range(7):
+        q=i/6;y=y+fil(ru(d),a*(b/a)**q*.8,a*(b/a)**q*1.25)*np.exp(-((k-q)/.22)**2)*env(d,(0,0),(.03,1),(d*.45,.9),(d,0))
+    f=np.interp(t,(0,d*.4,d),(1900,3300,2500));return eco(y*1.5+.20*np.sin(2*np.pi*np.cumsum(f)/R)*env(d,(0,0),(d*.22,1),(d*.5,.35),(d,0)),.9,.22,7000)
+def corte_luz2(): return corte_luz(.5,480,3600)
+def petalas_():  # nuvem de petalas: papel de seda no vento
+    d=1.9;t=T(d);x=fil(ru(d),1800,9000)*(.35+.65*np.abs(fil(ru(d),None,24)*16).clip(0,1))*env(d,(0,0),(.12,1),(.6,.6),(1.9,0));x+=fil(ru(d),220,900)*env(d,(0,0),(.18,.8),(.7,.3),(1.9,0));L=[(a,fil(ru(.05),2500,9000)*np.exp(-T(.05)*90)*rng.uniform(.2,.8)) for a in rng.uniform(0,1.4,70)];return eco(x+soma(d,*L),.8,.18,8000)
+def pe_descalco():# a sola do pe no chao
+    d=.34;t=T(d);return eco(1.3*np.sin(2*np.pi*(78*t+46*(1-np.exp(-t*40))/40))*np.exp(-t*20)+fil(ru(d),350,2300)*np.exp(-t*62)*1.5+soma(d,(.018,fil(ru(.08),600,3200)*np.exp(-T(.08)*75)*.7)),.6,.12,2600)
+def _risco(v=1.,d=.15): return fil(ru(d),1700,6800)*env(d,(0,0),(.012,1),(d*.6,.7),(d,0))*(.6+.4*np.sign(np.sin(2*np.pi*rng.uniform(120,190)*T(d))))*v
+def risca():     # um traco na pedra
+    return eco(soma(.5,(0,_risco(1.,.26)),(.20,fil(ru(.08),200,1500)*np.exp(-T(.08)*60)*.5)),1.,.25,5000)
+def risca_muitos():# os riscos se gravando sozinhos
+    d=1.9;return eco(soma(d,*[(a,_risco(rng.uniform(.25,1)*(1-.45*a/d),rng.uniform(.06,.13))) for a in np.sort(rng.uniform(0,1.7,95)**1.0)]),1.,.24,5000)
+def riscos_volta(): return risca_muitos()[::-1].copy()   # o tempo volta
+def ricochete():  # flecha que bate no pote e sai voando
+    d=.75;t=T(d);f=np.interp(t,(0,.1,.75),(3300,2500,1250));b=barro();x=np.zeros(max(len(b),len(t)));x[:len(b)]+=b;x[:len(t)]+=.55*np.sin(2*np.pi*np.cumsum(f*(1+.05*np.sin(2*np.pi*27*t)))/R)*env(d,(0,0),(.02,1),(.3,.45),(.75,0));return eco(x,1.,.28,7000)
+def pizz(m,v=1.,d=.9):
+    """corda beliscada: um ruido curto girando numa linha de atraso que vai perdendo brilho"""
+    f=440*2**((m-69)/12);n=int(d*R);p=int(R/f);x=np.zeros(n);x[:p]=fil(rng.normal(0,1,p),None,min(9000,f*9));g=.5*np.exp(-6.2/f)
+    for i in range(p+1,n,p): j=min(n,i+p);k=np.arange(i,j);x[k]+=g*2*(.5*x[k-p]+.5*x[k-p-1])
+    t=T(d)[:n];return (x/np.abs(x).max()+.35*np.sin(2*np.pi*f*t)*np.exp(-t*9))*v*np.minimum(1,(d-t)/.05)
+# melodia original do homem do pote (tempo em colcheias, nota, forca): passos sem pressa e uma resposta que sobe
+TEMA=((0,69,1),(2,72,.8),(3,74,.7),(4,77,1),(6,76,.7),(7,74,.6),(8,69,1),(10,70,.7),(11,69,.6),(12,65,.9),(14,67,.7),(15,69,.6),(16,74,1),(18,77,.8),(19,79,.7),(20,81,1),(22,79,.7),(23,77,.6),(24,76,1),(26,73,.8),(28,74,1))
+ANDA=((0,50),(4,57),(8,53),(12,58),(16,55),(20,57),(24,45),(28,50))
+def tema_pote():  # versao engracada: cordas beliscadas andando na ponta dos pes
+    b=.155;L=[(q*b+rng.uniform(0,.008),pizz(m,v)) for q,m,v in TEMA]+[(q*b,pizz(m,.95,1.2)) for q,m in ANDA]+[((q+2)*b,pizz(m+12,.42,.6)) for q,m in ANDA[:-1]];return eco(soma(28*b+1.4,*L),.9,.20,6000)
+def tema_terno(): # a mesma melodia, no piano, devagar
+    b=.29;L=[(q*b+rng.uniform(0,.02),nota(m,2.8,.50*v)) for q,m,v in TEMA]
+    for q,m in ANDA: L+=[(q*b+.02,nota(m,3.2,.34)),((q+2)*b,nota(m+7,2.6,.20))]
+    return eco(soma(28*b+3.2,*L),2.6,.5,3200)
 def grava(nome,x,pico=.7):
     x=x/np.abs(x).max()*pico;n=int(.008*R);x[-n:]*=np.linspace(1,0,n);os.makedirs(os.path.dirname(nome),exist_ok=True);w=wave.open(nome,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
 if __name__=='__main__':
-    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira,lata,lata_treme,carimbo,moedas,moeda_cai,batida,blocos,sopro,tique,grilos,sineta,pilha,lamento,lamento_curto,lamento_alegre,fanfarra,galope,casco_manco,relincho,bufada,colosso_geme,passo_gigante,tomba,baleia,flecha,golpe_luz,confete_,fumaca_,chave,cadeados,luz_desce,pedra_cai);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
+    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira,lata,lata_treme,carimbo,moedas,moeda_cai,batida,blocos,sopro,tique,grilos,sineta,pilha,lamento,lamento_curto,lamento_alegre,fanfarra,galope,casco_manco,relincho,bufada,colosso_geme,passo_gigante,tomba,baleia,flecha,golpe_luz,confete_,fumaca_,chave,cadeados,luz_desce,pedra_cai,barro,corte_luz,corte_luz2,petalas_,pe_descalco,risca,risca_muitos,riscos_volta,ricochete,tema_pote,tema_terno);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
     so=sys.argv[1:]   # nomes: refaz so esses efeitos
     for f in todos:
         if not so or f.__name__ in so: rng=np.random.default_rng(7 if not so else 11);grava(f'{AUD}sfx/3d/{f.__name__}.wav',f())

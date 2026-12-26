@@ -16,7 +16,7 @@ def s_contador(u,D,t):
 def s_despertar(u,D,t):
     k=sm((u-D*.42)/(D*.42));a=1-sm((u-D*.4)/(D*.3));p={'root':(-86*a,0,0),'bob':-3.05*math.sin(math.pi*k)*.55,'thighL':(-70*math.sin(math.pi*k),0,4),'thighR':(-60*math.sin(math.pi*k),0,-4),'shinL':(72*math.sin(math.pi*k),0,0),'shinR':(66*math.sin(math.pi*k),0,0),'spine':(16*math.sin(math.pi*k),0,0),'head':(4,30*k,0),'armL':(-20*a,0,25*a+4),'armR':(-20*a,0,-25*a-4)}
     q=join(CAMP,DN(p,mixe(expr('dormindo'),expr('surpreso') if u<D*.72 else VOZ['expr'],sm((u-D*.36)/.25)),(-.9,.75*a,1.2+3*a),25,t=t,wind=.12),flame((2.9,.35,2.2),t),motes(t,46,(2.4,5,1.5),(6,10,5),3))
-    return cam(q,(-3+3*sm(u/D),2.2+3*k,16.5),(.8,2.2+2.4*k,1),42,'fogo',FIRE(t),(0,4,-1),expo=1.25*sm((u-D*.18)/(D*.2)))
+    return cam(q,(-3+3*sm(u/D),2.2+3*k,16.5),(.8,2.2+2.4*k,1),42,'fogo',FIRE(t),(0,4,-1),expo=1.25*max(.6,sm((u-D*.10)/(D*.2))))
 def s_fogueira(u,D,t):
     k=sm(u/D);q=join(CAMP,DN(sitp(t,**gesto(t,.8,-42,-28)),None,(-.9,0,-1.0),38,t=t,wind=.08),flame((2.9,.35,2.2),t,1.1),motes(t,60,(2.4,5,1.5),(6,10,5),3));a=math.radians(48-52*k)
     return cam(q,(1+13.5*math.sin(a),4.6-.6*k,.6+13.5*math.cos(a)),(.6,3.5,.2),38,'fogo',FIRE(t,1.1),(0,4,-1))
@@ -92,7 +92,7 @@ def s_ajuda(u,D,t):
 def s_mensagem(u,D,t):
     up=sm((u-D*.66)/(D*.16));dr=sm((u-D*.80)/(D*.14));p=sitp(t);b=idle(t,head=(0,0,0),spine=(0,0,0));p={j:tuple(mix(p.get(j,(0,0,0)),b.get(j,(0,0,0)),up)) if j!='bob' else p['bob']*(1-up) for j in set(p)|set(b)}
     gh=sm((u-D*.42)/(D*.08))*(1-sm((u-D*.86)/(D*.1)));L=[]
-    if gh>.3: d=put(HELP[0],(-5.4,.05*math.sin(t*2),.2),62);d=tint(d,'#ffc04a',1);L=[(d[0],d[1]*gh,np.full(len(d[2]),1.25))]
+    if gh>.3: d=figurante(0,HELP[0],(-5.4,.05*math.sin(t*2),.2),62);d=tint(d,'#ffc04a',1);L=[(d[0],d[1]*gh,np.full(len(d[2]),1.25))]
     sw=(tuple(mix((-.2,5.2,1.5),(-.1,5.6,1.6),dr)),(-.62,1,.2)) if u>D*.80 else None
     q=join(CAMP,DN(p,None,(-.9,0,-1+.9*up),22-14*up,t=t,wind=.1+.25*up,sword=sw),flame((2.9,.35,2.2),t,1+.35*dr),*L,motes(t,60,(1,5,1.5),(11,10,6),3));v=sm(u/D);return cam(q,(-2+2.4*v,3.6+1.4*up,17+1.5*up),(-.2,3.4+1.9*up,0),42,'fogo',FIRE(t,1+.3*dr)+[(-5.4,5,1,1.3*gh,.8*gh,.2*gh,4)],(0,4,-1))
 def s_48(u,D,t):
