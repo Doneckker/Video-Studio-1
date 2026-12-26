@@ -1,7 +1,7 @@
 """Atalhos do video 3D. uso, na raiz do projeto:
   python3 scripts/3d/estudio.py nova <slug>                   cria cenas/<slug>.py com uma cena inicial para cada cena3d do roteiro;
                                                               "<!-- 3D: usa escolha: ... -->" aproveita uma cena pronta (ver planos/README.md)
-  python3 scripts/3d/estudio.py previa <slug> [cena ...]      video inteiro em baixa, com som, e folhas de quadros (1 a 2 min)
+  python3 scripts/3d/estudio.py previa <slug> [cena ...]      video inteiro em baixa, com som, e folhas de quadros (2 a 3 min)
   python3 scripts/3d/estudio.py final <slug> [cena ...]       video em 1080x1920; com nomes de cena, refaz so elas
   python3 scripts/3d/estudio.py folhas <slug> [video.mp4]     folhas de quadros de um video pronto
   python3 scripts/3d/estudio.py confere <slug> [--fala] [video.mp4]   confere quadros, laco e volume; --fala transcreve e compara com o roteiro

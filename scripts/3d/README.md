@@ -47,9 +47,14 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
 5. Revisar o movimento nas folhas de quadros da prévia. Mudou só uma cena? `previa <slug> cena` ou `final <slug> cena`
    refaz só ela.
 6. Escrever `checagem.md`, com a fonte de cada afirmação e o que é interpretação nossa.
-7. Vídeo aprovado: seguir "No fim de cada vídeo", logo abaixo.
+7. **Mandar a prévia ao dono e esperar o sim antes do `final`.** Pedido dele (26/12/2026), vale para todo vídeo. Mandar já revisada:
+   `confere <slug> out/<slug>/previa.mp4 --fala` sem nada para ver. Avisar que a imagem é em baixa, dizer quais cenas são novas e quais são
+   reaproveitadas, e citar os fatos que o roteiro simplifica. Correção pedida: refazer só as cenas afetadas e mandar a prévia de novo.
+8. Com o sim, rodar o `final` sozinho: sem build, download ou outro render junto.
+9. Vídeo aprovado: seguir "No fim de cada vídeo", logo abaixo.
 
-Numa máquina de 4 núcleos, para 2min15 de vídeo: a prévia leva 1 a 2 minutos e o final, de 8 a 11.
+Numa máquina de 4 núcleos, para 2min15 de vídeo: a prévia leva de 2 a 3 minutos e o final, de 10 a 14 (conta por amostra de quadros dos quatro últimos vídeos). O que está
+guardado não pesa: abrir as cenas de todos os vídeos soma uns 2 segundos no render inteiro.
 Sem áudio, pule o `align.py`: o vídeo sai com tempos estimados e a boca parada.
 O `align.py` funciona sem internet nem créditos. Ele grava `productions/<slug>/video3d.json`, separado do `video.json`
 que o Studio 2D lê.
