@@ -1,5 +1,6 @@
 """Objetos e gente de cena que servem para qualquer video: a caixa de jogo com brasa, lixeira, mao de terno, gravata, escritorio cheio, controle, gaiola,
 castelo de blocos, contrato e outros. Desenho original, sem marca nenhuma. Fotos em catalogo.png."""
+import pecas
 from povo import *;from lugares import *;from bichos import elipsoide
 # ---- a caixa de jogo: 2.1 x 2.9 x .42, lisa, com uma brasa dentro
 def pt(w,move=(0,0,0),yaw=0): return tuple(rot('y',-yaw)@(np.array(w,float)-np.array(move,float)))   # ponto do mundo no espaco do peito (corpo sem inclinar)
@@ -225,3 +226,16 @@ def bate(im,txt,cy,s,x,c=(251,243,230),al=1.,dur=.13,e0=.55):
     """palavra que bate na tela: entra maior e assenta. x = segundos desde a entrada"""
     if x<0 or al<.01: return im
     m=mascara(txt,cy,s);al=al*min(1,x/.05+.3);return zoom(lambda q:pinta(pinta(q,m[1],(10,6,4),.9*al),m[0],c,al),im,1+e0*max(0,1-x/dur)**2+.012*x,cy)
+def rasga(im,k,t):
+    """defeito de imagem: faixas que escorregam para o lado, com as cores separadas. k 0..1; muda 14 vezes por segundo"""
+    if k<.02: return im
+    W,H=pecas.W,pecas.H;r=np.random.default_rng(int(t*14));o=im.copy();y=0
+    while y<H:
+        h=int(H*r.uniform(.012,.10));d=int(W*r.normal(0,.075)*k)*(r.random()<.35+.45*k);q=im[y:y+h]
+        for c,e in((0,1.),(1,.55),(2,.2)): o[y:y+h,:,c]=np.roll(q[...,c],int(d*(.7+.6*e))+int(W*.010*k*e),1)
+        y+=h
+    return o*(1-.10*k*(r.random()<.5))
+def nome_no(im,cam_,P,txt,s,al,c=(255,206,116),bo=(12,5,3)):
+    """texto preso a um ponto da cena. cam_ = (olho, alvo, abertura)"""
+    if al<.01: return im
+    x,y=proj(*cam_,P)[0];f=CZ(s);k=pecas.W/1080;W,H=pecas.W,pecas.H;lay=Image.new('RGBA',(W,H),(0,0,0,0));w=f.getlength(txt)/2+16*k;x=min(max(x,w),W-w);y=max(y,150*k);ImageDraw.Draw(lay).text((x,y),txt,font=f,fill=(*c,int(255*al)),anchor='mm',stroke_width=max(1,int(5*k)),stroke_fill=(*bo,int(235*al)));b=Image.fromarray(np.clip(im,0,255).astype(np.uint8)).convert('RGBA');b.alpha_composite(lay);return np.asarray(b.convert('RGB'),np.float32)

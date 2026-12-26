@@ -408,10 +408,7 @@ SC={'lixeira':s_lixeira,'duas-horas':s_duas_horas,'escritorio':s_escritorio,'ico
  'boca':s_boca,'oceano':s_oceano,'contrato':s_contrato,'caido':usa('maldicao',com=_com_caido,perto=1.08),'ninguem-olhando':usa('motivo',ator=_cam_ninguem,com=_com_ninguem),'quase-largou':s_quase_largou}
 EMO={'lixeira':'serio','duas-horas':'ironico ironico confiante serio','escritorio':'curioso vazio serio','ico':'curioso feliz triste','portinha':'curioso serio confiante confiante','porao':'curioso serio','contramao':'serio confiante confiante confiante','palco':'feliz triste triste','contrato':'ironico triste sereno',
  'caido':'sereno sereno','ninguem-olhando':'sereno serio serio confiante sereno feliz','quase-largou':'curioso curioso feliz'}
-def nome_em(im,P,txt,s,al,c=(255,206,116),bo=(12,5,3)):
-    """texto preso a um ponto da cena"""
-    if al<.01: return im
-    x,y=proj(*TX_CAM,P)[0];f=CZ(s);k=W/1080;lay=Image.new('RGBA',(W,H),(0,0,0,0));w=f.getlength(txt)/2+16*k;x=min(max(x,w),W-w);y=max(y,150*k);ImageDraw.Draw(lay).text((x,y),txt,font=f,fill=(*c,int(255*al)),anchor='mm',stroke_width=max(1,int(5*k)),stroke_fill=(*bo,int(235*al)));b=Image.fromarray(np.clip(im,0,255).astype(np.uint8)).convert('RGBA');b.alpha_composite(lay);return np.asarray(b.convert('RGB'),np.float32)
+nome_em=lambda im,P,*a:nome_no(im,TX_CAM,P,*a)
 def titulos(a,name,u,D,t):
     if name not in SC or name in('caido','ninguem-olhando'): return a
     im=a.astype(np.float32);e=em_(name)
