@@ -1,4 +1,4 @@
-"""Pecas de duelo (nasceram no video do homem do pote): o homem do pote, a chefe de petalas, petalas, rastro de luz, letras de pedra que racham,
+"""Pecas de duelo (nasceram no video do homem do pote): o homem do pote, petalas, rastro de luz, letras de pedra que racham,
 campo de flores, porta de nevoa, parede de riscos e barra de vida. Tudo desenho original."""
 import pecas
 from objetos import *
@@ -100,52 +100,6 @@ def vira_petalas(q,k,t,n=700,seed=3,rumo_=(5,3.5,2),cor=VERM,sz=.24,e=.0):
     j=r.integers(0,len(c),n);x=np.clip((k*1.55-.45*(1-h[j])-.12*r.random(n))/1.1,0,1);m=x>0
     if m.any(): j,x=j[m],x[m][:,None];d=r.normal(0,1,(n,3))[m];P=c[j]+V(*rumo_)*x**1.2*(.6+.8*r.random((n,1))[m])+d*2.4*x+np.stack([np.sin(x[:,0]*7+d[:,0]*3),np.cos(x[:,0]*6+d[:,1]*3)*.6,np.sin(x[:,0]*5+d[:,2]*3)],1)*1.6*x;L.append(_petala(P,d*2+t*3,sz*np.clip(x[:,0]*9,0,1)*r.uniform(.6,1.5,n)[m],_cores(r,len(j),cor),e))
     return join(*L)
-# ---- a chefe: silhueta escura com gola de lirio, vestido em tiras e lamina longa
-@unico
-def _dama():
-    m=M();c,c2,v=srgb('#20141c'),srgb('#33202c'),srgb('#4c1620');elipsoide(m,(0,7.72,.05),(.54,.72,.58),'head',c2,6,9);spike(m,(0,7.95,-.05),(0,8.5,-2.9),.78,'head',c,8,.95);spike(m,(0,7.6,-.2),(0,6.6,-2.3),.60,'head',c,7,.8)
-    for x,h,z in((-.52,1.0,.12),(-.28,1.55,.0),(0,1.95,-.1),(.28,1.55,.0),(.52,1.0,.12)): spike(m,(x,8.15,z),(x*2.1,8.2+h,z-.55),.13,'head',c2,4,.7)
-    lathe(m,[(6.3,.22),(7.3,.22)],'head',c2,seg=7)
-    for i in range(10):   # gola de lirio: aberta na frente
-        a=math.radians(48+i*29.4);P=lambda r,y,a:V(r*math.sin(a),y,.85*r*math.cos(a));w=.27;[m.tri(*q,v*(1.1 if i%2 else .8),'spine') for q in((P(.42,6.45,a-w),P(.42,6.45,a+w),P(1.02,7.05,a+w*.9)),(P(.42,6.45,a-w),P(1.02,7.05,a+w*.9),P(1.02,7.05,a-w*.9)),(P(1.02,7.05,a-w*.9),P(1.02,7.05,a+w*.9),P(1.72,7.75+.25*(i%2),a)))]
-    lathe(m,[(4.4,.56),(4.95,.44),(5.7,.66),(6.25,.72),(6.6,.30)],'spine',c,seg=9,sz=.70);lathe(m,[(4.45,.62),(4.8,.52)],'spine',v,seg=9,sz=.74,cap=(0,0))
-    for s,n in((-1,'R'),(1,'L')):
-        Rz=rot('z',s*13);S=V(s*1.12,6.3,0);at=lambda t:S+Rz@V(0,-t,0);lathe(m,[(-1.22,.17),(-.1,.24),(.1,.16)],'arm'+n,c2,S,Rz,seg=7);lathe(m,[(-1.1,.18),(-.2,.22),(.05,.17)],'fore'+n,c,at(1.16),Rz,seg=7);spike(m,at(.95),at(1.35)+V(s*.55,.25,-.5),.2,'fore'+n,v,4,.6);box(m,(s*.86,6.36,0),(.62,.24,.42),'spine',c2,rot('z',-s*8))
-        spike(m,at(-.05)+V(-s*.1,0,0),at(-.1)+V(s*1.05,.42,-.35),.36,'arm'+n,c,5,.6)
-        for _ in range(12): box(m,(0,0,0),(1,1,1),'hand'+n,c2)
-    return static(m)[0],np.array(m.c),np.array(m.j)
-@unico
-def lamina_longa():
-    """a lamina dela: punho na origem, ponta para +y, fina e comprida, com o fio aceso"""
-    m=M();x=lambda y:-.012*max(0,y-1.)**2;w=lambda y:.15*(1 if y<7.4 else max(0,1-(y-7.4)/1.4));lathe(m,[(-1.5,.09),(1.0,.10)],'x',srgb('#3a1a20'),seg=6);[spike(m,(0,1.0,0),(s*.75,1.55,0),.14,'x',srgb('#6b2a30'),4,.6) for s in(-1,1)];ys=[1.,2.4,3.8,5.2,6.4,7.4,8.8];n=len(m.t)
-    for z in(-1,1): [m.quad(V(x(a)-w(a),a,z*.04),V(x(b)-w(b),b,z*.04),V(x(b)+w(b)*.3,b,z*.05),V(x(a)+w(a)*.3,a,z*.05),srgb('#8d7f88'),'x') for a,b in zip(ys,ys[1:])]
-    n2=len(m.t)
-    for z in(-1,1): [m.quad(V(x(a)+w(a)*.3,a,z*.05),V(x(b)+w(b)*.3,b,z*.05),V(x(b)+w(b)*1.15,b,0),V(x(a)+w(a)*1.15,a,0),srgb('#ffe9d2'),'x') for a,b in zip(ys,ys[1:])]
-    q=static(m);q[2][n2:]=1.35;return q
-def _tira(P,L,cor,ponta=1):
-    """faixa de pano pelos pontos P, com meia largura L (vetor por ponto)"""
-    m=[];c=[]
-    for i in range(len(P)-1):
-        a,b,d,e=P[i]-L[i],P[i]+L[i],P[i+1]+L[i+1],P[i+1]-L[i+1];m+=[[a,b,d],[a,d,e]];c+=[cor*(1-.05*(i%2)),cor*(.92-.05*(i%2))]
-    return m,c
-def dama(pose,move=(0,0,0),yaw=0,t=0,s=1.6,hand=None,espada=(-.35,-1,.35),giro=0,vento=1.,vira_=None,maos=None):
-    """a chefe, sempre em silhueta. espada: direcao da lamina no espaco dela (None = sem). Devolve malha e dict(W, g, ponta, mao)"""
-    T,C,Jn=_dama();W=mats(pose,(0,0,0),yaw);I_={'W':W};L=[];mp={n:dedos((maos or {}).get(n,'solta'),t,.4,i) for i,n in enumerate('LR')}
-    for h in(() if not hand else (hand,) if isinstance(hand[0],str) else hand): reach(W,h[0],W['spine'][0]@V(*h[1])+W['spine'][1])
-    if espada is not None: d=V(*espada);d/=np.linalg.norm(d);empunha(W,'R',d);mp['R']=dedos('punho');c,_=palma(W,'R',.12);R=align(Y_,W['root'][0]@d)@rot('y',giro);L.append(put(lamina_longa(),c,s=.86,R=R));I_['ponta']=c+R@V(-.7,8.8,0)*.86;I_['mao']=c
-    o=np.empty_like(T)
-    for j in J:
-        i=Jn==j
-        if i.any(): o[i]=(mao(1 if j=='handL' else -1,mp[j[-1]])[0]*1. if j[:4]=='hand' else T[i])@W[j][0].T+W[j][1]
-    Rh,bh=W['hips'];Rr=W['root'][0];Rs,bs=W['spine'];TT,CC=[],[];cs=[srgb(c) for c in('#1d131b','#2a1922','#3c131c')]
-    for i in range(15):   # vestido em tiras
-        a=2*math.pi*(i+.5)/15;v=np.linspace(0,1,7);r=.50+1.50*v**1.25+.12*np.sin(t*2.4+i*2.1)*v*vento;y=4.85-4.75*v-(.0 if i%3 else -.5)*v**4;top=np.stack([r*math.sin(a),y,.85*r*math.cos(a)-(.9*vento*v**1.6)*(1+.25*np.sin(t*2.+v*4+i))],1);A=top@Rh.T+bh;B=top@Rr.T;k=np.clip(v*1.5,0,1)[:,None];P=A*(1-k)+B*k;P[:,1]=np.maximum(P[:,1],.05);n_=Rr@V(math.cos(a),0,-.85*math.sin(a));w=(.135+.30*v)*np.where(v>.95,.05,1);x,c=_tira(P,n_[None]*w[:,None],cs[i%3]);TT+=x;CC+=c
-    for i,(x0,y0,l,f) in enumerate(((-.5,6.5,7.5,0),(.5,6.5,7.,1.7),(-.2,7.6,6.2,3.1),(.25,6.0,5.4,4.4))):   # fitas longas nas costas
-        v=np.linspace(0,1,10);P=np.stack([x0*(1+1.3*v)+.55*np.sin(t*1.9*vento**.5+f+v*5)*v,y0-l*.62*v+.5*np.sin(t*2.3+f+v*4)*v,-.45-l*.72*v*(.45+.55*min(1.4,vento))],1);P=P@Rs.T*(1-v[:,None])+P@Rr.T*v[:,None]+bs*(1-v[:,None]);P[:,1]=np.maximum(P[:,1],.08);n_=Rr@V(.92,.0,.3);x,c=_tira(P,n_[None]*(.20*(1-v**3)+.02)[:,None],cs[2]*1.25);TT+=x;CC+=c
-    q=join((o,C,np.zeros(len(o))),(np.array(TT),np.array(CC),np.zeros(len(CC))),*L);M_=np.eye(3) if vira_ is None else vira_;mv=V(*move);g=lambda p:np.asarray(p,float)@M_.T*s+mv;I_['g']=g
-    for n in('ponta','mao'):
-        if n in I_: I_[n]=g(I_[n])
-    return (g(q[0]),q[1],q[2]),I_
 # ---- golpe: rastro de luz em arco
 def talho(o,R,r,a0,a1,x,dur=.30,cor='#ffb070',larg=.9,e=2.4,n=20):
     """rastro de um golpe, no plano xy de R, de a0 a a1 graus, raio r. x = segundos desde que comecou"""
@@ -319,9 +273,9 @@ def no_chao(t,**k):
     """sentado no chao, pernas esticadas para a frente e corpo caido"""
     d={'bob':-4.05,'spine':(26,0,0),'head':(30+2*math.sin(t*.9),0,0),'thighL':(-84,0,13),'thighR':(-72,0,-15),'shinL':(12,0,0),'shinR':(46,0,0),'footL':(8,0,0),'footR':(0,0,0),'armL':(-20,0,12),'armR':(-20,0,-12),'foreL':(-26,0,0),'foreR':(-26,0,0)};d.update(k);return d
 def abre_visao(q,eye,alvo,r=1.5):
-    """tira os pedacinhos soltos (petalas) que passariam entre a camera e o rosto"""
+    """tira os pedacinhos soltos (petalas) que passariam entre a camera e o rosto, e os colados na lente"""
     if q is None: return None
-    eye,alvo=V(*eye),V(*alvo);d=alvo-eye;L=np.linalg.norm(d);d/=L;c=q[0].mean(1)-eye;k=c@d;m=(np.linalg.norm(c-k[:,None]*d,axis=1)>r*np.clip(k/L,.15,1.1))|(k>L+.5);return q[0][m],q[1][m],q[2][m]
+    eye,alvo=V(*eye),V(*alvo);d=alvo-eye;L=np.linalg.norm(d);d/=L;c=q[0].mean(1)-eye;k=c@d;m=((np.linalg.norm(c-k[:,None]*d,axis=1)>r*np.clip(k/L,.15,1.1))|(k>L+.5))&((k<0)|(k>4.5));return q[0][m],q[1][m],q[2][m]
 from gigantes import flecha_
 def flecha(p,d,s=1.): return put(flecha_(),p,s=s,R=align(V(0,0,1),V(*d)/np.linalg.norm(d)))
 def voa(u,h,a,b,v=.42,s=1.):

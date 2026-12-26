@@ -1,6 +1,7 @@
 """Gente dos videos 3D: moradores com rosto vivo, dedos, pernas, roupa e ritmo proprios; objetos de mao; e a fera das sombras.
 Usam as mesmas juntas, poses e expressoes do Donecker (mats, idle, walk, stance, EX, MAOS). Desenho original."""
 from pecas import *
+from bichos import elipsoide
 _t=lambda pele,cabelo,cor,cab=None,chap=None,barba=None,roupa='casaco',larg=1.,alt=1.,iris='#5a4030',olho=.84,nariz=.26:dict(pele=pele,cabelo=cabelo,cor=cor,cab=cab,chap=chap,barba=barba,roupa=roupa,larg=larg,alt=alt,iris=iris,olho=olho,nariz=nariz)
 # pele, cabelo, (roupa, camisa, calca/saia, detalhe)
 TIPOS=dict(
@@ -247,3 +248,105 @@ def brilho_mao(I_,t,k=1.,n='LR'):
     L,F=[],[]
     for j,h in enumerate(n): c=I_['g'](palma(I_['W'],h,.35,.25)[0]);r=np.random.default_rng(3+j);L.append(fogo(c+r.normal(0,.10,(9,3)),t,.34*k,.9,1.5,j));L.append(motes(t+j,int(14*k),c+[0,1,0],(1.6,3,1.6),j,'#ffe08a',.055,2.,3.,.3));F.append((*(c+[0,.4,.6]),1.05*k,.76*k,.32*k,5.))
     L=[(q[0],np.maximum(q[1],srgb('#ffc84a')*.9),q[2]) for q in L if q is not None];return join(*L) if L else None,F
+# ---- Malenia (Elden Ring). Tracos conferidos na imagem oficial: elmo dourado com asas cobrindo os olhos, cabelo ruivo ao vento, braco direito
+# e pernas de metal dourado, lamina comprida, capa vermelha com gola de pele, vestido cor de bronze aberto na frente. Malha nossa, feita em codigo.
+OURO,OURO2,OURO3='#95774a','#b3965f','#64502f'
+def _pluma(m,b,t,w,j,c,esp=.05):
+    """pena de metal: folha com nervura no meio"""
+    b,t=V(*b),V(*t);d=t-b;n=np.cross(d,V(.25,0,1));n/=np.linalg.norm(n);k=np.cross(n,d);k/=np.linalg.norm(k);p,q,o=b+d*.45+n*w,b+d*.38-n*w,b+d*.42
+    for s in(1,-1): [m.tri(*x,col(c,.10),j) for x in((b,p,o+k*esp*s),(p,t,o+k*esp*s),(t,q,o+k*esp*s),(q,b,o+k*esp*s))]
+@unico
+def lamina_longa():
+    """a lamina dela: punho na origem, ponta para +y, comprida e fina, levemente curva, com o fio aceso"""
+    m=M();x=lambda y:-.012*max(0,y-1.)**2;w=lambda y:.17*(1 if y<7.6 else max(0,1-(y-7.6)/1.6));lathe(m,[(-1.7,.07),(-1.5,.12),(1.0,.11)],'x',srgb('#5a3a22'),seg=6);lathe(m,[(-1.0,.13),(-.8,.13)],'x',srgb(OURO),seg=6);lathe(m,[(.86,.14),(.98,.34),(1.10,.34),(1.2,.14)],'x',srgb(OURO2),seg=8,sz=.8);ys=[1.,2.4,3.8,5.2,6.4,7.6,9.2]
+    for z in(-1,1): [m.quad(V(x(a)-w(a),a,z*.03),V(x(b)-w(b),b,z*.03),V(x(b)+w(b)*.3,b,z*.05),V(x(a)+w(a)*.3,a,z*.05),srgb('#b9ae9c'),'x') for a,b in zip(ys,ys[1:])]
+    n=len(m.t)
+    for z in(-1,1): [m.quad(V(x(a)+w(a)*.3,a,z*.05),V(x(b)+w(b)*.3,b,z*.05),V(x(b)+w(b)*1.15,b,0),V(x(a)+w(a)*1.15,a,0),srgb('#fff0d8'),'x') for a,b in zip(ys,ys[1:])]
+    q=static(m);q[2][n:]=1.1;return q
+@unico
+def _malenia():
+    m=M();ou,o2,o3=srgb(OURO),srgb(OURO2),srgb(OURO3);pe=srgb('#dcb598');ve,v2=srgb('#7d6539'),srgb('#5f4b29');la=srgb('#b7ad9b');ra=math.radians
+    # rosto: so a boca e o queixo aparecem
+    lathe(m,[(6.35,.30),(6.7,.24),(7.3,.24)],'head',pe*.93,seg=8);elipsoide(m,(0,7.72,.04),(.60,.76,.62),'head',pe,8,10);box(m,(0,7.30,.565),(.27,.055,.06),'head',srgb('#a04a42'),rot('x',-18));box(m,(0,7.225,.55),(.19,.05,.06),'head',srgb('#c06a58'),rot('x',-22))
+    # elmo: cupula, aba da nuca e viseira em bico cobrindo os olhos
+    lathe(m,[(7.72,.72),(8.05,.76),(8.38,.66),(8.62,.42),(8.74,.12)],'head',ou,(0,0,-.02),seg=12,sz=1.08,cols=[ou,o2,ou,o2]);n=10;A=[ra(-82+164*i/n) for i in range(n+1)];bx=lambda a:7.30+.62*(abs(a)/ra(82))**1.15;R=lambda a:.72+.30*(1-abs(a)/ra(82))**1.5
+    T_=[V(.77*math.sin(a),8.12,.83*math.cos(a)-.02) for a in A];M_=[V((R(a)+.07)*math.sin(a),(8.12+bx(a))/2+.02,(R(a)+.03)*math.cos(a)) for a in A];B_=[V(R(a)*.86*math.sin(a),bx(a),R(a)*.98*math.cos(a)) for a in A]
+    for i in range(n): m.quad(M_[i],M_[i+1],T_[i+1],T_[i],o2 if i%2 else ou,'head');m.quad(B_[i],B_[i+1],M_[i+1],M_[i],ou*1.05,'head');m.quad(B_[i],B_[i]+V(0,.07,.05),B_[i+1]+V(0,.07,.05),B_[i+1],o3,'head')
+    for s in(-1,1):   # frestas da viseira e as duas asas
+        for i in range(5): a=ra(s*(13+11*i));r=R(a)+.075;y=(8.12+bx(a))/2;m.quad(V(r*math.sin(a),y-.19+.02*i,r*math.cos(a)-.02),V(r*math.sin(a+.06),y-.19+.02*i,r*math.cos(a+.06)-.02),V(r*math.sin(a+.06),y+.10,r*math.cos(a+.06)-.005),V(r*math.sin(a),y+.10,r*math.cos(a)-.005),srgb('#3a2a16'),'head')
+        b=V(s*.70,7.98,.12);elipsoide(m,b,(.20,.34,.34),'head',o2,4,7)
+        for i,(x,y,z,w) in enumerate(((1.22,9.98,-.42,.19),(1.42,9.66,-.72,.20),(1.50,9.28,-.95,.20),(1.46,8.90,-1.08,.18),(1.32,8.54,-1.10,.16))): _pluma(m,b+V(s*.04,.05-.05*i,-.05*i),V(s*x,y,z),w,'head',(o2,ou)[i%2]*(1.06-.05*i))
+    # corpete em pregas, cinto e tira de couro
+    n=16
+    for i in range(n):
+        a,b=2*math.pi*i/n,2*math.pi*(i+1)/n;Q=[(4.45,.66,.52),(4.95,.47,.40),(5.45,.68,.55),(5.95,.86,.66),(6.35,.80,.50),(6.62,.40,.32)];f=lambda q,a:V(q[1]*math.sin(a),q[0],q[2]*math.cos(a))
+        for q,r in zip(Q,Q[1:]): m.quad(f(q,a),f(q,b),f(r,b),f(r,a),ve if i%2 else v2*1.12,'spine',v=.04)
+    for s in(-1,1): elipsoide(m,(s*.34,5.86,.42),(.36,.33,.30),'spine',ve*1.08,5,8)
+    lathe(m,[(4.86,.50),(5.0,.50)],'spine',la,seg=12,sz=.86,cap=(0,0));lathe(m,[(4.56,.66),(4.68,.62)],'spine',la*.85,seg=12,sz=.82,cap=(0,0));elipsoide(m,(.08,4.93,.44),(.13,.13,.07),'spine',o2,4,6)
+    P,Q=V(-.62,6.36,.46),V(.62,5.05,.42);[box(m,P+(Q-P)*k+V(0,0,.30*math.sin(math.pi*k)),(.13,.34,.05),'spine',srgb('#4a2f20'),align(V(0,1,0),Q-P)) for k in np.linspace(.32,.96,5)]
+    # gola de pele por cima da capa
+    r=np.random.default_rng(4)
+    for i in range(26):
+        a=2*math.pi*i/26;o=V(.92*math.sin(a),6.60-.05*math.cos(a),.62*math.cos(a)+.02);[spike(m,o+V(0,.04*k,0),o+V(.32*math.sin(a)+r.uniform(-.07,.07),.06-.20*k+r.uniform(-.04,.04),.30*math.cos(a)+r.uniform(-.08,.08)),.21,'spine',srgb(('#cfc4b3','#b3a692')[(i+k)%2]),4,.8) for k in range(2)]
+    elipsoide(m,(.62,6.42,.74),(.13,.13,.08),'spine',o2,4,7)
+    X=np.linspace(-1.02,.92,9);cu=lambda x,k:V(x,6.52-(.52+.16*math.sin((x+1.)*2.6))*k*(1-abs(x)*.28),.60-.18*x*x+.10*k+(.07 if int(round((x+1.02)*4.124))%2 else 0))
+    for i,(a,b) in enumerate(zip(X,X[1:])): [m.quad(cu(a,k),cu(b,k),cu(b,k+.5),cu(a,k+.5),srgb('#8a1e24')*((1.14,.84)[i%2]-.10*k),'spine') for k in(0,.5)]   # dobra da capa no peito
+    # bracos: o direito e todo de metal, com ombreira grande; o esquerdo, pele e renda
+    for s,n in((-1,'R'),(1,'L')):
+        Rz=rot('z',s*13);S=V(s*1.12,6.3,0);at=lambda t:S+Rz@V(0,-t,0)
+        if s<0:
+            elipsoide(m,(s*1.20,6.42,0),(.60,.52,.60),'armR',o2,6,10);lathe(m,[(-.52,.50),(-.38,.56),(-.24,.52)],'armR',o3*1.2,S,Rz,seg=10);elipsoide(m,(s*1.30,6.46,.46),(.27,.27,.18),'armR',ou,4,8);elipsoide(m,(s*1.32,6.46,.60),(.12,.12,.09),'armR',o3,3,6)
+            lathe(m,[(-1.22,.27),(-1.0,.30),(-.5,.35),(-.2,.30)],'armR',ou,S,Rz,seg=8,cols=[o3,ou,o2]);lathe(m,[(-1.16,.22),(-1.0,.27),(-.72,.37),(-.42,.38),(-.30,.34),(-.18,.40),(-.02,.38),(.12,.28)],'foreR',ou,at(1.16),Rz,seg=8,cols=[o3,ou,ou,o2,o3,o2,ou])
+            for k in(.0,.16): lathe(m,[(-.72+k,.385),(-.66+k,.40)],'foreR',o3,at(1.16),Rz,seg=8,cap=(0,0))
+        else:
+            lathe(m,[(-1.02,.28),(-.8,.36),(-.3,.38),(.0,.30),(.12,.16)],'armL',ve,S,Rz,seg=9,cols=[la,ve,ve,v2]);lathe(m,[(-1.22,.18),(-.95,.21)],'armL',pe,S,Rz,seg=7);lathe(m,[(-1.1,.17),(-.7,.21),(-.2,.23),(.05,.19)],'foreL',pe,at(1.16),Rz,seg=8,cols=[la,la*.9,la]);
+        for _ in range(12): box(m,(0,0,0),(1,1,1),'hand'+n,ou if s<0 else pe)
+    # pernas de metal
+    for s,n in((-1,'R'),(1,'L')):
+        x,k=s*.40,s*.46;lathe(m,[(2.55,.27),(3.2,.36),(4.3,.42)],'thigh'+n,ou,(x,0,0),seg=8,cols=[o2,ou]);elipsoide(m,(k,2.66,.06),(.29,.30,.31),'shin'+n,o2,5,8);lathe(m,[(.72,.17),(1.3,.23),(1.9,.30),(2.5,.26)],'shin'+n,ou,(k,0,-.02),seg=8,cols=[o3,ou,o2])
+        lathe(m,[(.40,.23),(.80,.20)],'foot'+n,o3*1.2,(k,0,-.05),seg=7);box(m,(k,.22,.22),(.42,.34,.86),'foot'+n,ou,tap=(.8,.7),shift=(0,-.12));[box(m,(k+(i-1.5)*.115,.13,.76),(.10,.20,.34),'foot'+n,o2 if i%2 else ou,tap=(.8,.6)) for i in range(4)]
+    return static(m)[0],np.array(m.c),np.array(m.j)
+def _mecha(P,r,cor):
+    """mecha de cabelo: tubo de 3 lados pelos pontos P, com raio r por ponto"""
+    d=np.gradient(P,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;a=np.cross(d,V(.2,.1,1.));a/=np.linalg.norm(a,axis=1)[:,None]+1e-9;b=np.cross(d,a);G_=[P+(a*math.cos(k)+b*math.sin(k))*r[:,None] for k in(0,2.094,4.189)];T=[]
+    for i in range(3): u,v=G_[i],G_[(i+1)%3];T+=[np.stack([u[:-1],v[:-1],v[1:]],1),np.stack([u[:-1],v[1:],u[1:]],1)]
+    n=len(P)-1;return np.concatenate(T),np.concatenate([np.tile(srgb(cor)*k,(2*n,1)) for k in(1.12,.92,.72)])
+def _pano(G_,cor):
+    """pano em grade [coluna][linha], uma cor por coluna"""
+    T,C=[],[]
+    for i in range(len(G_)-1): a,b=G_[i],G_[i+1];T+=[np.stack([a[:-1],b[:-1],b[1:]],1),np.stack([a[:-1],b[1:],a[1:]],1)];C+=[np.tile(cor[i],(len(a)-1,1)),np.tile(cor[i]*.93,(len(a)-1,1))]
+    return np.concatenate(T),np.concatenate(C)
+def malenia(pose,move=(0,0,0),yaw=0,t=0,s=1.6,hand=None,espada=(-.35,-1,.35),giro=0,vento=1.,maos=None):
+    """a Malenia. espada: direcao da lamina no espaco dela (None = sem). hand: como em posed. Devolve malha e dict(W, g, ponta, mao, cabeca)"""
+    T,C,Jn=_malenia();W=mats(pose,(0,0,0),yaw);I_={'W':W};L=[];mp={n:dedos((maos or {}).get(n,'solta'),t,.4,i) for i,n in enumerate('LR')}
+    for h in(() if not hand else (hand,) if isinstance(hand[0],str) else hand): reach(W,h[0],W['spine'][0]@V(*h[1])+W['spine'][1])
+    if espada is not None: d=V(*espada);d/=np.linalg.norm(d);empunha(W,'R',d);mp['R']=dedos('punho');c,_=palma(W,'R',.12);R=align(V(0,1.,0),W['root'][0]@d)@rot('y',giro);L.append(put(lamina_longa(),c,s=.86,R=R));I_['ponta']=c+R@V(-.7,9.2,0)*.86;I_['mao']=c
+    o=np.empty_like(T)
+    for j in J:
+        i=Jn==j
+        if i.any():
+            q=T[i]
+            if j[:4]=='hand': e=1 if j=='handL' else -1;c=V(e*1.12,6.3,0)+rot('z',e*13)@V(0,-2.46,0);q=(mao(e,mp[j[-1]])[0]-c)*(.76 if e>0 else .92)+c   # maos menores que as do Donecker
+            o[i]=q@W[j][0].T+W[j][1]
+    Rh,bh=W['hips'];Rr=W['root'][0];Rs,bs=W['spine'];Rc,bc=W['head'];Z=[];ra=math.radians;mist=lambda P,k,R,b:(P@R.T+b)*(1-k[:,None])+(P@Rr.T)*k[:,None]
+    # saia: bronze dos lados, aberta na frente, com renda clara por dentro
+    v=np.linspace(0,1,7);k=np.clip(v*1.4,0,1)
+    def saia(a0,a1,n,cores,r0,r1,y1,fr):
+        G_=[]
+        for i in range(n+1): a=ra(a0+(a1-a0)*i/n);r=r0+(r1-r0)*v**1.2+.05*(i%2)*v+.10*np.sin(t*2.3+i*1.3)*v*vento;P=np.stack([r*math.sin(a),4.72-(4.72-y1-.30*fr*(i%2))*v,.82*r*math.cos(a)-.75*vento*v**1.7*(1+.2*np.sin(t*2.1+v*4+i*.7))],1);Q=mist(P,k,Rh,bh);Q[:,1]=np.maximum(Q[:,1],.06);G_.append(Q)
+        Z.append(_pano(G_,[srgb(cores[i%len(cores)]) for i in range(n)]))
+    saia(-46,46,8,('#a39a88','#857c6c'),.60,1.02,.95,.6);saia(30,330,18,('#7d6539','#5f4b29','#6e5832'),.68,1.50,.42,1.)
+    # capa: presa na gola, cobre as costas e o ombro esquerdo
+    v=np.linspace(0,1,9);k=np.clip(v*1.25-.12,0,1);G_=[];n=15
+    for i in range(n+1):
+        a=ra(66+(262-66)*i/n);c_,s_=math.cos(a),math.sin(a);om=np.clip(v*7,0,1);rx=.75+.72*om+.95*v**1.3;rz=.50+.36*om+.55*v**1.2;y=6.66-.42*om-5.35*v-(.55*(i%3==1)-.35*(i%4==2))*v**3;P=np.stack([rx*s_+.16*np.sin(t*2.2+i*.9+v*4)*v*vento,y,rz*c_-(.10+1.75*vento*v**1.55)*(.55-.45*c_)*(1+.22*np.sin(t*2.0+v*5+i*.6))-.12*v],1);P[:,1]+=.55*vento*v**2*(.5-.5*c_)*(1+.4*np.sin(t*2.4+i*.5));Q=mist(P,k,Rs,bs);Q[:,1]=np.maximum(Q[:,1],.06);G_.append(Q)
+    Z.append(_pano(G_,[srgb('#8a1e24')*(1.12 if i%2 else .86) for i in range(n)]))
+    # cabelo ruivo, comprido, levado pelo vento para a esquerda dela
+    v=np.linspace(0,1,9);r=np.random.default_rng(7);cs=('#9a3222','#b54427','#7e2620','#a83a24')
+    for i in range(20):
+        a=ra(74+212*(i+.5)/20);y0=8.0-.55*r.random();c=r.uniform(2.9,4.3);f=r.uniform(0,6.28);w=np.sin(t*2.1*vento**.4+f+v*5.5)*v;P=np.stack([.60*math.sin(a)*(1+.75*v**.7)+(.55+.75*vento)*v**1.4+.30*w,y0-c*(1-.13*vento)*v**1.05+.22*np.cos(t*1.7+f+v*5)*v,.60*math.cos(a)-.12-(.30+.75*vento)*v**1.1*(.8+.4*r.random())+.24*np.sin(t*1.9+f*2+v*4)*v],1)
+        P[:,2]=np.minimum(P[:,2],np.where(v>.35,-.55-.25*v,P[:,2]));kk=np.clip(v*1.6-.1,0,1)[:,None];Q=(P@Rc.T+bc)*(1-kk)+(P@Rs.T+bs)*kk;q=np.clip((v-.45)/.55,0,1)[:,None]*.6;Q=Q*(1-q)+(P@Rr.T+(bs*0))*q;Z.append(_mecha(Q,(.24*(1-v**1.8)+.02)*r.uniform(.8,1.25),cs[i%4]))
+    q=join((o,C,np.zeros(len(o))),*[(a,b,np.zeros(len(b))) for a,b in Z],*L);mv=V(*move);g=lambda p:np.asarray(p,float)*s+mv;I_['g']=g;I_['cabeca']=g(Rc@V(0,7.9,0)+bc)
+    for n in('ponta','mao'):
+        if n in I_: I_[n]=g(I_[n])
+    return (g(q[0]),q[1],q[2]),I_

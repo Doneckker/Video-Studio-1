@@ -54,7 +54,21 @@ Marcado com [x]: a fonte confirma o que o roteiro diz. Marcado com [~]: confirma
 
 - O Donecker faz o papel do jogador que apanha: é ficção. A pessoa real não aparece: só o personagem de dentro do jogo, sem mostrar o rosto. Na cena de Dark Souls 3 aparece
   só uma mão, inventada.
-- O homem do pote, a chefe em silhueta, o campo de flores e as espadas são criação nossa, em low poly. A chefe não copia o desenho do jogo.
+- O homem do pote, a Malenia, o campo de flores e as espadas são malha nossa, feita em código, em low poly. Nada foi extraído do jogo.
+- A abertura (ela derruba o Donecker, ele risca o sinal de ajuda e o homem do pote bloqueia o golpe) é encenação nossa.
+
+### Malenia: traços conferidos
+
+A primeira versão era uma silhueta genérica. O dono pediu parecida com a original. Fonte: imagem oficial e descrição em
+[Wikipedia: Malenia](https://en.wikipedia.org/wiki/Malenia).
+
+1. Elmo dourado com asas, cobrindo os olhos: só a boca e o queixo aparecem.
+2. Cabelo ruivo comprido, ao vento.
+3. Braço direito de metal dourado, com ombreira grande e redonda, segurando a lâmina.
+4. Lâmina comprida e fina, no estilo de uma katana.
+5. Capa vermelha com gola de pele clara, presa com um broche.
+6. Vestido cor de bronze, aberto na frente, com renda clara por baixo.
+7. Pernas e pés de metal dourado. Alta e esguia, bem maior que o Donecker.
 - A entrevista com microfone é encenação, e a flecha é piada nossa.
 - Sem sangue: golpe é rastro de luz, e derrota é o Donecker voando para fora do quadro.
 - A barra de vida com o nome dela e os riscos na parede são da edição. Os 242 riscos menores estão contados, um por um.

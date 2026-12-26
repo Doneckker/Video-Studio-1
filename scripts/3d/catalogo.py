@@ -84,8 +84,8 @@ foto('saleta()',saleta(),(0,9,17),(0,6,-4),52,'taverna_',[(0,9,6,1.6,1.1,.7,14)]
 from duelo import *
 chao=lambda:static(ground('#6b5546',60,30,33,.2,8));LF_=[(4,9,14,1.,.8,.6,16)];cam=lambda:join(campo_flores(),sol_branco())
 foto('homem(pose) espadas=',join(cam(),homem(idle(t),(0,0,0),0,t,espadas=dict(R=((-.35,-1,.3),0),L=((.35,-1,.3),180)))[0]),(1,5.6,20),(0,5.4,0),42,'florada',LF_)
-foto('dama() talho()',join(cam(),dama(idle(t),(0,0,-2),-20,t,1.5)[0],talho((-1,6,3),rot('x',60),5,0,180,.12,.3)),(1,5,26),(0,7,0),48,'florada',LF_)
-foto('petalas() vira_petalas(q,k,t)',join(cam(),vira_petalas(dama(idle(t),(0,0,0),0,t,1.3)[0],.5,t),petalas(t,120,(0,7,0),(16,14,12),3)),(0,6,22),(0,6.6,0),46,'florada',LF_)
+foto('malenia(pose,espada=) talho()',join(cam(),malenia(idle(t),(0,0,-2),-14,t,1.5)[0],talho((-1,6,3),rot('x',60),5,0,180,.12,.3)),(1,6,27),(0,7.4,0),46,'florada',LF_)
+foto('petalas() vira_petalas(q,k,t)',join(cam(),vira_petalas(malenia(idle(t),(0,0,0),0,t,1.3)[0],.5,t),petalas(t,120,(0,7,0),(16,14,12),3)),(0,6,22),(0,6.6,0),46,'florada',LF_)
 foto("letras(txt) racham(L,x,o)",join(chao(),racham(letras('POTE',2.5,1.,'#c2242c',cacos=4,seed=2,cor2='#5a1218'),.35,(0,1.2,0),0,(0,2.5))),(1,5,20),(0,2.8,0),42,'dia',SOL)
 foto('porta_nevoa(t) vapor()',join(muro(),porta_nevoa(t,(0,0,1.2)),vapor((0,0,2),t,40)),(2,6,28),(0,6,0),46,'cela',[(0,6,4,2,1.4,.7,13)])
 foto('riscos(n,sobe=True) muro()',join(muro(),put(riscos(243,10,sobe=True,z=.09),(0,1.4,0))),(0,7,24),(0,7,0),44,'cela',[(-5,12,12,1.5,1.1,.8,18)])
