@@ -64,6 +64,8 @@ src/                            Motor de vídeo (Remotion + React)
   Root.tsx, productions.ts      registra uma composição por productions/<slug>/video.json
   preview.ts                    composição "preview-layouts" com todos os layouts
 
+.claude/skills/yt-*/            Skills de YouTube de terceiros (MIT); uso e limites no CLAUDE.md
+
 out/<slug>/<slug>_<data>.mp4    vídeos renderizados (ignorado pelo Git)
 ```
 

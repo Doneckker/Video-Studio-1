@@ -70,6 +70,15 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
 - Ao pesquisar um assunto em sessão do Claude Code, apurar com fontes atuais e confiáveis e
   registrar as fontes no comentário do roteiro.
 
+## Skills do YouTube (`.claude/skills/yt-*`)
+
+- Onze skills de terceiros para o trabalho em volta do vídeo (título, retenção, pesquisa de nicho, comentários, plano).
+  Origem: `github.com/Jakeschincariol/youtube-agent-skill`, commit `a2feb21`, licença MIT, cópia sem alterações.
+- **As regras deste arquivo valem mais que as das skills.** Roteiro, duração, fatos e entrega seguem o fluxo do projeto;
+  a voz do canal vem dos roteiros em `productions/`, no lugar do `~/.claude/youtube/voice.md` que elas pedem.
+- **`hookscore.py` só entende inglês:** não usar a nota dele para escolher gancho em português. Em `title.py` valem
+  tamanho, número e repetição entre título e capa; as listas de palavras vagas também são em inglês.
+
 ## Verificação
 
 - `npm run lint` e `npm run build` precisam passar.
