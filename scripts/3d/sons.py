@@ -182,10 +182,68 @@ def sineta():    # sino da porta da loja
     return eco(soma(1.2,(0,sino(2350,1.,((1,1),(2.41,.4),(3.9,.2)),7)),(.13,.8*sino(2350,1.,((1,1),(2.41,.4),(3.9,.2)),7)),(.27,.5*sino(2210,.9,((1,1),(2.41,.4)),8))),.8,.2,9000)
 def pilha():     # caixas empilhando cada vez mais rapido
     a=1.9*(1-(1-np.linspace(0,1,30))**1.0)**.72;return eco(soma(2.1,*[(t,(_osso(420+520*i/30)+fil(ru(.14),300,2500)*np.exp(-T(.14)*90))*(.45+.55*i/30)) for i,t in enumerate(a)]),.5,.12,5000)
+# ---- o jogo da musica triste: gigantes, cavalo e o lamento
+_hz=lambda m:440*2**((m-69)/12)
+def arco(m,d,v=1.,at=.16):
+    """corda tocada com arco, com vibrato que entra devagar"""
+    t=T(d);f=_hz(m)*(1+.0050*np.sin(2*np.pi*5.1*t)*np.clip((t-.25)/.5,0,1));p=2*np.pi*np.cumsum(f)/R;n=int(min(16,9000/_hz(m)));x=sum(np.sin(k*p+k*k*.7)/k**1.25*(1+.22*np.sin(k*2.1+1)) for k in range(1,n+1));x=x+.05*fil(ru(d),1500,5000);return x*v*env(d,(0,0),(at,1),(max(at+.01,d-.34),.82),(d,0))
+# melodia original: sobe uma quinta, desce de degrau em degrau e para antes de chegar em casa (re menor, 60 por minuto)
+LAMENTO=((0,69,1.5),(1.5,76,.5),(2,74,1.),(3,72,.5),(3.5,71,.5),(4,72,1.5),(5.5,69,.5),(6,68,2.))
+LAMENTO_FIM=((8,69,1.5),(9.5,77,.5),(10,76,1.),(11,74,.5),(11.5,72,.5),(12,71,1.),(13,68,1.),(14,69,3.))
+def _lamento(notas,baixo,b=.66,maior=0,final=2.2):
+    """as mesmas notas em menor (triste) ou em maior (a volta do cavalo)"""
+    M_={72:73,77:78,68:69} if maior else {};L=[]
+    for n,m,d in notas: L.append((n*b,arco(M_.get(m,m),d*b+.30,1.,.12)));L.append((n*b+.015,.38*arco(M_.get(m,m)-12,d*b+.30,1.,.16)))
+    for n,ac,d in baixo:
+        for i,m in enumerate(ac): L.append((n*b+.02*i,.26*arco(m,d*b+.5,1.,.5)))
+    f=max(n+d for n,_,d in notas)*b+final;return fil(eco(soma(f,*L),2.4,.42,4200),70,6500)
+_BX=((0,(45,52,60),4),(4,(41,53,57),2),(6,(40,52,56),2.4));_BF=((8,(45,52,60),2),(10,(38,50,57),2),(12,(40,52,59),2),(14,(45,52,57,60),3.2))
+def lamento(): return _lamento(LAMENTO+LAMENTO_FIM,_BX+_BF,.70)
+def lamento_curto(): return _lamento(LAMENTO,_BX,.70)
+def lamento_alegre():   # a mesma melodia em la maior, com sininhos: o cavalo voltou
+    bx=((0,(45,52,61),4),(4,(42,54,57),2),(6,(45,52,57,61),2.6));n=LAMENTO[:-2]+((5.5,73,.5),(6,76,2.4));x=_lamento(n,bx,.56,1);return soma(len(x)/R,(0,x),*[(k*.56,.10*sino(_hz({72:73}.get(m,m)+12),1.6,((1,1),(2,.35),(3.01,.15)),3.)*np.abs(x).max()) for k,m,_ in n])
+def fanfarra(): # a comemoracao que o jogo nao deixa terminar: corta no meio da nota
+    d=.86;m_=lambda m,d_,v=1:(lambda t:np.tanh(2.2*sum(np.sin(2*np.pi*_hz(m)*k*t)/k*(1-np.exp(-t*(26/k)))for k in range(1,9)))*v*np.minimum(1,(d_-t)/.02))(T(d_));L=[(q,m_(m,d_,.8)) for q,d_ in((0,.13),(.15,.13),(.30,.56)) for m in(60,64,67,72)];x=soma(d,*L);x[-int(.012*R):]*=np.linspace(1,0,int(.012*R));return np.concatenate([eco(x,.35,.10,6000)[:int(.90*R)],np.zeros(10)])
+def _casco(f=1.,v=1.): d=.16;t=T(d);return v*(np.sin(2*np.pi*(92*f*t+2.2*(1-np.exp(-t*60))))*np.exp(-t*34)*1.3+fil(ru(d),500*f,3200)*np.exp(-t*85)*1.2+.5*np.sin(2*np.pi*620*f*t)*np.exp(-t*70))
+def galope():    # tres batidas e um respiro, na pedra
+    c=.43;return eco(soma(3.6,*[(i*c+a,_casco(rng.uniform(.9,1.15),v*rng.uniform(.85,1))) for i in range(8) for a,v in((0,.75),(.11,.85),(.215,1.))]),1.0,.24,3400)
+def casco_manco():# quatro patas, uma chega atrasada e leve
+    c=1.15;return eco(soma(4.7,*[(i*c+a,_casco(f,v)) for i in range(4) for a,f,v in((0,1.,1.),(.27,1.1,.8),(.56,.95,1.),(.93,1.25,.38))]),1.6,.40,2800)
+def relincho():  # chama ao longe, e a garganta treme no fim
+    d=1.35;t=T(d);f=np.interp(t,(0,.12,.35,1.0,1.35),(620,1180,1320,820,420))*(1+.055*np.sin(2*np.pi*11.5*t)*np.clip(t/.25,0,1));p=2*np.pi*np.cumsum(f)/R;x=(np.sin(p)+.6*np.sin(2*p+.4)+.45*np.sin(3*p)+.25*np.sin(4*p))*(.72+.28*np.sin(2*np.pi*23*t))+.35*fil(ru(d),900,5000);return eco(np.tanh(x)*env(d,(0,0),(.05,.8),(.4,1),(1.0,.55),(1.35,0)),1.8,.42,3600)
+def bufada():    # ele sopra pelo nariz, perto
+    d=.7;return eco(fil(ru(d),180,1700)*env(d,(0,0),(.04,1),(.28,.55),(.7,0))*(.55+.45*np.sign(np.sin(2*np.pi*27*T(d)))*np.exp(-T(d)*2)),.6,.14,3000)
+def colosso_geme():# voz de pedra: grave, longa, cansada
+    d=3.4;t=T(d);f=np.interp(t,(0,.5,1.5,3.4),(52,68,60,38))*(1+.02*np.sin(2*np.pi*3.1*t));p=2*np.pi*np.cumsum(f)/R;x=sum(np.sin(k*p+k)/k**.8 for k in range(1,14));y=sum(g*fil(x,a,b) for g,a,b in((1,60,260),(.9,300,520),(.45,700,1000)));y=np.tanh(1.5*y/np.abs(y).max()*2)+.30*fil(ru(d),80,500)*(1+.7*np.sin(2*np.pi*21*t));return eco(y*env(d,(0,0),(.35,1),(1.7,.8),(3.4,0)),2.6,.5,1500)
+def passo_gigante():
+    d=1.2;t=T(d);return eco(np.tanh(2.4*np.sin(2*np.pi*(34*t+30*(1-np.exp(-t*20))/20))*np.exp(-t*5))+fil(ru(d),80,900)*np.exp(-t*14)*.8+.35*estalos(d,26),1.4,.3,1600)
+def tomba():     # o gigante chega no chao: baque, pedra se partindo e pedregulho rolando
+    d=3.2;t=T(d);x=np.tanh(3*np.sin(2*np.pi*(30*t+70*(1-np.exp(-t*16))/16))*np.exp(-t*2.6))*1.5+fil(ru(d),50,1100)*np.exp(-t*4.5)*2.2+fil(ru(d),1200,6000)*np.exp(-t*16)*.9;L=[(.05+2.3*k**1.5+rng.uniform(0,.05),(_osso(rng.uniform(90,260))*1.1+fil(ru(.14),200,2400)*np.exp(-T(.14)*26))*(1-.8*k)*rng.uniform(.4,1)) for k in np.linspace(0,1,34)];return eco(np.tanh(soma(d,(0,x),*L)),2.0,.30,2200)
+def baleia():    # canto longo e doce do gigante que voa
+    d=4.6;t=T(d);x=0
+    for a,v,(f0,f1,f2),o in((0,1,(185,247,220),2.4),(1.9,.8,(220,294,196),2.5)):
+        q=np.clip((t-a)/o,0,1);f=np.interp(q,(0,.4,1),(f0,f1,f2))*(1+.007*np.sin(2*np.pi*4.3*t));p=2*np.pi*np.cumsum(f)/R;x=x+v*(np.sin(p)+.35*np.sin(2*p)+.16*np.sin(3*p))*np.sin(np.pi*q)**.8
+    return fil(eco(x+.05*fil(ru(d),300,2500),3.2,.75,2400),90,4200)
+def flecha():    # a corda solta
+    d=.5;t=T(d);return eco(np.sin(2*np.pi*(196*t+14*(1-np.exp(-t*30))/30))*np.exp(-t*13)*(1+.4*np.sin(2*np.pi*392*t))+fil(ru(d),1500,8000)*env(d,(0,0),(.015,1),(.22,.12),(.5,0))*.9,1.2,.22,5000)
+def golpe_luz(): # a lamina entra e a luz azul apaga
+    d=1.7;t=T(d);x=fil(ru(d),900,7000)*np.exp(-t*30)*1.2+sum(np.sin(2*np.pi*f*t*(1-.10*np.clip(t/d,0,1)))*np.exp(-t*q)*a for f,q,a in((1318,3.5,.55),(1975,5,.35),(988,3,.5),(494,2.2,.5)))+np.tanh(2*np.sin(2*np.pi*(46*t+34*(1-np.exp(-t*18))/18))*np.exp(-t*4.5));return eco(x*env(d,(0,1),(1.2,.6),(1.7,0)),1.8,.36,5200)
+def confete_():  # papel dourado estourando
+    return eco(soma(1.2,(0,np.sin(2*np.pi*190*T(.12))*np.exp(-T(.12)*50)+fil(ru(.12),700,7000)*np.exp(-T(.12)*45)),*[(.05+.9*k**1.4,fil(ru(.06),2500,11000)*np.exp(-T(.06)*70)*rng.uniform(.1,.4)) for k in np.linspace(0,1,40)]),.5,.14,9000)
+def fumaca_():   # sombra entrando: ar puxado para dentro, com um sussurro grave
+    d=2.4;t=T(d);x=fil(ru(d),140,900)*env(d,(0,0),(1.5,1),(1.9,.7),(2.4,0))*(1+.4*np.sin(2*np.pi*(5*t+2*t*t)))+.7*np.sin(2*np.pi*(62*t-6*t*t))*env(d,(0,0),(1.2,.8),(2.4,0))+.25*fil(ru(d),1800,5000)*env(d,(0,0),(1.6,.8),(2.0,0));return eco(x,1.6,.35,2200)
+def chave():     # entra, gira, estala
+    return eco(soma(.95,(0,fil(ru(.22),1800,7000)*env(.22,(0,0),(.03,.5),(.2,.2),(.22,0))),(.20,.8*_osso(1500)),(.46,_osso(900)+.8*_osso(2300)),(.52,.7*sino(1240,.4,((1,1),(2.3,.6),(3.7,.4)),14))),.9,.26,6000)
+def cadeados():  # os dezesseis abrindo em sequencia
+    return eco(soma(1.1,*[q for i in range(16) for q in((.032*i,_osso(rng.uniform(1100,2100))),(.032*i,.45*sino(rng.uniform(1100,2300),.35,((1,1),(2.3,.5),(3.7,.3)),15)))]),1.4,.32,6000)
+def luz_desce(): # a voz: coro sem palavra e um brilho
+    d=3.4;x=sum(voz_(d,f*(1+.003*np.sin(2*np.pi*(4+.3*i)*T(d))),[(0,(400,750,2400)),(d*.5,(730,1090,2440)),(d,(570,840,2410))],.12)*v for i,(f,v) in enumerate(((110,1),(164.8,.8),(220,.7),(329.6,.4))));return fil(eco(x/np.abs(x).max()*env(d,(0,0),(1.,1),(2.2,.8),(3.4,0)),2.8,.7,3600),90,5200)
+def pedra_cai(): # uma estatua desaba no salao
+    return eco(soma(1.3,(0,np.tanh(2*np.sin(2*np.pi*54*T(.5))*np.exp(-T(.5)*9))*.9),*[(.02+.9*k**1.4,(_osso(rng.uniform(120,420))+fil(ru(.14),250,3000)*np.exp(-T(.14)*48))*(1-.7*k)*rng.uniform(.5,1)) for k in np.linspace(0,1,18)]),2.0,.42,2600)
 def grava(nome,x,pico=.7):
     x=x/np.abs(x).max()*pico;n=int(.008*R);x[-n:]*=np.linspace(1,0,n);os.makedirs(os.path.dirname(nome),exist_ok=True);w=wave.open(nome,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
 if __name__=='__main__':
-    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira,lata,lata_treme,carimbo,moedas,moeda_cai,batida,blocos,sopro,tique,grilos,sineta,pilha);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
+    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira,lata,lata_treme,carimbo,moedas,moeda_cai,batida,blocos,sopro,tique,grilos,sineta,pilha,lamento,lamento_curto,lamento_alegre,fanfarra,galope,casco_manco,relincho,bufada,colosso_geme,passo_gigante,tomba,baleia,flecha,golpe_luz,confete_,fumaca_,chave,cadeados,luz_desce,pedra_cai);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
     so=sys.argv[1:]   # nomes: refaz so esses efeitos
     for f in todos:
         if not so or f.__name__ in so: rng=np.random.default_rng(7 if not so else 11);grava(f'{AUD}sfx/3d/{f.__name__}.wav',f())

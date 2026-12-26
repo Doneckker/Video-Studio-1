@@ -47,7 +47,8 @@ for i,j,a,b in seg:
 print('custo',round(best[K-1,N],1),'pausas',K,'segs',len(seg))
 for i,j,a,b in seg: print(f"{a:7.2f}-{b:7.2f} x{(b-a)/((cum[j]-cum[i])/rate):.2f} {' '.join(W[i:j])}")
 # respiros extras (cena: segundos) para a acao respirar
-EX={'lixeira':.45,'portinha':.3,'quase-largou':.75,'quarenta-e-oito':1.9,'parado':.7,'final':1.3,'fogo-ou-escuro':.5,'frasco':.4,'lembrou':.3,'broche':.35,'vazia':.7,'verdade-ou-mentira':.75,'raposa':.35,'bolsa':.35,'colo':.8};INI={'lixeira':.22,'lenha':.22,'monstro':.22,'raposa':.22};starts=[0]   # INI: silencio antes da primeira palavra
+EX={'lixeira':.45,'portinha':.3,'quase-largou':.75,'quarenta-e-oito':1.9,'parado':.7,'final':1.3,'fogo-ou-escuro':.5,'frasco':.4,'lembrou':.3,'broche':.35,'vazia':.7,'verdade-ou-mentira':.75,'raposa':.35,'bolsa':.35,'colo':.8,
+ 'musica':.5,'escalada':.55,'ponte':.7,'redea':.5,'virou-gigante':1.0,'acorda':.5,'cavalo-volta':.9,'sim-ou-nao':.8};INI={'musica':.22,'lixeira':.22,'lenha':.22,'monstro':.22,'raposa':.22};starts=[0]   # INI: silencio antes da primeira palavra
 for k in range(1,len(cs)): f=sc.index(k);starts.append(max((ws[f-1][2]+ws[f][1])/2,ws[f][1]-.16))
 ini=INI.get(cs[0],0);out=[np.zeros(int(ini*SR),np.float32)];sh=ini;scenes=[];tot=len(x)/SR
 for k,c in enumerate(cs):

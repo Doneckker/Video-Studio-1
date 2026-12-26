@@ -90,16 +90,17 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `cenas/<slug>.py` | Tudo que é de um vídeo só: cenas (`SC`), emoções (`EMO`), textos (`titulos`) e som (`EV`, `curvas`, `CORTE`) |
 | `planos/` | Catálogo das cenas prontas de cada vídeo, com fotos, momentos e som (gerado por `estudio.py planos`) |
 | `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão, corpo virando fera e 8 trajes de aventureiro (`TRAJES`) |
-| `bichos.py` | A raposinha do Donecker, cachorro e gato: poses, caras, rabo e cachecol. Também a praga (`doente`, `praga`) e quem cai em ossinhos (`cai`, `ergue`) |
+| `bichos.py` | A raposinha do Donecker, cachorro e gato: poses, caras, rabo e cachecol. Também a praga (`doente`, `praga`) e quem cai em ossinhos (`cai`, `ergue`), e o cavalo, com passo, galope, empinada e o Donecker montado |
+| `gigantes.py` | Gigante de pedra que anda, senta, cai e vira morro; baleia do céu; garota do véu; Donecker de sombra, com chifres; fumaça, feixe de luz, poeira, confete, arco, chave e cadeado; vale, deserto, ponte longa, penhasco, salão das estátuas e saleta |
 | `lugares.py` | Praça de feira, cidade vista de cima, templo na selva, estrada com cidade murada, rua e prédio de hoje, escritório, corredor, porão, palco, loja e mapa de mesa, e os climas deles |
-| `objetos.py` | Caixa de jogo com brasa, lixeira, mão de terno, gravata, contrato, relógio, controle, gaiola, teias, castelo de blocos e o escritório cheio de gente |
+| `objetos.py` | Caixa de jogo com brasa, lixeira, mão de terno, gravata, contrato, relógio, controle, gaiola, teias, castelo de blocos, o escritório cheio de gente, texto preso a um ponto da cena (`nome_no`) e imagem com defeito (`rasga`) |
 | `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes |
 | `don.py` | O boneco: corpo, juntas, dedos (`MAOS`), olhos acesos, capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
 | `film.py` | Motor: fala, piscar, gestos, legendas e render |
 | `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso e sempre que muda |
 | `align.py` | Alinha o áudio da narração ao roteiro e mede a abertura da boca |
 | `mix.py` | Junta vídeo, narração, trilha e efeitos, e acerta o volume final |
-| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha e o piano original. `sons.py toc vidro` refaz só esses |
+| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha, o lamento (triste, curto e alegre) e o piano original. `sons.py toc vidro` refaz só esses |
 | `modelo.py`, `catalogo.py` | Geram `modelo.png` e `catalogo.png` |
 
 Também dá para usar uma peça que ficou no arquivo de outro vídeo: `from cenas.dark_souls_lenha import templo`.
@@ -158,6 +159,18 @@ Parado, o Donecker mexe os dedos sozinho, e a mão abre nos gestos da fala. Para
   mudar só a cabeça com `p['cab']=(cima/baixo, lado, inclina)`.
 - `eb('alegre',lin=.8)` ajusta uma cara pronta. `I_` traz `dorso`, `cab` e `topo`, para pôr luz ou encostar a mão.
 - A raposinha é criação do canal e usa o cachecol do Donecker: manter igual se ela voltar.
+
+### Cavalo e gigantes
+
+    c,Ic=cavalo(c_galope(fase),(0,0,z),0,t,vento=1.1)          # c_pe(t), c_passo(fase,am,manca), c_lanca(k): empina e joga para a frente
+    q=posed(montado(t,.8),None,t=t);L+=[c,na_sela(q[:3],Ic)]    # o Donecker na sela; redeas(Ic,(maoL,maoR),t) liga as mãos à boca do cavalo
+    g,I_=colosso(g_pe(t),(0,0,-33),0,1.,luz,t,morro=k)          # g_anda, g_senta, g_curva, g_cai(k). morro 0..1: vira morro com grama
+    s,f,W=don_sombra(pose,'triste',t,4.,(0,0,-24))              # ele gigante, de sombra; f leva um ponto do corpo para o mundo
+
+- `I_['luz']` é o ponto azul e `I_['g']('tronco',ponto)` acha um lugar no corpo dele, para subir ou se pendurar. `no_gigante(malha,I_,...)` põe alguém lá.
+- `garota(t,senta,vento,braco)` só aparece coberta. `braco=(punho,dedos,palma)` mostra o antebraço e a mão; no close, a palma virada para longe da câmera mostra os quatro dedos.
+- `fumaca([pontos],t,n,tamanho)` anda por um caminho. Perto da câmera, tamanho até .17: acima disso parecem caixas.
+- `poeirao(...,grao=.5)` diminui as pedras sem diminuir a nuvem. Usar sempre que a câmera estiver a menos de 20 do baque.
 
 ### Cair em ossinhos e levantar
 
@@ -235,6 +248,15 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
   parada por 4 segundos cansa; e fundo aceso atrás dele deixa o rosto escuro. Os quatro passaram no vídeo do Demon's Souls.
 - **Mudar peça de arquivo sem mudar a imagem:** o nome da função com `@unico` define o sorteio das cores. Trocou o nome, muda o desenho; por isso `_porao` tem o
   apelido `porao`. Para provar que nada mudou: `estudio.py _mede` antes e depois, e comparar as imagens.
+- **Repetir o quadro do gancho no fim da história** pede as mesmas funções de câmera e de queda nos dois lugares (`cam_queda`, `inclina`, `pe_queda` no vídeo do Shadow of the
+  Colossus). O relógio delas é um só, contado a partir do baque.
+- **Sombra que ganha chifres:** filmar bem de cima, com pouca abertura (perto de 30). De frente, o chapéu tapa a sombra. O sol do clima precisa apontar para o mesmo lado da sombra desenhada.
+- **Mudar de cena pronta no meio:** `CENA=usa(...)` fora da função, e nela `CENA.liga('nome')` na primeira vez. Serviu para usar `parado` até a metade e terminar com um plano novo.
+- **Rosto deitado:** virar a cabeça para o lado da câmera, uns 35 graus. Virada para o outro lado, só aparecem orelha e cabelo, e parece uma mancha.
+- **Texto grande de 6 letras:** tamanho até 180. `VENCEU` com 212 já passou da borda.
+- **Tema que volta:** a mesma melodia em `sons.py`, com notas trocadas, vira a versão alegre (`_lamento(...,maior=1)`). Na hora dela, a trilha cai para quase zero em `curvas`.
+- **Melodia junto com a fala:** volume até .6 nos lamentos. Com .85 a .95 a voz ficou só 3 a 6 dB acima. Para corrigir som não precisa gerar o vídeo de novo: `mix.py <slug> pronto.mp4 novo.mp4` leva 15 segundos.
+- **Som novo dá erro calado:** `sons.py` para no primeiro que falha e os seguintes não são gravados. Gerar um por vez e conferir se cada `.wav` existe.
 - **Som e texto de cena que vai para o catálogo:** em `EV` e `titulos`, escrever `em('cena','palavra')` por extenso. O catálogo só enxerga essa forma (e o atalho `e=em_('cena')`
   dentro da própria cena); palavra que ele não vê dispara no começo quando a cena é emprestada.
 

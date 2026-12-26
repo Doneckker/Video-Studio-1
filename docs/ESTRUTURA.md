@@ -44,7 +44,8 @@ scripts/
     cenas/                      um arquivo por vídeo 3D: cenas, emoções, textos e som
     planos/                     catálogo das cenas prontas, para usar em outros vídeos
     povo.py                     figurantes: moradores com rosto, mãos, roupa e ritmo próprios
-    bichos.py                   raposinha, cachorro e gato, a praga e quem cai em ossinhos
+    bichos.py                   raposinha, cachorro e gato, cavalo, a praga e quem cai em ossinhos
+    gigantes.py                 gigante de pedra, baleia, garota do véu, sombra com chifres, vale, ponte, salão e deserto
     lugares.py                  praça, cidade de cima, templo, estrada, rua de hoje, escritório, porão, palco, loja e mapa
     objetos.py                  caixa de jogo, lixeira, mão de terno, gravata, contrato, relógio, controle, gaiola e outros
     estudio.py                  atalhos: nova, previa, final, folhas, confere, planos

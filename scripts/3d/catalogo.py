@@ -62,4 +62,23 @@ A_,B_=loja();foto('lg.loja() porta_loja(ab)',join(A_,B_,porta_loja(.5)),(0,8,27)
 foto('lg.mapa() lg.mesa_mapa()',join(mapa(),mesa_mapa()),(0,17,13),(0,0,-10),52,'sala',[(0,14,-4,2.0,1.5,1.,18)])
 foto('lg.ponte()',ponte(),(-1.4,4.4,15.5),(0,5.6,0),50,'ouro');foto('arvore_ouro()',join(chao(),arvore_ouro()),(0,5,14),(0,3,0),42,'noite',[(0,5,4,1.4,1.,.4,8)])
 foto('po(o,x)',join(sala_chefe(),po((0,4,0),.35)),(0,5,14),(0,4,0),42,'sala',SA)
+from gigantes import *
+from gigantes import _pedestal
+from bichos import cavalo,c_pe,c_galope,c_lanca,montado,na_sela,redeas
+chao=lambda:static(ground('#6b5546',60,30,33,.2,8));VZ=[(4,12,16,.6,.46,.36,16)]
+g_,I_=colosso(g_pe(t),(0,0,-12),0,1.,1.,t);foto('colosso(g_pe(t))',join(campo(),g_),(-4,5,30),(0,15,-12),56,'vale',[luza(I_['luz'],1.6,t,10)],ext=50,cen=(0,14,-12))
+g_,I_=colosso(g_senta(t),(0,0,-12),20,1.,1.,t);foto('colosso(g_senta(t))',join(campo(),g_),(-14,8,28),(0,10,-10),52,'vale',[luza(I_['luz'],1.4,t,10)],ext=50,cen=(0,10,-12))
+b_,l_=baleia(t,(0,30,-30),70,.6);foto('baleia() deserto()',join(deserto(),b_),(0,5,22),(0,20,-20),62,'areia',[luza(l_,1.5,t,10)],ext=70,cen=(0,20,-24))
+q_,f_,W_=don_sombra(idle(t),'vazio',t,3.,(0,0,-14),0);foto('don_sombra() fumaca()',join(campo(),q_,fumaca([V(-14,1,-10),V(-7,10,-8),V(0,17,-12)],t,60,.4)),(0,4,24),(0,16,-14),56,'vale_triste',[(0,10,8,.6,.5,.4,16)],ext=50,cen=(0,14,-14))
+c_,Ic=cavalo(c_pe(t),(0,0,0),50,t);foto('cavalo(c_pe(t))',join(chao(),c_),(0,7,26),(0,5.4,0),42,'dia',SOL)
+c_,Ic=cavalo(c_galope(2.2),(0,0,0),70,t,vento=1.1);q_=posed(montado(t,.8),'determinado',t=t,wind=.9);foto('c_galope() montado() na_sela()',join(chao(),c_,na_sela(q_[:3],Ic)),(0,7,30),(0,7,0),44,'dia',SOL)
+c_,Ic=cavalo(c_lanca(.45),(0,0,0),60,t,vento=1.);foto('cavalo(c_lanca(k))',join(chao(),c_),(0,6,28),(0,6.4,0),44,'dia',SOL)
+foto('garota(t,0) garota(t,1)',join(chao(),put(garota(t,0,.1)[0],(0,2.2,-3)),put(garota(t,1,.1)[0],(-1.5,2.2,4))),(5,9,21),(-.5,3.6,0),44,'santuario',[(5,10,9,.9,.75,.6,14)])
+foto('ponte_longa(z0,z1)',join(vale_fundo(),ponte_longa(-150,60)),(46,22,44),(0,-6,-20),54,'vale',ext=90,cen=(0,0,-14));foto('penhasco()',join(vale_fundo(),penhasco()),(-20,9,-26),(0,2,8),54,'abismo',VZ,ext=40)
+foto('salao() estatua(i,o)',join(salao(),*[estatua(i,(-9+6*i,0,-14),0,3.)[0] for i in range(4)]),(0,11,24),(0,8,-14),56,'santuario',[(0,12,2,.9,.8,.7,22)],ext=34,cen=(0,8,-12))
+q_=posed(idle(t,armL=(-46,0,20),foreL=(-44,0,0)),'triste',t=t);c_=palma(q_[3],'L')[0];foto('redea_pulso(W)',join(chao(),q_[:3],redea_pulso(q_[3],'L',1,t)),c_+V(3.6,.6,5.4),c_+V(-.3,-.3,-.3),42,'dia',[(5,7,8,.4,.3,.2,10)])
+A_,n_=arco((0,4,0),rot('y',60),.7,t);foto('arco(p,R,puxa)',join(chao(),A_),(0,4.6,12),(0,4,0),42,'areia',VZ)
+ch_=put(chave(),(1.7,1.4,0),0,.6,rot('x',62));foto('cadeado(ab) chave()',join(cadeado((-1.5,1.4,0),0,1.,0),cadeado((-.1,1.4,0),0,1.,1),ch_),(0,1.9,8.4),(0,1.6,0),42,'taverna_',[(2,4,5,1.2,.9,.6,9)])
+foto('confete(t,k,cinza) poeirao(o,x)',join(campo(),poeirao((0,0,-6),.5,90,2,.7,1.8,grao=.6),confete(t,1.1,0,(0,0,0),130)),(0,7,24),(0,8,-4),52,'vale',VZ,ext=40)
+foto('saleta()',saleta(),(0,9,17),(0,6,-4),52,'taverna_',[(0,9,6,1.6,1.1,.7,14)])
 n=8;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalogo.png'),np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1])
