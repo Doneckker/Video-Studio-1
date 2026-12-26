@@ -1,109 +1,12 @@
 """O jogo que chamaram de lixo e criou Dark Souls (productions/demons-souls-lixo)"""
 import pecas
-from povo import *;from lugares import *;from bichos import elipsoide
+from objetos import *;from objetos import _trab_gris,_mesa_gris;from lugares import _corredor
 Z0=V(0,0,0)
-def pt(w,move=(0,0,0),yaw=0): return tuple(rot('y',-yaw)@(np.array(w,float)-np.array(move,float)))   # ponto do mundo no espaco do peito (corpo sem inclinar)
-def girar(q,R,pv=(0,0,0)): return xf(q,R,(0,0,0),pv)
-# ---- a caixa preta: 2.1 x 2.9 x .42, lisa, com uma brasa dentro
-@unico
-def _caixa():
-    c,b,i_=srgb('#121016'),srgb('#2a2631'),srgb('#0b0a0d');w,h,d=1.05,1.45,.21;K={}
-    m=M();box(m,(0,0,-.13),(2*w,2*h,.16),'x',c);box(m,(-w-.02,0,0),(.09,2*h,2*d),'x',b);K['fundo']=static(m)
-    m=M()   # miolo: berco e disco com a brasa no furo
-    m.quad(V(-w+.06,-h+.08,-.045),V(w-.06,-h+.08,-.045),V(w-.06,h-.08,-.045),V(-w+.06,h-.08,-.045),i_,'x')
-    for k in range(20): a,b_=2*math.pi*k/20,2*math.pi*(k+1)/20;P=lambda r,a,z:V(.02+r*math.cos(a),r*math.sin(a),z);m.quad(P(.24,a,-.02),P(.24,b_,-.02),P(.86,b_,-.02),P(.86,a,-.02),srgb('#77727e')*(.6+.75*abs(math.sin(a+.5))),'x',v=.02)
-    K['miolo']=static(m);m=M();lathe(m,[(-.02,.2),(.07,.23),(.15,.1)],'x',srgb('#ff8a26'),(.02,0,-.03),rot('x',90),seg=7);K['brasa']=static(m)
-    m=M();nx,ny=7,10;x=np.linspace(-w,w,nx+1);y=np.linspace(-h,h,ny+1)   # tampa: malha fina, para a luz de dentro vazar no meio
-    for i in range(nx):
-        for k in range(ny): m.quad(V(x[i],y[k],d),V(x[i+1],y[k],d),V(x[i+1],y[k+1],d),V(x[i],y[k+1],d),c,'x',v=.03)
-    K['frente']=static(m);m=M();box(m,(0,0,d-.07),(2*w,2*h,.13),'x',c)
-    for s in(-1,1): box(m,(0,s*(h-.03),d-.03),(2*w+.02,.07,.10),'x',b);box(m,(s*(w-.03),0,d-.03),(.07,2*h+.02,.10),'x',b)
-    K['tampa']=static(m);m=M()
-    for s in(-1,1): box(m,(0,s*(h-.005),.02),(2*w-.02,.05,.11),'x',srgb('#ff7418'))
-    box(m,(w-.005,0,.02),(.05,2*h-.02,.11),'x',srgb('#ff7418'));K['costura']=static(m);return K
-def caixa(br=1.,t=0,ab=0,poeira=0):
-    """caixa de jogo com a frente para +z, centro na origem. br: brasa (0 apagada); ab: graus de tampa aberta; poeira: 0..1 cobre de po"""
-    K=_caixa();p=br*(.80+.14*math.sin(t*5.1)+.06*math.sin(t*13.3+1));f=K['frente'];c=f[0].mean(1);g=np.exp(-((c[:,0]/.50)**2+(c[:,1]/.70)**2))[:,None]*p;fr=(f[0],f[1]*(1-.5*g)+srgb('#ff5410')*g**1.4*.55,np.where(g[:,0]>.22,1.,0.) if br>.03 else f[2]);R=rot('y',-ab);pv=V(-1.05,0,.0)
-    q=K['costura'];co=(q[0],q[1] if br>.03 else srgb('#17141a')*np.ones_like(q[1]),np.full(len(q[2]),.25+2.6*p) if br>.03 else q[2]);L=[K['fundo'],girar(fr,R,pv),girar(K['tampa'],R,pv),co]
-    if ab>1: q=K['brasa'];L+=[K['miolo'],(q[0],q[1] if br>.03 else srgb('#2a2226')*np.ones_like(q[1]),np.full(len(q[2]),2.9*p) if br>.03 else q[2])]
-    r=join(*L)
-    if poeira: r=(r[0],r[1]*(1-.55*poeira)+srgb('#8f8778')*.55*poeira,r[2])
-    return r
-def luzc(o,k=1.,t=0,r=4.): f=k*(1+.12*math.sin(t*9)+.07*math.sin(t*21+1));return (o[0],o[1],o[2],1.9*f,.72*f,.20*f,r)   # luz da brasa
-def faiscas(o,t,n=16,k=1.,alto=3.5,larg=1.4,seed=3): return motes(t,int(n*k),(o[0],o[1]+alto*.45,o[2]),(larg,alto,larg),seed,'#ffa040',.05,1.5,2.8,.22) if n*k>=1 else None
-# ---- lixeira de metal
-LX=8.4   # altura; raio 3.3 embaixo, 4.1 em cima
-@unico
-def lixeira(cor='#7d828d'):
-    m=M();c=srgb(cor);n=22;R_=lambda y:3.3+.8*y/LX
-    for y0,y1,k in((0,.5,.8),(.5,2.6,1.),(2.6,2.95,1.25),(2.95,5.5,1.),(5.5,5.85,1.25),(5.85,8.0,1.),(8.0,LX,.9)): b=.14 if k==1.25 else 0;lathe(m,[(y0,R_(y0)+b),(y1,R_(y1)+b)],'x',c*k,seg=n,cap=(0,0))
-    lathe(m,[(0,3.25),(LX-.05,4.0)],'x',c*.62,seg=n,cap=(1,0))   # lado de dentro
-    for y0,r0,y1,r1 in((LX-.16,4.06,LX-.10,4.30),(LX-.10,4.30,LX+.10,4.34),(LX+.10,4.34,LX+.20,4.16),(LX+.20,4.16,LX+.06,3.96)): lathe(m,[(y0,r0),(y1,r1)],'x',c*1.45,seg=n,cap=(0,0))
-    for s in(-1,1): box(m,(s*4.25,6.9,0),(.5,.22,2.2),'x',c*.9);box(m,(s*4.55,6.4,0),(.2,1.1,2.3),'x',c*.9)
-    return static(m)
-@unico
-def papel(seed=0,c='#d9cdb4'):
-    """bola de papel amassado, raio perto de 1"""
-    r=np.random.default_rng(seed);m=M();n,q=5,7;P=[[r.uniform(.78,1.12)*V(math.cos(a)*math.sin(b),math.sin(a),math.cos(a)*math.cos(b)) for b in(2*math.pi*i/q for i in range(q))] for a in(-math.pi/2+math.pi*k/n for k in range(n+1))];P[0]=[P[0][0]]*q;P[-1]=[P[-1][0]]*q
-    for k in range(n):
-        for i in range(q): m.quad(P[k][i],P[k][(i+1)%q],P[k+1][(i+1)%q],P[k+1][i],srgb(c),'x',v=.16)
-    return static(m)
-PAPEIS=[(V(1.9*math.sin(i*2.4)*(.6+.4*(i%3)/2),.55+.25*(i%2),1.9*math.cos(i*2.4)*(.6+.4*(i%3)/2)),.62+.12*(i%3),i%5) for i in range(9)]
-def fundo_lixo(v=0,t=0):
-    """papeis no fundo da lixeira; v = segundos desde a pancada: eles pulam"""
-    L=[]
-    for o,s,k in PAPEIS: a=(3.2+k*.55)*max(0,v)-9.*max(0,v)**2;L.append(put(papel(k),o+[0,max(0,a),0],v*160*(k-2) if 0<v<.55 else 40*k,s))
-    return join(*L)
-# ---- mao de terno: aparece no lugar do chefe, que nao e retratado
-def mao_terno(o,t=0,pose='pinca',s=3.,R=I,ancora='pinca',comp=9.,lado=-1,cor='#262833',pele='#d3a07e'):
-    """mao direita (lado=-1) com punho branco e manga escura. Sem girar (R), os dedos apontam para baixo e a palma para -x*lado... o = onde fica a ancora: 'pinca' (ponta do indicador com o polegar) ou 'palma'"""
-    p=dedos(pose,t,.12);T,tp=mao(lado,p);Rz=rot('z',lado*13);c=V(lado*1.12,6.3,0)+Rz@V(0,-2.46,0);p0=(tp[3][0]+tp[4][0])/2 if ancora=='pinca' else c+Rz@V(-lado*.30,-.18,0);cl=srgb(pele);r=np.random.default_rng(1)
-    a=((T-p0)*s,np.tile(cl,(len(T),1))*(.93+.14*r.random((len(T),1))),np.zeros(len(T)));m=M();w=(c+Rz@V(0,.24,0)-p0)*s;te=srgb(cor)
-    lathe(m,[(0,.30*s),(.10*s,.36*s),(.46*s,.38*s)],'x',srgb('#e9e4da'),w,Rz,seg=10,sx=.86,cap=(1,0));lathe(m,[(.30*s,.44*s),(.34*s,.47*s),(1.4*s,.52*s),(comp*s*.5,.66*s),(comp*s,.80*s)],'x',te,w,Rz,seg=10,sx=.9,cap=(1,0))
-    for k in range(3): lathe(m,[(0,.045*s),(.03*s,.03*s)],'x',srgb('#a98a4a'),w+Rz@V(lado*.42*s,(.46+.16*k)*s,.10*s),Rz@rot('z',-90*lado),seg=6)
-    b=static(m);q=join(a,b);return q[0]@np.asarray(R).T+np.array(o,float),q[1],q[2]
-@unico
-def poltrona(cor='#2a2226'):
-    """cadeira de chefe, de encosto alto, virada para +z. So aparece em sombra ou de costas"""
-    m=M();c=srgb(cor);box(m,(0,4.1,0),(4.4,1.0,4.2),'x',c);box(m,(0,8.2,-2.0),(4.3,7.4,.9),'x',c*1.1,rot('x',-6),(.82,.8));box(m,(0,12.4,-2.45),(3.0,1.7,.9),'x',c*1.2,rot('x',-8),(.8,.8))
-    for s in(-1,1): box(m,(s*2.55,6.2,.1),(.7,.5,3.6),'x',c*1.2);box(m,(s*2.55,5.1,.9),(.4,1.9,.5),'x',c*.8)
-    lathe(m,[(.9,.35),(3.7,.3)],'x',c*.7,seg=7)
-    for i in range(5): a=2*math.pi*i/5;box(m,(1.3*math.sin(a),.7,1.3*math.cos(a)),(.45,.4,2.7),'x',c*.7,rot('y',math.degrees(a)))
-    return static(m)
-def gravata(q3,t=0,cor='#46536b',solta=0):
-    """gravata por cima da armadura, presa ao peito. q3: o que posed() devolve. solta: 0..1 afrouxa e entorta"""
-    A,b=q3[3]['spine'];m=M();c=srgb(cor);sw=.05*math.sin(t*2.3)+.16*solta;dy=-.34*solta;f=lambda x,y,z:V(x+sw*max(0,6.3-y)*.6+.10*solta,y+dy*(y>6),z)
-    P=[(6.62,.20,1.10),(6.28,.13,1.24)];m.quad(f(-.21,6.62,1.10),f(.21,6.62,1.10),f(.13,6.27,1.27),f(-.13,6.27,1.27),c*1.35,'x',v=.03);m.quad(f(-.21,6.62,1.10),f(-.13,6.27,1.27),f(-.13,6.27,1.02),f(-.21,6.62,.95),c*.7,'x');m.quad(f(.21,6.62,1.10),f(.13,6.27,1.27),f(.13,6.27,1.02),f(.21,6.62,.95),c*.7,'x')
-    L=[(6.27,.12,1.24),(5.7,.20,1.30),(5.1,.27,1.26),(4.72,.29,1.18)]
-    for i in range(3): (y0,w0,z0),(y1,w1,z1)=L[i],L[i+1];m.quad(f(-w0,y0,z0),f(0,y0,z0+.07),f(0,y1,z1+.07),f(-w1,y1,z1),c,'x',v=.02);m.quad(f(0,y0,z0+.07),f(w0,y0,z0),f(w1,y1,z1),f(0,y1,z1+.07),c*1.18,'x',v=.02)
-    y,w,z=L[3];m.tri(f(-w,y,z),f(0,y,z+.07),f(0,y-.36,z),c,'x');m.tri(f(0,y,z+.07),f(w,y,z),f(0,y-.36,z),c*1.18,'x')
-    T,C,E=static(m);return T@A.T+b,C,E
-def cinzento(q,k,quente=None,chapeu=True):
-    """tira a cor da malha do Donecker, menos do chapeu. k 0..1"""
-    if k<=0: return q
-    g=(q[1]@V(.35,.5,.15))[:,None];C=q[1]*(1-k)+(g*srgb('#d9dbe2')*1.15)*k
-    if chapeu: J_=don._c['b'][2]=='hat';n=len(J_);C[:n][J_]=q[1][:n][J_]
-    return q[0],C,q[2]
-G.update(sala=dict(sun=(-.45,.75,.55),sunc=(.60,.42,.30,.55),amb=((.07,.05,.05),(.14,.11,.13)),fog=((.085,.052,.045),.010,(.035,.024,.030),.9),expo=1.32,bloom=.6),
- escrit=dict(sun=(.30,.85,.45),sunc=(.62,.66,.72,.45),amb=((.15,.155,.17),(.33,.345,.38)),fog=((.42,.44,.48),.0125,(.36,.38,.42),.6),expo=1.06,bloom=.35))
 # ---- 1. o gancho
 def queda_caixa(u):
     """a caixa caindo dentro da lixeira, vista do fundo. u=0 e o primeiro quadro do video"""
     k=max(0,min(1,u/1.42));y=5.15-3.85*k**1.35;R=eul(90,0,0)@eul(0,0,14-22*k)@eul(10-16*k,-12+20*k,0);return V(.05,y,-.15),R,k
 EYE0,AT0=V(0,.62,1.0),V(0,9.,-.35)
-@unico
-def teto():
-    """escritorio visto do fundo da lixeira: forro e uma luminaria"""
-    m=M();box(m,(0,30,0),(70,1,70),'x',srgb('#6a5648'));[box(m,(x,29.2,0),(.5,.6,70),'x',srgb('#54433a')) for x in range(-30,31,6)];l=M();lathe(l,[(23.4,4.4),(24.6,2.2)],'x',srgb('#ffd9a0'),(-3,0,5),seg=10);b=static(l);b[2][:]=1.5;return join(static(m),b)
-@unico
-def sala_chefe():
-    """piso de tabuas e parede de madeira, para a sombra da poltrona"""
-    r=don.rng;m=M()
-    for i in range(-10,11): c=srgb('#5a3b2c')*r.uniform(.78,1.12);[box(m,(i*2.6,-.25,k*3.),(2.52,.5,2.98),'x',c) for k in range(-6,8)]
-    for i in range(-9,10): box(m,(i*3.4,13,-13.5),(3.3,26,.6),'x',srgb('#6d4a37')*r.uniform(.88,1.08))
-    for y in(3.4,): box(m,(0,y,-13.0),(66,.5,.5),'x',srgb('#4a2f24'))
-    box(m,(0,.7,-13.0),(66,1.4,.5),'x',srgb('#3f281f'));return static(m)
-def sombra_chefe(L=(2.5,4.2,17),o=(-3.6,-1.2,-3.),giro=26,s=.95): return sombra(put(poltrona(),o,giro,s),L,(0,0,1),-13.1,'#120a08')
 def s_lixeira(u,D,t):
     e=em_('lixeira');ba=1.45;fg=2.95;mh=3.95;v=u-ba;lx=e('lixo');L=[lixeira()];F=[]
     if u<ba:
@@ -135,16 +38,6 @@ def s_lixeira(u,D,t):
     return tela(join(*L),eye,at,mix(mix(46,36,k1),40,k2),'sala',F,t=t,ext=20,cen=(0,7,0),shake=.10*tr+.015)
 # ---- 2. duas horas
 @unico
-def relogio(r=1.9):
-    """relogio de parede sem ponteiros, no plano z=0"""
-    m=M();lathe(m,[(-.25,r*1.12),(.12,r*1.12),(.16,r)],'x',srgb('#4a3426'),(0,0,0),rot('x',90),seg=20);f=M();lathe(f,[(.163,r),(.168,.01)],'x',srgb('#d8c49a'),(0,0,0),rot('x',90),seg=20);f=static(f);f[2][:]=1.
-    for i in range(12): a=i*math.pi/6;box(m,(.84*r*math.sin(a),.84*r*math.cos(a),.17),(.10 if i%3 else .17,.20 if i%3 else .36,.06),'x',srgb('#2b2124'),rot('z',-math.degrees(a)))
-    return join(static(m),f)
-def ponteiros(h,mi,r=1.9):
-    m=M()
-    for g,l,w,z in((h,.50,.17,.20),(mi,.76,.11,.25)): R=rot('z',-g);box(m,R@V(0,l*r/2-.1,z),(w,l*r,.06),'x',srgb('#7a1f1a') if l>.6 else srgb('#2b2124'),R,(.5,1))
-    lathe(m,[(0,.17),(.3,.14)],'x',srgb('#2b2124'),(0,0,.05),rot('x',90),seg=8);return static(m)
-@unico
 def _tv(): m=M();sala_tv(m);return static(m)
 @unico
 def _fase1():
@@ -158,24 +51,11 @@ def _fase1():
     return join(static(m),z)
 FOG=((V(-3.0,0,-1.),1.0,'DARK SOULS','dark'),(V(3.4,.1,-9.),1.35,'BLOODBORNE','bloodborne'),(V(-3.4,.4,-19.),1.9,'ELDEN RING','elden'))
 @unico
-def arvore_ouro():
-    m=M();c=srgb('#ffc24a');lathe(m,[(0,.34),(2.6,.16),(3.6,.10)],'x',c*.7,seg=6)
-    for i in range(9): a=i*2.4;r=.5+.13*i;p=V(r*math.sin(a),4.1+.22*(i%4),r*math.cos(a));spike(m,(0,2.4+.1*i,0),p,.10,'x',c*.7);elipsoide(m,p,(.55,.42,.55),'x',c*(1.+.12*(i%3)),4,6)
-    q=static(m);q[2][:]=.9;return q
-@unico
 def chao_escuro(): return static(ground('#4a3f44',90,46,21,.30,9))
 def _emblema(j):
     if j==0: return put(espadao(),(1.9,5.0,-.6),s=.72,R=eul(8,20,186))
     if j==1: m=M();lathe(m,[(-.3,.16),(5.6,.12)],'x','wood',(-1.9,0,-.3),seg=6);box(m,(-1.3,5.5,-.3),(1.5,.16,.16),'x','wood');return join(static(m),put(lampiao()[0],(-.7,5.3,-.3),s=1.05))
     return put(arvore_ouro(),(1.9,0,-1.2),s=1.0)
-@unico
-def controle(cor='#2e2b36'):
-    """controle de videogame generico, deitado: frente para +y, topo para -z"""
-    m=M();c=srgb(cor);box(m,(0,0,0),(2.3,.5,1.25),'x',c,tap=(.92,.9))
-    for s in(-1,1): lathe(m,[(-.9,.30),(-.2,.46),(.45,.44),(.6,.2)],'x',c*1.05,(s*1.18,-.04,.42),eul(90-14,0,0)@rot('z',-s*14),seg=8);lathe(m,[(.2,.24),(.42,.18),(.5,.26),(.56,.2)],'x',srgb('#17151c'),(s*.52,0,.36),seg=8);box(m,(s*.86,.02,-.66),(.6,.34,.2),'x',c*.7)
-    for x,z,k in((0,-.24,'#c9503a'),(.24,0,'#d9a13c'),(0,.24,'#5f8f7a'),(-.24,0,'#6f86a8')): lathe(m,[(.2,.11),(.34,.09)],'x',srgb(k),(.86+x*.8,0,-.14+z*.8),seg=6)
-    for a in(0,90): box(m,(-.86,.27,-.14),(.52,.12,.17),'x',srgb('#17151c'),rot('y',a))
-    return static(m)
 def s_duas_horas(u,D,t):
     e=em_('duas-horas');b1=e('esse')-.22;b2=e('sem')-.35
     if u<b1:
@@ -204,58 +84,7 @@ def s_duas_horas(u,D,t):
 def PEDRA_(): m=M();rock(m,(0,.1,8.3),1.5,'#4f464c');rock(m,(1.9,-.1,8.9),.8,'#4f464c');rock(m,(-1.9,-.1,8.6),.6,'#4f464c');return static(m)
 TX=[];TX_CAM=[]   # nomes presos a pontos da cena
 # ---- 3. o escritorio
-def carimbo():
-    m=M();lathe(m,[(-.55,.13),(.15,.16),(.34,.24),(.5,.12)],'x','wood',seg=7);lathe(m,[(-.72,.34),(-.5,.30)],'x',srgb('#5a5560'),seg=8);box(m,(0,-.78,0),(.95,.18,.62),'x',srgb('#3a3640'));return static(m),(0,-.87,0)
-OBJ['carimbo']=unico(carimbo)
 PASSO=.92   # segundos entre duas carimbadas
-def golpe(ph):
-    """altura do carimbo (0 na mesa, 1 no alto) na fase 0..1 do ciclo; bate em .5"""
-    ph%=1;return sm(ph/.30) if ph<.36 else max(0,1-((ph-.36)/.14)**2) if ph<.5 else 0.
-@unico
-def mesa_esc():
-    m=M();c=srgb('#8d8a86')
-    box(m,(0,2.86,2.4),(5.0,.22,2.7),'x',c*1.1);box(m,(0,1.5,3.5),(4.7,2.6,.14),'x',c*.8);[box(m,(s*2.35,1.4,2.4),(.16,2.8,2.5),'x',c*.7) for s in(-1,1)]
-    for i in range(7): box(m,(1.75+.04*(i%2),3.02+.11*i,2.2),(1.05,.10,1.4),'x',srgb('#d8d4ca')*(1-.06*(i%2)),rot('y',4*(i%3-1)))
-    box(m,(-.45,2.985,2.75),(1.5,.03,1.0),'x',srgb('#e2ded4'));box(m,(-1.95,3.12,2.5),(.8,.28,.8),'x',srgb('#55505a'));return static(m)
-def pose_esc(t,ph,**k): h=golpe(ph);d=sitp(0,bob=-1.6+.05*(1-h)*(.45<ph%1<.62),spine=(7-5*h,-3,0),head=(12-8*h,6*h,0),armL=(-34,0,6),foreL=(-58,0,-16));d.update(k);return d
-MAO_CAR=lambda h:(-.55,5.52+1.25*h,2.55-.35*h)
-@unico
-def _trab(nome,f):
-    """trabalhador sentado, em uma de 12 fases da carimbada (colorido; gris() tira a cor)"""
-    ph=f/12;return morador(nome,pose_esc(0,ph),'vazio' if nome!='jovem' else 'serio',t=.6,k=1,hand=('R',MAO_CAR(golpe(ph))),obj=('carimbo','R',(0,1,0)),maos={'L':'solta'})[0]
-def gris(q,k=1.,c='#d6d9e0'):
-    """leva a malha para cinza, sem apagar o claro e o escuro"""
-    if k<=0: return q
-    g=(q[1]@V(.35,.5,.15))[:,None]*srgb(c)*1.1;return q[0],q[1]*(1-k)+g*k,q[2]
-@unico
-def _trab_gris(nome,f): return gris(_trab(nome,f))
-@unico
-def _mesa_gris(): return gris(mesa_esc())
-@unico
-def escritorio():
-    """piso, forro com luminarias e pilares, sumindo na nevoa"""
-    r=don.rng;m=M();l=M()
-    for i in range(-9,10):
-        for k in range(-24,6): m.quad(V(i*5,-.02,k*5),V(i*5+4.94,-.02,k*5),V(i*5+4.94,-.02,k*5+4.94),V(i*5,-.02,k*5+4.94),srgb('#7f8084')*r.uniform(.9,1.08),'x',v=.02)
-    box(m,(0,19.5,-50),(110,1,170),'x',srgb('#8d8f95'))
-    for i in range(-5,6):
-        for k in range(-12,3): box(l,(i*8.6,18.9,k*9.5),(1.3,.3,6.2),'x',srgb('#eef2f4'))
-    for i in range(-4,5):
-        for k in range(-6,1): box(m,(i*17.2+8.6,9.5,k*19-6),(1.5,20,1.5),'x',srgb('#7a7b80'))
-    q=static(l);q[2][:]=1.5;return join(static(m),q)
-FILAS=[(i,k,('aba','mulher','bone','jovem','touca','loiro','moca','velho')[(i*3+k*5)%8]) for k in range(0,11) for i in range(-5,6) if not(i==0 and k==0) and abs(i)<=2+k*.62]
-def turma(ph,k=1.,cor=None,sem=lambda i,k:False):
-    """todos os colegas carimbando juntos. cor: funcao(distancia) 0..1 de quanto cada um ja tem de cor"""
-    f=int(ph%1*12);L=[]
-    for i,j,n in FILAS:
-        if sem(i,j): continue
-        o=V(i*7.0,0,-j*8.5);c=0 if cor is None else cor(math.hypot(o[0],o[2]))
-        if c<=0: L+=[put(_trab_gris(n,f),o),put(_mesa_gris(),o)]
-        else: L+=[put(gris(_trab(n,f),1-c),o),put(gris(mesa_esc(),1-c),o)]
-    return L
-def donec(q3,t,k=1.,**g):
-    """Donecker com gravata e sem cor (k), so o chapeu colorido"""
-    return join(cinzento(q3[:3],k),gris(gravata(q3,t,**g),k) if k>0 else gravata(q3,t,**g))
 def s_escritorio(u,D,t):
     e=em_('escritorio');ph=u/PASSO+.18;pa=e('nunca')-.25;j=e('ganhava');h=golpe(ph) if u<pa or golpe(ph)<.6 and u<pa+.5 else 1.;pr=rampa(u,pa,pa+.4)
     if u>pa: n=math.floor(pa/PASSO+.18)+1;h=golpe(ph) if ph<n-.02 else rampa(u,(n-.18)*PASSO,(n-.18)*PASSO+.35)*.9
@@ -266,20 +95,10 @@ def s_escritorio(u,D,t):
         if x>0: L.append(gris(put(moeda(),(-1.95+.04*(i%2),y+max(0,2.6*(1-x/.16)) if x<.16 else y,3.0),i*40),1))
     z=sm(u/2.7);z2=sm((u-3.9)/1.6);z3=rampa(u,pa,D);eye=mix(mix((-2.6,4.9,9.0),(0,13.6,25.5),z),(1.7,7.2,14.2),z2);at=mix(mix((-.4,4.4,1.5),(0,5.6,-7),z),(0,5.4,0),z2);eye=mix(eye,(.5,6.6,11.8),z3);at=mix(at,(0,6.1,0),z3)
     return tela(join(*L),eye,at,mix(50,44,z2),'escrit',t=t,ext=26,cen=(0,4,-6),v=.34)
-@unico
-def moeda(r=.42,c='#e0a83a'): m=M();lathe(m,[(-.08,r),(.08,r)],'x',srgb(c),seg=12);lathe(m,[(.081,r*.7),(.10,r*.66)],'x',srgb(c)*.75,seg=12);return static(m)
 # ---- 4. ico
-@unico
-def _ponte():
-    """dentro da tela: ponte de pedra, torres claras e um sol enorme (cenario proprio)"""
-    r=don.rng;m=M();c=srgb('#a08a70')
-    for i in range(-9,10): box(m,(i*2.1,-.4,0),(2.04,.8,5),'x',c*r.uniform(.85,1.1));[box(m,(i*2.1,.75,z),(1.0,1.5,.6),'x',c*r.uniform(.8,1.05)) for z in(-2.2,)]
-    for i in range(-3,4): box(m,(i*7+1,-9,0),(1.7,17,3.6),'x',c*.7);lathe(m,[(-3.2,.4),(-1.2,2.6)],'x',c*.65,(i*7+1,0,0),seg=8)
-    for x,z,h,w,s in((-13,-26,30,3.4,3),(10,-34,40,4.2,6),(17,-22,24,3,9),(-5,-44,46,4,5)): torre(m,x,z,h,w,s,'#a89478')
-    a=static(m);b=join(disco(1.30,'#ffe2a0',30,1.25,0,120));return join(a,(b[0]+V(18,-52,0),b[1],b[2]))
 def s_insercao(x,X,t):
     """dois amiguinhos de maos dadas correndo na ponte, em contraluz"""
-    z=x/X;L=[_ponte()];px=-3.2+5.0*z
+    z=x/X;L=[ponte()];px=-3.2+5.0*z
     a,Ia=morador('jovem',walk(t*9,1.05,spine=(9,0,0),armL=(-10,0,10),armR=(38,0,-10),foreR=(-6,0,0)),'determinado',(px+1.75,0,0),84,t,.62,k=1);b,Ib=morador('menina',walk(t*9+2.4,.95,spine=(6,0,0),armL=(-66,0,-4),foreL=(-6,0,0)),'feliz',(px-1.25,0,.1),84,t,.92,k=2);ma,mb=Ia['g'](palma(Ia['W'],'R')[0]),Ib['g'](palma(Ib['W'],'L')[0]);m=M();d=mb-ma;box(m,(ma+mb)/2,(.26,np.linalg.norm(d)+.1,.26),'x',srgb('#b98260'),align(V(0,1,0),d));L+=[(q[0],q[1]*.50,q[2]) for q in(a,b,static(m))]
     m=M()
     for i in range(7): o=V(-9+i*2.6+7*z,12+1.6*math.sin(i*2.1),-14-i);w=.55*math.sin(t*11+i*1.7);[m.tri(o,o+V(s*.95,.35+w,.1),o+V(s*.25,.05,.35),srgb('#f4ead2'),'x') for s in(-1,1)]
@@ -319,32 +138,6 @@ def s_ico(u,D,t):
     L=[_parede_porta(i),put(_folha_porta(i),(-2.38,.08,.05),-104*(1-fe)+(3*math.sin(x*60)*math.exp(-x*16) if x>0 else 0)),donec(q3,t,0,solta=.35*i),burst((0,5,.6),x,18,'#cbb89a',i,7,.10,.35)];eye=(.8*(1-2*(i%2)),7.6,15.6-1.8*zz);fd=.35+.65*(1-fe*(i<2))
     return tela(join(*L),eye,(0,7.0,0),44,'sala',[(0,10,-6,1.7*fd,1.25*fd,.8*fd,8),(2,10,8,1.0,.72,.50,10),(0,8,2.2,.35,.26,.2,6)],t=t,ext=18,cen=(0,5,-2),shake=.22*max(0,1-abs(x-.03)/.14)*(x>0))
 # ---- 5. a portinha
-PZ=-24.
-@unico
-def _corredor():
-    """corredor comprido, com portas grandes fechadas dos lados e o vao pequeno (2.9 x 5.2) no fim, em z=PZ"""
-    r=don.rng;m=M();c=srgb('#6e6064')
-    for k in range(20):
-        for i in range(4): m.quad(V(-6+i*3,0,PZ+k*2.4),V(-3.05+i*3,0,PZ+k*2.4),V(-3.05+i*3,0,PZ+k*2.4+2.34),V(-6+i*3,0,PZ+k*2.4+2.34),srgb('#5a4a46')*r.uniform(.85,1.12),'x',v=.02)
-    for s in(-1,1):
-        m.quad(V(s*6,0,PZ),V(s*6,0,26),V(s*6,14,26),V(s*6,14,PZ),c,'x');box(m,(s*5.9,.6,1),(.3,1.2,50),'x',c*.55)
-        for k in range(4): z=-18+k*10;box(m,(s*5.85,5.6,z),(.4,11.2,5.4),'x',srgb('#2f2524'));box(m,(s*5.7,5.4,z),(.4,10.6,4.6),'x',srgb(('#5a3c30','#46504e','#543a44')[(k+(s>0))%3]));lathe(m,[(0,.1),(.35,.24)],'x',srgb('#b8924a'),(s*5.5,5.2,z+1.7),rot('z',s*90),seg=7)
-    m.quad(V(-6,14,PZ),V(6,14,PZ),V(6,14,26),V(-6,14,26),c*.55,'x')
-    for x0,x1,y0,y1 in((-6,-1.45,0,14),(1.45,6,0,14),(-1.45,1.45,5.2,14)): m.quad(V(x0,y0,PZ),V(x1,y0,PZ),V(x1,y1,PZ),V(x0,y1,PZ),c*.9,'x')
-    for s in(-1,1): box(m,(s*1.6,2.7,PZ+.1),(.36,5.6,.5),'x',srgb('#a87a4a'))
-    box(m,(0,5.4,PZ+.1),(3.6,.4,.5),'x',srgb('#a87a4a'));l=M();l.quad(V(-1.5,0,PZ-1.6),V(1.5,0,PZ-1.6),V(1.5,5.3,PZ-1.6),V(-1.5,5.3,PZ-1.6),srgb('#ffc069'),'x',v=0);b=static(l);b[2][:]=2.;return static(m),b
-@unico
-def _portinha(): m=M();c=srgb('#b5763c');box(m,(1.4,2.55,0),(2.8,5.1,.26),'x',c);[box(m,(1.4,y,.16),(2.0,h,.1),'x',c*1.25) for y,h in((1.4,1.8),(3.7,1.9))];lathe(m,[(0,.1),(.26,.2)],'x',srgb('#e8b84a'),(2.4,2.6,.1),rot('x',90),seg=7);return static(m)
-def corredor(ab,t=0):
-    """ab: 0..1 quanto a portinha abriu. Devolve malhas e luzes"""
-    a,b=_corredor();L=[a,put(_portinha(),(-1.4,.05,PZ+.15),-108*ab)]
-    if ab>.02: L+=[(b[0],b[1]*(.2+.8*ab),b[2]*ab+.01),motes(t,int(34*ab),(0,3.4,PZ+6),(6,7,12),3,'#ffd08a',.06,.5,2.4)]
-    f=ab*(1+.05*math.sin(t*6));return L,[(0,3.2,PZ+1.6,5.2*f,3.1*f,1.25*f,8.5),(0,11,9,.42,.36,.36,14)]
-def jogada(x,de,t,cor='#46536b'):
-    """a gravata voando na direcao da camera, girando. x = segundos"""
-    m=M();c=srgb(cor);n=6
-    for i in range(n): y=lambda k:1.2-2.4*k/n;w=lambda k:.10+.18*k/n;b=lambda k:.38*math.sin(k*1.3+x*13);m.quad(V(-w(i),y(i),b(i)),V(w(i),y(i),b(i)),V(w(i+1),y(i+1),b(i+1)),V(-w(i+1),y(i+1),b(i+1)),c*(1.+.15*(i%2)),'x')
-    return put(static(m),V(*de)+V(-.5*x,5.0*x-8*x*x,8.*x),R=eul(300*x,200*x,240*x),s=1.15)
 def s_portinha(u,D,t):
     e=em_('portinha');ab=rampa(u,e('pequena')-.15,e('topou')+.25);b1=e('com')-.12;b2=e('ele')-.16;b3=e('nome')-.22
     if u<b1:
@@ -371,76 +164,6 @@ def s_portinha(u,D,t):
     fe=1+1.2*rampa(x,1.6,2.6);F[0]=(*F[0][:3],F[0][3]*fe,F[0][4]*fe,F[0][5]*fe,8.5);eye=mix((3.6,6.9,8.0),(0,4.0,PZ+13.5),sm(z));at=mix((-.5,4.9,-14),(0,3.3,PZ),sm(z))
     return tela(join(*L),eye,at,44,'sala',F,luz=[([V(-1.4,0,PZ+.4),V(1.4,0,PZ+.4),V(1.4,5.1,PZ+.4),V(-1.4,5.1,PZ+.4)],(1,.72,.34),.55+.35*rampa(x,1.7,2.6),50+40*z)],t=t,ext=20,cen=(0,4,-14))
 # ---- 6. o porao
-BX=V(0,4.95,3.)   # onde a caixa fica, em pe, em cima dos caixotes
-@unico
-def _porao():
-    """porao de pedra com o vao da porta (6.4 x 11.8) na parede do fundo, em z=-13, e o corredor claro atras"""
-    r=don.rng;m=M();l=M();pe='#6a6470'
-    for i in range(-7,7):
-        for k in range(-7,6): m.quad(V(i*2.4,0,k*2.4),V(i*2.4+2.34,0,k*2.4),V(i*2.4+2.34,0,k*2.4+2.34),V(i*2.4,0,k*2.4+2.34),srgb('#57505a')*r.uniform(.8,1.15),'x',v=.03)
-    blocos(m,-13,13,0,19,-13,pe,7,(-3.2,3.2,0,11.8))
-    for s in(-1,1):
-        q=M();blocos(q,-13,14,0,19,0,pe,9+s);a=static(q);R=rot('y',-s*90);T=a[0]@R.T+V(s*12.5,0,0);m.t+=list(T);m.c+=list(a[1]*.85);m.j+=['x']*len(a[2]);m.e+=[0]*len(a[2])
-        box(m,(s*3.55,5.9,-12.8),(.7,12,.9),'x',srgb('#4a3428'))
-    box(m,(0,12.2,-12.8),(8.6,.8,1.),'x',srgb('#4a3428'))
-    [m.quad(V(a,c,-13.4),V(b,c,-13.4),V(b,d,-13.4),V(a,d,-13.4),srgb('#1d1a22'),'x') for a,b,c,d in((-14,-3.2,0,20),(3.2,14,0,20),(-3.2,3.2,11.8,20))]
-    for z in(-9,-2,5): box(m,(0,17.5,z),(26,1.1,1.2),'x',srgb('#3f2d26'))
-    box(m,(0,19.2,0),(27,.4,30),'x',srgb('#2c2430'))
-    for x,z,s,g in((-8.6,-8,3.,12),(-8.4,-8.2,0,0),(8.4,-9.4,2.6,-20),(9.,-5.4,2.2,30),(-9.6,-3.,2.4,-8)):
-        if s: caixote(m,(x,0,z),s,g)
-    caixote(m,(-8.6,3.,-8),2.2,-25);barril(m,(7.6,0,-1.6),1.15);barril(m,(9.6,0,.6),1.05)
-    caixote(m,(0,0,3),2.5,14);caixote(m,(0,2.5,3),1.,-8);box(m,(0,3.42,3),(2.9,.16,2.0),'x',srgb('#6a4a32'),rot('y',4))
-    for k in range(8): m.quad(V(-9,0,-15.5-k*2.4),V(9,0,-15.5-k*2.4),V(9,0,-13.2-k*2.4),V(-9,0,-13.2-k*2.4),srgb('#a08468')*r.uniform(.88,1.08),'x',v=.02)
-    box(m,(0,9,-26),(30,24,.5),'x',srgb('#c89a68'));[box(m,(s*13.5,9,-20),(.5,20,14),'x',srgb('#8a6a4c')) for s in(-1,1)]
-    return static(m)
-@unico
-def teias():
-    """teias presas a caixa, ao caixote e as correntes: fios radiais e aneis tortos"""
-    r=np.random.default_rng(8);m=M();c=srgb('#c9c4cc')
-    def fio(a,b,w=.028): d=b-a;box(m,(a+b)/2,(w,np.linalg.norm(d)+.02,w),'x',c*r.uniform(.8,1.1),align(V(0,1,0),d+[1e-5,0,0]))
-    for o,P_ in((V(.35,.45,.42),[(1.25,1.65,.1),(-.6,1.75,.2),(-1.35,.6,.3),(-.9,-.9,.45),(.9,-1.2,.45),(1.5,-.1,.2)]),(V(-1.5,1.4,-.1),[(-1.0,1.5,.2),(-1.05,-.2,.2),(-2.5,-1.2,.1),(-3.4,.4,-.4),(-3.0,2.6,-.6),(-1.6,3.0,-.4)]),(V(1.75,-.7,.1),[(1.05,.9,.2),(1.05,-1.4,.2),(1.7,-2.2,.3),(3.0,-1.7,.1),(3.2,.2,-.3),(2.2,1.2,-.2)])):
-        P=[V(*p) for p in P_];n=len(P)
-        for p in P: fio(o,p)
-        for k in(.28,.5,.72,.94):
-            for i in range(n): a=o+(P[i]-o)*k*r.uniform(.94,1.04);b=o+(P[(i+1)%n]-o)*k;h=(a+b)/2*.86+o*.14;fio(a,h,.022);fio(h,b,.022)
-    q=static(m);q[2][:]=.32;return q
-def ferro(a,b,k,t,seed=0): q=corrente(a,b,k,t*.12,seed);return None if q is None else (q[0],q[1]/np.maximum(q[1].max(1,keepdims=True),1e-6)*srgb('#8d8894').max()*V(.9,.88,1.),np.zeros(len(q[2])))
-CORR=[((-1.25,3.6,3.35),(1.35,6.0,3.35)),((1.3,3.6,3.35),(-1.3,5.7,3.38)),((-1.2,6.3,3.),(-8.5,14.,-3.)),((1.2,6.3,3.),(8.,15.,-4.))]
-def presa(t,cai_=0):
-    """as correntes em volta da caixa; cai_ = segundos desde que se soltaram"""
-    return [put(q,(0,-9*max(0,cai_-.05*i)**2,0)) for i,(a,b) in enumerate(CORR) for q in [ferro(a,b,1,t,i)] if cai_<.9]
-def passa(nome,x,lado,g,t,k=0,X=0,sai=1.25):
-    """alguem passa na porta do porao, para, olha para dentro e desiste. g: aponta, testa, ombros ou sai"""
-    e=rampa(x,0,.40);f=rampa(x,sai,sai+.5);px=X-lado*6.5*(1-e)+lado*7*f;an=x<.36 or x>sai+.06;v=22*math.sin(x*13)
-    if an: return morador(nome,walk(t*11+k,1.),'serio',(px,0,-15.6),lado*90,t,k=k)[0]
-    if g=='aponta': p=vive(nome,t,k,head=(4,v,0),spine=(6,0,0));kw=dict(hand=('R',(-.55,5.7+.12*math.sin(x*9),2.7)),maos={'R':'apontar','L':'solta'},pulso={'R':((0,-.12,1),(1,0,0))})
-    elif g=='testa': p=vive(nome,t,k,head=(16,v*.7,0),spine=(10,0,0));kw=dict(hand=('R',(-.35,7.95,1.65)),maos={'R':'reta','L':'punho'})
-    else: p=vive(nome,t,k,head=(0,v*.8,8),armL=(-22,0,36),armR=(-22,0,-36),foreL=(-62,0,0),foreR=(-62,0,0),spine=(-3,0,0));kw=dict(maos='aberta')
-    return morador(nome,p,('serio','triste','ironico')[k%3],(px,0,-15.6),0,t,k=k,**kw)[0]
-LUZP=[(0,8.5,-15.,2.6,1.75,.95,11),(0,8.8,-9.6,.75,.52,.32,7),(0,10,6,.30,.32,.44,9),(-5,9,9,.32,.27,.26,8)]
-VAO=[V(-3.2,0,-13),V(3.2,0,-13),V(3.2,11.8,-13),V(-3.2,11.8,-13)]
-def portas(f,ab2=0,k=1): return [put(folha(3.2,11.7),(-3.2,.05,-12.7),-100*(1-f)),put(folha(3.2,11.7),(3.2,.05,-12.7),180+100*(1-f)+ab2,R=None)]
-# castelo de blocos que a equipe tenta montar
-@unico
-def _pecas():
-    r=np.random.default_rng(12);P=[];a=srgb('#a99a84')
-    def add(q,p): P.append((q,V(*p)))
-    for x,z in((-1.75,0),(1.75,0)):
-        for k in range(4): m=M();lathe(m,[(-.42,.62),(.40,.58),(.42,.50)],'x',a*r.uniform(.8,1.1),seg=8);add(static(m),(x,.42+.85*k,z))
-        m=M();lathe(m,[(-.1,.78),(1.25,.03)],'x',srgb('#a8443a'),seg=8);add(static(m),(x,3.5,z))
-    for k in range(3):
-        for i in(-1,1): m=M();box(m,(0,0,0),(.95,.68,.7),'x',a*r.uniform(.75,1.1));add(static(m),(i*.56,.35+.70*k,0) if k else (i*.80,.35,0))
-    for i in(-1,0,1): m=M();box(m,(0,0,0),(.42,.42,.6),'x',a*1.1);add(static(m),(i*.62,2.33,0))
-    m=M();lathe(m,[(-.9,.62),(.9,.56),(.95,.5)],'x',a*.92,seg=8);add(static(m),(0,3.3,-.35));m=M();lathe(m,[(-.1,.80),(1.35,.03)],'x',srgb('#c98a34'),seg=8);add(static(m),(0,4.3,-.35));m=M();lathe(m,[(-.5,.05),(.6,.04)],'x','wood',seg=5);m.tri(V(.03,.55,0),V(.75,.32,0),V(.03,.08,0),srgb('#b8322a'),'x');m.tri(V(.03,.08,0),V(.75,.32,0),V(.03,.55,0),srgb('#b8322a'),'x');add(static(m),(0,5.9,-.35))
-    o=sorted(range(len(P)),key=lambda i:P[i][1][1]);P=[P[i] for i in o];Q=[(V((-1 if i%2 else 1)*r.uniform(.5,3.7),r.uniform(.3,.5),r.uniform(-.5,1.2)),r.uniform(-1,1,3)*[95,180,95]) for i in range(len(P))];return P,Q
-def castelo(o,t,cai_=-1,sobe=1.,bamba=0):
-    """cai_: segundos desde que comecou a desabar; sobe 0..1: quanto ja foi remontado"""
-    P,Q=_pecas();n=len(P);L=[]
-    for i,((q,p),(f,g)) in enumerate(zip(P,Q)):
-        if cai_>=0: x=max(0,cai_-.02*(n-i)*.6);k=livre(x/.55);y=max(f[1],p[1]+1.2*x-17*x*x)
-        else: k=1-rampa(sobe,i/n*.85,i/n*.85+.15);y=p[1]*(1-k)+f[1]*k+1.3*math.sin(math.pi*k)
-        w=bamba*p[1]*.05*math.sin(t*9);c=mix(p,f,k)+[w,0,0];c[1]=y;L.append(put(q,V(*o)+c,R=eul(*(g*k))@rot('z',-bamba*3*math.sin(t*9))))
-    return join(*L)
 def s_porao(u,D,t):
     e=em_('porao');b1=e('fantasia')-.42;b2=e('todo')-.18
     if b1<=u<b2:   # a versao que nunca fica de pe
@@ -457,7 +180,7 @@ def s_porao(u,D,t):
             else: kw=dict(hand=(('R',(-1.,5.2,1.9)),('L',(1.,5.2,1.9))),maos='solta')
             L.append(morador(n,p,f,(x,.35 if i==2 else 0,z),g,t,k=i,**kw)[0])
         z=(u-b1)/(b2-b1);return tela(join(*L),mix((-1.5,9.8,20.4),(1.2,8.8,17.2),sm(z)),mix((0,6.9,1),(0,6.6,1),z),46,'sala',[(-3,12,8,1.35,.98,.58,10),(4,8,9,.6,.42,.28,8)],t=t,ext=16,cen=(0,5,0),shake=.10*max(0,1-abs(q1-.3)/.12)+.12*max(0,1-abs(q2-.3)/.12))
-    L=[_porao(),put(caixa(0,t,0,.75),BX,8),put(teias(),BX,8),*presa(t)];F=[*LUZP];lz=.24;po=[VAO];pg=.0
+    L=[porao(),put(caixa(0,t,0,.75),BX,8),put(teias(),BX,8),*presa(t)];F=[*LUZP];lz=.24;po=[VAO];pg=.0
     if u<b1:
         z=sm(u/1.75);L+=[passa('aba',u-.55,1,'aponta',t,0,-.6),passa('mulher',u-2.0,-1,'testa',t,1,.9,1.5)] if u>.55 else [];eye=mix((1.9,5.9,8.6),(2.1,9.6,16.0),z);at=mix((.1,5.2,3),(.3,6.4,-9),z);fe=0;esp=0
     else:
@@ -469,16 +192,10 @@ def s_porao(u,D,t):
     luz=[(VAO,(1,.74,.42),.20*(1-fe),60),([V(-.12,0,-12.4),V(.12+2.6*esp,0,-12.4),V(.12+2.6*esp,11.6,-12.4),V(-.12,11.6,-12.4)],(1,.72,.38),.55*fe,16)]
     return tela(join(*L,motes(t,60,(0,8,0),(16,14,20),4,'#d8c8a8',.045,.25,1.0)),eye,at,48,'porao',F,luz=luz,t=t,ext=22,cen=(0,6,-3),expo=1.35)
 # ---- 7. na contramao
-def po(o,x,n=46,seed=2):
-    """nuvem de poeira soprada para a frente (+z)"""
-    if x<0 or x>1.5: return None
-    r=np.random.default_rng(seed);k=livre(x/1.5);T=[];d=r.normal(0,1,(n,3))*[1.1,.75,.5]+[0,.55,2.6];p=V(*o)+r.normal(0,1,(n,3))*[.5,.7,.05]+d*k*r.uniform(.5,1.7,(n,1));s=.30*r.uniform(.4,1.2,n)*(1-x/1.5)**.6*min(1,x*9);m=M()
-    for i in range(n): lathe(m,[(-s[i],.02),(-s[i]*.3,s[i]),(s[i]*.5,s[i]*.8),(s[i],.02)],'x',srgb('#a79c8c')*(.8+.4*r.random()),p[i],eul(*(r.uniform(0,360,3)+x*90)),seg=5)
-    return static(m)
 def s_contramao(u,D,t):
     e=em_('contramao');b1=e('porque')-.16;b2=e('fracasso')-.30;b3=e('então')-.14
     if u<b1:
-        L=[_porao(),put(caixa(0,t,0,.75),BX,8),put(teias(),BX,8),*presa(t),*portas(0)];r=np.random.default_rng(5)
+        L=[porao(),put(caixa(0,t,0,.75),BX,8),put(teias(),BX,8),*presa(t),*portas(0)];r=np.random.default_rng(5)
         for i,n in enumerate(('jovem','mulher','bone','touca','aba','loiro','moca','ferreiro')):
             x=u+.62-.21*i;s=-1 if i%2 else 1
             if x<0: continue
@@ -486,7 +203,7 @@ def s_contramao(u,D,t):
             if z>-27: L.append(morador(n,corre(t*15+i*1.7,1.05,**({'armL':(-150,0,-10),'armR':(-150,0,10),'foreL':(-30,0,0),'foreR':(-30,0,0)} if i%4==1 else {})),'medo',(px,0,z),yw,t,k=i)[0])
         x=u/b1;zz=-19+17.2*x;L.append(DN(walk(u*7.6,.95,head=(-3,0,2)),mixe(VOZ['expr'],expr('confiante'),.4),(0,0,zz),0,t=t,wind=.35));z=sm(x)
         return tela(join(*L,motes(t,50,(0,7,-3),(16,12,20),4,'#d8c8a8',.05,.5,1.0)),mix((-1.6,7.4,15.6),(.9,7.2,12.6),z),mix((0,6.4,-6),(0,7.0,-3),z),48,'porao',LUZP,luz=[(VAO,(1,.74,.42),.18,60)],t=t,ext=22,cen=(0,6,-3),shake=.06*(1-x),expo=1.35)
-    te=rampa(u,b1+.35,e('se')-.1);co=u-e('se')+.05;so=e('fracasso')+.02;x=u-so;br=0 if x<.42 else .55*rampa(x,.42,.62)*(.75+.25*math.sin(x*31)) +.75*rampa(x,1.0,2.3);pw=.75*(1-.85*rampa(x,.05,.4));L=[_porao(),*portas(0)];W0=V(0,0,.2)
+    te=rampa(u,b1+.35,e('se')-.1);co=u-e('se')+.05;so=e('fracasso')+.02;x=u-so;br=0 if x<.42 else .55*rampa(x,.42,.62)*(.75+.25*math.sin(x*31)) +.75*rampa(x,1.0,2.3);pw=.75*(1-.85*rampa(x,.05,.4));L=[porao(),*portas(0)];W0=V(0,0,.2)
     pega=rampa(u,b3-.15,b3+.25) if u>b3-.2 else 0;bo=BX+[0,.25*pega,.0]
     if u<b2:   # tira as teias e solta as correntes
         g=te;h=mix((-.9,6.35,2.6),(-3.3,6.9,1.2),g);h2=mix((1.1,5.6,2.5),(3.0,4.6,1.4),rampa(u,e('se')-.45,e('se')+.15));p=idle(t,spine=(9,-10*g,0),head=(10,14*(1-g)-10*g,0));q=DN(p,expr('curioso'),W0,0,t=t,wind=.12,hand=(('R',tuple(h-W0)),('L',tuple(h2-W0))),maos={'R':('pinca','punho',min(1,g*3)),'L':'segurar'})
@@ -507,34 +224,13 @@ def _com_jeito(s,q,F):
     y0=max(0,14*(1-(y/h)**2)) if y<h else 1.6*math.sin(math.pi*min(1,(y-h)/.36))*(y<h+.36);k=min(1,y/(h+.36));o=c+[0,y0,0];b=1.1
     return join(q,put(caixa(b,s.t),o,R=eul(-90,0,0)@rot('z',30+200*(1-k))),faiscas(o,s.t,22,1,5,2.4),burst(c,y-h,44,'#ffb060',3,11,.13,.6)),[*F,luzc(o+[0,1.6,0],1.1,s.t,5)]
 # ---- 9. o palco
-@unico
-def cadeira(c='#7a3a34'):
-    m=M();c=srgb(c);box(m,(0,2.55,0),(2.5,.42,2.3),'x',c);box(m,(0,4.3,-1.15),(2.5,3.2,.34),'x',c*1.1,rot('x',-6));[box(m,(x,1.2,z),(.22,2.4,.22),'x',srgb('#33262a')) for x in(-1,1) for z in(-.9,.9)];return static(m)
-@unico
-def _palco():
-    r=don.rng;m=M()
-    for i in range(-8,9): box(m,(i*1.9,-.3,-3),(1.84,.6,16),'x',srgb('#8a5a38')*r.uniform(.85,1.12))
-    for i in range(-8,9): box(m,(i*1.9,-2.4,4.9),(1.84,3.8,.3),'x',srgb('#5a3626')*r.uniform(.85,1.1))
-    for i in range(-10,11): x=i*1.5;m.quad(V(x,0,-10+.35*(i%2)),V(x+1.5,0,-10+.35*((i+1)%2)),V(x+1.5,24,-10+.35*((i+1)%2)),V(x,24,-10+.35*(i%2)),srgb('#4a2030')*(1 if i%2 else .75),'x')
-    for s in(-1,1): box(m,(s*13.2,10,4.4),(3.4,28,1.4),'x',srgb('#7a4a30'));box(m,(s*11.4,10,4.9),(.5,28,1.0),'x',srgb('#c9964a'))
-    box(m,(0,21.6,4.4),(30,4.4,1.4),'x',srgb('#7a4a30'));box(m,(0,19.2,4.9),(24,.5,1.),'x',srgb('#c9964a'))
-    for i in range(12): x=-11+i*2;m.tri(V(x,19.2,4.4),V(x+2,19.2,4.4),V(x+1,16.9,4.5),srgb('#a8342a')*(1 if i%2 else .85),'x');m.tri(V(x+2,19.2,4.4),V(x,19.2,4.4),V(x+1,16.9,4.5),srgb('#a8342a'),'x')
-    box(m,(0,-4.4,22),(60,.5,40),'x',srgb('#4a3036'))
-    return static(m)
-def pano(ab,t):
-    """cortina do palco: ab 0 fechada, 1 aberta"""
-    m=M();c=srgb('#b0322a');n=12
-    for s in(-1,1):
-        a,b=9.0*ab,11.4;w=lambda i:a+(b-a)*i/n;z=lambda i:3.4+(.28+.5*ab)*(1 if i%2 else -1)+.12*math.sin(t*3+i)*(1-ab)
-        for i in range(n): p=[V(s*w(i),.05,z(i)),V(s*w(i+1),.05,z(i+1)),V(s*w(i+1),19.4,z(i+1)),V(s*w(i),19.4,z(i))];p=p if s>0 else p[::-1];m.quad(*p,c*(1.08 if i%2 else .72),'x',v=.02)
-    return static(m)
 CAD=[(x,z) for z in(11.5,16.5,21.5) for x in(-5.4,-1.8,1.8,5.4)]
 CRUZ=dict(hand=(('R',(.62,5.35,1.45)),('L',(-.62,5.0,1.55))),maos='solta')
 def s_palco(u,D,t):
     e=em_('palco');b1=e('reação')-.42;b2=e('depois')-.10;b3=e('decidiu')-.28
     F=[(0,15,6,3.0,2.3,1.4,11),(0,5.5,6.5,.8,.6,.4,8)]
     if u<b1 or b2<=u<b3:
-        fim=u>=b2;x=u-(b2 if fim else 0);lx=e('lixo')-.02-b2;L=[_palco(),*[put(cadeira(),(X,-4.15,z),180) for X,z in CAD]]
+        fim=u>=b2;x=u-(b2 if fim else 0);lx=e('lixo')-.02-b2;L=[palco(),*[put(cadeira(),(X,-4.15,z),180) for X,z in CAD]]
         if not fim:
             ab=rampa(u,.05,.95);er=rampa(u,.55,1.0);L.append(pano(ab,t));c=V(0,5.0+3.9*er,2.6-.5*er);q=DN(idle(t,spine=(-3*er,0,0),head=(-4*er,0,3*math.sin(t*3))),mixe(expr('feliz'),VOZ['expr'],.25),Z0,0,t=t,wind=.25,hand=(('R',(-1.25,c[1]-.3,c[2]-.4)),('L',(1.25,c[1]-.3,c[2]-.4))),maos='segurar',pulso={'R':((.4,.8,.4),(1,.1,0)),'L':((-.4,.8,.4),(-1,.1,0))});L+=[q,put(caixa(1.2,t),c+[0,1.0*er,0],8*math.sin(t*2.2)),faiscas(c,t,30,1,6,3)]
             for i,(X,z) in enumerate(CAD): L.append(morador(NOMES[(i*5+1)%10],sitp(t,bob=-1.6),'neutro',(X,-4.15,z),180,t,k=i)[0])
@@ -543,7 +239,7 @@ def s_palco(u,D,t):
         L+=[pano(1,t),q,put(caixa(1.1-.6*tr,t),c,-4),put(lixeira(),bx) if y>-.31 else None,burst((5.5,.4,1.5),y,50,'#cbb89a',4,13,.16,.6),luzc and None];L.append(morador('aba',walk(t*8,1.),'serio',(4.4-6.5*x,-4.15,9.),-90,t)[0]) if x<1.7 else 0
         z=x/(b3-b2);F=[(-1.5,15,6,2.4*(1-.2*tr),1.85*(1-.2*tr),1.2,10),(5,14,7,1.1,.85,.62,8),luzc(c+[0,.6,1.6],.6,t,4)];return tela(join(*L),mix((.0,9.8,27),(.6,8.0,22.5),sm(z)),mix((0,5.9,0),(1.0,6.2,0),sm(z)),44,'sala',F,t=t,ext=26,cen=(0,4,6),shake=.34*max(0,1-abs(y-.04)/.2)*(y>0),expo=1.2)
     if u<b2:   # a plateia
-        x=u-b1;L=[_palco(),*[put(cadeira(),(X,-4.15,z),180) for X,z in CAD]];lev={2:.35,5:.15,7:.7,8:.0,10:.5,3:1.0}
+        x=u-b1;L=[palco(),*[put(cadeira(),(X,-4.15,z),180) for X,z in CAD]];lev={2:.35,5:.15,7:.7,8:.0,10:.5,3:1.0}
         for i,(X,z) in enumerate(CAD):
             n=('aba','bone','mulher','velho','moca','touca','loiro','jovem','ferreiro','avo','pai','mae')[i];kw={};f='serio';p=sitp(t+i,bob=-1.6,head=(2,20*math.sin(x*7+i) if i in(0,4,9) else 0,0),spine=(4,0,0));o=V(X,-4.15,z);yw=180
             if i in lev:
@@ -555,76 +251,11 @@ def s_palco(u,D,t):
     # o mapa: a caixa fica presa no Japao
     x=u-b3;g=e('não')+.02-b3;y=x-g;L=[mapa(),mesa_mapa()];h=4.6+9*(1-rampa(x,.05,.75))-(4.6+.9*(1-1))*rampa(x,g-.30,g-.01)**2 if y<0 else .35*max(0,math.sin(math.pi*min(1,y/.2)))*(y<.2);hh=h if y<.14 else 7*rampa(y,.14,.6);c=V(.35,1.55,-.35);L+=[put(caixa(1.2,t),c,12,.78),put(gaiola(),(.35,h,-.1)),burst((.35,.3,1.8),y,40,'#e8c890',4,10,.12,.5),mao_terno(V(.35,hh+6.15,-.1),t,('segurar','aberta',rampa(y,.12,.3)),2.7,eul(0,-90,0)@eul(0,0,-14),'pinca',8)]
     L.append(faiscas(c,t,26,1,4,2.2));z=x/(D-b3);k=1-.55*rampa(y,0,.4);F=[luzc(c+[0,1.4,1.4],1.1*k,t,4.5),(-4,13,8,1.5,1.12,.72,12)];return tela(join(*L),mix((-1.6,13.2,18.2),(1.0,11.0,15.6),sm(z)),mix((.2,4.4,-2.),(.3,3.4,-1),sm(z)),47,'sala',F,t=t,ext=16,cen=(0,2,-2),shake=.26*max(0,1-abs(y-.03)/.16)*(y>0),expo=1.2)
-@unico
-def gaiola(r=2.75,h=4.6):
-    """gaiola de ferro, sem fundo, com argola em cima (a argola fica em y=6)"""
-    m=M();c=srgb('#5d5862');n=14
-    for y,w in((.12,.26),(h*.62,.16)): [box(m,(r*math.sin(a),y,r*math.cos(a)),(2*math.pi*r/n+.08,w,w),'x',c*1.2,rot('y',math.degrees(a))) for a in(2*math.pi*(i+.5)/n for i in range(n))]
-    for i in range(n):
-        a=2*math.pi*i/n;P=[V(r*q*math.sin(a),y,r*q*math.cos(a)) for y,q in((0,1),(h*.72,1),(h*.93,.74),(h*1.06,.36),(h*1.1,.05))]
-        for p,q in zip(P,P[1:]): d=q-p;box(m,(p+q)/2,(.13,np.linalg.norm(d)+.05,.13),'x',c,align(V(0,1,0),d+[1e-5,0,0]))
-    for i in range(10): a=2*math.pi*i/10;box(m,(.42*math.sin(a),h*1.1+.55+.42*math.cos(a),0),(.30,.13,.13),'x',c*1.5,rot('z',-math.degrees(a)))
-    return static(m)
-# ---- o mapa: oeste para a camera, leste para o fundo
-JP=[[(33.9,130.9),(33.2,132.),(31.4,131.2),(31.2,130.2),(32.7,129.7)],[(34.3,134.),(33.5,134.3),(32.9,133.),(33.4,132.1),(34.,132.9)],[(34.,130.9),(35.6,133.2),(35.7,135.6),(37.4,136.9),(37.,137.4),(38.5,139.5),(40.6,139.9),(41.4,140.9),(41.3,141.4),(39.5,142.),(38.3,141.1),(36.8,140.8),(35.7,140.8),(34.9,139.9),(35.2,138.9),(34.6,138.1),(34.6,136.9),(33.5,135.8),(34.5,135.),(34.6,133.9),(34.2,132.3)],[(41.6,140.1),(43.2,140.4),(45.4,141.7),(44.2,143.5),(43.9,145.1),(43.2,145.4),(42.,143.2),(42.5,141.5),(41.8,141.)]]
-EUA=[(48.4,-124.6),(49,-123),(49,-95),(46.5,-85),(42,-83),(45,-75),(47.3,-69),(44.8,-67),(41.5,-70.5),(40.5,-74),(35.3,-75.6),(31,-81.3),(25.3,-80.4),(29.8,-84),(30,-90),(29,-95),(26,-97.2),(29.5,-102),(31.5,-106.5),(31.4,-111),(32.6,-117.1),(34.4,-120.5),(38,-123),(42,-124.4)]
-CAN=[(49.3,-123.4),(54,-130.5),(59,-139),(66,-140),(66,-70),(52,-56),(47.6,-69),(45.3,-75),(42.4,-83),(46.8,-85),(49.3,-95)];MEX=[(32.3,-117),(31.2,-111),(31.2,-106.5),(29.2,-102),(25.7,-97.4),(21,-97.3),(18.5,-95),(21,-90),(21,-87),(15.5,-88),(8,-83),(8,-80),(14,-92),(16,-99),(20,-105.5),(24,-108),(30,-113),(24,-110.5),(28,-115)]
-def geo(lat,lon):
-    """latitude e longitude para o plano do mapa: norte para -x, leste para -z. O Pacifico foi encurtado"""
-    L=lon%360;z=(L-138)*.44 if L<150 else 5.28+(L-150)*.155 if L<236 else 18.6+(L-236)*.24;return V(-(lat-37.5)*(.44 if L<190 else .44),0,-z)
-def orelha(P):
-    """triangulos de um poligono simples no plano xz"""
-    P=[np.array(p) for p in P];ar=lambda a,b,c:(b[0]-a[0])*(c[2]-a[2])-(b[2]-a[2])*(c[0]-a[0]);A=sum(P[i][0]*P[(i+1)%len(P)][2]-P[(i+1)%len(P)][0]*P[i][2] for i in range(len(P)))
-    if A<0: P=P[::-1]
-    I_=list(range(len(P)));T=[]
-    while len(I_)>3:
-        for k in range(len(I_)):
-            a,b,c=P[I_[k-1]],P[I_[k]],P[I_[(k+1)%len(I_)]]
-            if ar(a,b,c)<=1e-9 or any(ar(a,b,P[j])>0 and ar(b,c,P[j])>0 and ar(c,a,P[j])>0 for j in I_ if j not in(I_[k-1],I_[k],I_[(k+1)%len(I_)])): continue
-            T.append((a,b,c));I_.pop(k);break
-        else: break
-    T.append(tuple(P[i] for i in I_[:3]));return T,P
-def terra(m,P,c,h=.34):
-    T,Q=orelha([geo(*p) for p in P])
-    for a,b,d in T: m.tri(d+[0,h,0],b+[0,h,0],a+[0,h,0],c*don.rng.uniform(.93,1.07),'x')
-    for i in range(len(Q)): a,b=Q[i],Q[(i+1)%len(Q)];m.quad(a,a+[0,h,0],b+[0,h,0],b,c*.55,'x');m.quad(b,b+[0,h,0],a+[0,h,0],a,c*.55,'x')
-@unico
-def mapa():
-    """mapa de mesa do Pacifico, do Japao (perto) aos Estados Unidos (longe)"""
-    r=don.rng;m=M();a_=srgb('#3f5a60')
-    for i in range(-10,10):
-        for k in range(-3,24): z=6-k*2;m.quad(V(i*1.6,0,z),V(i*1.6+1.6,0,z),V(i*1.6+1.6,0,z-2),V(i*1.6,0,z-2),a_*r.uniform(.90,1.08),'x',v=.02)
-    for i in range(26): x,z=r.uniform(-9,9),-7-r.uniform(0,13);m.quad(V(x-.5,.03,z),V(x,.03,z-.14),V(x+.5,.03,z),V(x,.03,z+.05),a_*1.55,'x')
-    for P in JP: terra(m,P,srgb('#d8a860'))
-    terra(m,EUA,srgb('#d8a860'));terra(m,CAN,srgb('#8a7a5c'),.22);terra(m,MEX,srgb('#8a7a5c'),.22);return static(m)
-@unico
-def mesa_mapa():
-    m=M();c=srgb('#6a4630')
-    for s in(-1,1): box(m,(s*16.4,-.1,-17),(.9,.8,54),'x',c)
-    box(m,(0,-.1,10.4),(33.6,.8,.9),'x',c);box(m,(0,-1.2,-17),(60,.4,90),'x',srgb('#2c1e1c'));return static(m)
 # ---- 10. de boca em boca
-@unico
-def _loja():
-    """loja pequena no plano z=0: vitrine grande (x -4.6 a 1.2, y 2.6 a 7.8), porta a direita, toldo e fundo aceso. Devolve (parede, luz)"""
-    r=don.rng;m=M();l=M();pe='#5f5662';ma=srgb('#5a3826')
-    blocos(m,-7.2,7.2,0,16,0,pe,5,(-4.6,5.9,0,7.9),(1.2,1.7),(1.8,3.2));blocos(m,-4.6,1.5,0,2.4,.02,'#54495a',6,None,(1.1,1.3),(1.6,2.6))
-    for x in(-4.75,1.35,2.45,6.0): box(m,(x,4.,.12),(.34,8.0,.5),'x',ma)
-    box(m,(.6,7.95,.14),(13.6,.5,.7),'x',ma*1.1);box(m,(-1.7,2.5,.3),(6.4,.34,1.4),'x',ma*1.3);box(m,(1.9,4,-.1),(.8,8,.3),'x',srgb('#4c4350'))
-    box(l,(-1.7,5.2,-4.4),(6.6,5.4,.1),'x',srgb('#e8a45a'));box(m,(-1.7,2.55,-2.2),(6.4,.2,4.4),'x',srgb('#7a4e30'));[box(m,(s*3.15-1.7,5.2,-2.2),(.12,5.4,4.4),'x',srgb('#a8683a')) for s in(-1,1)]
-    for y in(3.9,5.7): box(m,(-1.7,y,-4.0),(6.2,.14,.8),'x',ma);[box(m,(-4.5+.62*i,y+.07+.55*q,-3.9),(.5,1.1*q,.16),'x',srgb(('#7a4a4a','#4f6f74','#8a6a3a','#5a4a6a')[(i*3+int(y))%4])*.9) for i in range(10) for q in(r.uniform(.8,1.1),) if r.random()<.8]
-    lathe(m,[(2.62,.8),(3.0,.7),(3.05,.9),(3.2,.9)],'x',srgb('#8a5a38'),(-1.7,0,-1.2),seg=8)
-    for i in range(12):   # toldo listrado
-        x=-6.9+i*1.15;c=srgb('#a8342a' if i%2 else '#d8c6a2');m.quad(V(x,8.6,3.0),V(x+1.15,8.6,3.0),V(x+1.15,10.6,.2),V(x,10.6,.2),c,'x');m.quad(V(x+1.15,8.6,2.98),V(x,8.6,2.98),V(x,10.6,.18),V(x+1.15,10.6,.18),c*.5,'x');m.quad(V(x,7.9,3.0),V(x+1.15,7.9,3.0),V(x+1.15,8.6,3.0),V(x,8.6,3.0),c*.9,'x')
-    for i,x in enumerate((-4.4,0,4.4)): janela_(m,l,x,13.2,1.7,2.4,.1,i==1)
-    chao(m,-24,24,-3,30,'#6f6674',2.1,4,.14);L=[]
-    for x,g,s in((-14,8,3),(14,-8,8)): q=casa(11,16 if x<0 else 18,s,1);L.append((put(q[0],(x,0,-.6),g),put(q[1],(x,0,-.6),g)))
-    b=static(l);b[2][:]=1.15;return join(static(m),*[a for a,_ in L]),join(b,*[z for _,z in L])
-def porta_loja(ab): return put(folha(3.1,7.6),(5.8,.05,.05),180+100*ab)
-def ideia(o,t,k,seed=0): return join(chama(o,t,.62*k,seed),motes(t+seed,int(10*k),V(*o)+[0,1,0],(1,2.4,1),seed,'#ffd070',.05,1.6,2.6,.2)) if k>.2 else None   # a luzinha de quem ja sabe
 def s_boca(u,D,t):
     e=em_('boca');b1=e('só')-.06;b2=e('outro')-.10;b3=e('cara')-.12;b4=e('você')-.08
     if u<b1:   # a loja: alguem leva a caixa
-        pg=e('cópias')-.10;sa=pg+.62;L=[*_loja()];g=rampa(u,pg-.45,pg);x=u-pg;s=u-sa;ab=rampa(s,-.30,.10);L.append(porta_loja(ab));cx=V(-1.7,4.68,-1.2);br=1.1
+        pg=e('cópias')-.10;sa=pg+.62;L=[*loja()];g=rampa(u,pg-.45,pg);x=u-pg;s=u-sa;ab=rampa(s,-.30,.10);L.append(porta_loja(ab));cx=V(-1.7,4.68,-1.2);br=1.1
         if s<0:   # do lado de dentro, atras da vitrine
             px=mix(3.6,.25,rampa(u,.35,1.15))+3.6*rampa(x,.2,.62);an=.35<u<1.15 or x>.2;p=walk(t*10,.8) if an else vive('jovem',t,0,head=(8,-14,0));alvo=mix((-1.0,5.2,1.6),(-1.75,7.0,1.6),g)
             q,I_=morador('jovem',p,'feliz' if x>-.2 else 'curioso',(px,-2.2,-2.6),-90*(u<1.15)*an+90*(x>.2),t,k=1,hand=None if an else ('R',tuple(alvo)),maos={'R':'segurar'});L.append(q)
@@ -633,7 +264,7 @@ def s_boca(u,D,t):
         L+=[put(caixa(br,t),o,0 if x>0 else 14*math.sin(t*1.1),1. if x<0 else .95),faiscas(o,t,22,1,3.5,1.8)];z=sm(u/b1);F=[luzc(V(*o)+[0,.5,1.5],.8,t,4.2),(-1.7,7.2,2.6,1.9,1.2,.55,7),(4,9,11,.42,.34,.36,10)]
         k=rampa(u,pg+.1,pg+1.0);return tela(join(*L),mix(mix((-1.0,6.3,21),(-1.4,6.3,15.2),sm(u/pg)),(2.6,6.6,17.6),k),mix((-1.0,6.6,0),(1.6,5.9,1),k),46,'noite_',F,t=t,ext=22,cen=(0,5,3))
     if u<b2:   # um conta para outro, que conta para mais dois
-        x=u-b1;h1=e('contava')-.12-b1;h2=h1+.42;L=[*_loja(),porta_loja(0)];P=[('jovem',-1.9,8,72),('mulher',1.8,8.4,-72),('loiro',4.9,5.0,-60),('moca',2.0,3.2,-10)];A=[1,rampa(x,h1,h1+.2),rampa(x,h2,h2+.2),rampa(x,h2+.12,h2+.32)];F=[(0,11,17,.42,.34,.36,10),(-1.7,7.2,2.6,1.5,.95,.45,7)]
+        x=u-b1;h1=e('contava')-.12-b1;h2=h1+.42;L=[*loja(),porta_loja(0)];P=[('jovem',-1.9,8,72),('mulher',1.8,8.4,-72),('loiro',4.9,5.0,-60),('moca',2.0,3.2,-10)];A=[1,rampa(x,h1,h1+.2),rampa(x,h2,h2+.2),rampa(x,h2+.12,h2+.32)];F=[(0,11,17,.42,.34,.36,10),(-1.7,7.2,2.6,1.5,.95,.45,7)]
         for i,(n,X,Z,g) in enumerate(P):
             tk=(x<h1+.05) if i==0 else h1+.1<x if i==1 else False;gg=g+(150*rampa(x,h1+.10,h1+.38) if i==1 else 0);p=faz('conversa',n,t*1.6,i) if tk else vive(n,t,i,head=(-4,0,0),spine=(-4*A[i],0,0),armL=(-20*A[i],0,16*A[i]),armR=(-20*A[i],0,-16*A[i]))
             q,I_=morador(n,p,'feliz' if A[i]>.5 else 'curioso',(X,0,Z),gg,t,k=i,voz=.65*abs(math.sin(t*11))*tk,maos='aberta' if tk else 'solta');L.append(q);o=I_['g']((0,9.6 if n!='jovem' else 10.2,0));L.append(ideia(o,t,1.5*A[i],i));F.append(luzt(o+[0,-.8,1.2],t,.75*A[i],i,4.5))
@@ -641,7 +272,7 @@ def s_boca(u,D,t):
     if u<b3:   # a cidade, do alto: as luzinhas se espalham
         x=u-b2;z=x/(b3-b2);P,d=ruas();R_=4+62*z**1.25;k=np.clip((R_-d)/5,0,1);i=k>0;q=fogo(np.c_[P[i,0],np.full(i.sum(),1.1),P[i,1]],t,1.0*k[i]+.02,1.6,1.4,4) if i.any() else None;m=motes(t,90,(0,8,0),(60,14,60),4,'#ffc060',.16,3,2.8)
         F=[(0,7,0,2.6*z,1.3*z,.45*z,12+26*z)];return tela(join(cidade_alta(),q,m),mix((6,44,50),(-4,62,62),z),(0,0,2),46,'noite_',F,t=t,ext=72,cen=(0,0,0),fog=((.05,.045,.09),.004,(.02,.02,.045),.8))
-    L=[*_loja(),porta_loja(0)];F=[(-1.7,7.2,2.6,1.3,.8,.4,7)];bz=(8.6)
+    L=[*loja(),porta_loja(0)];F=[(-1.7,7.2,2.6,1.3,.8,.4,7)];bz=(8.6)
     if u<b4:   # cara, esse jogo me matou vinte vezes
         x=u-b3;z=x/(b4-b3);w=math.sin(t*9);ma=rampa(u,e('matou')-.15,e('matou')+.05)*(1-rampa(u,e('matou')+.35,e('matou')+.55));vi=rampa(u,e('vinte')-.12,e('vinte')+.08);ex=mixe(expr('surpreso',ab=0,olho=1.12),expr('feliz',ab=0,olho=1.1),vi)
         p=vive('jovem',t,0,spine=(6+5*w*.4,0,0),head=(-4+5*math.sin(t*6.3),0,-14*ma));rh=mix(mix((-.4,5.6,3.0),(-.15,6.95,1.75),ma),(-1.9,6.9+.3*w,2.0),vi);lh=mix((1.0,5.7,3.0),(1.9,6.9-.3*w,2.0),vi)
@@ -652,7 +283,6 @@ def s_boca(u,D,t):
     L+=[q,put(caixa(1.2+.4*k2,t,0),o,0,1,eul(-8*k,0,6*math.sin(t*6)*(1-k2))),faiscas(o,t,30,1,5,2.6),ideia((-.1,11.1,bz),t,1,0)]
     for i,(n,X,Z) in enumerate((('bone',-3.6,4.6),('mulher',3.4,4.2),('loiro',5.4,1.8),('moca',-5.2,1.6))): L+=[morador(n,faz('acena' if i%2 else 'danca',n,t,i),'feliz',(X,0,Z),0,t,k=i,maos='aberta')[0],ideia((X,11.,Z),t,1,i)]
     F+=[luzc(V(*o)+[0,.7,1.4],1.0,t,4.6),(1,10,19,.95,.72,.55,9)];return tela(join(*L),mix((.7,7.5,21.5),(0,7.2,19.0),sm(z)),mix((0,7.2,bz),(0,6.8,bz),z),40,'noite_',F,t=t,ext=18,cen=(0,5,6))
-G['noite_']=dict(sun=(-.5,.75,.35),sunc=(.20,.23,.40,.5),amb=((.045,.040,.060),(.10,.10,.17)),fog=((.075,.060,.105),.012,(.030,.030,.065),.9),expo=1.38,bloom=.6)
 # ---- 11. o outro lado do oceano
 JAP,USA_=geo(36.2,139.2)+[0,.4,0],geo(38.5,-100)+[0,.4,0]
 ALT280=26.;TOPO=lambda n:ALT280*n/280   # a torre e proporcional: 75 mil bate na placa, 280 mil vai ate o alto
@@ -703,18 +333,11 @@ def s_oceano(u,D,t):
 def _deitada(): q=caixa(.42,.4);return q[0]@eul(-90,0,0).T,q[1],q[2]
 # ---- 12. o contrato
 @unico
-def papel_():
-    m=M();c=srgb('#e9dfc8');w,h=1.5,2.0
-    m.quad(V(-w,-h,.02),V(w,-h,.02),V(w,h,.02),V(-w,h,.02),c,'x');m.quad(V(w,-h,-.02),V(-w,-h,-.02),V(-w,h,-.02),V(w,h,-.02),c*.8,'x');t_=srgb('#4a3a34')
-    box(m,(0,1.55,.04),(1.5,.20,.02),'x',t_);[box(m,(-.05 if k%3 else -.2,1.05-.30*k,.04),(2.3 if k%3 else 2.0,.08,.02),'x',t_*1.8) for k in range(7)]
-    box(m,(-.55,-1.55,.04),(1.3,.06,.02),'x',t_);lathe(m,[(.02,.36),(.08,.30)],'x',srgb('#a8342a'),(.95,-1.45,0),rot('x',90),seg=9);return static(m)
-@unico
 def saida():
     """porta clara no fundo da sala, por onde ele vai embora"""
     m=M();l=M();o=V(4.6,0,-13.05);box(l,o+[0,5.9,.0],(5.4,11.8,.1),'x',srgb('#ffbe6a'))
     for s in(-1,1): box(m,o+[s*2.95,6,.2],(.6,12.2,.7),'x',srgb('#4a2f24'))
     box(m,o+[0,12.1,.2],(6.6,.7,.8),'x',srgb('#4a2f24'));b=static(l);b[2][:]=1.7;return join(static(m),b)
-def chato(q,z,cor='#1c0e0a',e=.001): T=q[0].copy();T[...,2]=z+.004*(T[...,2]-T[...,2].mean());return T,np.tile(srgb(cor),(len(q[2]),1)),np.full(len(q[2]),e)
 @unico
 def parede_(): 
     m=M();r=don.rng
@@ -785,10 +408,6 @@ SC={'lixeira':s_lixeira,'duas-horas':s_duas_horas,'escritorio':s_escritorio,'ico
  'boca':s_boca,'oceano':s_oceano,'contrato':s_contrato,'caido':usa('maldicao',com=_com_caido,perto=1.08),'ninguem-olhando':usa('motivo',ator=_cam_ninguem,com=_com_ninguem),'quase-largou':s_quase_largou}
 EMO={'lixeira':'serio','duas-horas':'ironico ironico confiante serio','escritorio':'curioso vazio serio','ico':'curioso feliz triste','portinha':'curioso serio confiante confiante','porao':'curioso serio','contramao':'serio confiante confiante confiante','palco':'feliz triste triste','contrato':'ironico triste sereno',
  'caido':'sereno sereno','ninguem-olhando':'sereno serio serio confiante sereno feliz','quase-largou':'curioso curioso feliz'}
-def bate(im,txt,cy,s,x,c=(251,243,230),al=1.,dur=.13,e0=.55):
-    """palavra que bate na tela: entra maior e assenta. x = segundos desde a entrada"""
-    if x<0 or al<.01: return im
-    m=mascara(txt,cy,s);al=al*min(1,x/.05+.3);return zoom(lambda q:pinta(pinta(q,m[1],(10,6,4),.9*al),m[0],c,al),im,1+e0*max(0,1-x/dur)**2+.012*x,cy)
 def nome_em(im,P,txt,s,al,c=(255,206,116),bo=(12,5,3)):
     """texto preso a um ponto da cena"""
     if al<.01: return im
@@ -809,12 +428,12 @@ def titulos(a,name,u,D,t):
         x,y,z=u-e('fromsoftware')+.04,u-e('oitenta')+.05,u-e('hidetaka')+.06
         if u<e('com')-.12: im=bate(im,'FROMSOFTWARE',215,100,x,(255,214,140))
         elif y>0 and u<e('ele')-.16: im=bate(im,'-80%',225,290,y,(255,196,96),e0=.8)
-        if z>0: im=brasa_txt(brasa_txt(im,'HIDETAKA',215,172,t,min(1,z/.25),max(0,1-z/.5)),'MIYAZAKI',385,172,t,min(1,max(0,u-e('miyazaki')+.06)/.25),max(0,1-abs(u-e('miyazaki')-.1)/.4))
+        if z>0: im=brasa_txt(brasa_txt(im,'HIDETAKA',215,172,t,min(1,z/.25),max(0,1-z/.5)),'MIYAZAKI',385,172,t,min(1,max(0,u-em('portinha','miyazaki')+.06)/.25),max(0,1-abs(u-em('portinha','miyazaki')-.1)/.4))
     if name=='jeito':
         n=9;f=D*.80;i=int(min(.9999,(u/f)**.8)*n) if u<f else 9;v=(1,3,5,8,10,13,15,18,20,20)[i];x=u-f*((i+.18)/n)**1.25 if i<9 else u-f
         if x>-.05: im=bate(bate(im,str(v),300,360,x+.05,(255,214,140) if i<8 else (255,150,70),e0=.7),'MORTE' if v==1 else 'MORTES',500,96,x+.05,e0=.3)
     if name=='boca':
-        x=u-e('trinta')+.05;im=bate(im,'37 MIL',250,250,x,(255,214,140),1-rampa(u,e('semana')+.1,e('semana')+.4))
+        x=u-e('trinta')+.05;im=bate(im,'37 MIL',250,250,x,(255,214,140),1-rampa(u,em('boca','semana')+.1,em('boca','semana')+.4))
     if name=='oceano':
         eye,at,fv=TX_CAM or (0,0,1)
         for P,n,al,s in TX:
@@ -824,24 +443,22 @@ def titulos(a,name,u,D,t):
         if x>0: im=brasa_txt(brasa_txt(im,'DARK',215,230,t,min(1,x/.25),max(0,1-x/.5)),'SOULS',430,230,t,min(1,max(0,u-e('souls')+.05)/.2),max(0,1-abs(u-e('souls')-.1)/.4))
     return np.clip(im,0,255).astype(np.uint8)
 CORTE=.30
-_E=lambda c:(lambda p,n=0,fim=False:em(c,p,n,fim))
-def _ev(c,f): return lambda d:f(_E(c),d)
-EV={c:_ev(c,f) for c,f in {
- 'lixeira':lambda e,d:[('3d/vento',0,.30,1.4),('whoosh',.62,.45),('3d/lata',1.42,1.15),('impact',1.44,.8),('3d/lata_treme',2.93,.75),('3d/sobe',3.02,.85),('3d/toc',4.13,.6)]+[('3d/toc',4.27+.13*i,.42) for i in range(4)]+[('3d/toc',e('lixo')-.74+.13*i,.36) for i in range(4)]+[('3d/explode',e('lixo')-.05,.55)],
- 'duas-horas':lambda e,d:[('3d/tique',0,.55,3.95)]+[('3d/toc',x,.75) for x in(.55,2.,3.45)]+[('3d/sobe',e('esse')-.2,.45),('3d/cura',e('demons')-.05,.22)]+[('3d/sobe',e(w)-.12,.55,1.2) for w in('dark','bloodborne','elden')]+[('3d/apaga',e('talvez')+.10*i,.40) for i in range(3)],
- 'escritorio':lambda e,d:[('3d/carimbo',(i+.32)*PASSO-.02,(.80 if i<3 else .50) if i<7 else .32) for i in range(10) if (i+.32)*PASSO<d]+[('3d/moeda_cai',e('ganhava')+.1,.50)],
- 'ico':lambda e,d:[('3d/carimbo',(i+.32)*PASSO,.22) for i in range(2)]+[('whoosh',.28,.35),('3d/liga',e('jogo')-.12,.42),('3d/cura',e('isso')-.25,.34),('3d/batida',e('contratar')+.10,1.0),('3d/batida',e('vinte')+.12,1.0),('3d/batida',e('sem')+.40,1.1)],
- 'portinha':lambda e,d:[('3d/porta',e('pequena')-.15,.34),('impact',e('fromsoftware')-.02,.28),('3d/moedas',e('oitenta')-.05,.62,1.3),('impact',e('oitenta')-.03,.45),('whoosh',e('foi')-.12,.55),('3d/cura',e('hidetaka')-.05,.32)],
- 'porao':lambda e,d:[('3d/vento',0,.30,3.2),('3d/corrente',.25,.24),('3d/blocos',e('problemas')+.10,.95),('3d/blocos',e('mostrar')+.06,1.05),('3d/duvida',e('todo')-.1,.20),('3d/batida',e('todo')+.90,.85),('3d/porta',e('todo')+1.22,.30,.7)],
- 'contramao':lambda e,d:[('3d/corrida',0,.85,2.5),('3d/turba',0,.24,2.3),('whoosh',e('porque')+.15,.32),('3d/corrente',e('se')-.05,.45),('3d/sopro',e('fracasso')-.02,.85),('3d/sobe',e('fracasso')+.42,.55),('3d/coracao',e('eu',1)-.1,.40)],
- 'jeito':lambda e,d:[('impact',d*.8*((i+.18)/9)**1.25,.60) for i in range(9)]+[('whoosh',e('castiga')-.32,.45),('3d/lata',e('castiga'),.55),('impact',e('castiga')+.01,.95)],
- 'palco':lambda e,d:[('whoosh',.05,.45),('3d/feira',0,.22,1.6),('3d/grilos',e('péssima')-.10,.38),('3d/lata',e('lixo')-.03,1.15),('impact',e('lixo')-.02,.8),('whoosh',e('decidiu')+.0,.32),('3d/corrente',e('decidiu')+.15,.26,.9),('3d/lata',e('não')+.0,.85),('impact',e('não')+.01,.6)],
- 'boca':lambda e,d:[('3d/vento',0,.16,2.5),('impact',e('trinta')-.04,.35),('3d/sineta',e('cópias')+.32,.45),('ember-pop',e('contava')-.10,.9),('ember-pop',e('contava')+.32,.9),('3d/sobe',e('outro')-.12,.50),('3d/toc',e('matou')-.05,.4),('ember-pop',e('vezes')+.02,.8),('3d/feira',e('você')-.1,.40,1.5),('whoosh',e('jogar')-.15,.45)],
- 'oceano':lambda e,d:[('3d/corrente',.08,.35,.8),('whoosh',.50,.45),('3d/sobe',.66,.55),('3d/explode',e('estados')+.02,.38),('impact',e('setenta')-.05,.42),('3d/pilha',e('mil')-1.15,.50),('3d/racha',e('vendeu')-.12,.80),('impact',e('vendeu')-.10,.75),('3d/pilha',e('mil',1)-1.9,.55),('riser',e('mil',1)-1.35,.30),('impact',e('mil',1)-.02,.55)]+[('3d/toc',e('chefe')+.12+.48*i,.30) for i in range(3)]+[('3d/lata_treme',e('admitiu')+.0,.22,.5),('3d/cura',e('maiores')-.20,.26),('whoosh',e('naquela')+.40,.55)],
- 'contrato':lambda e,d:[('parchment',.10,.75),('impact',e('não')-.02,.35),('parchment',e('outra')-.55,.5),('3d/sobe',e('nova')-.05,.40),('3d/explode',e('dark')-.06,.55),('blade',e('souls')-.05,.45)],
- 'caido':lambda e,d:[('impact',d*.42+d*.58/3*(i+.32),.55) for i in range(3)]+[('3d/coracao',d-.75,.5)],
- 'ninguem-olhando':lambda e,d:[('3d/vento',0,.32,5.),('ember-pop',d*.55,1),('3d/sobe',d*.56,.34)],
- 'quase-largou':lambda e,d:[('whoosh',e('você')-.08,.28),('3d/toc',e('você')+.75,.5),('whoosh',e('largou')-.13,.28),('3d/toc',e('largou')+.85,.5),('whoosh',e('aqui')+.04,.50),('riser',d-1.05,.34),('3d/duvida',e('embaixo')+.05,.22)]}.items()}
+EV={
+ 'lixeira':lambda d:[('3d/vento',0,.30,1.4),('whoosh',.62,.45),('3d/lata',1.42,1.15),('impact',1.44,.8),('3d/lata_treme',2.93,.75),('3d/sobe',3.02,.85),('3d/toc',4.13,.6)]+[('3d/toc',4.27+.13*i,.42) for i in range(4)]+[('3d/toc',em('lixeira','lixo')-.74+.13*i,.36) for i in range(4)]+[('3d/explode',em('lixeira','lixo')-.05,.55)],
+ 'duas-horas':lambda d:[('3d/tique',0,.55,3.95)]+[('3d/toc',x,.75) for x in(.55,2.,3.45)]+[('3d/sobe',em('duas-horas','esse')-.2,.45),('3d/cura',em('duas-horas','demons')-.05,.22)]+[('3d/sobe',x-.12,.55,1.2) for x in(em('duas-horas','dark'),em('duas-horas','bloodborne'),em('duas-horas','elden'))]+[('3d/apaga',em('duas-horas','talvez')+.10*i,.40) for i in range(3)],
+ 'escritorio':lambda d:[('3d/carimbo',(i+.32)*PASSO-.02,(.80 if i<3 else .50) if i<7 else .32) for i in range(10) if (i+.32)*PASSO<d]+[('3d/moeda_cai',em('escritorio','ganhava')+.1,.50)],
+ 'ico':lambda d:[('3d/carimbo',(i+.32)*PASSO,.22) for i in range(2)]+[('whoosh',.28,.35),('3d/liga',em('ico','jogo')-.12,.42),('3d/cura',em('ico','isso')-.25,.34),('3d/batida',em('ico','contratar')+.10,1.0),('3d/batida',em('ico','vinte')+.12,1.0),('3d/batida',em('ico','sem')+.40,1.1)],
+ 'portinha':lambda d:[('3d/porta',em('portinha','pequena')-.15,.34),('impact',em('portinha','fromsoftware')-.02,.28),('3d/moedas',em('portinha','oitenta')-.05,.62,1.3),('impact',em('portinha','oitenta')-.03,.45),('whoosh',em('portinha','foi')-.12,.55),('3d/cura',em('portinha','hidetaka')-.05,.32)],
+ 'porao':lambda d:[('3d/vento',0,.30,3.2),('3d/corrente',.25,.24),('3d/blocos',em('porao','problemas')+.10,.95),('3d/blocos',em('porao','mostrar')+.06,1.05),('3d/duvida',em('porao','todo')-.1,.20),('3d/batida',em('porao','todo')+.90,.85),('3d/porta',em('porao','todo')+1.22,.30,.7)],
+ 'contramao':lambda d:[('3d/corrida',0,.85,2.5),('3d/turba',0,.24,2.3),('whoosh',em('contramao','porque')+.15,.32),('3d/corrente',em('contramao','se')-.05,.45),('3d/sopro',em('contramao','fracasso')-.02,.85),('3d/sobe',em('contramao','fracasso')+.42,.55),('3d/coracao',em('contramao','eu',1)-.1,.40)],
+ 'jeito':lambda d:[('impact',d*.8*((i+.18)/9)**1.25,.60) for i in range(9)]+[('whoosh',em('jeito','castiga')-.32,.45),('3d/lata',em('jeito','castiga'),.55),('impact',em('jeito','castiga')+.01,.95)],
+ 'palco':lambda d:[('whoosh',.05,.45),('3d/feira',0,.22,1.6),('3d/grilos',em('palco','péssima')-.10,.38),('3d/lata',em('palco','lixo')-.03,1.15),('impact',em('palco','lixo')-.02,.8),('whoosh',em('palco','decidiu')+.0,.32),('3d/corrente',em('palco','decidiu')+.15,.26,.9),('3d/lata',em('palco','não')+.0,.85),('impact',em('palco','não')+.01,.6)],
+ 'boca':lambda d:[('3d/vento',0,.16,2.5),('impact',em('boca','trinta')-.04,.35),('3d/sineta',em('boca','cópias')+.32,.45),('ember-pop',em('boca','contava')-.10,.9),('ember-pop',em('boca','contava')+.32,.9),('3d/sobe',em('boca','outro')-.12,.50),('3d/toc',em('boca','matou')-.05,.4),('ember-pop',em('boca','vezes')+.02,.8),('3d/feira',em('boca','você')-.1,.40,1.5),('whoosh',em('boca','jogar')-.15,.45)],
+ 'oceano':lambda d:[('3d/corrente',.08,.35,.8),('whoosh',.50,.45),('3d/sobe',.66,.55),('3d/explode',em('oceano','estados')+.02,.38),('impact',em('oceano','setenta')-.05,.42),('3d/pilha',em('oceano','mil')-1.15,.50),('3d/racha',em('oceano','vendeu')-.12,.80),('impact',em('oceano','vendeu')-.10,.75),('3d/pilha',em('oceano','mil',1)-1.9,.55),('riser',em('oceano','mil',1)-1.35,.30),('impact',em('oceano','mil',1)-.02,.55)]+[('3d/toc',em('oceano','chefe')+.12+.48*i,.30) for i in range(3)]+[('3d/lata_treme',em('oceano','admitiu')+.0,.22,.5),('3d/cura',em('oceano','maiores')-.20,.26),('whoosh',em('oceano','naquela')+.40,.55)],
+ 'contrato':lambda d:[('parchment',.10,.75),('impact',em('contrato','não')-.02,.35),('parchment',em('contrato','outra')-.55,.5),('3d/sobe',em('contrato','nova')-.05,.40),('3d/explode',em('contrato','dark')-.06,.55),('blade',em('contrato','souls')-.05,.45)],
+ 'caido':lambda d:[('impact',d*.42+d*.58/3*(i+.32),.55) for i in range(3)]+[('3d/coracao',d-.75,.5)],
+ 'ninguem-olhando':lambda d:[('3d/vento',0,.32,5.),('ember-pop',d*.55,1),('3d/sobe',d*.56,.34)],
+ 'quase-largou':lambda d:[('whoosh',em('quase-largou','você')-.08,.28),('3d/toc',em('quase-largou','você')+.75,.5),('whoosh',em('quase-largou','largou')-.13,.28),('3d/toc',em('quase-largou','largou')+.85,.5),('whoosh',em('quase-largou','aqui')+.04,.50),('riser',d-1.05,.34),('3d/duvida',em('quase-largou','embaixo')+.05,.22)]}
 def curvas(S,tot):
     """a trilha some na pancada do gancho, nas portas na cara, na plateia muda e antes de DARK SOULS; o piano entra em caido"""
     a=lambda c,*k:S[c][0]+em(c,*k);f=lambda c:S[c][0];z=lambda c:sum(S[c]);tr=[(0,.42),(1.30,.46),(1.42,.04),(2.9,.10),(3.6,.42)]
@@ -863,7 +480,7 @@ MOMENTO={
  'ico':dict(jogo='corte: a ponte dentro da tela',pensou='corte: o rosto dele, em cinza',isso='a cor começa a se espalhar',fazer='tudo colorido',mas='corte: primeira porta',contratar='a primeira porta bate',vinte='a segunda porta bate',sem='a terceira porta bate'),
  'portinha':dict(pequena='a portinha começa a abrir',topou='porta aberta',fromsoftware='entra o nome',com='corte: as pilhas de moedas',oitenta='as pilhas vão embora e entra o texto',menor='sobram duas',ele='corte: ele olha para a porta',foi='joga a gravata fora',nome='corte: ele anda até a porta',hidetaka='primeiro nome em brasa',miyazaki='segundo nome em brasa'),
  'porao':dict(fantasia='corte: o castelo de blocos',problemas='o castelo desaba',mostrar='desaba de novo, depois de remontado',todo='corte: três pessoas na porta, que se fecha'),
- 'contramao':dict(porque='corte: ele tira as teias',se='as correntes caem',fracasso='corte: ele sopra a caixa',então='corte: rosto iluminado por baixo',jeito='o sorriso se abre'),
+ 'contramao':dict(porque='corte: ele tira as teias',se='as correntes caem',fracasso='corte: ele sopra a caixa',então='corte: rosto iluminado por baixo',meu='o sorriso se abre',jeito='o sorriso termina de abrir',eu_1='só o som: coração'),
  'palco':dict(reação='corte: a plateia',péssima='só o som: grilos',depois='corte: de volta ao palco',lixo='a lixeira cai ao lado dele',decidiu='corte: o mapa e a gaiola',não='a gaiola prende a caixa'),
  'boca':dict(trinta='entra o texto',cópias='alguém pega a caixa',semana='o texto some',só='corte: a conversa na rua',contava='a luz passa para outra pessoa',outro='corte: a cidade vista de cima',cara='corte: os dois jogadores',matou='passa a mão no pescoço',vinte='abre os braços',vezes='o amigo também acende',você='corte: ele mostra a caixa para a câmera',jogar='a caixa chega bem perto'),
  'oceano':dict(estados='o fogo chega ao outro lado',esperava='corte: a placa desce',setenta='a placa encaixa',mil='a torre chega perto da placa',vendeu='a placa quebra',duzentas='a câmera sobe',mil_1='a torre termina',chefe='corte: a mão de terno e a lixeira',admitiu='a mão entra na lixeira',maiores='a mão sai com a caixa',naquela='o Donecker chega e pega a caixa'),

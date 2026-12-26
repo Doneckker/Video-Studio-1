@@ -107,7 +107,7 @@ def desenhista(film,slug):
     def quadro(c,x):
         a,d=T.get(c,(3,5.));t=a+x*d
         if tem: film.voz(t,sc,ordem,ws,film.MOUTH)
-        else: VOZ.update(expr=film.expr((film.EMO.get(c) or 'curioso').split()[0]),ab=.3)
+        else: VOZ.update(expr=film.expr((film.EMO.get(c) or 'curioso').split()[0]),ab=.3,forma=0,pisca=0,maos=(0,0));film.pecas.GS[:]=[0,0,0]   # nada do rosto da cena anterior
         semente(7);return film.overlay(film.SC[c](x*d,d,t),c,x*d,d,t,[])
     return cs,quadro
 def planos(slug):

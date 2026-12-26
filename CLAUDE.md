@@ -50,8 +50,8 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
   cada vídeo ficam em `scripts/3d/cenas/<slug>.py`; peças prontas em `pecas.py`, com fotos em `catalogo.png`.
   **Reaproveitar antes de criar:** olhar `scripts/3d/planos/README.md` e usar as cenas prontas com `usa()`; criar do zero só
   o gancho e o que ainda não existe.
-  **Prévia primeiro:** mandar a prévia ao dono e só rodar o `final` depois do sim dele.
-  **No fim de cada vídeo aprovado, sempre, sem o dono pedir:** seguir "No fim de cada vídeo" em `scripts/3d/README.md`. Guardar
+  **Sem aprovação no meio:** a prévia é para a nossa revisão; entregar direto o `final`. Só o pull request espera o sim do dono.
+  **No fim de cada vídeo, sempre, sem o dono pedir:** seguir "No fim de cada vídeo" em `scripts/3d/README.md`. Guardar
   o código novo, e, quando ele fizer o mesmo que um antigo e for mais eficiente (medir com `estudio.py compara`), trocar o antigo
   por ele. Abrir o pull request e só juntar com o sim do dono.
   Pedido ou correção do dono que valha para outros vídeos entra no README do 3D na mesma hora.
