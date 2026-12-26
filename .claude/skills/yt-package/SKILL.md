@@ -17,6 +17,9 @@ python3 title.py --title "..." --thumb "AI RAN IT"
 python3 title.py titles.txt            # one per line, ranked
 ```
 
+Portuguese titles are detected and checked with Portuguese lists (`--lang pt` forces it). There, a proper
+noun counts like a number, and game acronyms (GTA, RPG, DLC) do not count as shouting.
+
 ## Before you write
 
 1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk

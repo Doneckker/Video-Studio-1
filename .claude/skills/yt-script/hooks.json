@@ -19,6 +19,14 @@
     "\\b\\d+(\\.\\d+)?\\s?%",
     "\\b\\d+ (out of|in) \\d+\\b",
     "\\b\\d{2,}(,\\d{3})+\\b"
+   ],
+   "name_pt": "A Estatística",
+   "example_pt": "97% das pessoas que criam um canal desistem antes do vídeo 30. Olha o que os outros 3% fazem diferente.",
+   "match_pt": [
+    "{N}\\s?(?:%|por cento)",
+    "{N} (?:em|de|a) cada {N}",
+    "\\b\\d{2,3}(?:\\.\\d{3})+\\b",
+    "\\b(?:milhão|milhões|bilhão|bilhões)\\b"
    ]
   },
   {
@@ -31,6 +39,14 @@
     "\\bthis (channel|guy|creator|account)\\b",
     "\\bwent from .* to\\b",
     "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b"
+   ],
+   "name_pt": "O Resultado de Outra Pessoa",
+   "example_pt": "Esse canal foi de 400 inscritos pra 200.000 em sete meses com um formato só. Eu mapeei tudo.",
+   "match_pt": [
+    "\\b(?:ess[ea]|est[ea]) (?:canal|cara|criador|criadora|conta|jogador|jogadora)\\b",
+    "\\b(?:um|o) (?:cara|jogador) (?:que|do|da|de)\\b",
+    "\\b(?:foi|saiu|pulou) de .* (?:para|pra)\\b",
+    "\\bem (?:um|uma|{N}) (?:semanas?|mês|meses|anos?)\\b"
    ]
   },
   {
@@ -43,6 +59,14 @@
     "\\byou('re| are) (probably |still )?(doing|making)\\b",
     "\\bthe (mistake|reason) (everyone|most people|nobody)\\b",
     "\\bstop (doing )?\\b"
+   ],
+   "name_pt": "O Erro",
+   "example_pt": "Seus primeiros 30 segundos são o motivo de ninguém terminar os seus vídeos. O problema não é o tema.",
+   "match_pt": [
+    "\\bvocê (?:provavelmente |ainda |está |tá )+(?:fazendo|errando|jogando)\\b",
+    "\\bo (?:erro|motivo) (?:de |que )?(?:todo mundo|quase todo|a maioria|ninguém)\\b",
+    "\\b(?:pare|para) de \\w+r\\b",
+    "\\bvocê \\w+ (?:tudo )?errado\\b"
    ]
   },
   {
@@ -55,6 +79,15 @@
     "\\beveryone (says|thinks|tells you)\\b",
     "\\bis (actually )?wrong\\b",
     "\\bnobody (tells|talks about)\\b"
+   ],
+   "name_pt": "O Contra",
+   "example_pt": "Todo mundo fala pra postar todo dia. Eu postei uma vez por semana durante um ano e tripliquei o canal.",
+   "match_pt": [
+    "\\btodo mundo (?:diz|disse|fala|falou|acha|achou|achava|pensa)\\b",
+    "\\b(?:está|tá|estava|tava) (?:\\w+ )?errad[oa]s?\\b",
+    "\\bninguém (?:te )?(?:conta|contou|fala|falou|diz)\\b",
+    "\\b(?:acha|achou|pensa|pensou) que\\b.*\\bnão\\b",
+    "\\bnão (?:é|está|era|foi)\\b[^.!?]*[.!?]\\s+[^.!?]*\\bé\\b"
    ]
   },
   {
@@ -67,6 +100,13 @@
     "\\bI('m| am) going to show you\\b",
     "\\bhere('s| is) (the|exactly)\\b",
     "\\bon screen\\b"
+   ],
+   "name_pt": "A Revelação",
+   "example_pt": "Eu vou te mostrar o comando exato, na tela, que escreveu esse vídeo.",
+   "match_pt": [
+    "\\b(?:vou|vamos) (?:te )?mostrar\\b",
+    "\\b(?:aqui está|olha aqui) (?:o|a|exatamente)\\b",
+    "\\bna tela\\b"
    ]
   },
   {
@@ -78,6 +118,14 @@
    "match": [
     "\\bthe (best|worst|fastest|easiest|only)\\b",
     "\\bnumber one\\b"
+   ],
+   "name_pt": "O Superlativo",
+   "example_pt": "Esse é o jeito mais rápido de transformar um vídeo longo em trinta Shorts.",
+   "match_pt": [
+    "\\b(?:o|a|os|as) (?:melhor(?:es)?|pior(?:es)?|únic[oa]s?)\\b",
+    "\\b(?:o|a|os|as) (?:\\w+ )?mais \\w+",
+    "\\b(?:o|a) que mais\\b",
+    "\\bnúmero um\\b"
    ]
   },
   {
@@ -90,6 +138,13 @@
     "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
     "\\bby the end of this video\\b",
     "\\bunder \\d+\\b"
+   ],
+   "name_pt": "O Relógio",
+   "example_pt": "Nos próximos seis minutos você vai ter título, capa e roteiro prontos pro seu próximo vídeo.",
+   "match_pt": [
+    "\\b(?:em|nos próximos|nas próximas) {N} (?:segundos|minutos|horas)\\b",
+    "\\baté o (?:fim|final) (?:do|desse|deste) vídeo\\b",
+    "\\bem menos de {N}"
    ]
   },
   {
@@ -102,6 +157,14 @@
     "\\bI (tried|spent|tested|let|gave)\\b",
     "\\bfor \\d+ (days|weeks|months)\\b",
     "\\bso you don'?t have to\\b"
+   ],
+   "name_pt": "Eu Testei",
+   "example_pt": "Eu deixei uma IA cuidar do meu canal por 30 dias. Não encostei em nenhum vídeo.",
+   "match_pt": [
+    "\\beu (?:tentei|passei|testei|deixei|joguei|gastei|experimentei)\\b",
+    "^(?:tentei|passei|testei|deixei|joguei|gastei|experimentei)\\b",
+    "\\b\\w+ei\\b.*\\bpor {N} (?:horas|dias|semanas|meses)\\b",
+    "\\bpra você não precisar\\b"
    ]
   },
   {
@@ -112,6 +175,12 @@
    "fails_when": "Must be the viewer's question, not yours. Pull it from your own comments.",
    "match": [
     "^(why|how|what|when|should|can|do|does|is)\\b",
+    "\\?\\s*$"
+   ],
+   "name_pt": "A Pergunta",
+   "example_pt": "Por que os seus vídeos morrem nos 30 segundos se o tema é bom?",
+   "match_pt": [
+    "^(?:por que|como|o que|qual|quais|quando|quem|será que|dá pra|vale a pena)\\b",
     "\\?\\s*$"
    ]
   },
@@ -125,6 +194,13 @@
     "\\bbefore\\b.*\\bafter\\b",
     "\\bthis was\\b.*\\bthis is\\b",
     "\\bused to\\b"
+   ],
+   "name_pt": "Antes e Depois",
+   "example_pt": "Essa era a minha capa. Essa é a minha capa agora. Mesmo vídeo, quatro vezes mais cliques.",
+   "match_pt": [
+    "\\bantes\\b.*\\bdepois\\b",
+    "\\bess[ea] era\\b.*\\bess[ea] é\\b",
+    "\\bcostumava\\b"
    ]
   },
   {
@@ -138,6 +214,13 @@
     "\\bteardown\\b",
     "\\banalys(ed|ed|is|e)\\b",
     "\\bI pulled\\b"
+   ],
+   "name_pt": "O Desmonte",
+   "example_pt": "Eu peguei os nove vídeos de IA mais vistos do mês e destrinchei o que os títulos têm em comum.",
+   "match_pt": [
+    "\\b(?:destrinch|desmont|dissec|analis)\\w*",
+    "\\banálise\\b",
+    "\\b(?:peguei|separei|juntei) (?:os|as|{N})\\b"
    ]
   },
   {
@@ -150,6 +233,14 @@
     "\\b\\w+ (plus|\\+) \\w+\\b",
     "\\bcombine\\b",
     "\\btogether\\b"
+   ],
+   "name_pt": "A Combinação",
+   "example_pt": "Claude mais o relatório do seu YouTube Studio te dão a agenda da próxima semana em um comando.",
+   "match_pt": [
+    "\\w\\s?\\+\\s?\\w",
+    "^\\w+ mais (?:o|a|os|as|seu|sua) \\w+",
+    "\\bcombin(?:a|ar|ou|ei|ando|ados?|adas?)\\b",
+    "\\bjunt[oa]s\\b"
    ]
   },
   {
@@ -163,6 +254,13 @@
     "\\bdon'?t (upload|post|publish|start)\\b",
     "\\bbefore you\\b",
     "\\bstop\\b"
+   ],
+   "name_pt": "O Alerta",
+   "example_pt": "Não poste mais nenhum vídeo antes de conferir essa configuração.",
+   "match_pt": [
+    "\\bnão (?:poste|publique|comece|jogue|compre|faça|abra|suba|mate|entre)\\b",
+    "\\bantes de (?:você )?\\w+r\\b",
+    "\\b(?:pare|cuidado)\\b"
    ]
   },
   {
@@ -174,6 +272,12 @@
    "match": [
     "^\\d+ \\w+",
     "\\b(here are|these are) \\d+\\b"
+   ],
+   "name_pt": "A Lista",
+   "example_pt": "Sete coisas que eu faria diferente se começasse um canal em 2026.",
+   "match_pt": [
+    "^(?:os |as )?{N} \\w+",
+    "\\b(?:aqui estão|esses são|essas são) (?:os |as )?{N}"
    ]
   },
   {
@@ -187,6 +291,14 @@
     "\\bscreenshot\\b",
     "\\bproof\\b",
     "\\breceipts?\\b"
+   ],
+   "name_pt": "A Prova",
+   "example_pt": "Essa é a página de análise. Esse vídeo fez 40% do tempo de exibição do canal. Olha o motivo.",
+   "match_pt": [
+    "\\b(?:ess[ea]|est[ea]|isso) (?:aqui )?é (?:o|a|meu|minha)\\b",
+    "\\bprint\\b",
+    "\\bprovas?\\b",
+    "\\bcomprovantes?\\b"
    ]
   },
   {
@@ -199,6 +311,13 @@
     "\\b(nobody|almost nobody|most people) (knows?|opens?|uses?)\\b",
     "\\bhidden\\b",
     "\\bburied\\b"
+   ],
+   "name_pt": "O Bastidor",
+   "example_pt": "O YouTube te diz quais vídeos estão indo mal. Quase ninguém abre o relatório.",
+   "match_pt": [
+    "\\b(?:ninguém|pouca gente|a maioria) (?:\\w+ )?(?:sabe|sabia|abre|usa|viu|vê|percebe|percebeu|conhece|repara|reparou)\\b",
+    "\\bescondid[oa]s?\\b",
+    "\\benterrad[oa]s?\\b"
    ]
   },
   {
@@ -211,6 +330,14 @@
     "\\bwithout\\b",
     "\\bnever\\b",
     "\\bin one\\b",
+    "\\bzero\\b"
+   ],
+   "name_pt": "O Impossível",
+   "example_pt": "Dá pra escrever, dar título, fazer a capa e agendar uma semana de vídeos sem abrir nenhum editor.",
+   "match_pt": [
+    "\\bsem\\b",
+    "\\bnunca\\b",
+    "\\bem um[a]? só\\b",
     "\\bzero\\b"
    ]
   },
@@ -225,6 +352,14 @@
     "\\bversus\\b",
     "\\bwhich (one )?(is|wins)\\b",
     "\\bsame .* (three|two) ways\\b"
+   ],
+   "name_pt": "A Comparação",
+   "example_pt": "Eu escrevi o mesmo vídeo de três jeitos. Um deles segurou 62% e os outros dois não.",
+   "match_pt": [
+    "\\bvs\\b",
+    "\\bversus\\b",
+    "\\bqual (?:dos|das|deles|delas|é melhor|ganha|vence)\\b",
+    "\\bmesm[oa] .* (?:dois|duas|três) (?:jeitos|formas|maneiras|vezes)\\b"
    ]
   },
   {
@@ -237,6 +372,14 @@
     "\\bevery (video|post) .* starts\\b",
     "\\bit all (starts|started)\\b",
     "\\bthe (real )?reason\\b"
+   ],
+   "name_pt": "A Origem",
+   "example_pt": "Todo vídeo desse canal começa no mesmo arquivo de 12 linhas. Olha ele aqui.",
+   "match_pt": [
+    "\\btod[oa] (?:vídeo|jogo|post) .*\\b(?:começa|nasce)\\b",
+    "\\btudo (?:começa|começou)\\b",
+    "\\b(?:o|a) (?:verdadeir[oa] )?(?:motivo|razão|origem)\\b",
+    "\\b(?:criou|nasceu|deu origem)\\b"
    ]
   },
   {
@@ -250,6 +393,16 @@
     "\\bis changing\\b",
     "\\bno longer\\b",
     "\\bas of\\b"
+   ],
+   "name_pt": "O Prazo",
+   "example_pt": "O formato antigo de descrição deixa de valer este mês. Olha o que entra no lugar.",
+   "match_pt": [
+    "\\b(?:ess[ea]|est[ea]) (?:semana|mês|ano)\\b",
+    "\\b(?:semana|mês|ano) que vem\\b",
+    "\\b(?:vai|está|tá) mud(?:ar|ando)\\b",
+    "\\bnão \\w+ mais\\b",
+    "\\bdeixa de\\b",
+    "\\ba partir de\\b"
    ]
   },
   {
@@ -262,7 +415,16 @@
     "^if you\\b",
     "\\bfor (anyone|everyone|people) who\\b",
     "\\byou specifically\\b"
+   ],
+   "name_pt": "O Recado Direto",
+   "example_pt": "Se você tem menos de mil inscritos, esse é o único vídeo que você precisa ver esta semana.",
+   "match_pt": [
+    "^se você\\b",
+    "^você (?:que|já|zerou|perdeu|jogou|venceu|passou)\\b",
+    "^toda vez que você\\b",
+    "\\b(?:pra|para) (?:quem|todo mundo que)\\b"
    ]
   }
- ]
+ ],
+ "note_pt": "name_pt, example_pt e match_pt são a adaptação para o português do Brasil feita pelo canal Além da Fogueira. Em match_pt, {N} vale por um número em algarismo ou por extenso (ver pt_br.py)."
 }

@@ -19,6 +19,11 @@ python3 hookscore.py hooks.txt              # rank your hook options
 python3 hookscore.py --hook "one line"      # score a single one
 ```
 
+Portuguese works too: the language is detected per line (`--lang pt` forces it), the word lists are in
+`pt_br.py`, and every formula in `hooks.json` has `name_pt`, `example_pt` and `match_pt`. The Portuguese
+bands are 50 and 36, not 72 and 55. The score catches cliche and vagueness, not boredom: a dry fact full
+of names and dates scores as high as a good hook, so read the hook as well as the number.
+
 ## Before you write
 
 1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk

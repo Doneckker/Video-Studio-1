@@ -4,6 +4,7 @@
     python3 title.py --title "..." --thumb "AI RAN IT"
     python3 title.py titles.txt            # one per line, ranked
     python3 title.py --title "..." --json
+    python3 title.py --title "..." --lang pt   # force Portuguese (or en); default is detected
 
 The pairing is the unit, not the title. A title that repeats the thumbnail text wastes half the
 click surface, and that is the single most common mistake this checks for.
@@ -13,6 +14,8 @@ feed. Both limits are reported because they are different failures - a desktop t
 tail, a mobile one can lose the subject.
 """
 import json, re, sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-script"))
+import pt_br  # noqa: E402  (Portuguese word lists, shared with hookscore.py)
 
 DESKTOP, MOBILE, HARD = 60, 40, 100
 VAGUE = {"amazing","incredible","insane","crazy","huge","massive","ultimate","best","powerful",
@@ -22,8 +25,9 @@ STOP = {"the","a","an","of","for","to","in","on","and","or","is","are","with","y
 
 def words(t): return re.findall(r"[a-z0-9']+", t.lower())
 
-def check(title, thumb=None):
+def check(title, thumb=None, lang=None):
     t = title.strip()
+    if (lang == "pt") if lang else pt_br.is_pt(t): return check_pt(t, thumb)
     n = len(t)
     issues, good = [], []
     if n > HARD: issues.append(("length", f"{n} characters - YouTube's hard limit is {HARD}"))
@@ -53,8 +57,44 @@ def check(title, thumb=None):
             good.append("thumbnail and title carry different words")
         if len(words(thumb)) > 4:
             issues.append(("thumb-length", f"{len(words(thumb))} words on the thumbnail - three is the ceiling at feed size"))
+    return result(t, issues, good)
+
+def result(t, issues, good):
     score = max(0, min(100, 100 - 14 * len(issues) + 4 * len(good)))
-    return {"title": t, "chars": n, "score": score, "issues": issues, "good": good}
+    return {"title": t, "chars": len(t), "score": score, "issues": issues, "good": good}
+
+def check_pt(t, thumb=None):
+    """As mesmas regras em português. Muda uma: nome próprio vale tanto quanto número, como a própria
+    mensagem original diz ("no number, date or name"), e sigla de jogo não conta como grito."""
+    n = len(t)
+    issues, good = [], []
+    if n > HARD: issues.append(("tamanho", f"{n} caracteres; o limite do YouTube é {HARD}"))
+    elif n > DESKTOP: issues.append(("tamanho", f"{n} caracteres; a busca no computador corta perto de {DESKTOP}"))
+    else: good.append(f"{n} caracteres, cabe na busca do computador ({DESKTOP})")
+    if n > MOBILE:
+        head = t[:MOBILE].rsplit(" ", 1)[0]
+        issues.append(("celular", f'no celular aparece "{head}..."; veja se o assunto sobrevive ao corte'))
+    caps = [w for w in re.findall(r"[^\W\d_]{3,}", t) if w.isupper() and w not in pt_br.SIGLAS]
+    if len(caps) > 2: issues.append(("grito", f"{len(caps)} palavras em maiúsculas; mais de duas parece spam"))
+    elif caps: good.append(f"ênfase em maiúsculas: {', '.join(caps)}")
+    v = {w.lower() for w in pt_br.VAGUE_TITLE.findall(t)}
+    if v: issues.append(("vago", f"{', '.join(sorted(v))}; troque por um número, um nome ou uma data"))
+    nums, names = [m.group().strip() for m in pt_br.CONCRETE.finditer(t)], pt_br.names(t)
+    if nums: good.append(f"traz um número ({', '.join(nums[:3])})")
+    if names: good.append(f"traz um nome ({' '.join(names[:4])})")
+    if not nums and not names: issues.append(("sem-número", "nenhum número, data ou nome; é o conserto mais certeiro"))
+    if t.endswith("?"): good.append("termina com pergunta aberta")
+    if not [w for w in pt_br.words(t)[:3] if w not in pt_br.STOP]:
+        issues.append(("começo", "as três primeiras palavras não dizem nada; traga o assunto para a frente"))
+    if thumb:
+        key = lambda s: {pt_br.fold(w): w for w in pt_br.words(s) if w not in pt_br.STOP}
+        tw, hw = key(t), key(thumb)
+        shared = sorted(tw[k] for k in tw.keys() & hw.keys())
+        if shared: issues.append(("repetido", f"a capa repete o título em: {', '.join(shared)}; a capa deve dizer o que o título não diz"))
+        else: good.append("capa e título usam palavras diferentes")
+        k = len(pt_br.words(thumb))
+        if k > 4: issues.append(("capa-longa", f"{k} palavras na capa; no tamanho do feed, o teto é três"))
+    return result(t, issues, good)
 
 def show(r):
     print(f'\n  "{r["title"]}"')
@@ -66,14 +106,17 @@ def main():
     a = sys.argv[1:]
     as_json = "--json" in a; a = [x for x in a if x != "--json"]
     thumb = a[a.index("--thumb") + 1] if "--thumb" in a else None
+    lang = None
+    if "--lang" in a:
+        i = a.index("--lang"); lang = a[i + 1]; del a[i:i + 2]
     if "--title" in a:
-        rows = [check(a[a.index("--title") + 1], thumb)]
+        rows = [check(a[a.index("--title") + 1], thumb, lang)]
     elif a and os.path.exists(a[0]):
-        rows = [check(l, thumb) for l in open(a[0]).read().splitlines() if l.strip()]
+        rows = [check(l, thumb, lang) for l in open(a[0], encoding="utf-8").read().splitlines() if l.strip()]
     else:
         print(__doc__); sys.exit(1)
     rows.sort(key=lambda r: -r["score"])
-    if as_json: print(json.dumps(rows, indent=1)); return
+    if as_json: print(json.dumps(rows, indent=1, ensure_ascii=False)); return
     for r in rows: show(r)
     print()
 

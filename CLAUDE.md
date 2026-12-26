@@ -73,11 +73,15 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
 ## Skills do YouTube (`.claude/skills/yt-*`)
 
 - Onze skills de terceiros para o trabalho em volta do vídeo (título, retenção, pesquisa de nicho, comentários, plano).
-  Origem: `github.com/Jakeschincariol/youtube-agent-skill`, commit `a2feb21`, licença MIT, cópia sem alterações.
+  Origem: `github.com/Jakeschincariol/youtube-agent-skill`, commit `a2feb21`, licença MIT.
+- **Adaptadas ao português por nós:** gancho (`hookscore.py`), título e capa (`title.py`) e fórmulas do nicho (`swipe.py`).
+  As listas de palavras ficam em `yt-script/pt_br.py` e os padrões das 21 fórmulas em `hooks.json` (`match_pt`). O idioma é
+  detectado sozinho, e o inglês dá as mesmas notas de antes. `yt-edit` e `yt-chapters` continuam só em inglês.
 - **As regras deste arquivo valem mais que as das skills.** Roteiro, duração, fatos e entrega seguem o fluxo do projeto;
   a voz do canal vem dos roteiros em `productions/`, no lugar do `~/.claude/youtube/voice.md` que elas pedem.
-- **`hookscore.py` só entende inglês:** não usar a nota dele para escolher gancho em português. Em `title.py` valem
-  tamanho, número e repetição entre título e capa; as listas de palavras vagas também são em inglês.
+- **A nota de gancho pega clichê e frase vaga, não pega frase chata.** "Dark Souls é um jogo de 2011 feito pela FromSoftware..."
+  tira 44, na faixa dos nossos ganchos (39 a 50). Usar para descartar gancho ruim, nunca para escolher o melhor sozinha:
+  quem decide é a leitura em voz alta e a cena dos 3 primeiros segundos. Não foi comparada com visualizações.
 
 ## Verificação
 
