@@ -43,4 +43,23 @@ foto('corda(a,b,k,t)',join(chao(),corda((-5,5,0),(5,5,0),1,t),corda((-5,3,0),(5,
 foto('lg.gabinete() lg.tampo()',join(lg.gabinete(),lg.tampo((0,0,0),12,8,4.,'#6a4630'),vela((-3,4,0),t,.7)),(2,10,20),(0,5,-2),46,'salao',[(-2.6,7,1.2,1.6,1.0,.5,12)])
 foto('lg.comodo() abajur() pano_janela()',join(lg.comodo('#b8794a',1),lg.abajur((-2.2,-3.5,-4.6)),lg.pano_janela(-1.75,-.8,t),lg.pano_janela(1.75,.8,t)),(.4,.4,11),(0,-.2,-2),40,'salao',[(-1,1.6,-2.4,2.6,1.7,.8,7)])
 q_,I_=aventureiro('curandeira','sacerdote',corre(2.2),'determinado',(0,0,0),0,t,maos='aberta');g_,f_=brilho_mao(I_,t);foto("corre() + brilho_mao(I_,t)",join(chao(),q_,g_),(2,6,22),(0,5.2,0),40,'tarde',[*SOL,*f_])
+from objetos import *
+from objetos import _mesa_gris
+chao=lambda:static(ground('#6b5546',60,30,33,.2,8))   # objetos traz o chao() de lugares
+SA=[(4,12,12,1.5,1.1,.7,14)];cx=lambda *k,o=(0,0,0),g=0: put(caixa(*k),o,g)
+foto('caixa(br,t,ab,poeira)',join(cx(1.1,t,o=(-1.4,3.7,0),g=14),cx(1.2,t,70,o=(1.6,3.7,0),g=-10),cx(0,t,0,1,o=(-1.4,.4,0),g=14),faiscas((1.6,3.7,0),t,20)),(0,2.4,11),(0,2.2,0),40,'sala',[(2,5,6,1.2,.9,.6,8)])
+foto('lixeira() papel() fundo_lixo()',join(lixeira(),put(fundo_lixo(),(0,6.4,0)),put(papel(1),(5.4,.9,2)),sala_chefe()),(2,14,24),(0,5,0),46,'sala',SA)
+foto("mao_terno(o,t,pose) papel_()",join(mao_terno((1.4,4.2,.2),t,'pinca',3.,eul(0,0,-60)),put(papel_(),(-.2,3.2,0),8,1.1)),(0,4.4,13),(.6,4.0,0),42,'sala',SA)
+foto('sala_chefe() sombra_chefe()',join(sala_chefe(),sombra_chefe()),(0,9,22),(-1,8,-8),50,'sala',SA)
+q3=posed(idle(t),'neutro',t=t);foto('gravata(q3) donec(q3,t)',join(chao(),put(join(q3[:3],gravata(q3,t)),(-2.6,0,0),14),put(donec(q3,t),(2.6,0,0),-14)),(0,6.6,20),(0,5.6,0),38,'escrit',SA)
+foto('lg.escritorio() turma(fase)',join(escritorio(),*turma(.2),_mesa_gris()),(0,11,17),(0,6,-8),52,'escrit')
+foto('relogio() ponteiros() controle()',join(relogio(),ponteiros(60,150),put(controle(),(0,-3.4,1),0,1.1,eul(50,0,0))),(0,-1,11),(0,-1.2,0),40,'sala',[(2,5,8,1.4,1.0,.7,10)])
+foto('gaiola() moeda() castelo(o,t)',join(chao(),put(gaiola(),(-3.2,0,0)),cx(1.1,t,o=(-3.2,1.6,0)),castelo((3.2,0,0),t),*[put(moeda(),(-.2,.1+.18*i,3.2)) for i in range(8)]),(0,6.5,17),(0,2.6,0),42,'sala',SA)
+A_,B_=corredor(1,t);foto('lg.corredor(ab,t)',join(*A_),(0,7,15),(0,5,-10),48,'sala',B_)
+foto('lg.porao() teias() presa() portas()',join(porao(),*portas(0),put(cx(0,t,0,1),BX),put(teias(),BX),*presa(t)),(2.6,8.6,17),(0,6.4,-6),50,'tumba',LUZP)
+foto('lg.palco() pano(ab,t) cadeira()',join(palco(),pano(.6,t),*[put(cadeira(),(x,-4.2,12),180) for x in(-5.4,-1.8,1.8,5.4)]),(0,8,34),(0,8,0),48,'sala',[(0,16,8,2.2,1.6,1.,14),(0,6,24,.7,.5,.4,14)])
+A_,B_=loja();foto('lg.loja() porta_loja(ab)',join(A_,B_,porta_loja(.5)),(0,8,27),(0,7,0),48,'noite_',[(-1.7,6,3,2.2,1.3,.6,9)])
+foto('lg.mapa() lg.mesa_mapa()',join(mapa(),mesa_mapa()),(0,17,13),(0,0,-10),52,'sala',[(0,14,-4,2.0,1.5,1.,18)])
+foto('lg.ponte()',ponte(),(-1.4,4.4,15.5),(0,5.6,0),50,'ouro');foto('arvore_ouro()',join(chao(),arvore_ouro()),(0,5,14),(0,3,0),42,'noite',[(0,5,4,1.4,1.,.4,8)])
+foto('po(o,x)',join(sala_chefe(),po((0,4,0),.35)),(0,5,14),(0,4,0),42,'sala',SA)
 n=8;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalogo.png'),np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1])

@@ -1,5 +1,5 @@
-"""Lugares dos videos 3D: praca de vila ensolarada, cidade vista de cima, portao de templo na selva, estrada com muro e rua de hoje a noite.
-Desenho original. Cada um devolve malha pronta (e, quando ha janelas, a malha das janelas acesas separada)."""
+"""Lugares dos videos 3D: praca de vila ensolarada, cidade vista de cima, portao de templo na selva, estrada com muro, rua de hoje a noite,
+escritorio, corredor, porao, palco, loja e mapa de mesa. Desenho original. Cada um devolve malha pronta (e, quando ha janelas, a malha das janelas acesas separada)."""
 from pecas import *
 G.update(
  dia=dict(sun=(.55,.62,.50),sunc=(1.42,1.06,.68,.6),amb=((.16,.13,.12),(.28,.31,.41)),fog=((.78,.58,.38),.0046,(.15,.29,.54),.95),expo=1.12,bloom=.42),
@@ -228,3 +228,173 @@ def pano_janela(x0,x1,t,c='#8a3a30',v=0,z=-.95):
     m=M();n=max(3,int(abs(x1-x0)/.28));k=srgb(c)
     for i in range(n): a,b=x0+(x1-x0)*i/n,x0+(x1-x0)*(i+1)/n;w=lambda x,y:V(x+v*(1-y)*.9*math.sin(t*1.7+x)+v*(1-y)*.7,-2.35+4.7*y,z+.10*(1 if int(round((x-x0)/(x1-x0)*n))%2 else -1)+v*(1-y)*.6);[m.quad(w(a,q/3),w(b,q/3),w(b,(q+1)/3),w(a,(q+1)/3),k*(1 if i%2 else .8),'x',v=.03) for q in range(3)]
     return static(m)
+# ---- salas, palco, loja e mapa (video de Demon's Souls)
+G.update(sala=dict(sun=(-.45,.75,.55),sunc=(.60,.42,.30,.55),amb=((.07,.05,.05),(.14,.11,.13)),fog=((.085,.052,.045),.010,(.035,.024,.030),.9),expo=1.32,bloom=.6),
+ escrit=dict(sun=(.30,.85,.45),sunc=(.62,.66,.72,.45),amb=((.15,.155,.17),(.33,.345,.38)),fog=((.42,.44,.48),.0125,(.36,.38,.42),.6),expo=1.06,bloom=.35),
+ noite_=dict(sun=(-.5,.75,.35),sunc=(.20,.23,.40,.5),amb=((.045,.040,.060),(.10,.10,.17)),fog=((.075,.060,.105),.012,(.030,.030,.065),.9),expo=1.38,bloom=.6))
+@unico
+def teto():
+    """escritorio visto do fundo da lixeira: forro e uma luminaria"""
+    m=M();box(m,(0,30,0),(70,1,70),'x',srgb('#6a5648'));[box(m,(x,29.2,0),(.5,.6,70),'x',srgb('#54433a')) for x in range(-30,31,6)];l=M();lathe(l,[(23.4,4.4),(24.6,2.2)],'x',srgb('#ffd9a0'),(-3,0,5),seg=10);b=static(l);b[2][:]=1.5;return join(static(m),b)
+@unico
+def sala_chefe():
+    """piso de tabuas e parede de madeira, para a sombra da poltrona"""
+    r=don.rng;m=M()
+    for i in range(-10,11): c=srgb('#5a3b2c')*r.uniform(.78,1.12);[box(m,(i*2.6,-.25,k*3.),(2.52,.5,2.98),'x',c) for k in range(-6,8)]
+    for i in range(-9,10): box(m,(i*3.4,13,-13.5),(3.3,26,.6),'x',srgb('#6d4a37')*r.uniform(.88,1.08))
+    for y in(3.4,): box(m,(0,y,-13.0),(66,.5,.5),'x',srgb('#4a2f24'))
+    box(m,(0,.7,-13.0),(66,1.4,.5),'x',srgb('#3f281f'));return static(m)
+@unico
+def escritorio():
+    """piso, forro com luminarias e pilares, sumindo na nevoa"""
+    r=don.rng;m=M();l=M()
+    for i in range(-9,10):
+        for k in range(-24,6): m.quad(V(i*5,-.02,k*5),V(i*5+4.94,-.02,k*5),V(i*5+4.94,-.02,k*5+4.94),V(i*5,-.02,k*5+4.94),srgb('#7f8084')*r.uniform(.9,1.08),'x',v=.02)
+    box(m,(0,19.5,-50),(110,1,170),'x',srgb('#8d8f95'))
+    for i in range(-5,6):
+        for k in range(-12,3): box(l,(i*8.6,18.9,k*9.5),(1.3,.3,6.2),'x',srgb('#eef2f4'))
+    for i in range(-4,5):
+        for k in range(-6,1): box(m,(i*17.2+8.6,9.5,k*19-6),(1.5,20,1.5),'x',srgb('#7a7b80'))
+    q=static(l);q[2][:]=1.5;return join(static(m),q)
+@unico
+def mesa_esc():
+    """mesa de escritorio com pilha de papel"""
+    m=M();c=srgb('#8d8a86')
+    box(m,(0,2.86,2.4),(5.0,.22,2.7),'x',c*1.1);box(m,(0,1.5,3.5),(4.7,2.6,.14),'x',c*.8);[box(m,(s*2.35,1.4,2.4),(.16,2.8,2.5),'x',c*.7) for s in(-1,1)]
+    for i in range(7): box(m,(1.75+.04*(i%2),3.02+.11*i,2.2),(1.05,.10,1.4),'x',srgb('#d8d4ca')*(1-.06*(i%2)),rot('y',4*(i%3-1)))
+    box(m,(-.45,2.985,2.75),(1.5,.03,1.0),'x',srgb('#e2ded4'));box(m,(-1.95,3.12,2.5),(.8,.28,.8),'x',srgb('#55505a'));return static(m)
+@unico
+def _ponte():
+    """dentro da tela: ponte de pedra, torres claras e um sol enorme (cenario proprio)"""
+    r=don.rng;m=M();c=srgb('#a08a70')
+    for i in range(-9,10): box(m,(i*2.1,-.4,0),(2.04,.8,5),'x',c*r.uniform(.85,1.1));[box(m,(i*2.1,.75,z),(1.0,1.5,.6),'x',c*r.uniform(.8,1.05)) for z in(-2.2,)]
+    for i in range(-3,4): box(m,(i*7+1,-9,0),(1.7,17,3.6),'x',c*.7);lathe(m,[(-3.2,.4),(-1.2,2.6)],'x',c*.65,(i*7+1,0,0),seg=8)
+    for x,z,h,w,s in((-13,-26,30,3.4,3),(10,-34,40,4.2,6),(17,-22,24,3,9),(-5,-44,46,4,5)): torre(m,x,z,h,w,s,'#a89478')
+    a=static(m);b=join(disco(1.30,'#ffe2a0',30,1.25,0,120));return join(a,(b[0]+V(18,-52,0),b[1],b[2]))
+PZ=-24.
+@unico
+def _corredor():
+    """corredor comprido, com portas grandes fechadas dos lados e o vao pequeno (2.9 x 5.2) no fim, em z=PZ"""
+    r=don.rng;m=M();c=srgb('#6e6064')
+    for k in range(20):
+        for i in range(4): m.quad(V(-6+i*3,0,PZ+k*2.4),V(-3.05+i*3,0,PZ+k*2.4),V(-3.05+i*3,0,PZ+k*2.4+2.34),V(-6+i*3,0,PZ+k*2.4+2.34),srgb('#5a4a46')*r.uniform(.85,1.12),'x',v=.02)
+    for s in(-1,1):
+        m.quad(V(s*6,0,PZ),V(s*6,0,26),V(s*6,14,26),V(s*6,14,PZ),c,'x');box(m,(s*5.9,.6,1),(.3,1.2,50),'x',c*.55)
+        for k in range(4): z=-18+k*10;box(m,(s*5.85,5.6,z),(.4,11.2,5.4),'x',srgb('#2f2524'));box(m,(s*5.7,5.4,z),(.4,10.6,4.6),'x',srgb(('#5a3c30','#46504e','#543a44')[(k+(s>0))%3]));lathe(m,[(0,.1),(.35,.24)],'x',srgb('#b8924a'),(s*5.5,5.2,z+1.7),rot('z',s*90),seg=7)
+    m.quad(V(-6,14,PZ),V(6,14,PZ),V(6,14,26),V(-6,14,26),c*.55,'x')
+    for x0,x1,y0,y1 in((-6,-1.45,0,14),(1.45,6,0,14),(-1.45,1.45,5.2,14)): m.quad(V(x0,y0,PZ),V(x1,y0,PZ),V(x1,y1,PZ),V(x0,y1,PZ),c*.9,'x')
+    for s in(-1,1): box(m,(s*1.6,2.7,PZ+.1),(.36,5.6,.5),'x',srgb('#a87a4a'))
+    box(m,(0,5.4,PZ+.1),(3.6,.4,.5),'x',srgb('#a87a4a'));l=M();l.quad(V(-1.5,0,PZ-1.6),V(1.5,0,PZ-1.6),V(1.5,5.3,PZ-1.6),V(-1.5,5.3,PZ-1.6),srgb('#ffc069'),'x',v=0);b=static(l);b[2][:]=2.;return static(m),b
+@unico
+def _portinha(): m=M();c=srgb('#b5763c');box(m,(1.4,2.55,0),(2.8,5.1,.26),'x',c);[box(m,(1.4,y,.16),(2.0,h,.1),'x',c*1.25) for y,h in((1.4,1.8),(3.7,1.9))];lathe(m,[(0,.1),(.26,.2)],'x',srgb('#e8b84a'),(2.4,2.6,.1),rot('x',90),seg=7);return static(m)
+def corredor(ab,t=0):
+    """ab: 0..1 quanto a portinha abriu. Devolve malhas e luzes"""
+    a,b=_corredor();L=[a,put(_portinha(),(-1.4,.05,PZ+.15),-108*ab)]
+    if ab>.02: L+=[(b[0],b[1]*(.2+.8*ab),b[2]*ab+.01),motes(t,int(34*ab),(0,3.4,PZ+6),(6,7,12),3,'#ffd08a',.06,.5,2.4)]
+    f=ab*(1+.05*math.sin(t*6));return L,[(0,3.2,PZ+1.6,5.2*f,3.1*f,1.25*f,8.5),(0,11,9,.42,.36,.36,14)]
+BX=V(0,4.95,3.)   # onde a caixa fica, em pe, em cima dos caixotes
+@unico
+def _porao():
+    """porao de pedra com o vao da porta (6.4 x 11.8) na parede do fundo, em z=-13, e o corredor claro atras"""
+    r=don.rng;m=M();l=M();pe='#6a6470'
+    for i in range(-7,7):
+        for k in range(-7,6): m.quad(V(i*2.4,0,k*2.4),V(i*2.4+2.34,0,k*2.4),V(i*2.4+2.34,0,k*2.4+2.34),V(i*2.4,0,k*2.4+2.34),srgb('#57505a')*r.uniform(.8,1.15),'x',v=.03)
+    blocos(m,-13,13,0,19,-13,pe,7,(-3.2,3.2,0,11.8))
+    for s in(-1,1):
+        q=M();blocos(q,-13,14,0,19,0,pe,9+s);a=static(q);R=rot('y',-s*90);T=a[0]@R.T+V(s*12.5,0,0);m.t+=list(T);m.c+=list(a[1]*.85);m.j+=['x']*len(a[2]);m.e+=[0]*len(a[2])
+        box(m,(s*3.55,5.9,-12.8),(.7,12,.9),'x',srgb('#4a3428'))
+    box(m,(0,12.2,-12.8),(8.6,.8,1.),'x',srgb('#4a3428'))
+    [m.quad(V(a,c,-13.4),V(b,c,-13.4),V(b,d,-13.4),V(a,d,-13.4),srgb('#1d1a22'),'x') for a,b,c,d in((-14,-3.2,0,20),(3.2,14,0,20),(-3.2,3.2,11.8,20))]
+    for z in(-9,-2,5): box(m,(0,17.5,z),(26,1.1,1.2),'x',srgb('#3f2d26'))
+    box(m,(0,19.2,0),(27,.4,30),'x',srgb('#2c2430'))
+    for x,z,s,g in((-8.6,-8,3.,12),(-8.4,-8.2,0,0),(8.4,-9.4,2.6,-20),(9.,-5.4,2.2,30),(-9.6,-3.,2.4,-8)):
+        if s: caixote(m,(x,0,z),s,g)
+    caixote(m,(-8.6,3.,-8),2.2,-25);barril(m,(7.6,0,-1.6),1.15);barril(m,(9.6,0,.6),1.05)
+    caixote(m,(0,0,3),2.5,14);caixote(m,(0,2.5,3),1.,-8);box(m,(0,3.42,3),(2.9,.16,2.0),'x',srgb('#6a4a32'),rot('y',4))
+    for k in range(8): m.quad(V(-9,0,-15.5-k*2.4),V(9,0,-15.5-k*2.4),V(9,0,-13.2-k*2.4),V(-9,0,-13.2-k*2.4),srgb('#a08468')*r.uniform(.88,1.08),'x',v=.02)
+    box(m,(0,9,-26),(30,24,.5),'x',srgb('#c89a68'));[box(m,(s*13.5,9,-20),(.5,20,14),'x',srgb('#8a6a4c')) for s in(-1,1)]
+    return static(m)
+LUZP=[(0,8.5,-15.,2.6,1.75,.95,11),(0,8.8,-9.6,.75,.52,.32,7),(0,10,6,.30,.32,.44,9),(-5,9,9,.32,.27,.26,8)]
+VAO=[V(-3.2,0,-13),V(3.2,0,-13),V(3.2,11.8,-13),V(-3.2,11.8,-13)]
+def portas(f,ab2=0,k=1):   # as duas folhas da porta do porao; f: 0 abertas, 1 fechadas
+    return [put(folha(3.2,11.7),(-3.2,.05,-12.7),-100*(1-f)),put(folha(3.2,11.7),(3.2,.05,-12.7),180+100*(1-f)+ab2,R=None)]
+@unico
+def cadeira(c='#7a3a34'):
+    """cadeira de plateia, virada para +z"""
+    m=M();c=srgb(c);box(m,(0,2.55,0),(2.5,.42,2.3),'x',c);box(m,(0,4.3,-1.15),(2.5,3.2,.34),'x',c*1.1,rot('x',-6));[box(m,(x,1.2,z),(.22,2.4,.22),'x',srgb('#33262a')) for x in(-1,1) for z in(-.9,.9)];return static(m)
+@unico
+def _palco():
+    """palco de teatro com moldura, visto da plateia. A cortina e pano(ab,t)"""
+    r=don.rng;m=M()
+    for i in range(-8,9): box(m,(i*1.9,-.3,-3),(1.84,.6,16),'x',srgb('#8a5a38')*r.uniform(.85,1.12))
+    for i in range(-8,9): box(m,(i*1.9,-2.4,4.9),(1.84,3.8,.3),'x',srgb('#5a3626')*r.uniform(.85,1.1))
+    for i in range(-10,11): x=i*1.5;m.quad(V(x,0,-10+.35*(i%2)),V(x+1.5,0,-10+.35*((i+1)%2)),V(x+1.5,24,-10+.35*((i+1)%2)),V(x,24,-10+.35*(i%2)),srgb('#4a2030')*(1 if i%2 else .75),'x')
+    for s in(-1,1): box(m,(s*13.2,10,4.4),(3.4,28,1.4),'x',srgb('#7a4a30'));box(m,(s*11.4,10,4.9),(.5,28,1.0),'x',srgb('#c9964a'))
+    box(m,(0,21.6,4.4),(30,4.4,1.4),'x',srgb('#7a4a30'));box(m,(0,19.2,4.9),(24,.5,1.),'x',srgb('#c9964a'))
+    for i in range(12): x=-11+i*2;m.tri(V(x,19.2,4.4),V(x+2,19.2,4.4),V(x+1,16.9,4.5),srgb('#a8342a')*(1 if i%2 else .85),'x');m.tri(V(x+2,19.2,4.4),V(x,19.2,4.4),V(x+1,16.9,4.5),srgb('#a8342a'),'x')
+    box(m,(0,-4.4,22),(60,.5,40),'x',srgb('#4a3036'))
+    return static(m)
+def pano(ab,t):
+    """cortina do palco: ab 0 fechada, 1 aberta"""
+    m=M();c=srgb('#b0322a');n=12
+    for s in(-1,1):
+        a,b=9.0*ab,11.4;w=lambda i:a+(b-a)*i/n;z=lambda i:3.4+(.28+.5*ab)*(1 if i%2 else -1)+.12*math.sin(t*3+i)*(1-ab)
+        for i in range(n): p=[V(s*w(i),.05,z(i)),V(s*w(i+1),.05,z(i+1)),V(s*w(i+1),19.4,z(i+1)),V(s*w(i),19.4,z(i))];p=p if s>0 else p[::-1];m.quad(*p,c*(1.08 if i%2 else .72),'x',v=.02)
+    return static(m)
+@unico
+def _loja():
+    """loja pequena no plano z=0: vitrine grande (x -4.6 a 1.2, y 2.6 a 7.8), porta a direita, toldo e fundo aceso. Devolve (parede, luz)"""
+    r=don.rng;m=M();l=M();pe='#5f5662';ma=srgb('#5a3826')
+    blocos(m,-7.2,7.2,0,16,0,pe,5,(-4.6,5.9,0,7.9),(1.2,1.7),(1.8,3.2));blocos(m,-4.6,1.5,0,2.4,.02,'#54495a',6,None,(1.1,1.3),(1.6,2.6))
+    for x in(-4.75,1.35,2.45,6.0): box(m,(x,4.,.12),(.34,8.0,.5),'x',ma)
+    box(m,(.6,7.95,.14),(13.6,.5,.7),'x',ma*1.1);box(m,(-1.7,2.5,.3),(6.4,.34,1.4),'x',ma*1.3);box(m,(1.9,4,-.1),(.8,8,.3),'x',srgb('#4c4350'))
+    box(l,(-1.7,5.2,-4.4),(6.6,5.4,.1),'x',srgb('#e8a45a'));box(m,(-1.7,2.55,-2.2),(6.4,.2,4.4),'x',srgb('#7a4e30'));[box(m,(s*3.15-1.7,5.2,-2.2),(.12,5.4,4.4),'x',srgb('#a8683a')) for s in(-1,1)]
+    for y in(3.9,5.7): box(m,(-1.7,y,-4.0),(6.2,.14,.8),'x',ma);[box(m,(-4.5+.62*i,y+.07+.55*q,-3.9),(.5,1.1*q,.16),'x',srgb(('#7a4a4a','#4f6f74','#8a6a3a','#5a4a6a')[(i*3+int(y))%4])*.9) for i in range(10) for q in(r.uniform(.8,1.1),) if r.random()<.8]
+    lathe(m,[(2.62,.8),(3.0,.7),(3.05,.9),(3.2,.9)],'x',srgb('#8a5a38'),(-1.7,0,-1.2),seg=8)
+    for i in range(12):   # toldo listrado
+        x=-6.9+i*1.15;c=srgb('#a8342a' if i%2 else '#d8c6a2');m.quad(V(x,8.6,3.0),V(x+1.15,8.6,3.0),V(x+1.15,10.6,.2),V(x,10.6,.2),c,'x');m.quad(V(x+1.15,8.6,2.98),V(x,8.6,2.98),V(x,10.6,.18),V(x+1.15,10.6,.18),c*.5,'x');m.quad(V(x,7.9,3.0),V(x+1.15,7.9,3.0),V(x+1.15,8.6,3.0),V(x,8.6,3.0),c*.9,'x')
+    for i,x in enumerate((-4.4,0,4.4)): janela_(m,l,x,13.2,1.7,2.4,.1,i==1)
+    chao(m,-24,24,-3,30,'#6f6674',2.1,4,.14);L=[]
+    for x,g,s in((-14,8,3),(14,-8,8)): q=casa(11,16 if x<0 else 18,s,1);L.append((put(q[0],(x,0,-.6),g),put(q[1],(x,0,-.6),g)))
+    b=static(l);b[2][:]=1.15;return join(static(m),*[a for a,_ in L]),join(b,*[z for _,z in L])
+def porta_loja(ab):   # ab: 0 fechada, 1 aberta
+    return put(folha(3.1,7.6),(5.8,.05,.05),180+100*ab)
+JP=[[(33.9,130.9),(33.2,132.),(31.4,131.2),(31.2,130.2),(32.7,129.7)],[(34.3,134.),(33.5,134.3),(32.9,133.),(33.4,132.1),(34.,132.9)],[(34.,130.9),(35.6,133.2),(35.7,135.6),(37.4,136.9),(37.,137.4),(38.5,139.5),(40.6,139.9),(41.4,140.9),(41.3,141.4),(39.5,142.),(38.3,141.1),(36.8,140.8),(35.7,140.8),(34.9,139.9),(35.2,138.9),(34.6,138.1),(34.6,136.9),(33.5,135.8),(34.5,135.),(34.6,133.9),(34.2,132.3)],[(41.6,140.1),(43.2,140.4),(45.4,141.7),(44.2,143.5),(43.9,145.1),(43.2,145.4),(42.,143.2),(42.5,141.5),(41.8,141.)]]
+EUA=[(48.4,-124.6),(49,-123),(49,-95),(46.5,-85),(42,-83),(45,-75),(47.3,-69),(44.8,-67),(41.5,-70.5),(40.5,-74),(35.3,-75.6),(31,-81.3),(25.3,-80.4),(29.8,-84),(30,-90),(29,-95),(26,-97.2),(29.5,-102),(31.5,-106.5),(31.4,-111),(32.6,-117.1),(34.4,-120.5),(38,-123),(42,-124.4)]
+CAN=[(49.3,-123.4),(54,-130.5),(59,-139),(66,-140),(66,-70),(52,-56),(47.6,-69),(45.3,-75),(42.4,-83),(46.8,-85),(49.3,-95)];MEX=[(32.3,-117),(31.2,-111),(31.2,-106.5),(29.2,-102),(25.7,-97.4),(21,-97.3),(18.5,-95),(21,-90),(21,-87),(15.5,-88),(8,-83),(8,-80),(14,-92),(16,-99),(20,-105.5),(24,-108),(30,-113),(24,-110.5),(28,-115)]
+def geo(lat,lon):
+    """latitude e longitude para o plano do mapa: norte para -x, leste para -z. O Pacifico foi encurtado"""
+    L=lon%360;z=(L-138)*.44 if L<150 else 5.28+(L-150)*.155 if L<236 else 18.6+(L-236)*.24;return V(-(lat-37.5)*(.44 if L<190 else .44),0,-z)
+def orelha(P):
+    """triangulos de um poligono simples no plano xz"""
+    P=[np.array(p) for p in P];ar=lambda a,b,c:(b[0]-a[0])*(c[2]-a[2])-(b[2]-a[2])*(c[0]-a[0]);A=sum(P[i][0]*P[(i+1)%len(P)][2]-P[(i+1)%len(P)][0]*P[i][2] for i in range(len(P)))
+    if A<0: P=P[::-1]
+    I_=list(range(len(P)));T=[]
+    while len(I_)>3:
+        for k in range(len(I_)):
+            a,b,c=P[I_[k-1]],P[I_[k]],P[I_[(k+1)%len(I_)]]
+            if ar(a,b,c)<=1e-9 or any(ar(a,b,P[j])>0 and ar(b,c,P[j])>0 and ar(c,a,P[j])>0 for j in I_ if j not in(I_[k-1],I_[k],I_[(k+1)%len(I_)])): continue
+            T.append((a,b,c));I_.pop(k);break
+        else: break
+    T.append(tuple(P[i] for i in I_[:3]));return T,P
+def terra(m,P,c,h=.34):
+    """pedaco de terra do mapa. P: pontos (latitude, longitude)"""
+    T,Q=orelha([geo(*p) for p in P])
+    for a,b,d in T: m.tri(d+[0,h,0],b+[0,h,0],a+[0,h,0],c*don.rng.uniform(.93,1.07),'x')
+    for i in range(len(Q)): a,b=Q[i],Q[(i+1)%len(Q)];m.quad(a,a+[0,h,0],b+[0,h,0],b,c*.55,'x');m.quad(b,b+[0,h,0],a+[0,h,0],a,c*.55,'x')
+@unico
+def mapa():
+    """mapa de mesa do Pacifico, do Japao (perto) aos Estados Unidos (longe)"""
+    r=don.rng;m=M();a_=srgb('#3f5a60')
+    for i in range(-10,10):
+        for k in range(-3,24): z=6-k*2;m.quad(V(i*1.6,0,z),V(i*1.6+1.6,0,z),V(i*1.6+1.6,0,z-2),V(i*1.6,0,z-2),a_*r.uniform(.90,1.08),'x',v=.02)
+    for i in range(26): x,z=r.uniform(-9,9),-7-r.uniform(0,13);m.quad(V(x-.5,.03,z),V(x,.03,z-.14),V(x+.5,.03,z),V(x,.03,z+.05),a_*1.55,'x')
+    for P in JP: terra(m,P,srgb('#d8a860'))
+    terra(m,EUA,srgb('#d8a860'));terra(m,CAN,srgb('#8a7a5c'),.22);terra(m,MEX,srgb('#8a7a5c'),.22);return static(m)
+@unico
+def mesa_mapa():
+    """moldura da mesa em volta de mapa()"""
+    m=M();c=srgb('#6a4630')
+    for s in(-1,1): box(m,(s*16.4,-.1,-17),(.9,.8,54),'x',c)
+    box(m,(0,-.1,10.4),(33.6,.8,.9),'x',c);box(m,(0,-1.2,-17),(60,.4,90),'x',srgb('#2c1e1c'));return static(m)
+porao,palco,loja,ponte=_porao,_palco,_loja,_ponte   # nomes para usar; o nome com _ fica, porque e ele que define o sorteio das cores

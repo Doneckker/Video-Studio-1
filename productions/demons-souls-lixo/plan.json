@@ -1,0 +1,226 @@
+{
+  "slug": "demons-souls-lixo",
+  "title": "O jogo que chamaram de lixo e criou Dark Souls",
+  "tema": "Demon's Souls",
+  "pesquisa": "Demon's Souls 2009 FromSoftware",
+  "createdAt": "2026-12-25T22:23:27.220Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Um dos chefes da PlayStation jogou esse jogo por duas horas. E falou: isso aqui é um lixo.",
+      "script": "[dramatic] Um dos chefes da PlayStation jogou esse jogo por duas horas. E falou: isso aqui é um lixo.",
+      "title": "Isso é um lixo",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "PlayStation"
+      ],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Detalhe: depois das duas horas, ele ainda estava no começo. Esse jogo era Demon's Souls. E, sem ele, Dark Souls, Bloodborne e Elden Ring talvez nem existissem.",
+      "script": "[amused] Detalhe: depois das duas horas, ele ainda estava no começo. [confident] Esse jogo era Demon's Souls. E, sem ele, Dark Souls, Bloodborne e Elden Ring talvez nem existissem.",
+      "title": "Duas horas depois",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Detalhe",
+        "Demon's Souls",
+        "Dark Souls",
+        "Bloodborne",
+        "Elden Ring"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "Só que a história começa antes, com um cara comum, num emprego comum. Ele tinha quase trinta anos, ganhava bem, e nunca tinha feito um jogo na vida.",
+      "script": "[curious] Só que a história começa antes, com um cara comum, num emprego comum. Ele tinha quase trinta anos, ganhava bem, e nunca tinha feito um jogo na vida.",
+      "title": "Um cara comum",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "Aí um amigo mostrou pra ele um jogo chamado Ico. E ele pensou: é isso que eu quero fazer. Mas quem ia contratar alguém de vinte e nove anos, sem experiência nenhuma?",
+      "script": "[happy] Aí um amigo mostrou pra ele um jogo chamado Ico. E ele pensou: é isso que eu quero fazer. [serious] Mas quem ia contratar alguém de vinte e nove anos, sem experiência nenhuma?",
+      "title": "É isso que eu quero",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Ico"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Uma empresa pequena topou: a FromSoftware. Com um salário oitenta por cento menor. Ele foi. O nome dele era Hidetaka Miyazaki.",
+      "script": "[dramatic] Uma empresa pequena topou: a FromSoftware. Com um salário oitenta por cento menor. [confident] Ele foi. O nome dele era Hidetaka Miyazaki.",
+      "title": "Oitenta por cento a menos",
+      "pose": "avanco-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "FromSoftware",
+        "Hidetaka Miyazaki"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "Lá dentro, tinha um projeto que ninguém queria. Um jogo de fantasia, cheio de problemas. A equipe não conseguia nem montar uma versão boa pra mostrar. Todo mundo já dava como perdido.",
+      "script": "[curious] Lá dentro, tinha um projeto que ninguém queria. Um jogo de fantasia, cheio de problemas. A equipe não conseguia nem montar uma versão boa pra mostrar. Todo mundo já dava como perdido.",
+      "title": "O projeto perdido",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Todo"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "Qualquer um fugiria. Ele quis entrar. Porque pensou assim: se esse jogo já é um fracasso, ninguém vai ligar se eu errar. Então, eu posso fazer do meu jeito.",
+      "script": "[serious] Qualquer um fugiria. Ele quis entrar. [confident] Porque pensou assim: se esse jogo já é um fracasso, ninguém vai ligar se eu errar. Então, eu posso fazer do meu jeito.",
+      "title": "Já era um fracasso",
+      "pose": "espada-sobre-ombro",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Qualquer"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "E ele fez tudo que diziam pra não fazer. Um jogo difícil. Que não explica nada. Que te mata logo no começo, e ainda te castiga por ter morrido.",
+      "script": "[excited] E ele fez tudo que diziam pra não fazer. Um jogo difícil. Que não explica nada. Que te mata logo no começo, e ainda te castiga por ter morrido.",
+      "title": "Do jeito dele",
+      "pose": "posicao-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "Quando mostraram pro público, a reação foi péssima. Depois veio aquela história do lixo. E a PlayStation decidiu: fora do Japão, a gente não lança.",
+      "script": "[sad] Quando mostraram pro público, a reação foi péssima. [dramatic] Depois veio aquela história do lixo. E a PlayStation decidiu: fora do Japão, a gente não lança.",
+      "title": "A primeira vez em público",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "PlayStation",
+        "Japão"
+      ],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "O jogo saiu pequeno. Trinta e sete mil cópias na primeira semana. Só que quem jogava, contava pra outro. Cara, esse jogo me matou vinte vezes. Você precisa jogar!",
+      "script": "[curious] O jogo saiu pequeno. Trinta e sete mil cópias na primeira semana. [happy] Só que quem jogava, contava pra outro. Cara, esse jogo me matou vinte vezes. Você precisa jogar!",
+      "title": "De boca em boca",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Trinta",
+        "Cara"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "Outra empresa apostou, e lançou nos Estados Unidos. Esperava vender setenta e cinco mil. Vendeu duzentas e oitenta mil. E o chefe que chamou de lixo admitiu: foi um dos maiores erros da PlayStation naquela época.",
+      "script": "[confident] Outra empresa apostou, e lançou nos Estados Unidos. Esperava vender setenta e cinco mil. Vendeu duzentas e oitenta mil. E o chefe que chamou de lixo admitiu: foi um dos maiores erros da PlayStation naquela época.",
+      "title": "O maior erro",
+      "pose": "joinha",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Outra",
+        "Estados Unidos",
+        "Esperava",
+        "Vendeu",
+        "PlayStation"
+      ],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "Aí eles quiseram fazer a continuação. A FromSoftware, decepcionada, disse não, e foi fazer com outra empresa. O nome dessa nova história era Dark Souls.",
+      "script": "[amused] Aí eles quiseram fazer a continuação. A FromSoftware, decepcionada, disse não, e foi fazer com outra empresa. [serious] O nome dessa nova história era Dark Souls.",
+      "title": "Tarde demais",
+      "pose": "bracos-cruzados",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "FromSoftware",
+        "Dark Souls"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "E olha que bonito. O jogo que ensinou todo mundo a levantar depois de cair, nasceu de um projeto que já estava no chão.",
+      "script": "[serious] E olha que bonito. O jogo que ensinou todo mundo a levantar depois de cair, nasceu de um projeto que já estava no chão.",
+      "title": "Caído",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "Às vezes, o melhor lugar pra começar é onde todo mundo já desistiu. Ninguém está olhando. Ninguém espera nada. E dá pra fazer do seu jeito. Foi assim com ele. Pode ser assim com você.",
+      "script": "[confident] Às vezes, o melhor lugar pra começar é onde todo mundo já desistiu. Ninguém está olhando. Ninguém espera nada. E dá pra fazer do seu jeito. Foi assim com ele. Pode ser assim com você.",
+      "title": "Ninguém olhando",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Ninguém",
+        "Pode"
+      ],
+      "media": []
+    },
+    {
+      "id": "c15",
+      "layout": "outro",
+      "text": "E você? Qual jogo você quase largou no começo, e depois virou o seu favorito? Escreve aqui embaixo.",
+      "script": "[curious] E você? Qual jogo você quase largou no começo, e depois virou o seu favorito? Escreve aqui embaixo.",
+      "title": "Qual jogo você quase largou?",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Escreve"
+      ],
+      "media": []
+    }
+  ]
+}
