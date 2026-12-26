@@ -259,7 +259,7 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
   três enquadramentos assim (`_cam_ninguem`).
 - **Palavra curta em `em()`** acha a errada: "e" encontra "ele" e "o" encontra "oitenta". Usar a palavra seguinte.
 - **`e('de')` também acha "desvia".** A busca é pelo começo da palavra. Antes de usar `e('de',1)`, contar todas as palavras da cena que começam assim. Três cortes caíram na palavra
-  errada no vídeo do pote por causa disso, e nenhum teste acusa: só aparece olhando as folhas de quadros.
+  errada no vídeo do pote por causa disso. Agora a prévia confere todas no fim e diz qual número usar ("palavras que disparam ações").
 - **Braço levantado troca o lado do giro:** com `armR` perto de -160, para abrir o braço direito para fora o terceiro número é positivo. Com cabeça grande, `hand=` em
   (-2.15, 8.45, .55) é mais garantido: a mão aparece ao lado da cabeça.
 - **Dois lutando de lado:** quem está na frente tapa o outro. Deixar 3 de distância, a câmera andando em volta e o rastro do golpe maior que os corpos. Lâmina comprida parada

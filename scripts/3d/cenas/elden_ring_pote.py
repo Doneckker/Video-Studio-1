@@ -4,7 +4,6 @@ from duelo import *
 from pecas import _em
 import lugares as lg
 def arena(): return [campo_flores(),sol_branco()]
-def limpo(d,c='florada'): g=dict(G[c]);f=g['fog'];g['fog']=(f[0],d,f[2],f[3]);return g   # o mesmo clima com menos nevoa, para camera longe
 FR=lambda k=1.,x=3.,z=12.: (x,9,z,1.25*k,.98*k,.78*k,17)   # luz quente de frente, para quem esta contra o sol nao sumir
 # ---- 1. o gancho. O voo e a camera voltam no fim do video (chapeu-no-pote) e a pisada em voltou
 BQ=1.30;CAM0=(V(0,4.4,16.5),V(0,6.2,0),52)
@@ -134,7 +133,7 @@ def s_fila(u,D,t):
             k=min(1,x/.85);c=V(s*(9.5+(j%3)*2.4)*k,5+9*k-13.2*k*k,PZ_-1.5-(5+3.2*(j%4))*k)
             L.append(put(_brucos(j+2),(c[0],0,c[2]-5),j*47) if k>=1 else put((_jogado(j+2)[0]-V(0,5.2,0),*_jogado(j+2)[1:]),c,30*j,R=eul(-160*k*s,40*j,120*k)));L.append(poeirao((c[0],.1,c[2]),x-.85,12,j,.4,.9,'#cdbca0',.5))
         on=max([0]+[1-(u-.25-.52*j)/.5 for j in range(7) if u>.25+.52*j]);L.append(porta_nevoa(t,(0,0,PZ_),0,7.4,12.5,onda=on));z=sm(u/b1);eye=mix((10.5,15,21),(7,48,38),z);at=mix((0,3,-3),(0,0,-34),z)
-        return tela(join(*L,petalas(t,90,(0,20,-8),(50,40,60),4,sz=.3)),eye,at,50,limpo(.0045),[(0,6,PZ_-5,1.6,1.1,.5,9)],t=t,ext=62,cen=(0,2,-22))
+        return tela(join(*L,petalas(t,90,(0,20,-8),(50,40,60),4,sz=.3)),eye,at,50,limpo(.0045,'florada'),[(0,6,PZ_-5,1.6,1.1,.5,9)],t=t,ext=62,cen=(0,2,-22))
     # um a um, na mesma pose, ate chegar nele
     x=u-b1;H=[e('monte')+.05,e('dessas')+.10,e('lutas')+.12,e('terminou')+.12,e('igual')+.08,e('chão')-.02];X=[-7.6*i for i in range(6)];cx=np.interp(u,[b1,H[0],H[1],H[2],H[3],H[4],e('chão')-.2,D],[1,0,X[1],X[2],X[3],X[4],X[5]+.2,X[5]]);L=arena()
     for i,h in enumerate(H):
@@ -187,17 +186,11 @@ def s_senta_ai(u,D,t):
 # ---- 6. a danca: um plano so
 TH0,TH1=-20.,28.
 P_DON=rot('y',TH1)@V(-5.6,0,-1.3)   # a pedra onde ele assiste
-def _rota(L,u):
-    """[(instante, valor)] com chegada macia"""
-    if u<=L[0][0]: return np.array(L[0][1],float)
-    for (a,p),(b,q) in zip(L,L[1:]):
-        if u<b: return mix(p,q,sm((u-a)/(b-a)))
-    return np.array(L[-1][1],float)
 def s_danca(u,D,t):
     e=em_('danca');h1=e('de',1)+.10;h2=e('de',3)+.12;f0=e('até')+.02;f1=e('inteira')+.12;hc=e('derruba')+.14;hv=e('assiste')-.02;nf=13;HF=[f0+(f1-f0)*i/(nf-1) for i in range(nf)];TP='hvregvhergvhv'
     An=[14,70,118,50,2,88,134,40,8,66,110,60,24];SP=[V(-.9+4.3*math.cos(math.radians(a)),0,.4-4.0*math.sin(math.radians(a))) for a in An]
-    B=_rota([(0,(5.6,0,-2.2)),(h1-.55,(5.2,0,-1.2)),(h1,(3.1,0,-.2)),(h1+.35,(3.0,0,-.2)),(h2-.42,(4.6,0,-2.4)),(h2,(3.0,0,-1.8)),(h2+.25,(3.1,0,-1.9)),(f0-.12,SP[0])]+[(h+d,SP[i+j]) for i,h in enumerate(HF[:-1]) for d,j in((.02,0),((HF[1]-HF[0])*.80,1))]+[(f1+.1,SP[-1]),(hc-.2,(1.4,0,-2.5)),(hc,(1.4,0,-2.5))],u)
-    M_=_rota([(0,(-.1,0,-.2)),(h1-.36,(-.2,0,-.1)),(h1-.02,(-1.2,0,1.3)),(h2-.5,(-1.2,0,1.0)),(h2,(-1.5,0,.4)),(f0,(-.9,0,.4))]+[(h,(-.9+.55*math.sin(i*2.1),0,.4+.45*math.cos(i*1.7))) for i,h in enumerate(HF)]+[(f1+.18,(-1.2,0,.3)),(hc-.18,(-.9,0,.0)),(hc+.12,(2.6,0,-.1)),(hc+.75,(3.9,0,.2)),(D,(4.3,0,.4))],u)
+    B=rota([(0,(5.6,0,-2.2)),(h1-.55,(5.2,0,-1.2)),(h1,(3.1,0,-.2)),(h1+.35,(3.0,0,-.2)),(h2-.42,(4.6,0,-2.4)),(h2,(3.0,0,-1.8)),(h2+.25,(3.1,0,-1.9)),(f0-.12,SP[0])]+[(h+d,SP[i+j]) for i,h in enumerate(HF[:-1]) for d,j in((.02,0),((HF[1]-HF[0])*.80,1))]+[(f1+.1,SP[-1]),(hc-.2,(1.4,0,-2.5)),(hc,(1.4,0,-2.5))],u)
+    M_=rota([(0,(-.1,0,-.2)),(h1-.36,(-.2,0,-.1)),(h1-.02,(-1.2,0,1.3)),(h2-.5,(-1.2,0,1.0)),(h2,(-1.5,0,.4)),(f0,(-.9,0,.4))]+[(h,(-.9+.55*math.sin(i*2.1),0,.4+.45*math.cos(i*1.7))) for i,h in enumerate(HF)]+[(f1+.18,(-1.2,0,.3)),(hc-.18,(-.9,0,.0)),(hc+.12,(2.6,0,-.1)),(hc+.75,(3.9,0,.2)),(D,(4.3,0,.4))],u)
     # ela
     H=[(h1,'v'),(h2,'h')]+list(zip(HF,TP));j=max([0]+[i for i,(h,_) in enumerate(H) if u>h-.10]);h,tp=H[j];nx=H[min(j+1,len(H)-1)];ar=rampa(u,h1-.75,h1-.25);k=(u-h+.10)/.16
     if u>h+.12 and nx[0]>h and nx[0]-u<.45 and nx[0]-u>.10: h,tp=nx;k=0   # ja arma o proximo
@@ -206,13 +199,13 @@ def s_danca(u,D,t):
     b,I_=dama(P_,B-V(0,.0,0),by+8*math.sin(t*2)*(ar<1),t,1.35,hand=('R',tuple(mix(mix((-1.7,4.4,.8),hn[1],ar),(-1.5,4.2,1.3),cai_))),espada=tuple(mix(mix((-.5,-1,.35),dr,ar),(-.5,-.7,.9),cai_)),vento=1.2+.8*(f0<u<f1)-.8*cai_)
     b=vira_petalas(b,rampa(u,hv-.05,hv+1.75),t,900,3,(-3.4,3.2,3.0),sz=.26)
     # ele: passos curtos, o corpo desvia e o pote fica parado
-    i=min(nf-1,max(0,int((u-f0)/(HF[1]-HF[0])+.5)));w=max(0,1-abs(u-HF[i])/.11) if f0-.1<u<f1+.1 else 0;v1=max(0,1-abs(u-h1)/.35);v2=sm(max(0,1-abs(u-h2)/.42));yw=_rota([(0,rumo((0,0,0),(4,0,-1.5))),(h1,60),(h2,96),(f0,75),(f1,68),(hc-.1,60),(hc+.3,86),(hc+1.0,52),(D,30)],u);fz_=u*7.5;am=.42 if (h1-.4<u<h1 or h2-.4<u<hc+.8) else .05
+    i=min(nf-1,max(0,int((u-f0)/(HF[1]-HF[0])+.5)));w=max(0,1-abs(u-HF[i])/.11) if f0-.1<u<f1+.1 else 0;v1=max(0,1-abs(u-h1)/.35);v2=sm(max(0,1-abs(u-h2)/.42));yw=rota([(0,rumo((0,0,0),(4,0,-1.5))),(h1,60),(h2,96),(f0,75),(f1,68),(hc-.1,60),(hc+.3,86),(hc+1.0,52),(D,30)],u);fz_=u*7.5;am=.42 if (h1-.4<u<h1 or h2-.4<u<hc+.8) else .05
     p=walk(fz_,am,head=(0,0,0));p['spine']=(4-40*v2-6*w*(i%2),16*w*(1 if i%2 else -1)+20*v1,13*w*(1 if i%3 else -1.3)-9*v1);cz=rampa(u,hc-.22,hc-.04)*(1-rampa(u,hc+.45,hc+.9));cr=rampa(u,hc-.04,hc+.08)
     es=dict(R=(tuple(mix((-.25,-1,.45),mix((.7,.75,.2),(-1,.05,.35),cr),cz)),0),L=(tuple(mix((.25,-1,.45),mix((-.7,.75,.2),(1,.05,.35),cr),cz)),180));hh=[('R',tuple(mix((-1.75,4.3,.5),mix((.55,6.3,1.5),(-2.1,5.5,.9),cr),cz))),('L',tuple(mix((1.75,4.3,.5),mix((-.55,6.0,1.6),(2.1,5.5,.9),cr),cz)))]
     q,_=homem(p,M_,yw,t,hand=hh,espadas=es,tomba=nivel(p,yw))
     # a camera da a volta; a pedra dele fica parada no canto
     th=TH0+(TH1-TH0)*sm(u/(D*.97));z=sm(u/D);Rt=rot('y',th);fo=rampa(u,hc,hv+.4);eye=Rt@V(-.9,5.8-.6*z,28.-4.2*z);at=Rt@V(-.9,4.9-.3*fo,0)
-    jw=_rota([(0,.0),(h1,.05),(h1+.3,.18),(h2+.3,.34),(f0+.3,.5),(f1,.85),(hc+.2,1.),(D,1.)],u);ex=mixe(mixe(expr('vazio',pal=.5),expr('curioso'),rampa(u,h1,h1+.3)),expr('surpreso',ab=0,larg=.62+.30*jw,olho=1.1+.14*jw,altL=.2+.12*jw,altR=.2+.12*jw),rampa(u,h2,h2+.35));ex['ab']=1.25*float(jw);kk=1-rampa(u,h2+.1,h2+.5);oc=rumo(P_DON,B);yd=TH1+34;pf=rampa(u,hv+.55,D-.05);eye=mix(eye,P_DON+rot('y',yd-14)@V(.9,6.3,11.6),pf);at=mix(at,P_DON+rot('y',yd-14)@V(.5,5.0,0),pf);s_=.05*math.sin(t*13)*(f0<u<f1)
+    jw=rota([(0,.0),(h1,.05),(h1+.3,.18),(h2+.3,.34),(f0+.3,.5),(f1,.85),(hc+.2,1.),(D,1.)],u);ex=mixe(mixe(expr('vazio',pal=.5),expr('curioso'),rampa(u,h1,h1+.3)),expr('surpreso',ab=0,larg=.62+.30*jw,olho=1.1+.14*jw,altL=.2+.12*jw,altR=.2+.12*jw),rampa(u,h2,h2+.35));ex['ab']=1.25*float(jw);kk=1-rampa(u,h2+.1,h2+.5);oc=rumo(P_DON,B);yd=TH1+34;pf=rampa(u,hv+.55,D-.05);eye=mix(eye,P_DON+rot('y',yd-14)@V(.9,6.3,11.6),pf);at=mix(at,P_DON+rot('y',yd-14)@V(.5,5.0,0),pf);s_=.05*math.sin(t*13)*(f0<u<f1)
     d=posed(sitp(t,spine=(20-14*(1-kk)-6*jw,0,0),head=(-2-7*jw,max(-38,min(38,(oc-yd)*.45)),0),thighL=(-80,0,11),thighR=(-80,0,-11),armL=(-24,0,6),armR=(-24,0,-6),bob=-3.05+s_),ex,P_DON,yd,t=t,wind=.15+.3*(f0<u<f1),hand=[(n_,tuple(mix((s*1.15,4.35,1.75),(s*.50,6.32,1.42),kk))) for n_,s in(('L',1),('R',-1))],maos='punho' if kk>.5 else 'solta',pulso={'L':((-.35,1,.15),(-.2,.2,-1),kk),'R':((.35,1,.15),(.2,.2,-1),kk)},fala=False)[:3]
     # os golpes
     TT=[];O=lambda c,g,inc=0: olha_para(eye,c,g)@rot('x',inc)
@@ -289,7 +282,7 @@ def s_riscos(u,D,t):
     base=lambda q: put(riscos(q,RC,RP,.09,sobe=True),(0,R0,0))
     cl=clima('sala','tarde',.62)
     if u<b:
-        w=lambda x:_rota([(0,(2.6,6.0,13.5)),(m1-.42,(1.0,7.4,15.5)),(m1+.55,(0,11.5,34)),(c0+.3,(0,12.5,36)),(e('mil',1)+.25,(0,33.,72)),(b,(0,33.5,69.5))],x);g=_rota([(0,(-.6,6.4,0)),(m1-.42,(-.6,6.8,0)),(m1+.55,(0,12.0,0)),(c0+.3,(0,12.6,0)),(e('mil',1)+.25,(0,33.6,0)),(b,(0,33.4,0))],u)
+        w=lambda x:rota([(0,(2.6,6.0,13.5)),(m1-.42,(1.0,7.4,15.5)),(m1+.55,(0,11.5,34)),(c0+.3,(0,12.5,36)),(e('mil',1)+.25,(0,33.,72)),(b,(0,33.5,69.5))],x);g=rota([(0,(-.6,6.4,0)),(m1-.42,(-.6,6.8,0)),(m1+.55,(0,12.0,0)),(c0+.3,(0,12.6,0)),(e('mil',1)+.25,(0,33.6,0)),(b,(0,33.4,0))],u)
         x=max(0,1-abs((u*3.3)%1-.5)*2) if u<m1 else 0;h,I_=homem(idle(t*.8,head=(0,0,0)),(-2.2,0,2.7),180,t,hand=('R',(-.6,6.9-1.2*x,1.6)),espadas=dict(R=((.12,.62,.55),0),L=CALMO['L']))
         q=join(muro(),base(n),h,motes(t,40,(0,8,3),(20,16,6),4,'#ffcf8a',.05,.5),burst(V(I_['ponta']['R'][0],I_['ponta']['R'][1],.3),(u*3.3)%1*.3,12,'#ffd070',int(u*3.3),4,.08,.3) if u<m1 else None)
         hit=max(max(0,1-abs(u-m1-.10)/.2),max(0,1-abs(u-e('mil',1)-.12)/.25));el=w(u);return tela(q,el,g,50,cl,[(-6,10,12,1.35,1.02,.72,18),(*(g+V(-8,6,26)),1.1,.72,.46,42)],t=t,ext=max(16,el[2]*.62),cen=(0,el[1],0),shake=.03+.5*hit*(el[2]/40))
@@ -304,12 +297,6 @@ def s_riscos(u,D,t):
 @unico
 def _set():
     a,b=lg.estrada();return join(put(a,(0,0,0)),put(b,(0,0,0)))
-def flecha(p,d,s=1.): return put(flecha_(),p,s=s,R=align(V(0,0,1),V(*d)/np.linalg.norm(d)))
-def voa(u,h,a,b,v=.42,s=1.):
-    """flecha que passa por a em u=h vinda de longe, na direcao de b; com o risco no ar"""
-    a,b=V(*a),V(*b);d=(b-a)/np.linalg.norm(b-a);x=(u-h)/v
-    if not -1.2<x<1.3: return None
-    p=a+d*34*x;q=flecha(p,d,s);n=np.cross(d,[0,1,0]);n/=np.linalg.norm(n);T=np.array([[p-d*9,p+n*.07,p-n*.07],[p-d*9,p+V(0,.07,0),p-V(0,.07,0)]]);return join(q,(T,np.tile(srgb('#fff2d8'),(2,1)),np.full(2,1.3)))
 def s_entrevista(u,D,t):
     e=em_('entrevista');b1=e('ele')-.12;b2=e('acertado',fim=True)+.12;a1=e('você')+.02;a2=e('acertado')+.05;bp=e('pote')+.0;T1=e('dá')-.02;T2=e('sorte')+.02;a3=e('sorte',fim=True)+.04
     pa=max(0,1-min(abs(u-T1),abs(u-T2))/.10);tg=rampa(u,T1-.36,T1-.12)*(1-rampa(u,T2+.16,T2+.4));to=max(0,1-abs(u-bp)/.12)
@@ -339,7 +326,7 @@ def s_entrevista(u,D,t):
 @unico
 def _campina(): return campo()
 def s_presente(u,D,t):
-    e=em_('presente');c0=.40;ab=e('presente')-.02;g0=e('ele')-.10;p0=e('espada')-.38;p1=e('espada')+.16;b1=e('e')-.14;b2=e('uma')-.12
+    e=em_('presente');c0=.40;ab=e('presente')-.02;g0=e('ele')-.10;p0=e('espada')-.38;p1=e('espada')+.16;b1=e('e',1)-.14;b2=e('uma')-.12
     q0=max(0,(c0-u)/.40);y=15*q0**1.6;bq=.35*abs(math.sin(max(0,u-c0)*13))*math.exp(-max(0,u-c0)*6);ag=rampa(u,1.55,b1+.05)*(1-rampa(u,p0,p1));lu=rampa(u,ab-.02,ab+.28)*(1-.45*rampa(u,p1,p1+.8));pl=max(0,1-abs(u-c0-.08)/.16)
     ot=132*livre((u-ab)/.30)-10*math.sin(max(0,u-ab-.28)*22)*math.exp(-max(0,u-ab-.28)*7)*(u>ab+.28);O=V(0,y+bq,3.7) if u<b2 else V(-3.7,0,1.6);L=[_campina(),engradado(O,ot,0 if u<b2 else 32,.84,rot('z',9*q0)),poeirao((0,.1,3.0),u-c0,30,3,.5,1.2,'#c9b48a',.34)]
     sr=rampa(u,p0,p1);es=max(0,u-p1);am=min(1,es/.5)*(1.-.35*rampa(u,D-.7,D));tb=am*(15*math.sin(es*3.9)+5*math.sin(es*7.3));tz=am*7*math.sin(es*3.1+1);ol=rampa(u,.75,1.05)*(1-rampa(u,p0,p1))
@@ -437,7 +424,7 @@ def _jogo(u,t,cai_):
     x=(u*1.02+.35)%1.5;k=sm(min(1,x/.42));a=mix(165,55,k*k) if x<.42 else mix(55,165,sm((x-.7)/.7));v=max(0,x-.40);p,mv=no_ar(idle(t,armL=(-110,0,40),armR=(-120,0,-40),thighL=(-40,0,10),shinL=(50,0,0)),(1.5+9*v,3.6+9*v-14*v*v,8+3*v),(-120*v*2,0,-200*v)) if v>0 else (stance(1.),(1.2,0,8));q,_=aventureiro('jovem','novato',p,'medo',mv,186 if v<=0 else 20,t,1.)
     c=dict(G['lua']);c['expo']=1.9;im=tela(join(RUIN,put(giant(t,float(a)),(-2.5,-.4,-3),180),q,burst((1.5,1,8),v,40,'#ffb050',3,14,.3,.6)),(2.5,7.5,46),(-.6,12.6,0),46,c,[(0,6,12,2.2,1.1,.5,16)],t=t,ext=30,cen=(0,8,0)).astype(np.float32);return im*(1-.55*cai_)+np.array([150,14,18],np.float32)*.55*cai_
 def s_quase(u,D,t):
-    e=em_('quase');b1=e('ele')-.12;b2=e('o',1)-.10;ca=rampa(u,e('quase')-.1,e('quase')+.3);tv=quadro_tv(lambda:_jogo(u,t,ca),7.8,5.2,96,64);tv=(tv[0]+V(0,6.6,-3.32),tv[1],tv[2]);fl=1+.10*math.sin(t*23)+.07*math.sin(t*37);cr=mix((.75,.95,1.6),(1.7,.42,.45),ca)*fl;led=put(lum(static((lambda m:(lathe(m,[(0,.07),(.05,.05)],'x',srgb('#ff3a2a'),seg=6),m)[1])(M())),2.4),(4.05,4.18,-1.78),R=rot('x',90));CP=V(-.6,.42,6.2);L=[_sala(),tv,led];lz=[(0,6.4,1.2,*(cr*1.15),11),(0,3.,6.5,*(cr*.55),9),(-9,12,10,.55,.36,.26,16)]
+    e=em_('quase');b1=e('ele')-.12;b2=e('o')-.10;ca=rampa(u,e('quase')-.1,e('quase')+.3);tv=quadro_tv(lambda:_jogo(u,t,ca),7.8,5.2,96,64);tv=(tv[0]+V(0,6.6,-3.32),tv[1],tv[2]);fl=1+.10*math.sin(t*23)+.07*math.sin(t*37);cr=mix((.75,.95,1.6),(1.7,.42,.45),ca)*fl;led=put(lum(static((lambda m:(lathe(m,[(0,.07),(.05,.05)],'x',srgb('#ff3a2a'),seg=6),m)[1])(M())),2.4),(4.05,4.18,-1.78),R=rot('x',90));CP=V(-.6,.42,6.2);L=[_sala(),tv,led];lz=[(0,6.4,1.2,*(cr*1.15),11),(0,3.,6.5,*(cr*.55),9),(-9,12,10,.55,.36,.26,16)]
     if u<b1: z=u/b1;L.append(put(controle(),CP,-24));return tela(join(*L),mix((3.4,6.6,24.),(.9,6.4,18.5),sm(z)),mix((0,5.9,0),(0,6.3,0),z),42,'noite_',lz,t=t,ext=20,cen=(0,5,2))
     if u<b2:   # a mao vai ate o botao e para no meio do caminho
         x=u-b1;z=x/(b2-b1);k=rampa(x,.05,e('tudo')-b1+.05);vo=rampa(u,b2-.42,b2+.2);d=5.2*(1-k)+.62+.10*math.sin(t*3.1)*k+2.2*vo;B=V(4.05,4.55,-1.72);dr=V(-.20,.16,-1);dr/=np.linalg.norm(dr);p=B-dr*d+V(.03*math.sin(t*17)*k,.03*math.cos(t*19)*k,0);L.append(mao_terno(p,t,('apontar','solta',vo),2.1,align(V(0,-1,0),dr)@rot('y',90),'pinca',7.,cor='#5a4660',pele='#c98d62'))
@@ -447,7 +434,7 @@ def s_quase(u,D,t):
 # ---- 16. voltou
 def _dele(t,h=0.,**k): return homem(idle(t*.8,head=(0,0,0),spine=(-2-2*h,0,0)),(0,0,0),0,t,espadas=CALMO,**k)[0]
 def s_voltou(u,D,t):
-    e=em_('voltou');b1=e('só')-.10;b2=e('e')-.14;b2=e('aí')-.18;h=e('voltou')+.02;b3=e('milhares')-.12;b4=e('pra')-.10
+    e=em_('voltou');b1=e('só')-.10;b2=e('aí')-.18;h=e('voltou')+.02;b3=e('milhares')-.12;b4=e('pra')-.10
     if u<b1:   # ergue o pote, de costas, na frente da nevoa
         z=u/b1;a=rampa(u,.05,.75);d=rampa(u,1.0,b1-.05);y=mix(5.4,9.6,a)-(9.6-6.72)*d;zz=mix(1.7,.1,a);p=idle(t*.8,head=(-10*a*(1-d),0,0),spine=(-4*a,0,0));hh=[(n,(s*1.72,y+1.05-.2*d,zz+.15)) for n,s in(('L',1),('R',-1))];q,I_=homem(p,(0,0,7),180,t,pote_=0,hand=hh,maos='aberta',pulso={'L':((0,1,.1),(-1,0,0)),'R':((0,1,.1),(1,0,0))});W=I_['W'];A,b=W['spine'];g=pote();P_=I_['g']((g[0]+V(0,y,zz))@A.T+b)
         pn=.75+.25*a;L=[muro(),porta_nevoa(t,(0,0,1.2),0,8.4,13.,1.,1.05*pn),q,(P_,g[1],g[2]),put(catana('#6b2226'),(-3.0,3.9,7.4),R=eul(0,170,176)),put(catana('#26304a'),(3.0,3.9,7.4),R=eul(0,10,184)),motes(t,50,(0,6,5),(9,12,7),3,'#ffe0a0',.07,1.2)];return tela(join(*L),mix((1.6,6.6,24.),(.2,7.0,20.5),sm(z)),mix((0,5.8,6),(0,6.9,6),z),44,CELA(.35),[(0,6,3.6,2.4*pn,1.75*pn,.85*pn,13),(-5,11,16,1.0,.74,.50,12)],t=t,ext=20,cen=(0,5,6))
@@ -463,7 +450,11 @@ def s_voltou(u,D,t):
     esp=put(catana('#6b2226'),(-3.4,3.9,-.6),R=eul(0,10,176));return tela(join(*arena(),q,esp,petalas(t,90,(0,7,0),(18,16,16),3),motes(t,30,(0,5,3),(8,9,5),4,'#ffd98a',.06,1.2)),mix((.9,3.2,11.6),(-.1,3.6,8.8),sm(z)),mix((0,5.6,0),(-.15,5.9,0),z),58,'florada',[FR(1.1,3,11),(0,3,6,.9*k,.65*k,.35*k,6)],t=t,ext=20,cen=(0,5,0))
 # ---- 17. sua vez: a cena "despertar", com o pote ao lado dele
 def _com_pote(s,q,l):
-    t=s.t;k=1+.12*math.sin(t*11);b=rampa(s.u,_em('sua-vez','até')-.1,_em('sua-vez','até')+.4);o=V(1.75,.1,-.2);g=put(pote(),o,-22);eye=V(0,5,16.5);return join(q,g,brilhinho(o+V(.9,2.5,1.3),max(0,1-abs(s.u-_em('sua-vez','lenda')-.05)/.35),eye,1.5,'#fff0c8',60*s.u)),list(l)+[(o[0]+1.2,3.2,o[2]+2.4,1.25*k*(1+.5*b),.66*k*(1+.5*b),.24*k,4.5),(-4,8,10,.95,.72,.62,15)]
+    t=s.t;k=1+.12*math.sin(t*11);b=rampa(s.real,_em('sua-vez','até')-.1,_em('sua-vez','até')+.4);o=V(1.75,.1,-.2);g=put(pote(),o,-22);eye=V(0,5,16.5);return join(q,g,brilhinho(o+V(.9,2.5,1.3),max(0,1-abs(s.real-_em('sua-vez','lenda')-.05)/.35),eye,1.5,'#fff0c8',60*s.real)),list(l)+[(o[0]+1.2,3.2,o[2]+2.4,1.25*k*(1+.5*b),.66*k*(1+.5*b),.24*k,4.5),(-4,8,10,.95,.72,.62,15)]
+DESPERTA=usa('despertar',com=_com_pote)
+def s_sua_vez(u,D,t):
+    """a cena pronta com o relogio adiantado: ele ja se levanta em 'travado'"""
+    e=em_('sua-vez');U=DESPERTA if hasattr(DESPERTA,'p') else DESPERTA.liga('sua-vez');U.real=u;return U(D*float(np.interp(u,(0,e('travado')-.1,e('vergonha')+.1,D),(.20,.42,.84,1))),D,t)
 # ---- 18. o chapeu no pote; a ultima imagem emenda no gancho
 def s_chapeu(u,D,t):
     e=em_('chapeu-no-pote');tt=u-D;bc=D-1.22;a1=e('sofrer')-.02;h0=e('mais')+.12;p1=e('nome')-.02;c1=e('dele')+.10;d0=e('aqui')-.22;A=arena()
@@ -513,9 +504,44 @@ def titulos(a,name,u,D,t):
             k=min(1,x/(e('milhões')-e('mais')+.1));n=int(329*k**1.8);h=e('milhões');al=1-rampa(u,b1-.08,b1+.12);im=bate(im,str(max(1,n)),270,250,.2 if u<h else u-h,(255,240,214) if u<h else (255,206,96),al,e0=.6);im=bate(im,'MILHÕES',462,120,u-h,(255,206,96),al,e0=1.) if u>=h else im
     return np.clip(im,0,255).astype(np.uint8)
 SC={'pote':s_pote,'a-chefe':s_a_chefe,'fila':s_fila,'aliado':usa('mensagem',ator=_ator_aliado,com=_com_aliado),'senta-ai':s_senta_ai,'danca':s_danca,'proximo':s_proximo,'lenda':s_lenda,'riscos':s_riscos,'entrevista':s_entrevista,'presente':s_presente,'fila-de-fas':s_fila_de_fas,
- 'antes':s_antes,'duas-maos':s_duas_maos,'quase':s_quase,'voltou':s_voltou,'sua-vez':usa('despertar',com=_com_pote),'chapeu-no-pote':s_chapeu}
+ 'antes':s_antes,'duas-maos':s_duas_maos,'quase':s_quase,'voltou':s_voltou,'sua-vez':s_sua_vez,'chapeu-no-pote':s_chapeu}
 EMO={'pote':'dor surpreso','a-chefe':'serio determinado bravo surpreso','fila':'curioso surpreso vazio','aliado':'curioso curioso confiante','senta-ai':'ironico ironico triste vazio','danca':'curioso surpreso','proximo':'feliz','lenda':'curioso feliz','riscos':'serio surpreso','entrevista':'curioso ironico ironico feliz','presente':'curioso feliz','fila-de-fas':'curioso feliz sereno',
  'antes':'sereno serio triste','duas-maos':'triste sereno','quase':'serio surpreso','voltou':'confiante sereno','sua-vez':'sereno confiante','chapeu-no-pote':'curioso curioso feliz ironico'}
+DESC={'pote': 'O Donecker voa na direção da câmera com o número de derrotas girando atrás, bate no chão, DE NOVO cai, e um pé descalço racha a palavra. A câmera sobe até o pote na cabeça.',
+ 'a-chefe': 'Silhueta com lâmina longa num campo de flores. Ela arremessa o Donecker e a vida dela enche; ele acerta um golpe, comemora cedo e a barra enche de novo na cara dele.',
+ 'fila': 'Vista de cima: uma fila que some no horizonte entra numa porta de névoa e é cuspida de volta. O contador trava em 329 MILHÕES. Depois, um caído atrás do outro, até ele.',
+ 'senta-ai': 'O homem do pote faz sinal de sentar. O Donecker duvida, mostra dois dedos, desiste e se senta numa pedra.',
+ 'danca': 'Um plano só, com a câmera girando: treze golpes de luz, e o homem do pote desvia de todos com passos curtos. Dois cortes, e a chefe vira pétalas em cima do Donecker boquiaberto.',
+ 'proximo': 'Ele faz uma reverência, segura o pote, some em pontinhos de luz, e o mesmo pé descalço pisa em outro mundo, na frente de outro caído. Os cortes vão ficando mais rápidos.',
+ 'lenda': 'Aventureiros em volta da fogueira. Um imita o pote com as mãos, todos levantam a mão, e as sombras deles na parede viram a sombra gigante do homem do pote.',
+ 'riscos': 'Riscos de contagem cobrem uma parede enquanto a câmera se afasta: 1.000 e 4.000. Ele faz mais um e sai andando.',
+ 'entrevista': 'O Donecker com um microfone antigo entrevista o homem do pote, que explica com a mão. Uma flecha passa raspando, outra fica no chapéu, e ele dá dois tapinhas no pote.',
+ 'presente': 'Uma caixa com fita cai do céu. Ele abre, sai luz dourada, e ele ergue uma espada maior que ele, quase tombando.',
+ 'fila-de-fas': 'Fãs com bastões de luz chamam por ele. Ele acena, para, e vai até um jogador sozinho no canto, com a espada quebrada, e estende a mão.',
+ 'antes': 'O pote sozinho numa bancada, diante da parede riscada. Os riscos se apagam, o pote some e sobra um homem sentado no chão, de costas. O número 242 é entalhado na pedra.',
+ 'duas-maos': 'De costas, sentado diante de uma névoa fraca. Duas mãos de luz entram, uma de cada lado; ele segura as duas, levanta, e os três entram juntos na névoa.',
+ 'quase': 'Quarto escuro, um chefe gigante na televisão. A mão vai até o botão de desligar, para no meio do caminho, volta e pega o controle do chão.',
+ 'voltou': 'De costas, ele ergue o pote e veste. Por dentro do pote é escuro, até a luz entrar pela borda. O pé pisa, os mundos trocam em volta dele parado, e ele estende a mão para a câmera.',
+ 'sua-vez': 'A cena `despertar` com o relógio adiantado e um pote de barro ao lado da fogueira: ele se levanta e o pote brilha.',
+ 'chapeu-no-pote': 'O Donecker veste o pote, põe o chapéu por cima e aponta para baixo. O homem do pote se inclina para ler, os dois se abaixam, e alguém vem voando: emenda no gancho.'}
+MOMENTO={
+ 'pote':dict(aí='só o som',e='corte: o homem do pote inteiro, contra o sol',aparece='só o som: lâmina',um='só o som: pétalas',pelado='ele solta uma espada e dá dois tapas na barriga',com='corte: perto do pote',pote='o pote escorrega e ele ajeita'),
+ 'a-chefe':dict(e_1='corte: de baixo, ela ergue a lâmina',malenia='só o som: impacto',a_2='só o som: algo enorme acorda',que='corte: a câmera se afasta e mostra as espadas fincadas',cada='corte: o Donecker ataca',acerta='ela acerta e ele voa para fora do quadro',cura='a barra enche',você_1='corte: ele acerta um golpe',tira='só o som: lâmina',vida='ele comemora',erra='corte: ele no ar',passo='só o som: golpe',ela_2='corte: o rosto dele, com ela atrás',enchendo='a barra enche devagar',vida_1='o olhar dele sobe com a barra',novo='a barra completa'),
+ 'fila':dict(trezentos='só o som: contador',milhões='o número trava',e_2='corte: um caído atrás do outro',monte='primeiro caído',dessas='próximo caído',lutas='próximo caído',terminou='próximo caído',igual='próximo caído',chão='só o som: baque',igual_1='ele começa a levantar a cabeça',você='o rosto dele'),
+ 'senta-ai':dict(pronto='corte: perto do Donecker',piada='só o som',morre='ele fecha a mão',dois='dois dedos',mas='corte: ele murcha',você_1='só o som: tema do pote',perdeu='os ombros caem',tanto='ele baixa a cabeça',nem='ele olha para a câmera',discute='ele baixa a cabeça de novo',senta='corte: ele se senta na pedra',deixa='braços cruzados'),
+ 'danca':dict(de_1='primeiro golpe: ele dá um passo para o lado',de_3='segundo golpe: ele se inclina para trás',até='começa a sequência de treze golpes',inteira='último golpe da sequência',derruba='os dois cortes dele',assiste='ela vira pétalas e a câmera chega no rosto do Donecker'),
+ 'proximo':dict(reverência='ele se curva e o pote escorrega',some='ele vira pontinhos de luz',próximo='o pé pisa no segundo mundo',próximo_1='o pé pisa no terceiro mundo',próximo_2='o pé pisa no quarto, e daí os cortes aceleram'),
+ 'lenda':dict(outro='corte: abre para a roda inteira',comigo='todos levantam a mão',em='a câmera sobe e as sombras se juntam',cara='a sombra gigante cresce',pote='a sombra fica inteira',tinha='só o som: tema do pote',lenda='só o som: impacto'),
+ 'riscos':dict(mil='o número 1.000 bate',depois='a câmera se afasta',passou='os riscos disparam para cima',quatro='conta para o texto',mil_1='o número 4.000 bate',quatro_1='corte: ele faz mais um risco e sai andando'),
+ 'entrevista':dict(por='o Donecker leva o microfone à própria boca',ele='corte: o microfone vai para o pote',você='a primeira flecha passa',acertado='a segunda flecha entra no chapéu',acertado_fim='corte: de perto',pote='ele aponta o microfone',dá='primeiro tapinha',sorte='segundo tapinha',sorte_fim='a flecha bate no pote e desvia'),
+ 'presente':dict(e_1='corte: de perto, ele se abaixa até a caixa',mandou='só o som',presente='a tampa abre e sai luz',ele='corte: a câmera se afasta',uma='corte: ele puxa a espada',espada='a espada sobe',verdade='ele balança com o peso'),
+ 'fila-de-fas':dict(ele_1='corte: ele acena de volta',mas='ele para',dizia='corte: o canto, com o jogador sozinho',quem='ele entra andando',estava='só o som: passo',sofrendo='ele estende a mão',verdade='o jogador levanta o rosto'),
+ 'antes':dict(antes='corte: os riscos começam a se apagar',apanhou='corte: de perto, os ombros caem',dela='termina de cair',foram='corte: os riscos contam até 242',duzentas='primeiro algarismo',quarenta='segundo algarismo',duas='terceiro algarismo',tentativas='os riscos param em 242',vencer='ele levanta a cabeça e a luz esquenta'),
+ 'duas-maos':dict(venceu='só o som: brilho',não='só o som: tema terno',foi='ele olha para uma mão',sozinho='olha para a outra',tinha='corte: abre e mostra os dois ajudantes',dois='ele segura as duas mãos',jogadores='ele se levanta',lado='termina de ficar em pé',ajudando='corte: os três entram na névoa'),
+ 'quase':dict(dark='texto DARK SOULS',três='texto III',ele='corte: o botão da televisão',quase='a tela fica vermelha e o texto some',largou='só o som: coração',tudo='a mão para antes do botão',causa='só o som: coração',primeiro='só o som: coração',o='corte: a mão pega o controle do chão'),
+ 'voltou':dict(e='sem uso',só='corte: por dentro do pote',chegou='só o som: coração',aí='corte: o pé levanta',voltou='o pé pisa',milhares='corte: os mundos trocam em volta dele',pra='corte: ele de frente para a câmera',esse='ele estende a mão',alguém_1='o pote inclina'),
+ 'sua-vez':dict(travado='ele começa a se levantar',vergonha='ele termina de ficar em pé',agora='só o som',pedir='só o som: tema terno',até='a luz no pote cresce',lenda='o pote brilha'),
+ 'chapeu-no-pote':dict(sofrer='ele passa o pote para um braço e tira o chapéu',mais='o pote sobe',escreve='só o som',nome='o pote desce na cabeça',dele='o chapéu entra por cima',aqui='ele aponta para baixo, duas vezes',vai='o homem do pote entra inclinado',que='o Donecker olha para ele',pote='só o som: barro')}
 CORTE=.35
 def _ev_danca(d):
     e=em_('danca');f0=e('até')+.02;f1=e('inteira')+.12;hc=e('derruba')+.14;hv=e('assiste');H=[e('de',1)+.02,e('de',3)+.04]
@@ -543,9 +569,9 @@ EV={
  'fila-de-fas':lambda d:[('3d/feira',0,.50,4.4),('3d/barro',em('fila-de-fas','ele',1)+.1,.35),('3d/vento',em('fila-de-fas','dizia'),.35,3.4),('3d/lamento_curto',em('fila-de-fas','dizia')+.05,.22),('3d/pe_descalco',em('fila-de-fas','quem')+.05,.50),('3d/pe_descalco',em('fila-de-fas','estava')+.05,.50),('3d/cura',em('fila-de-fas','verdade')-.05,.30)],
  'antes':_ev_antes,
  'duas-maos':lambda d:[('3d/vento',0,.16,3.),('3d/cura',em('duas-maos','venceu')-.15,.34),('3d/cura',em('duas-maos','sozinho')-.05,.24),('3d/tema_terno',em('duas-maos','não')-.05,.62,4.6),('3d/luz_desce',em('duas-maos','ajudando')-.25,.24,1.7)],
- 'quase':lambda d:[('3d/grilos',0,.22,5.),('3d/passo_gigante',.45,.40),('impact',em('quase','dark')-.03,.60),('3d/passo_gigante',em('quase','três')+.0,.42),('3d/corte_luz2',em('quase','ele')-.35,.40),('3d/coracao',em('quase','largou')+.1,.55),('3d/coracao',em('quase','causa')+.0,.60),('3d/coracao',em('quase','primeiro')+.1,.65),('3d/toc',em('quase','o',1)+.22,.7),('3d/barro',em('quase','o',1)+.55,.35)],
+ 'quase':lambda d:[('3d/grilos',0,.22,5.),('3d/passo_gigante',.45,.40),('impact',em('quase','dark')-.03,.60),('3d/passo_gigante',em('quase','três')+.0,.42),('3d/corte_luz2',em('quase','ele')-.35,.40),('3d/coracao',em('quase','largou')+.1,.55),('3d/coracao',em('quase','causa')+.0,.60),('3d/coracao',em('quase','primeiro')+.1,.65),('3d/toc',em('quase','o')+.22,.7),('3d/barro',em('quase','o')+.55,.35)],
  'voltou':_ev_voltou,
- 'sua-vez':lambda d:[('3d/sopro',em('sua-vez','agora')-.1,.28),('3d/tema_terno',em('sua-vez','pedir')-.1,.42,3.2),('blade',em('sua-vez','lenda')-.05,.42)],
+ 'sua-vez':lambda d:[('3d/sopro',em('sua-vez','agora')-.1,.28),('3d/tema_terno',em('sua-vez','pedir')-.1,.42,3.2),('blade',em('sua-vez','lenda')+.0,.24)],
  'chapeu-no-pote':lambda d:[('3d/barro',.10,.45),('3d/tema_pote',em('chapeu-no-pote','sofrer')-.05,.42,1.4),('whoosh',em('chapeu-no-pote','escreve')-.15,.30),('3d/barro',em('chapeu-no-pote','nome')+.0,1.05),('3d/batida',em('chapeu-no-pote','dele')+.12,.28),('3d/toc',em('chapeu-no-pote','aqui')+.02,.45),('3d/toc',em('chapeu-no-pote','aqui')+.36,.45),('3d/barro',em('chapeu-no-pote','pote')-.25,.55),('3d/petalas_',d-1.3,.55),('whoosh',d-.62,.6),('riser',d-1.15,.35)]}
 def curvas(S,tot):
     """a trilha some quando o tempo volta ("antes") e so retorna de verdade quando ele volta de pote"""

@@ -322,3 +322,10 @@ def abre_visao(q,eye,alvo,r=1.5):
     """tira os pedacinhos soltos (petalas) que passariam entre a camera e o rosto"""
     if q is None: return None
     eye,alvo=V(*eye),V(*alvo);d=alvo-eye;L=np.linalg.norm(d);d/=L;c=q[0].mean(1)-eye;k=c@d;m=(np.linalg.norm(c-k[:,None]*d,axis=1)>r*np.clip(k/L,.15,1.1))|(k>L+.5);return q[0][m],q[1][m],q[2][m]
+from gigantes import flecha_
+def flecha(p,d,s=1.): return put(flecha_(),p,s=s,R=align(V(0,0,1),V(*d)/np.linalg.norm(d)))
+def voa(u,h,a,b,v=.42,s=1.):
+    """flecha que passa por a em u=h vinda de longe, na direcao de b; com o risco no ar"""
+    a,b=V(*a),V(*b);d=(b-a)/np.linalg.norm(b-a);x=(u-h)/v
+    if not -1.2<x<1.3: return None
+    p=a+d*34*x;q=flecha(p,d,s);n=np.cross(d,[0,1,0]);n/=np.linalg.norm(n);T=np.array([[p-d*9,p+n*.07,p-n*.07],[p-d*9,p+V(0,.07,0),p-V(0,.07,0)]]);return join(q,(T,np.tile(srgb('#fff2d8'),(2,1)),np.full(2,1.3)))

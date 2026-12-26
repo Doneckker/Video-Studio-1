@@ -1,7 +1,8 @@
 """Atalhos do video 3D. uso, na raiz do projeto:
   python3 scripts/3d/estudio.py nova <slug>                   cria cenas/<slug>.py com uma cena inicial para cada cena3d do roteiro;
                                                               "<!-- 3D: usa escolha: ... -->" aproveita uma cena pronta (ver planos/README.md)
-  python3 scripts/3d/estudio.py previa <slug> [cena ...]      video inteiro em baixa, com som, e folhas de quadros (2 a 3 min)
+  python3 scripts/3d/estudio.py previa <slug> [cena ...]      video inteiro em baixa, com som, e folhas de quadros (2 a 3 min);
+                                                              no fim, avisa se alguma acao caiu na palavra errada
   python3 scripts/3d/estudio.py final <slug> [cena ...]       video em 1080x1920; com nomes de cena, refaz so elas
   python3 scripts/3d/estudio.py folhas <slug> [video.mp4]     folhas de quadros de um video pronto
   python3 scripts/3d/estudio.py confere <slug> [--fala] [video.mp4]   confere quadros, laco e volume; --fala transcreve e compara com o roteiro
@@ -61,6 +62,18 @@ def monta(slug,tam,ss,pasta,saida,so=()):
     with ThreadPoolExecutor(NP) as ex: list(ex.map(um,sorted(faz,key=lambda i:-n[i])))
     lista=P+'/lista.txt';open(lista,'w').write(''.join(f"file '{arq(i)}'\n" for i in range(len(cs)) if n[i]));mudo=P+'/mudo.mp4'
     roda('ffmpeg','-y','-loglevel','error','-f','concat','-safe',0,'-i',lista,'-c','copy',mudo);roda(sys.executable,AQUI+'/mix.py',slug,mudo,saida);return saida
+def palavras(slug):
+    """a busca e pelo comeco da palavra: avisa quando em('cena','e') acha outra ("empresa") ou quando nao ha tantas"""
+    import film;film.carrega(slug);film.timeline(slug);F=film.pecas.FALAS;t=open(f"{AQUI}/cenas/{slug.replace('-','_')}.py").read();Q=set(re.findall(r"\b_?em\('([^']+)','([^']+)'(?:,(\d+))?\)",t));L=[]
+    for b in re.split(r'\n(?=def )',t):
+        m=re.search(r"\be=em_\('([^']+)'\)",b)
+        if m: Q|={(m[1],p,n) for p,n in re.findall(r"\be\('([^']+)'(?:,(\d+))?\)",b)}
+    for c,p,n in sorted(Q):
+        q=[w for w in F.get(c,()) if w[0].startswith(p)];n=int(n or 0)
+        if c not in F: continue
+        if n>=len(q): L.append(f"{c}: '{p}',{n} nao existe (sao {len(q)}, contando do 0)")
+        elif q[n][0]!=p and any(w[0]==p for w in q): L.append(f"{c}: '{p}',{n} caiu em \"{q[n][0]}\" ({q[n][1]:.2f}s); a palavra inteira e a de numero {[w[0] for w in q].index(p)}")
+    print(f'palavras que disparam acoes: {len(Q)} conferidas'+(', olhar estas:\n  '+'\n  '.join(L) if L else ', todas certas'));return L
 def folhas(slug,v,fps=2,col=12,lin=4):
     """folhas de quadros em sequencia: e assim que se revisa o movimento sem assistir"""
     d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',v],capture_output=True,text=True).stdout);k=col*lin/fps;m=int(np.ceil(d/k));b=os.path.splitext(v)[0]
@@ -174,7 +187,7 @@ if __name__=='__main__':
     if len(sys.argv)<3: sys.exit(__doc__)
     cmd,slug,*r=sys.argv[1:];fim=f'{ROOT}/out/{slug}/{slug}.mp4';vid=next((a for a in r if a.endswith('.mp4')),fim)
     if cmd=='nova': nova(slug)
-    elif cmd=='previa': v=monta(slug,'270x480','1','partes-previa',f'{ROOT}/out/{slug}/previa.mp4',r);folhas(slug,v)
+    elif cmd=='previa': v=monta(slug,'270x480','1','partes-previa',f'{ROOT}/out/{slug}/previa.mp4',r);folhas(slug,v);palavras(slug)
     elif cmd=='final': confere(slug,monta(slug,'1080x1920','1.5','partes',fim,r))
     elif cmd=='folhas': folhas(slug,vid)
     elif cmd=='planos': planos(slug)

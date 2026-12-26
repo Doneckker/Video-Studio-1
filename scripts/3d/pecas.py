@@ -680,3 +680,10 @@ def corda(a,b,k,t,cai_=.9,c='#c9a56a'):
 def mao_do_ceu(o,t,pose='pinca',s=6.):
     """mao gigante que desce das nuvens: a ponta dos dedos fica em o. Manga azul com barra dourada"""
     T,tp=mao(-1,dedos(pose,t,.15));p0=(tp[3][0]+tp[4][0])/2;T=(T-p0)*s;q=(T,np.tile(srgb('#e9b48a'),(len(T),1))*(.9+.2*don.np.random.default_rng(1).random((len(T),1))),np.zeros(len(T)));m=M();c=(V(-1.12,6.3,0)+rot('z',-13)@V(0,-2.0,0)-p0)*s;az,ou=srgb('#34506e'),srgb('#d9a13c');lathe(m,[(0,2.3),(1.6,2.7),(30,5.4)],'x',az,c,rot('z',-13)@I,seg=10,cap=(1,0));lathe(m,[(-.2,2.5),(1.3,2.9)],'x',ou,c,rot('z',-13),seg=10,cap=(0,0));a=static(m);return join((q[0]+V(*o),q[1],q[2]),(a[0]+V(*o),a[1],a[2]))
+def limpo(d,c): g=dict(G[c]);f=g['fog'];g['fog']=(f[0],d,f[2],f[3]);return g   # o mesmo clima com menos nevoa, para camera longe
+def rota(L,u):
+    """[(instante, valor)] com chegada macia"""
+    if u<=L[0][0]: return np.array(L[0][1],float)
+    for (a,p),(b,q) in zip(L,L[1:]):
+        if u<b: return mix(p,q,sm((u-a)/(b-a)))
+    return np.array(L[-1][1],float)
