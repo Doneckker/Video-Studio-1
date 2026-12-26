@@ -21,8 +21,11 @@ Antes de produzir, dizer ao dono quais cenas serão reaproveitadas e quais serã
 
 Aplicar já no próximo vídeo 3D e riscar daqui quando estiver feito.
 
-- **NPC importante parecido com o original.** Pedido feito ao aprovar o vídeo do Bloodborne, em que o Padre Gascoigne saiu
-  genérico demais. Quem conhece o jogo precisa reconhecer o personagem na hora. Ver "NPCs importantes".
+Nenhum pedido em aberto.
+
+- **Vale sempre: NPC importante parecido com o original.** Pedido no vídeo do Bloodborne (Padre Gascoigne genérico) e repetido no do homem do pote, em que a
+  Malenia saiu como uma silhueta qualquer. Quem conhece o jogo precisa reconhecer o personagem na hora. **Se o roteiro disser o contrário** ("silhueta", "sem copiar o
+  desenho"), perguntar ao dono antes de modelar. Ver "NPCs importantes".
 
 Já atendidos e valendo para todos os vídeos: dedos que se movem ("Mãos"), figurantes trabalhados ("Figurantes") e olhos
 brilhando no tamanho e no formato dos olhos do personagem ("Olhos acesos").
@@ -89,9 +92,10 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `estudio.py` | Atalhos: rascunho das cenas, prévia, final, folhas de quadros, conferência, catálogo e comparação com o GitHub |
 | `cenas/<slug>.py` | Tudo que é de um vídeo só: cenas (`SC`), emoções (`EMO`), textos (`titulos`) e som (`EV`, `curvas`, `CORTE`) |
 | `planos/` | Catálogo das cenas prontas de cada vídeo, com fotos, momentos e som (gerado por `estudio.py planos`) |
-| `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão, corpo virando fera e 8 trajes de aventureiro (`TRAJES`) |
+| `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão, corpo virando fera e 8 trajes de aventureiro (`TRAJES`). NPC com nome: `malenia` |
 | `bichos.py` | A raposinha do Donecker, cachorro e gato: poses, caras, rabo e cachecol. Também a praga (`doente`, `praga`) e quem cai em ossinhos (`cai`, `ergue`), e o cavalo, com passo, galope, empinada e o Donecker montado |
 | `gigantes.py` | Gigante de pedra que anda, senta, cai e vira morro; baleia do céu; garota do véu; Donecker de sombra, com chifres; fumaça, feixe de luz, poeira, confete, arco, chave e cadeado; vale, deserto, ponte longa, penhasco, salão das estátuas e saleta |
+| `duelo.py` | O homem do pote (só o personagem do jogo, nunca o rosto), rastro de golpe (`talho`), pétalas, texto em 3D que racha, campo de flores, porta de névoa, parede de riscos, barra de vida, corpo no ar e de bruços, chapéu solto, microfone e caixa de presente |
 | `lugares.py` | Praça de feira, cidade vista de cima, templo na selva, estrada com cidade murada, rua e prédio de hoje, escritório, corredor, porão, palco, loja e mapa de mesa, e os climas deles |
 | `objetos.py` | Caixa de jogo com brasa, lixeira, mão de terno, gravata, contrato, relógio, controle, gaiola, teias, castelo de blocos, o escritório cheio de gente, texto preso a um ponto da cena (`nome_no`) e imagem com defeito (`rasga`) |
 | `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes |
@@ -100,7 +104,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso e sempre que muda |
 | `align.py` | Alinha o áudio da narração ao roteiro e mede a abertura da boca |
 | `mix.py` | Junta vídeo, narração, trilha e efeitos, e acerta o volume final |
-| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha, o lamento (triste, curto e alegre) e o piano original. `sons.py toc vidro` refaz só esses |
+| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha, o lamento (triste, curto e alegre), o tema do homem do pote (`tema_pote`, engraçado, e `tema_terno`) e o piano original. `sons.py toc vidro` refaz só esses |
 | `modelo.py`, `catalogo.py` | Geram `modelo.png` e `catalogo.png` |
 
 Também dá para usar uma peça que ficou no arquivo de outro vídeo: `from cenas.dark_souls_lenha import templo`.
@@ -172,6 +176,19 @@ Parado, o Donecker mexe os dedos sozinho, e a mão abre nos gestos da fala. Para
 - `fumaca([pontos],t,n,tamanho)` anda por um caminho. Perto da câmera, tamanho até .17: acima disso parecem caixas.
 - `poeirao(...,grao=.5)` diminui as pedras sem diminuir a nuvem. Usar sempre que a câmera estiver a menos de 20 do baque.
 
+### Duelo e homem do pote
+
+    q,I_=homem(idle(t),(0,0,0),0,t,espadas=dict(R=((-.35,-1,.3),0),L=((.35,-1,.3),180)))   # direção de cada lâmina e giro
+    b,Ib=malenia(idle(t),(0,0,-4),0,t,1.6,espada=(-.35,-1,.35),vento=1.2)                   # Malenia (povo.py): a lâmina fica na mão direita
+    L+=[talho(centro,olha_para(olho,centro,30),5,-20,200,u-h+.08,.34),petalas(t,120,(0,8,-2),(26,18,26))]
+    D_=letras('DE NOVO',2.5,1.1,'#c2242c',cacos=4);L.append(racham(D_,u-pisada,(0,3,5)))     # texto em pé que racha embaixo do pé
+
+- `homem(...,pote_=0)` é ele sem o pote: só de costas. `tomba=nivel(pose,giro)` deixa o pote reto mesmo com o corpo inclinado; essa é a graça dele.
+- Ele nunca tem pressa: `idle(t*.8)`, passos curtos e nada de reação a susto.
+- `no_ar(pose,centro,giro)` gira o corpo em volta da barriga e `de_brucos(t)` é o estatelado no chão. Derrota sem violência: voar para fora do quadro.
+- `abre_visao(q,olho,rosto,r)` tira as pétalas que passariam na frente do rosto.
+- `rota([(tempo,ponto),...],u)` leva alguém por uma lista de pontos, com partida e chegada suaves.
+
 ### Cair em ossinhos e levantar
 
     L.append(cai(malha,u-hora,(x,0,z),t,rumo,i))       # tomba e vira um montinho de ossos de brinquedo
@@ -204,6 +221,8 @@ Vale para quem tem nome e peso na história (chefe, mercador, família de algué
 4. **Mostrar ao dono antes do render final:** a foto do NPC ao lado da lista de traços.
 5. **Guardar** em `povo.py` com o nome do personagem e foto em `catalogo.py`.
 
+Exemplo pronto: `malenia`, com os sete traços em `productions/elden-ring-pote/checagem.md`. A imagem da Wikipédia abre daqui; as wikis de fãs, não.
+
 Padre Gascoigne, para quando ele voltar: homem grande, de chapéu, com faixas cobrindo os olhos, machado de caçador em uma mão
 e arma de fogo na outra; com metade da vida, vira fera. Barba, cabelo e lenço ainda precisam ser conferidos em imagem
 oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixinha`, `cemiterio` e `lembrou` em outro vídeo de Bloodborne.
@@ -224,7 +243,7 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Gola e chapéu escondem o rosto.** Com ele ajoelhado ou de cabeça baixa, descer a câmera até a altura do peito.
 - **Objeto na mão:** virar a frente dele para a câmera e segurar abaixo do queixo. De costas, a tampa tapa o rosto.
 - **Primeira pessoa:** `sem` com `head` e `cape` deixa só os braços. Foi assim que ele tocou a caixinha.
-- **Neblina e câmera longe não combinam.** Quando `perto` ou `alto` afastam a câmera, usar um clima com menos neblina.
+- **Neblina e câmera longe não combinam.** Quando `perto` ou `alto` afastam a câmera, usar um clima com menos neblina: `limpo(.004,'florada')` é o mesmo clima com a neblina que você quiser.
 - **Legenda fica a 72% da altura.** O que importa na cena precisa estar acima disso.
 - **Passagem escura não apaga tudo.** Escurecer a até 45% da luz; quadro preto no meio do vídeo parece defeito e o `confere` acusa.
 - **Não mexer nos `.py` com o `final` rodando.** Cada cena lê o código de novo e a conferência do fim usa os volumes antigos. Se mexer, rodar `confere` outra vez.
@@ -244,6 +263,17 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Corte dentro de cena pronta:** a função de `ator` pode mudar `s.giro`, `s.perto` e `s.alto` conforme `s.u` e devolver `None`. Uma cena de 11 segundos ganhou
   três enquadramentos assim (`_cam_ninguem`).
 - **Palavra curta em `em()`** acha a errada: "e" encontra "ele" e "o" encontra "oitenta". Usar a palavra seguinte.
+- **Quem bate e quem ajuda precisa ficar claro no primeiro segundo.** No gancho do vídeo do pote, o homem do pote pisava ao lado do Donecker caído, e parecia que era ele quem
+  tinha derrubado o Donecker. Mostrar o vilão dando o golpe no mesmo quadro, e o amigo entrando entre os dois ou estendendo a mão. Lâmina de amigo não aponta para quem está no chão.
+- **Personagem contra o sol some.** Pôr uma luz perto dele, do lado da câmera (`LUZ_M` nas cenas do pote), além da luz geral.
+- **`e('de')` também acha "desvia".** A busca é pelo começo da palavra. Antes de usar `e('de',1)`, contar todas as palavras da cena que começam assim. Três cortes caíram na palavra
+  errada no vídeo do pote por causa disso. Agora a prévia confere todas no fim e diz qual número usar ("palavras que disparam ações").
+- **Braço levantado troca o lado do giro:** com `armR` perto de -160, para abrir o braço direito para fora o terceiro número é positivo. Com cabeça grande, `hand=` em
+  (-2.15, 8.45, .55) é mais garantido: a mão aparece ao lado da cabeça.
+- **Dois lutando de lado:** quem está na frente tapa o outro. Deixar 3 de distância, a câmera andando em volta e o rastro do golpe maior que os corpos. Lâmina comprida parada
+  aponta para o chão, senão parece espetar quem está atrás.
+- **Letra com til ou acento embaixo de número grande:** descer uns 30, senão o número cobre o til.
+- **Contar no desenho o que a voz diz:** os 242 riscos estão mesmo lá. Quem pausar para contar vai achar o número certo.
 - **Conferir antes do final:** texto grande que entra com zoom pode cortar nas bordas por um instante; figurante que passa na frente tapa o Donecker; câmera
   parada por 4 segundos cansa; e fundo aceso atrás dele deixa o rosto escuro. Os quatro passaram no vídeo do Demon's Souls.
 - **Mudar peça de arquivo sem mudar a imagem:** o nome da função com `@unico` define o sorteio das cores. Trocou o nome, muda o desenho; por isso `_porao` tem o

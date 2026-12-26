@@ -27,32 +27,6 @@ O `estudio.py nova` monta a cena. Momento que não for dito fica na mesma propor
 Depois de cada vídeo, `python3 scripts/3d/estudio.py planos <slug>` coloca as cenas novas aqui.
 Se uma cena nova fizer o mesmo que uma daqui, fica só a melhor: ver "No fim de cada vídeo" no [README do 3D](../README.md).
 
-## quarenta-e-oito
-
-![Tres momentos de cada cena](quarenta-e-oito.png)
-
-| Cena | O que acontece | Segundos | Momentos, na ordem, e o que disparam | Som |
-| --- | --- | --- | --- | --- |
-| `queda` | O gigante acerta o Donecker, ele voa e cai. Texto "VOCÊ MORREU". | livre | nenhum: acompanha a duração | só trilha |
-| `contador` | Mortes em sequência, em ângulos diferentes, com um número grande que sobe. | livre | nenhum: acompanha a duração | sim |
-| `despertar` | Ele acorda deitado no acampamento e se levanta. | livre | nenhum: acompanha a duração | só trilha |
-| `fogueira` | Sentado perto da fogueira, contando a história. A câmera dá a volta. | livre | nenhum: acompanha a duração | só trilha |
-| `maldicao` | Um anel de fogo gira atrás dele. Ele cai e levanta várias vezes. | livre | nenhum: acompanha a duração | só trilha |
-| `preco` | Fila de Doneckers perdendo a cor, um depois do outro. | livre | nenhum: acompanha a duração | só trilha |
-| `vazios` | Ele no meio de uma multidão de encapuzados que vagam sem rumo. | livre | nenhum: acompanha a duração | só trilha |
-| `nome` | Rosto de um encapuzado sem vida que, por um instante, volta a ter cor. | livre | nenhum: acompanha a duração | só trilha |
-| `pergunta` | Ele olha para a câmera e faz uma pergunta, com encapuzados ao fundo. | livre | nenhum: acompanha a duração | só trilha |
-| `motivo` | Quase apagada, a fogueira cresce e ele se levanta. | livre | nenhum: acompanha a duração | sim |
-| `guerreiro` | Ele encontra um guerreiro sentado que ri. No fim, o guerreiro aparece perdido nas ruínas. | livre | nenhum: acompanha a duração | só trilha |
-| `tela` | Ele cai dentro de uma televisão numa sala escura, e a tela desliga. | livre | nenhum: acompanha a duração | sim |
-| `parado` | Ele perde a cor, imóvel. A câmera se afasta e tudo escurece. | livre | nenhum: acompanha a duração | só trilha |
-| `neve` | Carro atolado na neve. Três encapuzados chegam e empurram. | livre | nenhum: acompanha a duração | só trilha |
-| `sumiram` | O carro sobe a ladeira e os três somem na neve. | livre | nenhum: acompanha a duração | só trilha |
-| `ajuda` | Dois aliados de luz surgem ao lado dele diante do gigante. | livre | nenhum: acompanha a duração | só trilha |
-| `mensagem` | Sentado na fogueira, vê um aliado de luz, levanta e saca a espada. | livre | nenhum: acompanha a duração | sim |
-| `quarenta-e-oito` | Close decidido. Depois corre, salta e ataca o gigante. | livre | nenhum: acompanha a duração | sim |
-| `final` | De pé no acampamento, fala com o público e segura o chapéu. Olhos vermelhos se abrem no escuro. | livre | nenhum: acompanha a duração | só trilha |
-
 ## dark-souls-lenha
 
 ![Tres momentos de cada cena](dark-souls-lenha.png)
@@ -163,3 +137,53 @@ Se uma cena nova fizer o mesmo que uma daqui, fica só a melhor: ver "No fim de 
 | `acorda` | Close na mão da garota: os dedos se mexem. Ela se senta coberta pelo véu, e no chão do salão só ficaram a espada e a rédea. | 7.1 | `cumpre`: os dedos se mexem<br>`promessa`: a luz aumenta<br>`garota`: corte: ela inteira<br>`abre`: ela começa a se sentar<br>`olhos`: sentada, olha em volta<br>`só`: corte: a câmera desce até a espada e a rédea | sim |
 | `cavalo-volta` | Porta do salão contra a luz, e o cavalo entra mancando. Ele encosta o focinho na mão do Donecker. | 4.4 | `ele`: só o som: relincho ao longe<br>`volta`: corte: de lado, e começa a melodia em tom alegre<br>`mas`: ele estende a mão e sorri<br>`volta_1`: o focinho encosta na mão | sim |
 | `sim-ou-nao` | Montado no cavalo, ele oferece SIM numa mão e NÃO na outra. O morro atrás se levanta, ele pula para o ombro do gigante, e emenda no gancho. | 6.3 | `sim`: SIM na mão direita<br>`não`: NÃO na mão esquerda | sim |
+
+## quarenta-e-oito
+
+![Tres momentos de cada cena](quarenta-e-oito.png)
+
+| Cena | O que acontece | Segundos | Momentos, na ordem, e o que disparam | Som |
+| --- | --- | --- | --- | --- |
+| `queda` | O gigante acerta o Donecker, ele voa e cai. Texto "VOCÊ MORREU". | livre | nenhum: acompanha a duração | só trilha |
+| `contador` | Mortes em sequência, em ângulos diferentes, com um número grande que sobe. | livre | nenhum: acompanha a duração | sim |
+| `despertar` | Ele acorda deitado no acampamento e se levanta. | livre | nenhum: acompanha a duração | só trilha |
+| `fogueira` | Sentado perto da fogueira, contando a história. A câmera dá a volta. | livre | nenhum: acompanha a duração | só trilha |
+| `maldicao` | Um anel de fogo gira atrás dele. Ele cai e levanta várias vezes. | livre | nenhum: acompanha a duração | só trilha |
+| `preco` | Fila de Doneckers perdendo a cor, um depois do outro. | livre | nenhum: acompanha a duração | só trilha |
+| `vazios` | Ele no meio de uma multidão de encapuzados que vagam sem rumo. | livre | nenhum: acompanha a duração | só trilha |
+| `nome` | Rosto de um encapuzado sem vida que, por um instante, volta a ter cor. | livre | nenhum: acompanha a duração | só trilha |
+| `pergunta` | Ele olha para a câmera e faz uma pergunta, com encapuzados ao fundo. | livre | nenhum: acompanha a duração | só trilha |
+| `motivo` | Quase apagada, a fogueira cresce e ele se levanta. | livre | nenhum: acompanha a duração | sim |
+| `guerreiro` | Ele encontra um guerreiro sentado que ri. No fim, o guerreiro aparece perdido nas ruínas. | livre | nenhum: acompanha a duração | só trilha |
+| `tela` | Ele cai dentro de uma televisão numa sala escura, e a tela desliga. | livre | nenhum: acompanha a duração | sim |
+| `parado` | Ele perde a cor, imóvel. A câmera se afasta e tudo escurece. | livre | nenhum: acompanha a duração | só trilha |
+| `neve` | Carro atolado na neve. Três encapuzados chegam e empurram. | livre | nenhum: acompanha a duração | só trilha |
+| `sumiram` | O carro sobe a ladeira e os três somem na neve. | livre | nenhum: acompanha a duração | só trilha |
+| `ajuda` | Dois aliados de luz surgem ao lado dele diante do gigante. | livre | nenhum: acompanha a duração | só trilha |
+| `mensagem` | Sentado na fogueira, vê um aliado de luz, levanta e saca a espada. | livre | nenhum: acompanha a duração | sim |
+| `quarenta-e-oito` | Close decidido. Depois corre, salta e ataca o gigante. | livre | nenhum: acompanha a duração | sim |
+| `final` | De pé no acampamento, fala com o público e segura o chapéu. Olhos vermelhos se abrem no escuro. | livre | nenhum: acompanha a duração | só trilha |
+
+## elden-ring-pote
+
+![Tres momentos de cada cena](elden-ring-pote.png)
+
+| Cena | O que acontece | Segundos | Momentos, na ordem, e o que disparam | Som |
+| --- | --- | --- | --- | --- |
+| `pote` | A Malenia acerta o Donecker, que voa na direção da câmera, bate no chão, e DE NOVO cai. Ele risca o sinal de ajuda, ela arma o último golpe, e o homem do pote surge entre os dois, bloqueia e empurra ela. Depois, ele inteiro e de perto. | 8.8 | `mesmo`: corte: de baixo, ela vem andando<br>`chefe`: só o som: passo dela<br>`aí`: corte: o rosto dele, com ela atrás armando o golpe<br>`pede`: ele risca o sinal de ajuda, que acende<br>`aparece`: corte: o homem do pote bloqueia a lâmina<br>`um`: corte: ele inteiro, com ela recuada atrás<br>`pelado`: ele solta uma espada e dá dois tapas na barriga<br>`com`: corte: perto do pote<br>`pote`: o pote escorrega e ele ajeita | sim |
+| `a-chefe` | A Malenia num campo de flores e espadas fincadas. Ela arremessa o Donecker e a vida dela enche; ele acerta um golpe, comemora cedo e a barra enche de novo na cara dele. | 13.5 | `e_1`: corte: de baixo, ela ergue a lâmina<br>`malenia`: só o som: impacto<br>`a_2`: só o som: algo enorme acorda<br>`que`: corte: a câmera se afasta e mostra as espadas fincadas<br>`cada`: corte: o Donecker ataca<br>`acerta`: ela acerta e ele voa para fora do quadro<br>`cura`: a barra enche<br>`você_1`: corte: ele acerta um golpe<br>`tira`: só o som: lâmina<br>`vida`: ele comemora<br>`erra`: corte: ele no ar<br>`passo`: só o som: golpe<br>`ela_2`: corte: o rosto dele, com ela atrás<br>`enchendo`: a barra enche devagar<br>`vida_1`: o olhar dele sobe com a barra<br>`novo`: a barra completa | sim |
+| `fila` | Vista de cima: uma fila que some no horizonte entra numa porta de névoa e é cuspida de volta. O contador trava em 329 MILHÕES. Depois, um caído atrás do outro, até ele. | 9.6 | `trezentos`: só o som: contador<br>`milhões`: o número trava<br>`e_2`: corte: um caído atrás do outro<br>`monte`: primeiro caído<br>`dessas`: próximo caído<br>`lutas`: próximo caído<br>`terminou`: próximo caído<br>`igual`: próximo caído<br>`chão`: só o som: baque<br>`igual_1`: ele começa a levantar a cabeça<br>`você`: o rosto dele | sim |
+| `senta-ai` | O homem do pote faz sinal de sentar. O Donecker duvida, mostra dois dedos, desiste e se senta numa pedra. | 8.6 | `pronto`: corte: perto do Donecker<br>`piada`: só o som<br>`morre`: ele fecha a mão<br>`dois`: dois dedos<br>`mas`: corte: ele murcha<br>`você_1`: só o som: tema do pote<br>`perdeu`: os ombros caem<br>`tanto`: ele baixa a cabeça<br>`nem`: ele olha para a câmera<br>`discute`: ele baixa a cabeça de novo<br>`senta`: corte: ele se senta na pedra<br>`deixa`: braços cruzados | sim |
+| `danca` | Um plano só, com a câmera girando: treze golpes de luz, e o homem do pote desvia de todos com passos curtos. Dois cortes, e a chefe vira pétalas em cima do Donecker boquiaberto. | 11.3 | `de_1`: primeiro golpe: ele dá um passo para o lado<br>`de_3`: segundo golpe: ele se inclina para trás<br>`até`: começa a sequência de treze golpes<br>`inteira`: último golpe da sequência<br>`derruba`: os dois cortes dele<br>`assiste`: ela vira pétalas e a câmera chega no rosto do Donecker | sim |
+| `proximo` | Ele faz uma reverência, segura o pote, some em pontinhos de luz, e o mesmo pé descalço pisa em outro mundo, na frente de outro caído. Os cortes vão ficando mais rápidos. | 6.1 | `reverência`: ele se curva e o pote escorrega<br>`some`: ele vira pontinhos de luz<br>`próximo`: o pé pisa em outro mundo e ele estende a mão para um caído<br>`próximo_1`: o pé pisa no terceiro mundo<br>`próximo_2`: o pé pisa no quarto, e daí os cortes aceleram | sim |
+| `lenda` | Aventureiros em volta da fogueira. Um imita o pote com as mãos, todos levantam a mão, e as sombras deles na parede viram a sombra gigante do homem do pote. | 7.0 | `outro`: corte: abre para a roda inteira<br>`comigo`: todos levantam a mão<br>`em`: a câmera sobe e as sombras se juntam<br>`cara`: a sombra gigante cresce<br>`pote`: a sombra fica inteira<br>`tinha`: só o som: tema do pote<br>`lenda`: só o som: impacto | sim |
+| `riscos` | Riscos de contagem cobrem uma parede enquanto a câmera se afasta: 1.000 e 4.000. Ele faz mais um e sai andando. | 6.3 | `mil`: o número 1.000 bate<br>`depois`: a câmera se afasta<br>`passou`: os riscos disparam para cima<br>`quatro`: conta para o texto<br>`mil_1`: o número 4.000 bate<br>`quatro_1`: corte: ele faz mais um risco e sai andando | sim |
+| `entrevista` | O Donecker com um microfone antigo entrevista o homem do pote, que explica com a mão. Uma flecha passa raspando, outra fica no chapéu, e ele dá dois tapinhas no pote. | 7.3 | `por`: o Donecker leva o microfone à própria boca<br>`ele`: corte: o microfone vai para o pote<br>`você`: a primeira flecha passa<br>`acertado`: a segunda flecha entra no chapéu<br>`acertado_fim`: corte: de perto<br>`pote`: ele aponta o microfone<br>`dá`: primeiro tapinha<br>`sorte`: segundo tapinha<br>`sorte_fim`: a flecha bate no pote e desvia | sim |
+| `presente` | Uma caixa com fita cai do céu. Ele abre, sai luz dourada, e ele ergue uma espada maior que ele, quase tombando. | 6.0 | `e_1`: corte: de perto, ele se abaixa até a caixa<br>`mandou`: só o som<br>`presente`: a tampa abre e sai luz<br>`ele`: corte: a câmera se afasta<br>`uma`: corte: ele puxa a espada<br>`espada`: a espada sobe<br>`verdade`: ele balança com o peso | sim |
+| `fila-de-fas` | Fãs com bastões de luz chamam por ele. Ele acena, para, e vai até um jogador sozinho no canto, com a espada quebrada, e estende a mão. | 8.0 | `ele_1`: corte: ele acena de volta<br>`mas`: ele para<br>`dizia`: corte: o canto, com o jogador sozinho<br>`quem`: ele entra andando<br>`estava`: só o som: passo<br>`sofrendo`: ele estende a mão<br>`verdade`: o jogador levanta o rosto | sim |
+| `antes` | O pote sozinho numa bancada, diante da parede riscada. Os riscos se apagam, o pote some e sobra um homem sentado no chão, de costas. O número 242 é entalhado na pedra. | 10.3 | `antes`: corte: os riscos começam a se apagar<br>`apanhou`: corte: de perto, os ombros caem<br>`dela`: termina de cair<br>`foram`: corte: os riscos contam até 242<br>`duzentas`: primeiro algarismo<br>`quarenta`: segundo algarismo<br>`duas`: terceiro algarismo<br>`tentativas`: os riscos param em 242<br>`vencer`: ele levanta a cabeça e a luz esquenta | sim |
+| `duas-maos` | De costas, sentado diante de uma névoa fraca. Duas mãos de luz entram, uma de cada lado; ele segura as duas, levanta, e os três entram juntos na névoa. | 6.3 | `venceu`: só o som: brilho<br>`não`: só o som: tema terno<br>`foi`: ele olha para uma mão<br>`sozinho`: olha para a outra<br>`tinha`: corte: abre e mostra os dois ajudantes<br>`dois`: ele segura as duas mãos<br>`jogadores`: ele se levanta<br>`lado`: termina de ficar em pé<br>`ajudando`: corte: os três entram na névoa | sim |
+| `quase` | Quarto escuro, um chefe gigante na televisão. A mão vai até o botão de desligar, para no meio do caminho, volta e pega o controle do chão. | 6.6 | `dark`: texto DARK SOULS<br>`três`: texto III<br>`ele`: corte: o botão da televisão<br>`quase`: a tela fica vermelha e o texto some<br>`largou`: só o som: coração<br>`tudo`: a mão para antes do botão<br>`causa`: só o som: coração<br>`primeiro`: só o som: coração<br>`o`: corte: a mão pega o controle do chão | sim |
+| `voltou` | De costas, ele ergue o pote e veste. Por dentro do pote é escuro, até a luz entrar pela borda. O pé pisa, os mundos trocam em volta dele parado, e ele estende a mão para a câmera. | 8.4 | `só`: corte: por dentro do pote<br>`chegou`: só o som: coração<br>`aí`: corte: o pé levanta<br>`voltou`: o pé pisa<br>`milhares`: corte: os mundos trocam em volta dele<br>`pra`: corte: ele de frente para a câmera<br>`esse`: ele estende a mão<br>`alguém_1`: o pote inclina | sim |
+| `sua-vez` | A cena `despertar` com o relógio adiantado e um pote de barro ao lado da fogueira: ele se levanta e o pote brilha. | 6.0 | `travado`: ele começa a se levantar<br>`agora`: só o som<br>`pedir`: só o som: tema terno<br>`vergonha`: ele termina de ficar em pé<br>`até`: a luz no pote cresce<br>`lenda`: o pote brilha | sim |
+| `chapeu-no-pote` | O Donecker veste o pote, põe o chapéu por cima e aponta para baixo. O homem do pote se inclina para ler, os dois se abaixam, e alguém vem voando: emenda no gancho. | 7.2 | `sofrer`: ele passa o pote para um braço e tira o chapéu<br>`mais`: o pote sobe<br>`escreve`: só o som<br>`nome`: o pote desce na cabeça<br>`dele`: o chapéu entra por cima<br>`aqui`: ele aponta para baixo, duas vezes<br>`vai`: o homem do pote entra inclinado<br>`que`: o Donecker olha para ele<br>`pote`: só o som: barro | sim |
