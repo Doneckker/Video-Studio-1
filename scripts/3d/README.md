@@ -357,7 +357,12 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 ## Thumbs (YouTube Shorts e TikTok)
 
 `python3 scripts/3d/thumbs/<video>.py <pasta de saida>` gera `thumb-shorts.png`, `thumb-tiktok.png` (1080x1920) e `simulacao-cortes.png`.
-`thumbs/base.py` tem os textos, a faixa e a simulação; cada vídeo tem um arquivo com a cena (exemplo: `thumbs/sekiro.py`, com aldeia japonesa, portal e lanternas).
+`thumbs/base.py` tem os textos, a faixa e a simulação; cada vídeo tem um arquivo com a cena (exemplo: `thumbs/sekiro.py`).
+
+- **Usar os modelos do vídeo:** personagens, cenário e objetos que o vídeo já criou (`japao.py`, `povo.py`, `cenas/<slug>.py`), para a thumb e o vídeo mostrarem a mesma coisa.
+- **A letra segue o tema do vídeo** (pedido do dono, vale sempre). `TEMAS`, em `thumbs/base.py`, liga cada tema às fontes: `japao` é pincelada de tinta (Protest Revolution e Potta One),
+  `medieval` é a do canal (Cinzel e Alegreya Sans). Tema novo: baixar fonte livre (OFL) que tenha `Ê`, `Ã` e `Ç`, guardar em `public/fonts` com a licença e acrescentar a linha.
+- **Chamativa:** rosto grande, uma cor forte e lisa atrás dele (no Sekiro, a lua vermelha), poucos elementos, e a ação no meio (aqui, a vida dos doentes entrando nas mãos dele).
 
 Pedidos do dono: nome do jogo no topo, uma palavra bem grande que dê curiosidade, faixa vermelha com frase curta e um cenário que conte a história.
 O texto não repete o título. Sem borda desfocada e sem barra preta. No Shorts só aparece de y 150 a 1770; no TikTok, o que importa fica de y 240 a 1680.
