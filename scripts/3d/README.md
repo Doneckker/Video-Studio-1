@@ -106,6 +106,8 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `pistas.py` | Peças de mistério: colar que brilha (na mão, no pescoço ou solto), sombra de quem não é retratado, microfone de haste, balcão com presentes, chave, bomba, anel, luneta, etiqueta, porta com grade, tesouro, chefão, quadro de detetive com fio vermelho, pergaminho, monte de papéis, cofre, calendário que vira, golem de cristal, portal, lago, portão de encaixe e letras soltas |
 | `japao.py` | Japão medieval na neve: vila com janelas que se apagam uma a uma, templo por fora e por dentro, portão vermelho, ponte, porta de papel, lanternas, budas, barraca e mesinha de chá. Também a tosse com fumacinha, quem senta sobre os joelhos, o braço de madeira, o fio de luz, a bolsa que tosse, a gota, o vidrinho, plaquinhas e balões de conversa |
 | `lugares.py` | Praça de feira, cidade vista de cima, templo na selva, estrada com cidade murada, rua e prédio de hoje, escritório, corredor, porão, palco, loja e mapa de mesa, e os climas deles |
+| `cabelo.py` | Cabelo e barba em mechas, do Donecker e da gente de `povo.py`. Cortes: curto, bagunçado, longo, coque, tranças, juba, rabo e careca. A peça básica é `mecha(m, curva, largura, Tons(cor), sorteio)` |
+| `confere_cabelo.py` | Procura pele aparecendo onde devia ter cabelo, de todos os lados, no Donecker e em cada personagem. Rodar sempre que mexer em cabelo ou criar personagem |
 | `objetos.py` | Caixa de jogo com brasa, lixeira, mão de terno, gravata, contrato, relógio, controle, gaiola, teias, castelo de blocos, o escritório cheio de gente, texto preso a um ponto da cena (`nome_no`) e imagem com defeito (`rasga`) |
 | `moderno.py` | Mundo real: caixa de jogo de plástico com capa impressa, que abre com encarte e disco (`caixa_jogo('TÍTULO', ab=150)`), disco solto (`disco_jogo`) e fileira de caixas para prateleira de loja (`fileira`) |
 | `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes |
@@ -340,6 +342,13 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Queda vista de cima:** o corpo já começa quase deitado, com os pés para longe. De pé, o chapéu tapa o rosto inteiro.
 - **Rosto na altura da legenda:** com texto grande em cima e o Donecker embaixo, a legenda caiu bem nos olhos dele. Juntar o texto no alto e afastar a câmera até o queixo ficar
   acima dela.
+- **Cabelo é mecha, não capacete com espinhos** (pedido do dono do canal). Cada mecha é uma fita curva com quina no meio: um lado claro, outro escuro e brilho perto da raiz. Poucas e
+  grandes na franja, abertas para fora nos lados. A referência do Donecker são as poses oficiais em 2D. Para outro personagem, usar `cabelo.gente` ou montar com `mecha`; não voltar ao `spike`.
+  Malenia, o homem do pote e o rei têm cabelo próprio, no jeito antigo.
+- **Cabelo cheio, com pontas abertas, e sem pele aparecendo** (pedido do dono do canal). O volume que a câmera vê vem dos `tufo` dos lados, com a parte larga virada para a frente e as pontas separadas; tufo de perfil
+  some, e tufo largo demais vira um bloco redondo. Todo corte começa pelo `casco`, o fundo escuro que vai até a linha do cabelo. Chapéu, elmo e tiara apertam o cabelo com `dentro`. Conferir com `python3 scripts/3d/confere_cabelo.py`.
+  A franja do Donecker é em pontas compridas, com uma mecha descendo entre os olhos (`FRANJA`, em `cabelo.py`): foi a escolha do dono entre três opções.
+  As pontas dos lados dele ficam perto da cabeça, menos espetadas que nos outros personagens (pedido do dono).
 - **Texto deitado no chão:** deixar longe dos pés. A bota tapou metade de um R e VOCÊ MORREU virou outra palavra; só apareceu na conferência do vídeo final.
 - **Ele olhando para uma porta:** a câmera fica ao lado da porta e o corpo gira só até 130 graus. Com 160, só se vê a nuca.
 - **Cena `preco` com alguém no fim da fila:** a função de `com` anda com a malha inteira no lugar da câmera (`com_tres`, em `cenas/sekiro_tosse.py`).

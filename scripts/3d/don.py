@@ -1,5 +1,6 @@
 import numpy as np,math
 from eng import srgb
+import cabelo
 rng=np.random.default_rng(4)
 P=dict(skin='#ffbd7e',hair='#38231f',hairh='#6b3a2a',straw='#f0ab35',straw2='#d98d22',band='#c51a22',red='#c3151c',red2='#8d0c14',arm='#54393b',arm2='#6d4a47',brz='#b87f45',dark='#2c1f24',belt='#8b4526',steel='#7d6c70',steel2='#a5969a',gold='#f6b420',gold2='#c9780f',white='#f6eee6',iris='#6b2b17',blk='#150c0e',scar='#b5251f',wood='#5b3424',mouth='#4a1210',buck='#b9a9a4')
 P={k:srgb(v) for k,v in P.items()}
@@ -72,20 +73,7 @@ def donecker(face='neutro'):
         a,b=np.array(a),np.array(b);d=b-a;q=np.array([-d[1],d[0]])/np.linalg.norm(d)*w;decal(m,[a,(a+b)/2+q,b,(a+b)/2-q],'scar',.055)
     seg((.80,7.86),(.87,7.40),.045);seg((.67,7.68),(.97,7.77),.032);seg((.70,7.52),(.98,7.61),.032)
     # ---------- hair
-    def hp(az,el,r=1.02):
-        a,e=math.radians(az),math.radians(el);return HC+HR*r*np.array([math.cos(e)*math.sin(a),math.sin(e),math.cos(e)*math.cos(a)])
-    for az,el,le,dr in [(-40,46,.72,-10),(-22,50,.74,10),(-2,50,.62,-12),(16,50,.80,-8),(38,46,.74,10),(-60,36,1.0,-8),(60,36,1.0,8),(-76,30,1.1,-4),(76,30,1.1,4)]:
-        b=hp(az,el,1.04);t=hp(az+dr,el-le*52,1.12);spike(m,b,t,.33,'head','hair',4,.42)
-    for az in range(75,290,18):
-        for el,le,w in((30,1.0,.36),(2,.85,.36),(-26,.62,.32)):
-            o=9 if el==2 else 0
-            if el<-10 and (az+o<95 or az+o>265): continue
-            b=hp(az+o,el+8,1.0);t=hp(az+o+rng.uniform(-6,6),el-le*48,1.0+.17+rng.uniform(0,.12));spike(m,b,t,w,'head','hair' if rng.random()<.8 else 'hairh',4,.55)
-    lathe(m,[(-.1,1.27),(.55,1.17),(.9,.8)],'head','hair',(0,8.35,-.12),seg=12,cap=(0,1))
-    rg=[]
-    for el in(-42,-12,25,45): rg.append([hp(a,el,1.045) for a in range(84,277,16)])
-    for k in range(3):
-        for i in range(len(rg[0])-1): m.quad(rg[k][i],rg[k][i+1],rg[k+1][i+1],rg[k+1][i],'hair','head')
+    cabelo.donecker(m);rng.bit_generator.advance(399)   # os sorteios do cabelo antigo: o resto do boneco sai igual ao de antes
     # ---------- hat
     R=rot('x',-11);o=(0,8.72,-.02)
     lathe(m,[(-.22,2.12),(-.05,2.24),(.12,2.1),(.2,1.42),(.5,1.40),(.55,1.36),(.98,1.12),(1.3,.66),(1.42,0.01)],'hat','straw',o,R,seg=16,sz=.97,cap=(0,0),cols=['straw2','straw','straw','band','band','straw','straw','straw'])
