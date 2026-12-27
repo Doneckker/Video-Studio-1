@@ -347,6 +347,8 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
   Malenia, o homem do pote e o rei têm cabelo próprio, no jeito antigo.
 - **Cabelo cheio, com pontas abertas, e sem pele aparecendo** (pedido do dono do canal). O volume que a câmera vê vem dos `tufo` dos lados, com a parte larga virada para a frente e as pontas separadas; tufo de perfil
   some, e tufo largo demais vira um bloco redondo. Todo corte começa pelo `casco`, o fundo escuro que vai até a linha do cabelo. Chapéu, elmo e tiara apertam o cabelo com `dentro`. Conferir com `python3 scripts/3d/confere_cabelo.py`.
+  A franja do Donecker é jogada para um lado (`FRANJA`, em `cabelo.py`): foi a escolha do dono entre três opções.
+  As pontas dos lados dele ficam perto da cabeça, menos espetadas que nos outros personagens (pedido do dono).
 - **Texto deitado no chão:** deixar longe dos pés. A bota tapou metade de um R e VOCÊ MORREU virou outra palavra; só apareceu na conferência do vídeo final.
 - **Ele olhando para uma porta:** a câmera fica ao lado da porta e o corpo gira só até 130 graus. Com 160, só se vê a nuca.
 - **Cena `preco` com alguém no fim da fila:** a função de `com` anda com a malha inteira no lugar da câmera (`com_tres`, em `cenas/sekiro_tosse.py`).

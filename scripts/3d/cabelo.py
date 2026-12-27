@@ -64,34 +64,29 @@ def tufo(az0,el0,az1,q,y,sobe=.22,n=6):
     """curva que nasce na cabeca (az0,el0) e abre para fora ate a ponta: angulo az1, distancia q do eixo, altura y. sobe: quanto a ponta vira para cima"""
     a=math.radians(az1);p=na_pele(az0,el0,1.);d=p-CC;P=lambda k,h:np.array([k*math.sin(a),h,k*math.cos(a)+CC[2]]);return curva(p,CC+d*1.30,P(q*.90,y-sobe),P(q,y),n=n)
 def frente(az): a=abs((az+180)%360-180);return CC-[0,0,1.9*max(0,1-abs(a-108)/34)]   # nos lados a mecha vira a parte larga para a frente: e isso que da volume na camera
-FRANJA='oficial'
-FRANJAS={ # (az, el da raiz, az, el da ponta, meia largura, estufa no meio, afasta na ponta, ponta sobe)
- 'oficial':([(-58,60,-68,-12,.34,1.22,1.16,0),(60,60,69,-14,.33,1.22,1.16,0),(-42,64,-50,6,.37,1.25,1.17,0),(44,64,52,4,.36,1.25,1.17,0),(-22,68,-33,17,.35,1.26,1.17,0),(26,68,34,16,.34,1.26,1.17,0),(10,68,17,20,.31,1.26,1.17,0),(-8,70,-15,20,.33,1.27,1.18,0),(-1,70,3,-7,.34,1.30,1.19,0)],
-            [(-30,72,-46,24,.24,1.33,1.23,3),(30,72,47,23,.24,1.33,1.23,3),(10,74,8,22,.22,1.34,1.23,0)]),
- 'lado':([(60,60,70,-12,.33,1.22,1.16,0),(-28,64,-64,5,.37,1.24,1.17,0),(-60,60,-70,-16,.35,1.22,1.17,0),(46,64,54,6,.34,1.24,1.17,0),(38,66,36,17,.33,1.25,1.17,0),(36,68,17,19,.35,1.27,1.18,0),(32,70,1,10,.37,1.29,1.19,0),(28,70,-17,16,.38,1.30,1.19,0),(20,70,-36,13,.38,1.29,1.19,0),(8,70,-54,0,.38,1.26,1.18,0)],
-         [(34,74,-8,20,.25,1.36,1.24,0),(24,75,-44,19,.25,1.36,1.24,4),(44,70,48,20,.22,1.31,1.22,3)]),
- 'aberta':([(-56,60,-70,-16,.35,1.22,1.17,0),(56,60,70,-16,.35,1.22,1.17,0),(-30,68,-57,0,.38,1.27,1.20,4),(30,68,57,0,.38,1.27,1.20,4),(-14,72,-43,17,.37,1.30,1.22,5),(14,72,43,17,.37,1.30,1.22,5),(-5,74,-24,29,.30,1.30,1.21,4),(5,74,23,27,.30,1.30,1.21,4)],
-           [(-6,76,-54,14,.25,1.37,1.30,8),(6,76,54,14,.25,1.37,1.30,8)])}
+# franja do Donecker, jogada para um lado (escolha do dono do canal): az e el da raiz, az e el da ponta, meia largura, estufa no meio, afasta na ponta, ponta sobe
+FRANJA=([(60,60,70,-12,.33,1.22,1.16,0),(-28,64,-64,5,.37,1.24,1.17,0),(-60,60,-70,-16,.35,1.22,1.17,0),(46,64,54,6,.34,1.24,1.17,0),(38,66,36,17,.33,1.25,1.17,0),(36,68,17,19,.35,1.27,1.18,0),(32,70,1,10,.37,1.29,1.19,0),(28,70,-17,16,.38,1.3,1.19,0),(20,70,-36,13,.38,1.29,1.19,0),(8,70,-54,0,.38,1.26,1.18,0)],
+        [(34,74,-8,20,.25,1.36,1.24,0),(24,75,-44,19,.25,1.36,1.24,4),(44,70,48,20,.22,1.31,1.22,3)])
 def dentro(m,n0,o,g,Y,L,topo=9.):
     """encolhe para dentro do chapeu o que furaria: o chapeu tem raio L na altura Y, com origem o e inclinacao g. topo: altura maxima"""
     a=math.radians(g);R=np.array([[1,0,0],[0,math.cos(a),-math.sin(a)],[0,math.sin(a),math.cos(a)]]);P=(np.array(m.t[n0:],float)-o)@R;P[...,1]=np.minimum(P[...,1],topo);q=np.hypot(P[...,0],P[...,2]);lim=np.interp(P[...,1],Y,L);k=np.where(q>lim,lim/np.maximum(q,1e-6),1.);P[...,0]*=k;P[...,2]*=k;m.t[n0:]=list(P@R.T+np.array(o))
 _elmo=((0,8.42,-.04),-6,[-.38,-.34,-.13,.10,.45,.95,1.2],[9.,1.33,1.28,1.29,1.25,.88,.2],1.12);_aro=((0,8.47,-.05),-6,[-.24,-.22,.34,.36],[9.,1.22,1.22,9.])
 SOB=dict(guerreiro=_elmo,paladino=_elmo,mago=((0,8.72,-.02),-12,[-.14,-.12,.10,.9,1.9],[9.,1.12,1.08,.76,.34],1.7),cacador=((0,0,-.08),0,[6.4,6.5,8.5,9.35,9.8],[9.,1.50,1.45,1.16,.1],9.7),sacerdote=_aro,xama=_aro)   # os trajes de aventureiro.  o cabelo se ajusta a eles
 def donecker(m):
-    """cheio e espetado: franja em pontas compridas, tufos grandes que abrem para fora por tras da orelha e nuca solta"""
+    """cheio e espetado: franja comprida jogada para um lado, tufos grandes que abrem para fora por tras da orelha e nuca solta"""
     r=np.random.default_rng(7);c=Tons(srgb('#38231f'),srgb('#8a5040'),srgb('#1c1013'));n0=len(m.t);casco(m,c,baixo=-56);topo(m,c,r,10,30,rr=1.13)
     def M_(L,brilho=1.,tom=1.,alto=.5,pb=None):
         for a0,e0,a1,e1,w,rm,r1,vi in L: mecha(m,rente(a0,e0,a1,e1,1.04,rm,r1,vira=vi),w,c,r,alto,brilho,tom=tom,pb=pb)
     def F_(L,brilho=.9,tom=1.,sobe=.22):
         for a0,e0,a1,q,y,w in L: mecha(m,tufo(a0,e0,a1,q,y,sobe),w,c,r,.5,brilho,tom=tom,pb=.42,eixo=frente(a1),cheia=1.15)
     M_([(a0,2,a1,e1,.29,1.18,1.32,8) for a0,a1,e1 in((120,117,-46),(140,136,-50),(163,160,-54),(186,188,-55),(209,214,-52),(224,228,-50),(240,243,-46))],.35,.85)   # nuca
-    F_([(a0,20,a1,q,y,.38) for a0,a1,q,y in((140,140,1.62,7.12),(164,162,1.55,6.98),(190,192,1.60,7.05),(216,218,1.62,7.12))],.5,.95)   # atras, em duas camadas
-    F_([(a0,44,a1,q,y,.40) for a0,a1,q,y in((132,134,1.74,7.74),(158,157,1.66,7.58),(184,186,1.72,7.66),(208,208,1.66,7.58),(230,228,1.74,7.74))],.8,1.06)
+    F_([(a0,20,a1,q,y,.38) for a0,a1,q,y in((140,140,1.48,7.10),(164,162,1.44,6.98),(190,192,1.47,7.05),(216,218,1.48,7.10))],.5,.95)   # atras, em duas camadas
+    F_([(a0,44,a1,q,y,.40) for a0,a1,q,y in((132,134,1.58,7.72),(158,157,1.54,7.56),(184,186,1.57,7.64),(208,208,1.54,7.56),(230,228,1.58,7.72))],.8,1.06)
     for s in(-1,1):   # lados: um leque de pontas por cima e por tras da orelha
-        F_([(s*106,30,s*122,1.72,7.96,.40),(s*112,12,s*130,1.60,7.46,.38)],.5,.84)   # massa por tras
-        F_([(s*106,4,s*114,1.70,7.02,.27),(s*102,16,s*108,1.98,7.40,.30),(s*96,30,s*103,2.12,7.82,.31),(s*88,42,s*99,2.02,8.22,.28)],.95,1.03,.20)
+        F_([(s*106,30,s*122,1.56,7.94,.38),(s*112,12,s*130,1.47,7.44,.36)],.5,.84)   # massa por tras
+        F_([(s*106,4,s*114,1.54,7.02,.26),(s*102,16,s*108,1.76,7.38,.29),(s*96,30,s*103,1.88,7.79,.30),(s*88,42,s*99,1.84,8.20,.28)],.95,1.03,.14)
         M_([(s*78,54,s*80,-16,.31,1.22,1.17,0),(s*84,50,s*94,18,.32,1.27,1.32,8)],.8,1.04)   # a ponta na frente da orelha
-    a,b=FRANJAS[FRANJA];M_(a,1.15,pb=.52);M_(b,1.1,1.12,pb=.6);sob_chapeu(m,n0)
+    a,b=FRANJA;M_(a,1.15,pb=.52);M_(b,1.1,1.12,pb=.6);sob_chapeu(m,n0)
 # ---- gente: um corte por tipo. cor em luz linear, como em povo.py
 def gente(m,corte,cor,r,chapeu=None,vestido=False,fita=None):
     """corte: curto, baguncado, longo, coque, trancas, juba, rabo ou careca. chapeu: com bone, aba, touca ou xale so aparece o que sobra para fora"""
