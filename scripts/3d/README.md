@@ -390,6 +390,9 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 tamanhos e as posições de `FMT['shorts']`. O corte real na página do canal foi de 2:3 (1080x1620), igual ao da simulação. Mudam a cena, a cor de fundo, a palavra e a letra do tema.
 Acessório que o Donecker usa no vídeo (no Sekiro, o braço de madeira) aparece também na thumb.
 
+Segundo exemplo: `thumbs/fromsoftware_porco.py` (letra `medieval`, fundo laranja, dois rostos na frente e o cavaleiro atrás). O objeto que explica a frase da faixa (ali, o prato) fica acima dela, nunca tampado.
+Relato não confirmado leva "dizem" também na thumb. Importar `letreiro` e `faixa` de `base` depois da cena do vídeo, que pode ter funções com o mesmo nome.
+
 Pedidos do dono: nome do jogo no topo, uma palavra bem grande que dê curiosidade, faixa vermelha com frase curta e um cenário que conte a história.
 O texto não repete o título. Sem borda desfocada e sem barra preta. No Shorts só aparece de y 150 a 1770; no TikTok, o que importa fica de y 240 a 1680.
 Sempre olhar a simulação antes de mandar. Fumaça sobre rosto e nas bordas não funcionou em tamanho de celular.
