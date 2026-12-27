@@ -433,7 +433,7 @@ DESC={
  'medica':'A médica encosta no peito dele, e fios de luz saem dali. A câmera sobe: cada fio vai até uma janela da vila. De volta ao rosto, ele puxa um fio e entende.',
  'espalha':'A vila vista de cima, e ele caindo no meio da rua. A cada morte uma onda corre, uma luz apaga e alguém tosse: o vendedor, a velhinha, e depois janelas de gente sem rosto.',
  'placar':'A cena `contador` com quatro lanternas que apagam a cada dez mortes. Depois, o chefe gigante no meio da vila: uma pancada, e a rua inteira se apaga.',
- 'panico':'Balões de conversa se acendem até tapar a parede. Um jogador devolve o jogo para a estante, outra empurra o ponteiro do relógio para trás, e os balões viram interrogação: ELES VÃO MORRER?',
+ 'panico':'Balões de conversa se acendem até tapar a parede. Um jogador devolve o jogo para a estante, outra empurra o ponteiro do relógio para trás, e os balões viram interrogação: ELES VÃO MORRER? (O trecho da loja mostra o jogo como um livro: não reaproveitar, usar `caixa_jogo`.)',
  'rosto':'Ele corre para o chefe. Antes, o relógio e um dar de ombros. Agora, a lâmina desce e no aço aparecem os três doentes. Ele salta para trás e olha para a vila.',
  'fresta-cha':'Com o chapéu no peito, ele não tem coragem de abrir a porta. Espia por uma fresta, e os três estão tomando chá. Tossem, olham e acenam. NENHUMA.',
  'sorte':'O pergaminho com os três emperra e ganha um cadeado. A moeda da sorte rola e cai no ralo. As plaquinhas viram de 30% a 3%. E a velhinha faz que não com o dedo.',

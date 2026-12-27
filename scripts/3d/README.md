@@ -27,6 +27,13 @@ Nenhum pedido em aberto.
   Malenia saiu como uma silhueta qualquer. Quem conhece o jogo precisa reconhecer o personagem na hora. **Se o roteiro disser o contrário** ("silhueta", "sem copiar o
   desenho"), perguntar ao dono antes de modelar. Ver "NPCs importantes".
 
+- **Vale sempre: coisa moderna quando a cena pede.** Pedido no vídeo de Sekiro, em que a mídia do jogo parecia um livro numa estante de templo e os jogadores,
+  camponeses. Falou de comprar jogo, internet, save, console ou jogador: mostrar a coisa moderna. O medieval fica para o que é do universo do jogo.
+  **Já existe:** mídia do jogo (`caixa_jogo`, `disco_jogo` e `fileira`, em `moderno.py`), controle (`objetos.py`), televisão (`sala_tv` em `pecas.py`, `quadro_tv` em `gigantes.py`) e
+  escritório (`lugares.py`). **Falta criar, quando um roteiro pedir:** gente de roupa atual, celular e loja. Guardar em `moderno.py`.
+  **Não usar mais como mídia de jogo:** a `caixa` preta com brasa (`objetos.py`), que parece livro, nem o trecho da loja na cena `panico`. A `caixa` continua valendo como símbolo no vídeo do Demon's Souls.
+  **Conferir:** quem vê a cena sem som reconhece o objeto?
+
 Já atendidos e valendo para todos os vídeos: dedos que se movem ("Mãos"), figurantes trabalhados ("Figurantes") e olhos
 brilhando no tamanho e no formato dos olhos do personagem ("Olhos acesos").
 
@@ -100,6 +107,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `japao.py` | Japão medieval na neve: vila com janelas que se apagam uma a uma, templo por fora e por dentro, portão vermelho, ponte, porta de papel, lanternas, budas, barraca e mesinha de chá. Também a tosse com fumacinha, quem senta sobre os joelhos, o braço de madeira, o fio de luz, a bolsa que tosse, a gota, o vidrinho, plaquinhas e balões de conversa |
 | `lugares.py` | Praça de feira, cidade vista de cima, templo na selva, estrada com cidade murada, rua e prédio de hoje, escritório, corredor, porão, palco, loja e mapa de mesa, e os climas deles |
 | `objetos.py` | Caixa de jogo com brasa, lixeira, mão de terno, gravata, contrato, relógio, controle, gaiola, teias, castelo de blocos, o escritório cheio de gente, texto preso a um ponto da cena (`nome_no`) e imagem com defeito (`rasga`) |
+| `moderno.py` | Mundo real: caixa de jogo de plástico com capa impressa, que abre com encarte e disco (`caixa_jogo('TÍTULO', ab=150)`), disco solto (`disco_jogo`) e fileira de caixas para prateleira de loja (`fileira`) |
 | `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes |
 | `don.py` | O boneco: corpo, juntas, dedos (`MAOS`), olhos acesos, capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
 | `film.py` | Motor: fala, piscar, gestos, legendas e render |

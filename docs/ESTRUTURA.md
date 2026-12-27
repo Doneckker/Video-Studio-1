@@ -49,6 +49,7 @@ scripts/
     pistas.py                   colar que brilha, sombra de quem não é retratado, chefão, quadro de detetive, cofre, calendário, golem e portal
     lugares.py                  praça, cidade de cima, templo, estrada, rua de hoje, escritório, porão, palco, loja e mapa
     objetos.py                  caixa de jogo, lixeira, mão de terno, gravata, contrato, relógio, controle, gaiola e outros
+    moderno.py                  coisas do mundo real: caixa de jogo com capa e disco, para falar de mídia, loja e jogadores
     estudio.py                  atalhos: nova, previa, final, folhas, confere, planos
   tts/edge_tts_words.py         voz neural com tempos por palavra
   audio/generate-audio.mjs      síntese da trilha e dos efeitos

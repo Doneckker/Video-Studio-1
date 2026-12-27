@@ -119,4 +119,10 @@ W1=posed(idle(t),'neutro',t=t);foto('braco_madeira(W)',join(chao(),W1[:3],braco_
 foto('fio([pontos],t)',join(chao_neve(),fio([V(-5,2,2),V(-1,9,-2),V(5,4,0)],t,r=.12)),(0,6,18),(0,5,0),46,'vila',NE);foto('bolsa(ab) pedra(k)',join(chao(),put(bolsa(1.),(-2.6,0,0)),put(pedra(.8),(-2.6,2.5,0),0,.9),put(bolsa(0.,.6),(2.6,0,0))),(0,6,13),(0,1.8,0),42,'templo',LP)
 foto('gota() vidrinho(cheio)',join(chao(),put(gota(1.,.8),(-2.4,1.6,0)),put(vidrinho(0.),(.2,1.2,0)),put(vidrinho(1.),(2.6,1.2,0))),(0,3,13),(0,1.6,0),42,'templo',[*LP,luz_g(V(-2.4,2,1.),.6,t)])
 foto('placa(txt) balao(w,h,txt) lanterna(ac)',join(chao(),put(placa('CURA','#8f1d3a'),(-2.6,5.6,0)),put(balao(3.4,1.9,'?',1),(2.4,6.0,0)),put(lanterna(1.),(-1.6,2.2,1)),put(lanterna(0.),(1.8,2.2,1))),(0,4.6,18),(0,4.4,0),46,'templo',LP)
+# ---- mundo real (moderno.py)
+from moderno import caixa_jogo,disco_jogo,fileira
+LM=[(4,8,10,1.3,1.05,.8,14)];CM=static(ground('#6b5546',60,30,33,.2,8))
+foto("caixa_jogo('AVENTURA')",join(CM,put(caixa_jogo('AVENTURA'),(0,2.2,0),16)),(0,3.2,9.5),(0,2.2,0),34,'sala',LM)
+foto("caixa_jogo(...,ab=150)",join(CM,put(caixa_jogo('AVENTURA',ab=150),(1.0,2.2,0),-8)),(0,3,12.5),(0,2.2,0),34,'sala',LM)
+foto('fileira(n) disco_jogo()',join(CM,put(fileira(),(0,4.6,0)),put(disco_jogo(),(0,1.5,2.6),25)),(0,3.4,15),(0,3.0,0),42,'sala',LM)
 n=8;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalogo.png'),np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1])
