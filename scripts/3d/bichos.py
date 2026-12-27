@@ -8,7 +8,8 @@ JB={'corpo':(None,(0,1.45,0)),'anca':('corpo',(0,1.5,-.1)),'peito':('corpo',(0,1
 _bc=lambda pelo,escuro,claro,meia,iris,orelha='bico',rabo=(.20,.40,.52,.46),foc=1.,cach='#c3151c',gord=1.:dict(pelo=pelo,escuro=escuro,claro=claro,meia=meia,iris=iris,orelha=orelha,rabo=rabo,foc=foc,cach=cach,gord=gord)
 BICHOS=dict(raposa=_bc('#f0691c','#c9460f','#ffe6c8','#3b1c17','#ffb22c'),
  cachorro=_bc('#8a6242','#5e3f2b','#d9c0a0','#6b4a33','#6b3f1c','caida',(.13,.13,.12,.09),1.25,None,1.08),
- gato=_bc('#7d7a86','#5a5764','#cfcad0','#cfcad0','#9fd05a','curta',(.13,.13,.13,.13),.55,None,.9))
+ gato=_bc('#7d7a86','#5a5764','#cfcad0','#cfcad0','#9fd05a','curta',(.13,.13,.13,.13),.55,None,.9),
+ porco=_bc('#e08c8a','#c86a6e','#eeb0a4','#a5565c','#5a3020','caida',(.13,)*4,1.,None,1.))   # o malhado dele e outro: _porco()
 CB=np.array([0,2.78,1.38]);RB=np.array([1.04,.86,.86])   # centro e raios da cabeca
 def zb(x,y,cl=1.): return CB[2]+RB[2]*math.sqrt(max(.02,1-abs(x/(RB[0]*cl))**2.2-abs((y-CB[1])/RB[1])**2.2))
 def adesivo(m,pts,c,eps,j,zf=zb,e=0):
@@ -75,6 +76,29 @@ def _bicho(tipo):
     k0=2.02;k1=zn-.10;A=[np.array(p) for p in((-.27,2.36,k0),(.27,2.36,k0),(.09,2.40,k1),(-.09,2.40,k1))];B=[p+np.array([0,-.12,0])*[.8,1,1] for p in A];m.quad(*A,srgb('#5a1a18'),'boca',v=0);m.quad(*B,cl,'boca')
     for i in range(4): m.quad(A[i],A[(i+1)%4],B[(i+1)%4],B[i],cl,'boca')
     T,C,E=static(m);return T,C,np.array(m.j),E
+@unico
+def _porco():
+    """o porquinho mascote: rosa, redondo, orelha caida e rabinho enrolado, nas juntas da raposinha"""
+    q=BICHOS['porco'];m=M();pe,es,cl,me=[srgb(q[k]) for k in('pelo','escuro','claro','meia')];r_=np.random.default_rng(3)
+    cor=lambda x,y,z:cl if y<-.45 else pe   # barriga mais clara
+    elipsoide(m,(0,1.72,-.42),(1.12,1.06,1.22),'anca',pe,8,13,v=.02,cor=cor);elipsoide(m,(0,1.76,.36),(1.08,1.04,1.05),'peito',pe,8,13,v=.02,cor=cor)
+    elipsoide(m,CB,RB,'cab',pe,8,14,v=.015)
+    for s in(-1,1): elipsoide(m,(s*.62,2.42,1.72),(.42,.34,.42),'cab',pe*1.03,5,8,v=.02);adesivo(m,ell(s*.80,2.47,.17,.12,9),'#ee7f80',.18,'cab',lambda x,y:zb(x*.86,y));lathe(m,[(-.66,.24),(-.25,.31),(.30,.40),(.40,.2)],'d'+('L' if s>0 else 'R'),pe,(s*.52,1.30,.72),seg=7);lathe(m,[(-.52,.25),(.10,.24)],'d'+('l' if s>0 else 'r'),pe,(s*.52,.72,.70),seg=7);lathe(m,[(-.72,.29),(-.42,.27)],'d'+('l' if s>0 else 'r'),me,(s*.52,.72,.70),seg=7)
+    for s in(-1,1): lathe(m,[(-.68,.25),(-.25,.34),(.30,.46),(.42,.2)],'t'+('L' if s>0 else 'R'),pe,(s*.56,1.34,-.82),seg=7);lathe(m,[(-.54,.26),(.10,.25)],'t'+('l' if s>0 else 'r'),pe,(s*.56,.74,-.88),seg=7);lathe(m,[(-.74,.30),(-.44,.28)],'t'+('l' if s>0 else 'r'),me,(s*.56,.74,-.88),seg=7)
+    # focinho: rolinho com a ponta chata e duas narinas
+    lathe(m,[(-.35,.46),(.18,.42),(.32,.46),(.38,.40)],'cab',pe*1.02,(0,2.48,2.18),rot('x',88),seg=14,sx=1.08,sz=.80,cols=[pe,pe*1.05,cl]);n0=V_(0,2.475,2.572)
+    for s in(-1,1): P=[n0+V_(s*.15+.066*math.cos(a),.12*math.sin(a),.012) for a in(2*math.pi*i/8 for i in range(8))];[m.tri(n0+V_(s*.15,0,.014),P[i],P[(i+1)%8],srgb('#8a3a42'),'cab') for i in range(8)]
+    # orelhas caidas para a frente, com o avesso escuro
+    for s in(-1,1):
+        o_='or'+('L' if s>0 else 'R');A,B,Cc,D_=[V_(s*x,y,z) for x,y,z in((.30,3.52,1.42),(1.02,3.20,1.02),(1.32,2.74,1.86),(.72,3.02,2.16))];E_=(A+B+Cc+D_)/4+V_(s*.10,.20,.10)
+        for a,b in((A,B),(B,Cc),(Cc,D_),(D_,A)): m.tri(a,b,E_,es*r_.uniform(.96,1.06),o_);m.tri(a*[1,1,1]-V_(0,.05,.02),b-V_(0,.05,.02),E_-V_(0,.12,.04),es*.72,o_)
+    # rabinho em parafuso
+    P=[V_(.20*math.sin(k*1.05),1.98+.20*math.cos(k*1.05)-.1,-1.50-.085*k) for k in range(9)];P[0]=V_(0,1.95,-1.42)
+    for i in range(8): d=P[i+1]-P[i];L=np.linalg.norm(d);lathe(m,[(-.03,.085-.004*i),(L+.03,.081-.004*i)],'r1',es,P[i],align(V_(0,1.,0),d),seg=5)
+    # queixo
+    A=[V_(*p) for p in((-.30,2.26,1.95),(.30,2.26,1.95),(.24,2.24,2.40),(-.24,2.24,2.40))];B=[p*[.8,1,.97]+[0,-.15,0] for p in A];m.quad(*A,srgb('#7a2a2c'),'boca',v=0);m.quad(*B,cl,'boca');[m.quad(A[i],A[(i+1)%4],B[(i+1)%4],B[i],pe,'boca') for i in range(4)]
+    T,C,E=static(m);return T,C,np.array(m.j),E
+V_=lambda *a:np.array(a,float)
 # olho: pal 0 aberto..1 fechado | inc: inclinacao da palpebra (+ bravo, - triste) | arco: fechado para cima (feliz) | pup: pupila | ox,oy: olhar
 # orelha: 0 em pe, 1 deitada para tras | cor: altura das sobrancelhas | ang | ab: boca aberta | lin: lingua
 _e=lambda pal=0,inc=0,arco=0,pup=1,ox=0,oy=0,orelha=0,cor=0,ang=0,ab=0,lin=0:dict(pal=pal,inc=inc,arco=arco,pup=pup,ox=ox,oy=oy,orelha=orelha,cor=cor,ang=ang,ab=ab,lin=lin)
@@ -131,9 +155,9 @@ def b_colo(t,**k):
 def pmb(a,b,k): return {j:tuple(mix(a.get(j,(0,0,0)),b.get(j,(0,0,0)),k)) for j in set(a)|set(b)}
 def bicho(tipo='raposa',pose=None,face='neutro',move=(0,0,0),yaw=0,t=0,s=1.,R=None,k=0):
     """malha e dict(W, g, cab): g leva um ponto dela para o mundo; cab = centro da cabeca. pisca sozinha; k separa o ritmo de duas iguais"""
-    T,C,Jn,E=_bicho(tipo);q=BICHOS[tipo];e=eb(face);p=dict(b_pe(t) if pose is None else pose);c=(t+k*1.7)%3.1
+    T,C,Jn,E=_porco() if tipo=='porco' else _bicho(tipo);q=BICHOS[tipo];e=eb(face);p=dict(b_pe(t) if pose is None else pose);c=(t+k*1.7)%3.1
     if e['pal']<.9: e['pal']=max(e['pal'],max(0,1-abs(c-.4)/.08)*.89)
-    o_=e['orelha'];a=p.get('orL',(0,0,0));b=p.get('orR',(0,0,0));p['orL']=(a[0]-52*o_,a[1],a[2]-22*o_);p['orR']=(b[0]-52*o_,b[1],b[2]+22*o_);p['boca']=(24*e['ab'],0,0);W=mats_b(p);ft,fc,fj=cara_b(e,srgb(q['iris']),srgb(q['pelo']),srgb(q['claro']))
+    o_=e['orelha'];a=p.get('orL',(0,0,0));b=p.get('orR',(0,0,0));p['orL']=(a[0]-52*o_,a[1],a[2]-22*o_);p['orR']=(b[0]-52*o_,b[1],b[2]+22*o_);b_=p.get('boca',(0,0,0));p['boca']=(24*e['ab']+b_[0],b_[1],b_[2]);W=mats_b(p);ft,fc,fj=cara_b(e,srgb(q['iris']),srgb(q['pelo']),srgb(q['claro']))
     o=np.empty_like(T)
     for j in JB: i=Jn==j;o[i]=T[i]@W[j][0].T+W[j][1]
     f=np.empty_like(ft)
@@ -317,3 +341,23 @@ def passaro(o,t,voa=1.,yaw=0,s=1.,cor='#efe6d6',bico='#c98a3a',olho='#1a1416'):
     for s_ in(-1,1):
         w=voa*(.75*math.sin(t*22));box(m,(s_*.13,.93,.60),(.05,.08,.06),'x',srgb(olho));e_=V(s_*(.35+1.25*voa),.5+w*1.1+.05,-.25*voa-.35*(1-voa));m.tri(V(s_*.25,.62,.30),V(s_*.25,.55,-.45),e_,c*.9,'x');m.tri(V(s_*.25,.62,.30),e_,V(s_*(.25+.7*voa),.6+w*.4,.28*voa),c,'x')
     return put(static(m),o,yaw,s)
+# ---------- o porquinho: comer e o que ele faz. O resto (poses, caras) vem da raposinha: bicho('porco',b_senta(t),'feliz',...)
+@unico
+def prato(cor='#5f86a8',cheio=1.):
+    """pratinho de racao, com a boca para cima e a base em y=0 (raio 1.0)"""
+    m=M();c=srgb(cor);lathe(m,[(0,.72),(.10,.80),(.42,1.0),(.46,.94),(.20,.70)],'x',c,seg=14,cap=(1,0),cols=[c*.7,c,c*1.4,c*.8]);r=don.rng
+    if cheio>.02:
+        lathe(m,[(.20,.72),(.20+.30*cheio,.66),(.24+.46*cheio,.18)],'x',srgb('#9a6a3a'),seg=9)
+        for i in range(int(34*cheio)): a,d=r.uniform(0,6.28),.72*r.random()**.6;box(m,(d*math.sin(a),.28+.42*cheio*(1-d*.8),d*math.cos(a)),(.17,.12,.17),'x',srgb(('#c08a4a','#a87038','#8a5428')[i%3]),eul(*r.uniform(0,90,3)))
+    return static(m)
+def racao(a,b,t,k=1.,n=26,larg=.35,seed=0):
+    """racao caindo de a ate b, em fio continuo. k 0..1: forca do fio"""
+    if k<=.02: return None
+    a,b=np.array(a,float),np.array(b,float);r=np.random.default_rng(seed);m=M()
+    for i in range(int(n*k)): f=(t*2.1+r.random())%1;q=a+(b-a)*f**1.6+np.array([r.normal(0,larg*.5),0,r.normal(0,larg*.5)])*(.4+.6*f);box(m,q,(.19,.15,.19),'x',srgb(('#c08a4a','#a87038','#d8a868')[i%3]),eul(t*300+i*40,i*70,0))
+    return static(m)
+def come(t,k=1.,vel=8.5,**a):
+    """pose e cara de quem mastiga: b,e=come(t); bicho('porco',b,e,...). k 0..1: 0 para no meio da mordida. Cabeca no prato: come(t,baixo=1.)"""
+    bx=a.pop('baixo',0.);f=a.pop('cara','neutro');p=a.pop('pose',None) or b_pe(t);s=math.sin(t*vel);p=dict(p);c=p.get('cab',(0,0,0));p['cab']=(c[0]+(2.5*s)*k+48*bx+4*bx*math.sin(t*5)*k,c[1]*(1-bx),c[2]+1.5*math.sin(t*vel*.5)*k);p['boca']=(0,7*math.cos(t*vel)*k,0)
+    if bx: p['peito']=(16*bx,0,0);p['corpo']=(5*bx,0,0)
+    e=eb('carinho' if bx>.45 and f=='neutro' else f);e['inc']=-.10 if e['pal']<.5 else e['inc'];e['pal']=e['pal'] if bx>.45 else min(e['pal'],.10);e['ab']=max(0,.20+.24*s)*k+.10*(1-k);return {**p,**a},e

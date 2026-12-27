@@ -1,0 +1,225 @@
+{
+  "slug": "fromsoftware-porco",
+  "title": "Antes de Dark Souls, tinha um porco",
+  "tema": "FromSoftware",
+  "pesquisa": "FromSoftware King's Field",
+  "createdAt": "2026-12-27T17:29:01.044Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Antes de matar você em Dark Souls, esse estúdio cuidava da comida de porcos. Pelo menos é o que contam.",
+      "script": "[dramatic] Antes de matar você em Dark Souls, esse estúdio cuidava da comida de porcos. [amused] Pelo menos é o que contam.",
+      "title": "Um porco?",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dark Souls",
+        "Pelo"
+      ],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "O nome dele é FromSoftware. E nos primeiros oito anos, ele não lançou nenhum jogo. Só programa de empresa. Zero dragão. Zero fogueira.",
+      "script": "[serious] O nome dele é FromSoftware. E nos primeiros oito anos, ele não lançou nenhum jogo. Só programa de empresa. [sarcastic] Zero dragão. Zero fogueira.",
+      "title": "Zero dragão",
+      "pose": "bracos-cruzados",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "FromSoftware",
+        "Zero"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "E dizem que um desses programas era pra fazenda: ele controlava a ração dos porcos. Imagina só. O estúdio mais cruel dos videogames, garantindo o jantar de um porquinho.",
+      "script": "[amused] E dizem que um desses programas era pra fazenda: ele controlava a ração dos porcos. Imagina só. O estúdio mais cruel dos videogames, garantindo o jantar de um porquinho.",
+      "title": "O jantar",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Imagina"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "Mas o começo é mais estranho ainda. Em mil novecentos e oitenta e seis, um homem chamado Naotoshi Zin sofre um acidente feio de moto.",
+      "script": "[curious] Mas o começo é mais estranho ainda. Em mil novecentos e oitenta e seis, um homem chamado Naotoshi Zin sofre um acidente feio de moto.",
+      "title": "1986",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Naotoshi Zin"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Ele fica de cama, se recuperando, e pensando na vida. E contam que, com o dinheiro do seguro, ele fez uma coisa que ninguém esperava: abriu uma empresa.",
+      "script": "[sad] Ele fica de cama, se recuperando, e pensando na vida. [serious] E contam que, com o dinheiro do seguro, ele fez uma coisa que ninguém esperava: abriu uma empresa.",
+      "title": "O dinheiro do seguro",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "Foram anos fazendo programa pros outros. Só que, nas horas vagas, quase escondido, a equipe começou a fazer jogo.",
+      "script": "[serious] Foram anos fazendo programa pros outros. Só que, nas horas vagas, quase escondido, a equipe começou a fazer jogo.",
+      "title": "Nas horas vagas",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "O primeiro era uma loucura: robôs, em três dimensões, num labirinto debaixo da terra! Só que nenhum computador da época aguentava rodar. O projeto morreu. Foi a primeira morte da FromSoftware.",
+      "script": "[excited] O primeiro era uma loucura: robôs, em três dimensões, num labirinto debaixo da terra! [sad] Só que nenhum computador da época aguentava rodar. O projeto morreu. [amused] Foi a primeira morte da FromSoftware.",
+      "title": "A primeira morte",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "FromSoftware"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "Aí a Sony anuncia um aparelho novo: o PlayStation. E eles levantam, e tentam outra vez. Umas dez pessoas, menos de seis meses de trabalho, e nenhum jogo lançado na vida.",
+      "script": "[curious] Aí a Sony anuncia um aparelho novo: o PlayStation. [confident] E eles levantam, e tentam outra vez. Umas dez pessoas, menos de seis meses de trabalho, e nenhum jogo lançado na vida.",
+      "title": "Outra vez",
+      "pose": "avanco-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Sony",
+        "PlayStation",
+        "Umas"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "Em dezembro de noventa e quatro, só treze dias depois do PlayStation, sai King's Field. Um lugar escuro, lento, cheio de coisa querendo te matar, e ninguém te explica nada. Te lembra alguma coisa?",
+      "script": "[dramatic] Em dezembro de noventa e quatro, só treze dias depois do PlayStation, sai King's Field. Um lugar escuro, lento, cheio de coisa querendo te matar, e ninguém te explica nada. [sarcastic] Te lembra alguma coisa?",
+      "title": "King's Field",
+      "pose": "posicao-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "PlayStation",
+        "King's Field"
+      ],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "A crítica se dividiu. Teve revista que deu nota dois, de cinco, e avisou que o jogador ia ficar frustrado. E no começo, vendeu pouco.",
+      "script": "[serious] A crítica se dividiu. Teve revista que deu nota dois, de cinco, e avisou que o jogador ia ficar frustrado. [sad] E no começo, vendeu pouco.",
+      "title": "Dois de cinco",
+      "pose": "irritado",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Teve"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "Só que quem jogava contava pra alguém. E esse alguém contava pra outro. No fim, o jogo vendeu o dobro do que eles esperavam!",
+      "script": "[happy] Só que quem jogava contava pra alguém. E esse alguém contava pra outro. No fim, o jogo vendeu o dobro do que eles esperavam!",
+      "title": "O boca a boca",
+      "pose": "joinha",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "E lá dentro tinha uma espada feita de luz da lua. Ela nunca mais foi embora. Voltou em Dark Souls, em Bloodborne, em Elden Ring. É a assinatura deles.",
+      "script": "[curious] E lá dentro tinha uma espada feita de luz da lua. Ela nunca mais foi embora. Voltou em Dark Souls, em Bloodborne, em Elden Ring. [confident] É a assinatura deles.",
+      "title": "A espada",
+      "pose": "espada-sobre-ombro",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Voltou",
+        "Dark Souls",
+        "Bloodborne",
+        "Elden Ring"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "E anos depois, esse estúdio abriu a porta pra um cara de vinte e nove anos que nunca tinha feito um jogo. O nome dele é Hidetaka Miyazaki. Foi ele que dirigiu Dark Souls! E hoje, ele é o presidente da empresa.",
+      "script": "[serious] E anos depois, esse estúdio abriu a porta pra um cara de vinte e nove anos que nunca tinha feito um jogo. O nome dele é Hidetaka Miyazaki. [excited] Foi ele que dirigiu Dark Souls! E hoje, ele é o presidente da empresa.",
+      "title": "A porta que abriu",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Hidetaka Miyazaki",
+        "Dark Souls"
+      ],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "Agora junta tudo. Caiu de moto, levantou. O primeiro projeto morreu, tentaram de novo. A crítica bateu, continuaram. Cair, levantar e tentar outra vez. Isso não nasceu em Dark Souls. Eles já viviam assim.",
+      "script": "[serious] Agora junta tudo. Caiu de moto, levantou. O primeiro projeto morreu, tentaram de novo. A crítica bateu, continuaram. [confident] Cair, levantar e tentar outra vez. Isso não nasceu em Dark Souls. Eles já viviam assim.",
+      "title": "Eles já viviam assim",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Caiu",
+        "Cair",
+        "Dark Souls",
+        "Eles"
+      ],
+      "media": []
+    },
+    {
+      "id": "c15",
+      "layout": "outro",
+      "text": "E você? Qual jogo deles te matou mais vezes? Escreve aqui embaixo. O porquinho quer saber.",
+      "script": "[curious] E você? Qual jogo deles te matou mais vezes? Escreve aqui embaixo. [amused] O porquinho quer saber.",
+      "title": "Quem te matou mais?",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Escreve"
+      ],
+      "media": []
+    }
+  ]
+}
