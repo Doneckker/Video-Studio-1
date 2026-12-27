@@ -330,10 +330,46 @@ def koto_triste():  # o pedido: devagar, descendo
     return _koto([(0,50,.7,0),(.5,57,.5,0),(1,62,.7,0),(2,70,.75,0),(3,69,.7,0),(4,55,.6,0),(4,67,.7,0),(5.5,63,.75,0),(6,62,.7,0),(8,46,.7,0),(8.5,58,.5,0),(9,65,.65,0),(10,70,.7,0),(11,69,.75,-1),(12,50,.7,0),(12,62,.7,0)],10.4,.66)
 def koto_cha():     # a virada e a cura: pentatonica maior, leve e meio engracada
     return _koto([(0,55,.8,0),(0,67,.8,0),(.5,71,.7,0),(1,74,.8,0),(1.5,71,.6,0),(2,76,.85,0),(2.5,74,.7,0),(3,71,.7,0),(4,57,.7,0),(4,69,.8,0),(4.5,71,.65,0),(5,67,.8,0),(6,50,.7,0),(6,62,.7,0),(6.5,64,.65,0),(7,67,.9,0),(8,55,.7,0),(8,79,.7,0),(8.5,76,.6,0),(9,74,.8,0),(10,71,.7,0),(10.5,74,.7,0),(11,67,.95,0)],7.2,.40)
+# ---- o porquinho, o computador e a moto (video da FromSoftware)
+def _ron(d,f0,f1):
+    """um ronco: garganta batendo devagar dentro de um nariz"""
+    t=T(d);f=np.interp(t,(0,d*.35,d),(f0,f1,f0*.8));p=2*np.pi*np.cumsum(f)/R;x=np.sign(np.sin(p))*.5+np.sin(p*2)*.4+ru(d)*.55*(.5+.5*np.sin(p));y=1.*fil(x,260,520)+.9*fil(x,900,1500)+.35*fil(x,2200,3200);return y*env(d,(0,0),(d*.12,1),(d*.6,.8),(d,0))
+def ronco():     # oinc, oinc
+    return eco(soma(.80,(0,_ron(.20,96,150)),(.30,_ron(.30,84,138))),.4,.10,5000)
+def ronquinho(): # um so, contente
+    return eco(_ron(.26,92,165),.35,.10,5000)
+def mastiga():   # racao crocante, tres mordidas
+    L=[]
+    for i,a in enumerate((0,.37,.74)): y=estalos(.20,34)*env(.20,(0,0),(.02,1),(.20,0))*1.6+fil(ru(.20),300,1500)*env(.20,(0,0),(.03,.45),(.20,0));L.append((a,y*(1,.8,.9)[i]))
+    return fil(soma(1.1,*L),220,6500)
+def racao_cai(): # bolinhas batendo no prato
+    d=1.5;L=[]
+    for a in np.sort(rng.uniform(0,1.25,90)): f=rng.uniform(1500,3600);t=T(.07);L.append((a,(np.sin(2*np.pi*f*t)*.5+np.sin(2*np.pi*f*1.63*t)*.3)*np.exp(-t*90)*rng.uniform(.25,1)+fil(ru(.07),900,6000)*np.exp(-t*130)*.5))
+    return eco(soma(d,*L)*env(d,(0,.4),(.15,1),(1.1,.8),(d,0)),.35,.12,7000)
+def bip():       # computador antigo
+    d=.12;t=T(d);return fil(np.sign(np.sin(2*np.pi*988*t)),None,4200)*env(d,(0,0),(.004,1),(.10,.9),(d,0))
+def bip_erro():  # dois graves
+    d=.20;t=T(d);y=lambda f:fil(np.sign(np.sin(2*np.pi*f*t)),None,2600)*env(d,(0,0),(.004,1),(.18,.9),(d,0));return soma(.62,(0,y(330)),(.26,y(208)),(.40,y(208)))
+def teclado():   # teclas altas batendo depressa
+    L=[]
+    for i in range(12): a=.098*i+rng.uniform(-.014,.014);y=fil(ru(.05),1200,6500)*np.exp(-T(.05)*120)+.8*fil(ru(.05),250,900)*np.exp(-T(.05)*85);L.append((max(0,a),y*rng.uniform(.6,1)));L.append((max(0,a)+.045,y*.30))
+    return eco(soma(1.35,*L),.3,.08,6000)
+def _motor(d,f):
+    p=2*np.pi*np.cumsum(f)/R;x=sum(np.sin(k*p+k*1.7)/k**.7 for k in range(1,16))*(1+.30*np.sin(p/2)+.15*np.sin(p/4));return np.tanh(1.1*x)+.25*fil(ru(d),200,1800)*(1+.6*np.sin(p))
+def moto_anda(): # do lado da moto, na estrada
+    d=6.6;t=T(d);f=74+4*np.sin(2*np.pi*.21*t)+2*np.sin(2*np.pi*.9*t);return fil(_motor(d,f),55,1500)+.28*fil(ru(d),300,2400)
+def moto_passa():# vem, passa (em 1,3 s) e vai embora
+    d=3.0;t=T(d);x=(t-1.3)*26;v=.075;f=86*(1-v*2.2*np.tanh(x/6));a=1/np.sqrt(1+(x/5)**2);y=fil(_motor(d,f),60,1900)*a+.5*fil(ru(d),300,3600)*a**1.6;return eco(y*env(d,(0,0),(.25,1),(2.5,1),(d,0)),.8,.12,2500)
+def tombo_longe():# fora do quadro: o pneu canta e a lata cai longe
+    d=.62;t=T(d);f=1150-240*t/d+40*np.sin(2*np.pi*31*t);p=2*np.pi*np.cumsum(f)/R;g=(np.sin(p)+.5*np.sin(1.51*p))*env(d,(0,0),(.08,.55),(.5,.6),(d,0))+.4*fil(ru(d),700,3000)*env(d,(0,0),(.1,.6),(d,0));t2=T(.9);b=np.tanh(2*np.sin(2*np.pi*62*t2)*np.exp(-t2*9))+fil(ru(.9),120,1100)*np.exp(-t2*13);L=[(.60+a,sum(np.sin(2*np.pi*q*T(.4)+q)*np.exp(-T(.4)*18) for q in(310*k,523*k,887*k))*.22) for a,k in((.05,1),(.21,1.2),(.36,.9),(.55,1.35))];return eco(fil(soma(1.9,(0,g*.6),(.58,b*1.1),*L),None,1700),1.5,.45,1500)
+def capacete_rola():# casco oco rolando no asfalto ate parar
+    d=1.7;L=[];a=0.;s=.075
+    while a<1.45: t=T(.16);k=rng.uniform(.93,1.07);L.append((a,(np.sin(2*np.pi*235*k*t)+.7*np.sin(2*np.pi*412*k*t)+.4*np.sin(2*np.pi*760*k*t))*np.exp(-t*34)*np.interp(a,(0,1.45),(1,.35))+fil(ru(.16),500,3500)*np.exp(-t*110)*.5));a+=s;s*=1.13
+    return eco(soma(d,*L)+.16*fil(ru(d),150,900)*env(d,(0,1),(1.2,.4),(1.5,0),(d,0)),.6,.18,3500)
 def grava(nome,x,pico=.7):
     x=x/np.abs(x).max()*pico;n=int(.008*R);x[-n:]*=np.linspace(1,0,n);os.makedirs(os.path.dirname(nome),exist_ok=True);w=wave.open(nome,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
 if __name__=='__main__':
-    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira,lata,lata_treme,carimbo,moedas,moeda_cai,batida,blocos,sopro,tique,grilos,sineta,pilha,lamento,lamento_curto,lamento_alegre,fanfarra,galope,casco_manco,relincho,bufada,colosso_geme,passo_gigante,tomba,baleia,flecha,golpe_luz,confete_,fumaca_,chave,cadeados,luz_desce,pedra_cai,barro,corte_luz,corte_luz2,petalas_,pe_descalco,risca,risca_muitos,riscos_volta,ricochete,tema_pote,tema_terno,plim,carrega,confete_murcho,assobio,corvo,pagina,papelada,cofre,tema_colar,tosse,tosse_abafada,fio_puxa,taiko,koto,koto_curto,koto_triste,koto_cha);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
+    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira,lata,lata_treme,carimbo,moedas,moeda_cai,batida,blocos,sopro,tique,grilos,sineta,pilha,lamento,lamento_curto,lamento_alegre,fanfarra,galope,casco_manco,relincho,bufada,colosso_geme,passo_gigante,tomba,baleia,flecha,golpe_luz,confete_,fumaca_,chave,cadeados,luz_desce,pedra_cai,barro,corte_luz,corte_luz2,petalas_,pe_descalco,risca,risca_muitos,riscos_volta,ricochete,tema_pote,tema_terno,plim,carrega,confete_murcho,assobio,corvo,pagina,papelada,cofre,tema_colar,tosse,tosse_abafada,fio_puxa,taiko,koto,koto_curto,koto_triste,koto_cha,ronco,ronquinho,mastiga,racao_cai,bip,bip_erro,teclado,moto_anda,moto_passa,tombo_longe,capacete_rola);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
     so=sys.argv[1:]   # nomes: refaz so esses efeitos
     for f in todos:
         if not so or f.__name__ in so: rng=np.random.default_rng(7 if not so else 11);grava(f'{AUD}sfx/3d/{f.__name__}.wav',f())

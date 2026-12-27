@@ -159,7 +159,7 @@ def mede(d,saida,pedidas):
     np.savez(saida,**R)
 def compara(pedidas):
     """a versao do GitHub contra a desta pasta: o que ficou mais rapido, o que mudou na imagem e o que quebrou"""
-    import tempfile,cv2;ref=next((r for r in('origin/main','main') if subprocess.run(['git','-C',ROOT,'rev-parse','-q','--verify',r],capture_output=True).returncode==0),None)
+    import tempfile,cv2;subprocess.run(['git','-C',ROOT,'fetch','-q','origin','main'],capture_output=True);ref=next((r for r in('origin/main','main') if subprocess.run(['git','-C',ROOT,'rev-parse','-q','--verify',r],capture_output=True).returncode==0),None)
     if not ref: sys.exit('nao achei a versao do GitHub (origin/main): git fetch origin main')
     with tempfile.TemporaryDirectory() as tmp:
         z=subprocess.run(['git','-C',ROOT,'archive',ref,'scripts/3d','productions','public/fonts'],capture_output=True,check=True).stdout;roda('tar','x','-C',tmp,input=z);L=[]

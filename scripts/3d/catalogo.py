@@ -125,4 +125,19 @@ LM=[(4,8,10,1.3,1.05,.8,14)];CM=static(ground('#6b5546',60,30,33,.2,8))
 foto("caixa_jogo('AVENTURA')",join(CM,put(caixa_jogo('AVENTURA'),(0,2.2,0),16)),(0,3.2,9.5),(0,2.2,0),34,'sala',LM)
 foto("caixa_jogo(...,ab=150)",join(CM,put(caixa_jogo('AVENTURA',ab=150),(1.0,2.2,0),-8)),(0,3,12.5),(0,2.2,0),34,'sala',LM)
 foto('fileira(n) disco_jogo()',join(CM,put(fileira(),(0,4.6,0)),put(disco_jogo(),(0,1.5,2.6),25)),(0,3.4,15),(0,3.0,0),42,'sala',LM)
+# ---- anos 80 e 90, gente de hoje e o porquinho (video da FromSoftware)
+import moderno as mo
+from bichos import bicho,prato,come
+from gigantes import robo
+from povo import cavaleiro,esqueleto,morador,HOJE
+no=lambda *a:join(*[q for q in a if q is not None]);LP=[(4,9,12,1.2,1.0,.8,16)]
+ps,fc=come(t);foto("bicho('porco') prato()",no(CM,bicho('porco',ps,fc,(0,0,0),-24,t)[0],put(prato(cheio=.8),(-.9,0,3.4))),(1,4,14),(0,2.2,.5),36,'sala',LP)
+foto('cavaleiro(espada=...)',no(CM,cavaleiro(stance(1.),'bravo',(0,0,0),12,t,1.5,hand=('R',(-1.2,6.2,2.2)),maos='punho',espada=('R',(-.25,1,.15),0))[0]),(3,8,34),(0,9,0),42,'noite',LP)
+foto('esqueleto()',no(CM,esqueleto(idle(t),(0,0,0),10,t,hand=(('R',(-2.7,6.4,1.3)),('L',(2.7,6.4,1.3))),maos='aberta')[0]),(1,6,20),(0,5.2,0),40,'sala',LP)
+foto('robo()',no(CM,robo(walk(1.2,.8),(0,0,0),14,1.)[0]),(3,7,29),(0,6.2,0),42,'sala',LP)
+for G_ in(list(HOJE)[:5],list(HOJE)[5:]): foto('HOJE: '+' '.join(G_[:3]),no(CM,*[put(morador(n_,vive(n_,t,i),'neutro',(0,0,0),0,t,k=i)[0],((i-2)*3.4,0,-1.2*(i%2))) for i,n_ in enumerate(G_)]),(0,7,42),(0,5,0),38,'sala',LP)
+foto('computador(liga,linhas,t)',no(CM,put(mo.computador(1.,('> OLA','1986'),t),(0,0,0),-14),put(mo.disquete(),(3.0,.9,2.6),0,.9)),(1,5,16),(0,2.4,0),38,'sala',LP)
+foto('videogame() revista(nota)',no(CM,put(mo.videogame(),(-1.6,0,1),-14,.8),put(mo.revista('JOGOS','#8a2a2a','#c9a24a','2 DE 5',3),(2.2,2.2,0),-10)),(0,5,16),(0,1.8,0),40,'sala',LP)
+foto('moto() piloto() capacete()',no(CM,put(no(mo.moto(1.),mo.piloto(t)),(-.6,0,0),38),put(mo.capacete(),(4.2,1.1,4.0),-30)),(2,6,28),(.6,3.6,0),40,'noite',LP)
+for n_,q_,e_,a_ in(('loja_jogos() pilha_jogos(n)',no(*mo.loja_jogos(),put(mo.pilha_jogos(15),(-1.5,4.28,.1),0,.66)),(-1,9,25),(0,7.6,0)),('patio_escola()',mo.patio_escola(),(4,9,34),(2,8,0)),('porta_firma() balao_fala()',no(CM,put(mo.porta_firma('#5d6b7e'),(-1.6,0,0)),put(mo.balao_fala(),(3.4,7.4,.5))),(1,6,24),(.6,5,0))): foto(n_,q_,e_,a_,46,'dia' if 'patio' in n_ else 'loja90' if 'loja' in n_ else 'sala',LP)
 n=8;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalogo.png'),np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1])

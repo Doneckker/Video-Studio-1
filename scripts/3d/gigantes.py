@@ -491,3 +491,25 @@ def saleta():
     t=srgb('#5d3a25');box(m,(0,3.55,2.6),(9.6,.5,4.6),'x',t);[box(m,(x,1.7,z),(.6,3.4,.6),'x',t*.7) for x in(-4.3,4.3) for z in(.8,4.4)]
     for k in(1,2): box(m,(0,3.8+.42*k,3.35-1.15*k),(8.8,.44,1.3 if k==2 else 2.4),'x',t*(1.05+.1*k))
     return static(m)
+# ---- o robo dos anos 80 (criacao nossa, do video da FromSoftware): caixote com pernas, canhao num braco e uma pinca no outro
+from povo import mats,reach as _reach
+@unico
+def _robo():
+    m=M();a,b,d,am,ve=[srgb(c) for c in('#5f7a74','#8aa39a','#2c3438','#d8a03a','#a8402e')]
+    box(m,(0,5.9,0),(3.6,2.6,2.7),'spine',a,tap=(1.12,1.05));box(m,(0,6.1,1.45),(2.5,1.5,.4),'spine',b);[box(m,(-.9+.6*i,5.05,1.44),(.36,.3,.3),'spine',d) for i in range(4)];box(m,(0,7.3,0),(3.0,.3,2.2),'spine',d);[lathe(m,[(0,.32),(1.5,.28)],'spine',d,(s*.9,6.6,-1.5),rot('x',-14),seg=8) for s in(-1,1)]
+    box(m,(0,8.15,.15),(2.1,1.5,1.9),'head',b,tap=(.86,.9));box(m,(0,8.2,1.10),(1.9,.62,.2),'head',d);box(m,(.62,9.3,-.2),(.12,1.1,.12),'head',d);box(m,(0,7.55,1.08),(1.2,.24,.2),'head',am)
+    box(m,(0,4.35,0),(2.7,.9,2.0),'hips',d);box(m,(0,4.2,1.02),(1.0,.8,.2),'hips',am)
+    for s,N in((-1,'R'),(1,'L')):
+        x=s*.62;k=s*.68;lathe(m,[(-.75,.62),(.75,.62)],'thigh'+N,d,(s*1.05,4.2,0),rot('z',90),seg=10);box(m,(x+s*.42,3.35,0),(1.05,1.9,1.2),'thigh'+N,a);lathe(m,[(-.62,.5),(.62,.5)],'shin'+N,d,(k+s*.4,2.55,0),rot('z',90),seg=10);box(m,(k+s*.42,1.5,.05),(1.35,2.0,1.5),'shin'+N,b,tap=(.82,.8));box(m,(k+s*.42,2.5,.72),(.9,.7,.4),'shin'+N,am);box(m,(k+s*.42,.32,.35),(1.7,.64,2.6),'foot'+N,a,tap=(.8,.72))
+        Rz=rot('z',s*13);S=V(s*1.12,6.3,0);at=lambda q:S+Rz@V(s*.95,-q,0);lathe(m,[(-.7,1.0),(.7,1.0)],'arm'+N,ve if s<0 else am,at(-.25),rot('z',90),seg=10);box(m,at(.75),(.9,1.4,.95),'arm'+N,d,Rz)
+        if s<0: lathe(m,[(-2.6,.62),(-2.3,.72),(-.6,.72),(.35,.55)],'fore'+N,a,at(1.16),Rz,seg=9,cols=[d,b,a]);lathe(m,[(-2.62,.40),(-2.3,.36)],'fore'+N,srgb('#0c0e10'),at(1.16),Rz,seg=9)
+        else: box(m,at(1.9),(1.1,1.5,1.1),'fore'+N,b,Rz);[box(m,at(3.0)+V(0,0,q*.42),(.5,1.1,.26),'fore'+N,d,Rz@rot('x',-q*14)) for q in(-1,1)]
+    T,C,E=static(m);n=len(T);l=M();box(l,(0,8.2,1.22),(1.6,.34,.08),'head',srgb('#ffd23a'));box(l,(0,6.1,1.68),(.7,.7,.1),'spine',srgb('#4affc0'));t_,c_,_=static(l);return np.concatenate([T,t_]),np.concatenate([C,c_]),np.concatenate([E,np.full(len(t_),1.)]),np.array(m.j+l.j)
+def robo(pose,o=(0,0,0),yaw=0,s=2.,luz=1.,hand=None):
+    """robo quadrado dos anos 80, nas poses do Donecker (walk, idle...). canhao na direita. luz: brilho dos olhos. Devolve malha e dict(W, g)"""
+    T,C,E,Jn=_robo();W=mats(pose,(0,0,0),0);o_=np.empty_like(T);R=rot('y',yaw)
+    for h in(() if not hand else (hand,) if isinstance(hand[0],str) else hand): _reach(W,h[0],W['spine'][0]@V(*h[1])+W['spine'][1])
+    for j in W:
+        i=Jn==j
+        if i.any(): o_[i]=T[i]@W[j][0].T+W[j][1]
+    g=lambda p:np.asarray(p,float)@R.T*s+V(*o);return (g(o_),np.where(E[:,None]>0,C*max(.05,luz),C),E*2.*luz),{'W':W,'g':g}
