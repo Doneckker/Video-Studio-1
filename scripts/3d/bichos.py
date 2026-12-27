@@ -311,3 +311,9 @@ def redeas(Ic,maos_,t,folga=.5,w=.11):
     for s,h in zip((1,-1),maos_):
         a=Ic['g']('cab',(s*.62,9.64,6.05));b=V(*h);n=9;L.append(tira([a+(b-a)*i/n-[0,folga*4*(i/n)*(1-i/n)*(1+.15*math.sin(t*4+i)),0] for i in range(n+1)],w*Ic['s']))
     return join(*L)
+def passaro(o,t,voa=1.,yaw=0,s=1.,cor='#efe6d6',bico='#c98a3a',olho='#1a1416'):
+    """passarinho: voa=1 bate asas, 0 pousado. Preto e maior, vira corvo"""
+    m=M();c=srgb(cor);b=srgb(bico);elipsoide(m,(0,.45,0),(.34,.34,.55),'x',c,4,7);elipsoide(m,(0,.86,.42),(.25,.25,.27),'x',c,4,6);spike(m,(0,.84,.62),(0,.80,.98),.10,'x',b,4,.6);m.tri(V(-.18,.5,-.4),V(.18,.5,-.4),V(0,.55,-1.15),c*.8,'x')
+    for s_ in(-1,1):
+        w=voa*(.75*math.sin(t*22));box(m,(s_*.13,.93,.60),(.05,.08,.06),'x',srgb(olho));e_=V(s_*(.35+1.25*voa),.5+w*1.1+.05,-.25*voa-.35*(1-voa));m.tri(V(s_*.25,.62,.30),V(s_*.25,.55,-.45),e_,c*.9,'x');m.tri(V(s_*.25,.62,.30),e_,V(s_*(.25+.7*voa),.6+w*.4,.28*voa),c,'x')
+    return put(static(m),o,yaw,s)

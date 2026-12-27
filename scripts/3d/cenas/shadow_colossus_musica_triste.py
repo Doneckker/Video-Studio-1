@@ -200,12 +200,6 @@ def s_baleia(u,D,t):
     y=u-b5;z=y/(D-b5);so=rampa(u,h,h+.09);yaw=62;q,W_,nk,Rw=mira(t,u,V(40,52,24),yaw,1,1.4*(1-so),so,mixe(mixe(expr('determinado'),expr('triste',oy=.05),rampa(y,.05,.45)),expr('triste',pal=.45),so));L=[deserto(),q];v=u-h
     if v>.0: d=Rw@V(0,0,1);p_=nk+d*(v*70+1.5);L.append((lambda a:(a[0]@Rw.T+p_,a[1],a[2]))(flecha_()))
     eye=mix((-2.2,7.0,12.8),(-1.4,7.3,11.4),sm(z));at=mix((1.0,8.1,0),(.8,8.2,0),z);return tela(join(*L,motes(t,30,(0,7,2),(16,12,12),3,'#ffe6b0',.05,.3,1.4,2.2)),eye,at,44,'areia',[(-6,10,9,.50,.38,.25,14)],t=t,ext=26,cen=(0,6,0),shake=.03*max(0,1-abs(v)/.1))
-def passaro(o,t,voa=1.,yaw=0,s=1.):
-    """passarinho branco: voa=1 bate asas, 0 pousado"""
-    m=M();c=srgb('#efe6d6');b=srgb('#c98a3a');elipsoide(m,(0,.45,0),(.34,.34,.55),'x',c,4,7);elipsoide(m,(0,.86,.42),(.25,.25,.27),'x',c,4,6);spike(m,(0,.84,.62),(0,.80,.98),.10,'x',b,4,.6);m.tri(V(-.18,.5,-.4),V(.18,.5,-.4),V(0,.55,-1.15),c*.8,'x')
-    for s_ in(-1,1):
-        w=voa*(.75*math.sin(t*22));box(m,(s_*.13,.93,.60),(.05,.08,.06),'x',srgb('#1a1416'));e_=V(s_*(.35+1.25*voa),.5+w*1.1+.05,-.25*voa-.35*(1-voa));m.tri(V(s_*.25,.62,.30),V(s_*.25,.55,-.45),e_,c*.9,'x');m.tri(V(s_*.25,.62,.30),e_,V(s_*(.25+.7*voa),.6+w*.4,.28*voa),c,'x')
-    return put(static(m),o,yaw,s)
 # ---- 8. olha pro garoto (usa parado)
 def _cam_sombra(s,n,*a,**k):
     e=lambda p:em('sombra',p);u=s.u

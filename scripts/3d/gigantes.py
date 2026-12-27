@@ -427,12 +427,16 @@ def fechadura_():
 def cadeado(o,yaw=0,s=1.,ab=0.):
     """ab 0 fechado, 1 aberto (o arco sobe e gira)"""
     a,b=fechadura_();k=min(1,max(0,ab));pv=V(.40,0,0);b=((b[0]-pv)@rot('y',-125*k).T+pv+V(0,.42*min(1,k*2.5),0),b[1],b[2]);return put(join(a,b),o,yaw,s)
+EM_PE=np.array([[0,0,-1],[-1,0,0],[0,1,0]],float)   # leva a chave em pe para deitada, ao longo de -z
 @unico
 def chave():
-    """chave de ferro: a argola em cima, o dente na ponta, ao longo de -z"""
-    m=M();c=srgb('#c9a04a');lathe(m,[(0,.09),(2.3,.09)],'x',c,(0,0,0),rot('x',-90),seg=7);[box(m,(0,-.22,-2.2+.32*i),(.10,.42-.1*i,.2),'x',c) for i in range(2)]
-    for i in range(8): a,b=[V(.55*math.cos(q),.55*math.sin(q),.55) for q in(i*math.pi/4,(i+1)*math.pi/4)];d=b-a;box(m,(a+b)/2,(.13,np.linalg.norm(d)+.06,.16),'x',c,align(V(0,1,0),d))
-    return static(m)
+    """chave antiga: a argola em cima, os dentes na ponta virados para baixo, ao longo de -z. chave_ouro() em pistas.py e a mesma, em pe"""
+    m=M();c=srgb('#e0a63c')
+    for i in range(12): a,b=[V(.42*math.cos(q),.86+.42*math.sin(q),0) for q in(2*math.pi*i/12,2*math.pi*(i+1)/12)];d=b-a;box(m,(a+b)/2,(.15,np.linalg.norm(d)+.05,.17),'x',c,align(V(0,1,0),d))
+    for a in(90,210,330): lathe(m,[(-.10,.12),(.10,.12)],'x',c*1.2,(.44*math.cos(math.radians(a)),.86+.44*math.sin(math.radians(a)),0),rot('x',90),seg=7)
+    lathe(m,[(-1.30,.11),(.45,.12)],'x',c,seg=8);[lathe(m,[(y-.06,.19),(y+.06,.19)],'x',c*1.15,seg=8) for y in(.28,.06)]
+    for y,l in((-1.12,.52),(-.84,.36),(-.56,.52)): box(m,(l/2+.05,y,0),(l,.17,.14),'x',c)
+    return put(static(m),(0,0,-.585),0,1.319,EM_PE)
 # ---- a espada dele numa mao so, a janela da TV e o brilho de lamina
 @unico
 def _lamina():
