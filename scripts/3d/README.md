@@ -319,3 +319,12 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - Não mude rosto, roupa, cores ou proporção do boneco sem o dono do canal pedir.
 - NPC importante é parecido com o original do jogo, mas modelado por nós em low poly, sem arquivo extraído do jogo.
 - Duração: cerca de 3 palavras por segundo com a voz do canal. Para 2min15, 405 palavras; o limite é 3 minutos.
+
+## Thumbs (YouTube Shorts e TikTok)
+
+`python3 scripts/3d/thumbs/<video>.py <pasta de saida>` gera `thumb-shorts.png`, `thumb-tiktok.png` (1080x1920) e `simulacao-cortes.png`.
+`thumbs/base.py` tem os textos, a faixa e a simulação; cada vídeo tem um arquivo com a cena (exemplo: `thumbs/sekiro.py`, com aldeia japonesa, portal e lanternas).
+
+Pedidos do dono: nome do jogo no topo, uma palavra bem grande que dê curiosidade, faixa vermelha com frase curta e um cenário que conte a história.
+O texto não repete o título. Sem borda desfocada e sem barra preta. No Shorts só aparece de y 150 a 1770; no TikTok, o que importa fica de y 240 a 1680.
+Sempre olhar a simulação antes de mandar. Fumaça sobre rosto e nas bordas não funcionou em tamanho de celular.
