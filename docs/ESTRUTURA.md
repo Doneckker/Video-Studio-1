@@ -16,7 +16,7 @@ public/                         Arquivos servidos ao Remotion (caminhos relativo
       rest/                     descanso-com-caneca, meditacao
       objects/                  (vazia — adereços futuros)
     pose-catalog/               catalog.json (fonte), README.md e index.html (gerados)
-  fonts/                        Cinzel e Alegreya Sans (OFL)
+  fonts/                        Cinzel e Alegreya Sans; Protest Revolution e Potta One, das thumbs de tema japonês (OFL)
   audio/sfx/, audio/music/      Efeitos e trilha próprios (gerados por npm run audio:generate)
   audio/sfx/3d/                 Efeitos dos vídeos 3D e piano (gerados por scripts/3d/sons.py)
   productions/<slug>/           Mídia baixada e narração de cada vídeo (gerado pelo pipeline)
@@ -41,6 +41,7 @@ scripts/
   pipeline/                     roteiro, plan, sources, research, ai-check, emotion (interpretação
                                 da voz), ai-emotion, elevenlabs, voice, build, render
   3d/                           Donecker em 3D low poly: modelo, peças prontas, sincronia da boca, mixagem
+  3d/thumbs/                    Thumbs do Shorts e do TikTok, com letra por tema e simulação dos cortes
     cenas/                      um arquivo por vídeo 3D: cenas, emoções, textos e som
     planos/                     catálogo das cenas prontas, para usar em outros vídeos
     povo.py                     figurantes: moradores com rosto, mãos, roupa e ritmo próprios
