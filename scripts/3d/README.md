@@ -364,6 +364,10 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
   `medieval` é a do canal (Cinzel e Alegreya Sans). Tema novo: baixar fonte livre (OFL) que tenha `Ê`, `Ã` e `Ç`, guardar em `public/fonts` com a licença e acrescentar a linha.
 - **Chamativa:** rosto grande, uma cor forte e lisa atrás dele (no Sekiro, a lua vermelha), poucos elementos, e a ação no meio (aqui, a vida dos doentes entrando nas mãos dele).
 
+**Modelo aprovado pelo dono, já publicado no YouTube: `thumbs/sekiro.py`.** Manter nas próximas: a mesma ordem (nome do jogo, palavra, rosto, ação, faixa), os mesmos
+tamanhos e as posições de `FMT['shorts']`. O corte real na página do canal foi de 2:3 (1080x1620), igual ao da simulação. Mudam a cena, a cor de fundo, a palavra e a letra do tema.
+Acessório que o Donecker usa no vídeo (no Sekiro, o braço de madeira) aparece também na thumb.
+
 Pedidos do dono: nome do jogo no topo, uma palavra bem grande que dê curiosidade, faixa vermelha com frase curta e um cenário que conte a história.
 O texto não repete o título. Sem borda desfocada e sem barra preta. No Shorts só aparece de y 150 a 1770; no TikTok, o que importa fica de y 240 a 1680.
 Sempre olhar a simulação antes de mandar. Fumaça sobre rosto e nas bordas não funcionou em tamanho de celular.
