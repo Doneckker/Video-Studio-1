@@ -295,12 +295,12 @@ def _olho(m,e,s,S,iris,branco='white',preto='blk',up=0):
         if e['pal']<.9: strip(m,[(a,b+.018) for a,b in g],[(a,b-.018) for a,b in g],preto,.095+up)
     return x,y
 def rosto(e,ab=0,forma=0,pele=None,iris=None,sobr=None,mm=None):
-    """ab: abertura 0..1; forma: -1 bico (o,u) .. 1 larga (i,e). pele, iris, sobr: cores de outros personagens"""
+    """ab: abertura 0..1; forma: -1 bico (o,u) .. 1 larga (i,e). pele, iris, sobr: cores de outros personagens; e['sob']: grossura da sobrancelha"""
     m=mm or M();S=P['skin'] if pele is None else pele;iris=P['iris'] if iris is None else iris;sobr=P['blk'] if sobr is None else sobr
     for s,L in((-1,'R'),(1,'L')):
         x,y=_olho(m,e,s,S,iris)
         an=s*e['ang'+L];by=y+.37+e['alt'+L];c,si=math.cos(an),math.sin(an)
-        p=[(-.34,-.05),(0,-.07),(.34,-.05),(.36,.05),(0,.1),(-.36,.05)];decal(m,[(x+a*c-b*si,by+a*si+b*c) for a,b in p],sobr,.2)
+        g_=e.get('sob',1);p=[(-.34,-.05),(0,-.07),(.34,-.05),(.36,.05),(0,.1),(-.36,.05)];decal(m,[(x+a*c-b*g_*si,by+a*si+b*g_*c) for a,b in p],sobr,.2)
     ab=max(ab,e['ab']);w=.27*e['larg']*(1+.22*forma)*(1-.10*ab);y0=7.43+.05*ab;us=np.linspace(-1,1,9);t=[];b=[]
     for u in us:
         k=(1-u*u);cv=y0+.10*e['sorr']*(u*u-.35)+.05*e['tor']*u;t.append((u*w,cv+(.012+.07*ab)*k**.6));b.append((u*w,cv-(.012+(.25-.04*forma)*ab)*k**.6))

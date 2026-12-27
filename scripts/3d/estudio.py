@@ -125,7 +125,7 @@ def desenhista(film,slug):
     return cs,quadro
 def planos(slug):
     """fotos e tabela das cenas do video em planos/, para reaproveitar depois"""
-    import film,cv2;from pecas import PLANOS;P=film.pecas;P.W,P.H,P.SS=150,267,1.5;D=AQUI+'/planos';os.makedirs(D,exist_ok=True);film.carrega();cs,quadro=desenhista(film,slug);M=film.sys.modules['cenas.'+slug.replace('-','_')];K=[]
+    import film,cv2;from pecas import PLANOS;P=film.pecas;P.W,P.H,P.SS=150,267,1.5;D=AQUI+'/planos';os.makedirs(D,exist_ok=True);film.carrega(slug if os.path.exists(f'{ROOT}/productions/{slug}/roteiro.md') else '');cs,quadro=desenhista(film,slug);M=film.sys.modules['cenas.'+slug.replace('-','_')];K=[]
     if os.path.exists(f'{ROOT}/productions/{slug}/roteiro.md'):
         txt=open(f'{ROOT}/productions/{slug}/roteiro.md').read();DE={m[2]:re.sub(r'\s+',' ',m[1]) for m in re.finditer(r'<!--\s*3D:\s*([^>]*?)\s*-->\s*\[[^\]]*cena3d:\s*([\w-]+)',txt)}
     else: DE={}
