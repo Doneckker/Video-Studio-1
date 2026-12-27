@@ -1,0 +1,231 @@
+{
+  "slug": "sekiro-tosse",
+  "title": "Em Sekiro, quem paga pela sua morte?",
+  "tema": "Sekiro",
+  "pesquisa": "Sekiro Dragonrot",
+  "createdAt": "2026-12-27T14:34:15.426Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Você morreu em Sekiro. E quem ficou doente foi outra pessoa.",
+      "script": "[dramatic] Você morreu em Sekiro. [curious] E quem ficou doente foi outra pessoa.",
+      "title": "Você morreu",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Sekiro"
+      ],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "No jogo, você é um ninja que não fica morto. Cai, e levanta. Cai, e levanta. Parece o melhor poder do mundo. Errou? Levanta e tenta outra vez.",
+      "script": "[serious] No jogo, você é um ninja que não fica morto. Cai, e levanta. Cai, e levanta. [confident] Parece o melhor poder do mundo. Errou? Levanta e tenta outra vez.",
+      "title": "O melhor poder do mundo",
+      "pose": "espada-sobre-ombro",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Cai",
+        "Parece",
+        "Errou",
+        "Levanta"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "Até que você volta pro templo, e escuta uma tosse. É o velho que te deu um braço novo. Antes ele tava bem. Agora mal consegue falar com você.",
+      "script": "[curious] Até que você volta pro templo, e escuta uma tosse. É o velho que te deu um braço novo. [sad] Antes ele tava bem. Agora mal consegue falar com você.",
+      "title": "Uma tosse",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Até"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "Aí aparece um item estranho na sua bolsa. E a descrição avisa: em algum lugar, tem alguém tossindo sem parar.",
+      "script": "[dramatic] Aí aparece um item estranho na sua bolsa. E a descrição avisa: em algum lugar, tem alguém tossindo sem parar.",
+      "title": "O item",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Uma médica te explica. Pra você levantar, a força precisa sair de algum lugar. E ela sai das pessoas em volta. Cada volta sua é um pedaço da vida de alguém.",
+      "script": "[serious] Uma médica te explica. Pra você levantar, a força precisa sair de algum lugar. [dramatic] E ela sai das pessoas em volta. Cada volta sua é um pedaço da vida de alguém.",
+      "title": "De onde vem a força",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pra"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "E não para nele. Você morre de novo, e agora é o vendedor. Morre de novo, e é a velhinha. Pode ser até alguém que você nem conheceu.",
+      "script": "[dramatic] E não para nele. Você morre de novo, e agora é o vendedor. Morre de novo, e é a velhinha. Pode ser até alguém que você nem conheceu.",
+      "title": "Mais um",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Morre",
+        "Pode"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "E você sabe quantas vezes a gente morre num jogo desses, né? Tem chefe que sozinho já adoece a vila inteira.",
+      "script": "[sarcastic] E você sabe quantas vezes a gente morre num jogo desses, né? Tem chefe que sozinho já adoece a vila inteira.",
+      "title": "E a gente morre",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Tem"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "Aí bateu o desespero na internet. Teve gente com medo até de comprar o jogo. Gente querendo voltar o save. E todo mundo com a mesma pergunta: eles vão morrer por minha causa?",
+      "script": "[excited] Aí bateu o desespero na internet. Teve gente com medo até de comprar o jogo. Gente querendo voltar o save. [fearful] E todo mundo com a mesma pergunta: eles vão morrer por minha causa?",
+      "title": "Pânico",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Teve",
+        "Gente"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "E olha o que isso faz com você. Antes, morrer era só perder um pouco de tempo. Agora, cada erro tem um rosto. Você joga com mais cuidado, e nem é por você.",
+      "script": "[serious] E olha o que isso faz com você. Antes, morrer era só perder um pouco de tempo. [sad] Agora, cada erro tem um rosto. Você joga com mais cuidado, e nem é por você.",
+      "title": "Cada erro tem um rosto",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "Só que os jogadores foram comparando. Gente que morreu um monte de vezes. E sabe quantas pessoas a doença matou? Nenhuma.",
+      "script": "[curious] Só que os jogadores foram comparando. Gente que morreu um monte de vezes. E sabe quantas pessoas a doença matou? [amused] Nenhuma.",
+      "title": "Quantos morreram?",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Gente",
+        "Nenhuma"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "Ela trava a história deles. E acaba com a sua sorte: a chance de morrer sem perder nada cai de trinta por cento pra uns três. Mas matar, não mata. Nunca foi sobre isso.",
+      "script": "[serious] Ela trava a história deles. E acaba com a sua sorte: a chance de morrer sem perder nada cai de trinta por cento pra uns três. Mas matar, não mata. Nunca foi sobre isso.",
+      "title": "O que ela faz",
+      "pose": "bracos-cruzados",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Nunca"
+      ],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "E pra achar a cura, você precisa fazer uma coisa difícil: ir até um doente, olhar pra ele, e pedir uma amostra do sangue. O sangue que adoeceu por sua causa.",
+      "script": "[serious] E pra achar a cura, você precisa fazer uma coisa difícil: ir até um doente, olhar pra ele, e pedir uma amostra do sangue. [sad] O sangue que adoeceu por sua causa.",
+      "title": "O pedido",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "Mas funciona! Uma gota só, e todo mundo melhora junto. A tosse para.",
+      "script": "[happy] Mas funciona! Uma gota só, e todo mundo melhora junto. A tosse para.",
+      "title": "Tem cura",
+      "pose": "joinha",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "Só que, no começo, a gota é rara. Então você guarda. Escuta aquela tosse, e pensa: só mais uma tentativa, depois eu curo.",
+      "script": "[dramatic] Só que, no começo, a gota é rara. Então você guarda. Escuta aquela tosse, e pensa: só mais uma tentativa, depois eu curo.",
+      "title": "Só mais uma",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Escuta"
+      ],
+      "media": []
+    },
+    {
+      "id": "c15",
+      "layout": "host",
+      "text": "É aí que o jogo te pega. Você não tem mais medo de morrer. Então ele achou outro jeito de te assustar: fez você se importar com os outros.",
+      "script": "[confident] É aí que o jogo te pega. Você não tem mais medo de morrer. Então ele achou outro jeito de te assustar: [sad] fez você se importar com os outros.",
+      "title": "Outro jeito de dar medo",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c16",
+      "layout": "outro",
+      "text": "E você? Curava todo mundo na hora, ou guardava a gota? Escreve aqui: cura, ou guarda. E vê se para de morrer. Tem gente tossindo.",
+      "script": "[curious] E você? Curava todo mundo na hora, ou guardava a gota? Escreve aqui: cura, ou guarda. [amused] E vê se para de morrer. Tem gente tossindo.",
+      "title": "Cura ou guarda?",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Curava",
+        "Escreve",
+        "Tem"
+      ],
+      "media": []
+    }
+  ]
+}

@@ -46,18 +46,19 @@ for i,j,a,b in seg:
     for k in range(i,j): ws.append([W[k],a+(b-a)*(cum[k]-cum[i])/(cum[j]-cum[i]),a+(b-a)*(cum[k+1]-cum[i])/(cum[j]-cum[i])])
 print('custo',round(best[K-1,N],1),'pausas',K,'segs',len(seg))
 for i,j,a,b in seg: print(f"{a:7.2f}-{b:7.2f} x{(b-a)/((cum[j]-cum[i])/rate):.2f} {' '.join(W[i:j])}")
-# respiros extras (cena: segundos) para a acao respirar
+# respiros extras (cena: segundos) para a acao respirar. Nome de cena que se repete em outro video: 'slug/cena'
 EX={'lixeira':.45,'portinha':.3,'quase-largou':.75,'quarenta-e-oito':1.9,'parado':.7,'final':1.3,'fogo-ou-escuro':.5,'frasco':.4,'lembrou':.3,'broche':.35,'vazia':.7,'verdade-ou-mentira':.75,'raposa':.35,'bolsa':.35,'colo':.8,
  'musica':.5,'escalada':.55,'ponte':.7,'redea':.5,'virou-gigante':1.0,'acorda':.5,'cavalo-volta':.9,'sim-ou-nao':.8,
  'a-chefe':.35,'fila':.25,'senta-ai':.6,'danca':1.15,'proximo':.55,'riscos':.45,'entrevista':.2,'presente':.45,'antes':.7,'duas-maos':.6,'quase':.4,'voltou':.8,'chapeu-no-pote':1.05,
- 'colar':.35,'larga-a-chave':.25,'porta-trancada':.35,'tentativas':.35,'quadro':.35,'nao-conta':.25,'portal':.35,'confissao':.55,'desaba':.95,'outra-frase':.3,'lembranca':.3,'roda':.4,'de-novo':1.0};INI={'colar':.22,'pote':.22,'musica':.22,'lixeira':.22,'lenha':.22,'monstro':.22,'raposa':.22};starts=[0]   # INI: silencio antes da primeira palavra
+ 'colar':.35,'larga-a-chave':.25,'porta-trancada':.35,'tentativas':.35,'quadro':.35,'nao-conta':.25,'portal':.35,'confissao':.55,'desaba':.95,'outra-frase':.3,'lembranca':.3,'roda':.4,'de-novo':1.0,
+ 'fio':.75,'cai-levanta':.35,'sekiro-tosse/tosse':.80,'sekiro-tosse/bolsa':1.05,'medica':.40,'espalha':.35,'placar':.30,'panico':.30,'rosto':.35,'fresta-cha':1.55,'sorte':.40,'pedido':.70,'cura':1.45,'guarda':.75,'importar':.55,'cura-ou-guarda':1.25};INI={'fio':.22,'colar':.22,'pote':.22,'musica':.22,'lixeira':.22,'lenha':.22,'monstro':.22,'raposa':.22};starts=[0]   # INI: silencio antes da primeira palavra
 for k in range(1,len(cs)): f=sc.index(k);starts.append(max((ws[f-1][2]+ws[f][1])/2,ws[f][1]-.16))
 ini=INI.get(cs[0],0);out=[np.zeros(int(ini*SR),np.float32)];sh=ini;scenes=[];tot=len(x)/SR
 for k,c in enumerate(cs):
     a=starts[k];b=starts[k+1] if k+1<len(cs) else tot;out.append(x[int(a*SR):int(b*SR)]);
     for m in range(N):
         if sc[m]==k: ws[m][1]+=sh;ws[m][2]+=sh
-    e=EX.get(c,0);out.append(np.zeros(int(e*SR),np.float32));z=ini if k==0 else 0;scenes.append(dict(id=plan[k]['id'],start=round(a+sh-z,3),duration=round(b-a+e+z,3),text=plan[k]['text']));sh+=e
+    e=EX.get(f'{slug}/{c}',EX.get(c,0));out.append(np.zeros(int(e*SR),np.float32));z=ini if k==0 else 0;scenes.append(dict(id=plan[k]['id'],start=round(a+sh-z,3),duration=round(b-a+e+z,3),text=plan[k]['text']));sh+=e
 y=np.concatenate(out);V=f'{ROOT}/public/productions/{slug}/voice';os.makedirs(V,exist_ok=True)
 subprocess.run(['ffmpeg','-y','-loglevel','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-',V+'/narracao.wav'],input=y.tobytes(),check=True)
 # abertura da boca a 60/s: energia 200-3500 Hz

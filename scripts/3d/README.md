@@ -92,11 +92,12 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `estudio.py` | Atalhos: rascunho das cenas, prévia, final, folhas de quadros, conferência, catálogo e comparação com o GitHub |
 | `cenas/<slug>.py` | Tudo que é de um vídeo só: cenas (`SC`), emoções (`EMO`), textos (`titulos`) e som (`EV`, `curvas`, `CORTE`) |
 | `planos/` | Catálogo das cenas prontas de cada vídeo, com fotos, momentos e som (gerado por `estudio.py planos`) |
-| `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão, corpo virando fera e 8 trajes de aventureiro (`TRAJES`). NPC com nome: `malenia` |
+| `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão, corpo virando fera e 8 trajes de aventureiro (`TRAJES`). NPCs com nome: `malenia`, `escultor` e `emma`. Gente do Japão antigo: `vendedor` e `velhinha` |
 | `bichos.py` | A raposinha do Donecker, cachorro e gato: poses, caras, rabo e cachecol. Também a praga (`doente`, `praga`) e quem cai em ossinhos (`cai`, `ergue`), e o cavalo, com passo, galope, empinada e o Donecker montado |
 | `gigantes.py` | Gigante de pedra que anda, senta, cai e vira morro; baleia do céu; garota do véu; Donecker de sombra, com chifres; fumaça, feixe de luz, poeira, confete, arco, chave e cadeado; vale, deserto, ponte longa, penhasco, salão das estátuas e saleta |
 | `duelo.py` | O homem do pote (só o personagem do jogo, nunca o rosto), rastro de golpe (`talho`), pétalas, texto em 3D que racha, campo de flores, porta de névoa, parede de riscos, barra de vida, corpo no ar e de bruços, chapéu solto, microfone e caixa de presente |
 | `pistas.py` | Peças de mistério: colar que brilha (na mão, no pescoço ou solto), sombra de quem não é retratado, microfone de haste, balcão com presentes, chave, bomba, anel, luneta, etiqueta, porta com grade, tesouro, chefão, quadro de detetive com fio vermelho, pergaminho, monte de papéis, cofre, calendário que vira, golem de cristal, portal, lago, portão de encaixe e letras soltas |
+| `japao.py` | Japão medieval na neve: vila com janelas que se apagam uma a uma, templo por fora e por dentro, portão vermelho, ponte, porta de papel, lanternas, budas, barraca e mesinha de chá. Também a tosse com fumacinha, quem senta sobre os joelhos, o braço de madeira, o fio de luz, a bolsa que tosse, a gota, o vidrinho, plaquinhas e balões de conversa |
 | `lugares.py` | Praça de feira, cidade vista de cima, templo na selva, estrada com cidade murada, rua e prédio de hoje, escritório, corredor, porão, palco, loja e mapa de mesa, e os climas deles |
 | `objetos.py` | Caixa de jogo com brasa, lixeira, mão de terno, gravata, contrato, relógio, controle, gaiola, teias, castelo de blocos, o escritório cheio de gente, texto preso a um ponto da cena (`nome_no`) e imagem com defeito (`rasga`) |
 | `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes |
@@ -105,7 +106,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso e sempre que muda |
 | `align.py` | Alinha o áudio da narração ao roteiro e mede a abertura da boca |
 | `mix.py` | Junta vídeo, narração, trilha e efeitos, e acerta o volume final |
-| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha, o lamento (triste, curto e alegre), o tema do homem do pote (`tema_pote`, engraçado, e `tema_terno`), o tema de detetive (`tema_colar`) e o piano original. `sons.py toc vidro` refaz só esses |
+| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha, o lamento (triste, curto e alegre), o tema do homem do pote (`tema_pote`, engraçado, e `tema_terno`), o tema de detetive (`tema_colar`), a tosse, o tambor `taiko`, o `koto` (alegre, triste, curto e do chá), o fio de luz e o piano original. `sons.py toc vidro` refaz só esses |
 | `modelo.py`, `catalogo.py` | Geram `modelo.png` e `catalogo.png` |
 
 Também dá para usar uma peça que ficou no arquivo de outro vídeo: `from cenas.dark_souls_lenha import templo`.
@@ -203,6 +204,18 @@ Parado, o Donecker mexe os dedos sozinho, e a mão abre nos gestos da fala. Para
 - `quadro_pistas()` + `fios_pistas()` são o quadro sem fim. Quanto mais longe a câmera, maior a obsessão. `enrolado(W,t)` prende o fio no boneco.
 - `golem(t,x)` se parte em `x=0`; `portal(o,t,k)` abre de 0 a 1; `portao(cor)` tem um encaixe redondo que parece feito para o colar.
 
+### Japão, tosse e fio de luz
+
+    L=[vila(luzes),serra(),neva(t)];lz=luzes_vila((0,0,0),luzes,t)       # luzes: 1. para todas, ou uma lista com o brilho de cada janela
+    q,I_=escultor(t,u-hora,(0,0,0),yaw)                                       # u-hora: segundos desde a tosse; -9 = sem tosse
+    q,I_=tossidor('vendedor',pose,face,(x,0,z),yaw,t,u-hora)                  # em pé; sentado('velhinha',seiza(t),...) = no chão
+    q,W=don_m(pose,face,(0,0,0),0,t);L.append(fio([peito(W),meio,janela],t))  # Donecker com o braço de madeira, e o fio que sai dele
+
+- **A tosse é um relógio só.** `cof(x)` dá a força dela no tempo, e corpo, boca, mão, fumacinha e som usam o mesmo `x`. Mudou a hora, muda tudo junto.
+- `mao_=None` tira a mão da boca, para ela segurar outra coisa. `fum` é o tamanho da fumacinha: perto da câmera, .4.
+- `maos` e `pulso` desses personagens são sempre por lado (`{'R':'segurar'}`), nunca um nome só.
+- `don_m` fica em `cenas/sekiro_tosse.py`: o braço de madeira é só do vídeo de Sekiro, e não muda o modelo do Donecker.
+
 ### Cair em ossinhos e levantar
 
     L.append(cai(malha,u-hora,(x,0,z),t,rumo,i))       # tomba e vira um montinho de ossos de brinquedo
@@ -235,7 +248,8 @@ Vale para quem tem nome e peso na história (chefe, mercador, família de algué
 4. **Mostrar ao dono antes do render final:** a foto do NPC ao lado da lista de traços.
 5. **Guardar** em `povo.py` com o nome do personagem e foto em `catalogo.py`.
 
-Exemplo pronto: `malenia`, com os sete traços em `productions/elden-ring-pote/checagem.md`. A imagem da Wikipédia abre daqui; as wikis de fãs, não.
+Exemplos prontos: `malenia`, com os sete traços em `productions/elden-ring-pote/checagem.md`; `escultor` e `emma`, em `productions/sekiro-tosse/checagem.md`. Nos dois últimos, barba, cabelo e
+cores são de memória: conferir em imagem oficial se eles voltarem. A imagem da Wikipédia abre daqui; as wikis de fãs, não.
 
 Padre Gascoigne, para quando ele voltar: homem grande, de chapéu, com faixas cobrindo os olhos, machado de caçador em uma mão
 e arma de fogo na outra; com metade da vida, vira fera. Barba, cabelo e lenço ainda precisam ser conferidos em imagem
@@ -311,6 +325,15 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Duas folhas quase no mesmo lugar piscam** (letras de um mês apareciam em cima do outro). Desenhar a de baixo só quando a de cima começa a sair.
 - **Texto que bate:** `zoom` deixava o desenho do fundo vazar dentro da letra enquanto ela crescia. Corrigido em `pecas.py`, e vale para todos os vídeos.
 - **Palavra curta e pausa no `align.py`:** ele punha a pausa logo depois de "o", "um", "de". Agora evita: quem lê não para depois de palavra de uma ou duas letras.
+- **Som que ensina:** a tosse é sempre o mesmo arquivo. Quem assiste aprende na primeira cena e, na quinta, já sabe o que ela quer dizer antes de ver quem tossiu. A trilha cai
+  a zero logo antes de cada uma. Quando a doença acaba, o silêncio é que conta a notícia.
+- **Tosse e fala não se misturam:** a tosse entra 0,1s antes do fim da palavra ou logo depois. Precisou de um respiro maior no fim da cena? `EX` do `align.py` aceita `slug/cena`,
+  e o respiro vale só para aquele vídeo.
+- **Queda vista de cima:** o corpo já começa quase deitado, com os pés para longe. De pé, o chapéu tapa o rosto inteiro.
+- **Rosto na altura da legenda:** com texto grande em cima e o Donecker embaixo, a legenda caiu bem nos olhos dele. Juntar o texto no alto e afastar a câmera até o queixo ficar
+  acima dela.
+- **Ele olhando para uma porta:** a câmera fica ao lado da porta e o corpo gira só até 130 graus. Com 160, só se vê a nuca.
+- **Cena `preco` com alguém no fim da fila:** a função de `com` anda com a malha inteira no lugar da câmera (`com_tres`, em `cenas/sekiro_tosse.py`).
 - **Som e texto de cena que vai para o catálogo:** em `EV` e `titulos`, escrever `em('cena','palavra')` por extenso. O catálogo só enxerga essa forma (e o atalho `e=em_('cena')`
   dentro da própria cena); palavra que ele não vê dispara no começo quando a cena é emprestada.
 

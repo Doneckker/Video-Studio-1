@@ -301,10 +301,39 @@ INVESTIGA=((1,69,.8),(2,72,.7),(3,75,1),(6,74,.7),(7,72,.6),(9,68,.9),(10,71,.7)
 PISA=(45,48,51,50,44,47,50,48,45,48,51,53,52,50,44,40)
 def tema_colar():# a investigacao: na ponta dos pes, com estalo de dedo
     b=.165;st=lambda:fil(ru(.06),1500,5200)*np.exp(-T(.06)*75)*.55;L=[(q*b+rng.uniform(0,.008),pizz(m,.75*v,.8)) for q,m,v in INVESTIGA]+[(2*i*b,pizz(m,1.1,.9)) for i,m in enumerate(PISA)]+[((4*i+2)*b,st()) for i in range(8)];return eco(soma(32*b+1.2,*L),.9,.20,6000)
+# ---- do video do Sekiro: a tosse (sempre a mesma), o fio de luz, o tambor grande e o koto
+def _cof(f0,d=.34,forca=1.,seco=.0):
+    """um "cof": estouro de ar, ar raspando e um resto de voz rouca, pelos formantes de uma garganta"""
+    t=T(d);ar=ru(d)*(np.exp(-t*52)*1.9+env(d,(0,0),(.03,.75),(.13,.40),(d,0))*np.exp(-t*7));gl=np.cumsum(f0*(1.25-.75*t/d)*(1+.05*fil(ru(d),None,60)*14))/R;pul=(np.maximum(0,np.sin(2*np.pi*gl))**5-.16)*env(d,(0,0),(.022,1.),(.09,.85),(.20,.30),(d,0))*(1+.8*fil(ru(d),None,90)*9);x=ar*.62+pul*1.25
+    y=sum(k*fil(x,f*.80,f*1.24,1) for f,k in((560,1.5),(1180,1.15),(2550,.62),(3900,.30)))+.20*fil(ar,1800,7500)+.55*fil(x,90,320,1);return np.tanh(1.5*forca*y/np.abs(y).max()*1.4)*forca
+def tosse():     # cof, cof-cof. As batidas sao as mesmas de TOS em japao.py
+    return eco(soma(1.25,(0,_cof(172,.33,1.)),(.36,_cof(160,.27,.84)),(.62,_cof(146,.36,.62)),(.98,fil(ru(.22),400,2600)*env(.22,(0,0),(.08,.09),(.22,0)))),.7,.16,3000)
+def tosse_abafada():   # a bolsa tossindo: a mesma tosse, dentro do pano
+    global rng;rng=np.random.default_rng(11);x=tosse();return fil(x,120,620,2)*1.6+.05*x+.22*soma(len(x)/R,*[(a,fil(ru(.12),700,2400)*env(.12,(0,0),(.02,1),(.12,0))) for a in(0,.36,.62)])
+def fio_puxa():  # o fio de luz sendo puxado: nota que sobe e areia de brilho
+    d=1.5;t=T(d);f=420*2**(1.7*(t/d)**1.4);p=2*np.pi*np.cumsum(f)/R;x=(np.sin(p)+.5*np.sin(2.003*p)+.28*np.sin(3.01*p)+.2*np.sin(p*4.02))*(1+.35*np.sin(2*np.pi*17*t))*env(d,(0,0),(.12,.5),(1.05,1),(1.32,.55),(d,0))*.4+fil(ru(d),5200,11000)*env(d,(0,0),(.9,.30),(1.25,.42),(d,0));return eco(soma(d+.5,(0,x),*[(q,sino(2100*2**(q*.55),.5,q=9)*.13) for q in np.arange(.1,1.4,.09)]),.9,.25,7000)
+def taiko():     # tambor grande, uma batida: cada morte
+    d=1.5;t=T(d);p=2*np.pi*(56*t+36*(1-np.exp(-t*26))/26);return eco(np.tanh(1.7*(np.sin(p)*np.exp(-t*3.4)+.35*np.sin(p*1.62)*np.exp(-t*8)+fil(ru(d),180,1500)*np.exp(-t*42)*1.1)),1.1,.22,1500)
+def corda_(m,v=1.,d=2.2,dobra=0.):
+    """corda de koto (Karplus-Strong); dobra: semitons que a nota sobe quando a corda e apertada"""
+    from scipy.signal import lfilter
+    f=440*2**((m-69)/12);N_=int(R/f-.5);x=np.zeros(int(d*R));e=rng.uniform(-1,1,N_);k=max(1,int(N_*.13));x[:N_]=e-np.roll(e,k);a=np.zeros(N_+2);a[0]=1;g=.9972 if f<500 else .9945;a[N_]=-g*.5;a[N_+1]=-g*.5;y=lfilter([1],a,x);y=fil(y,None,5200,1)
+    if dobra: q=T(d);w=np.interp(q,[0,.16,.34],[0,0,1.]);idx=np.cumsum(2**(dobra*w/12))-1;y=np.interp(np.minimum(idx,len(y)-1),np.arange(len(y)),y)
+    return v*y/np.abs(y).max()*np.interp(T(d),[0,d*.7,d],[1,.6,0])
+def _koto(L,fim,b): return eco(soma(fim,*[(q*b+rng.uniform(0,.012),corda_(m,v,2.6,dd)) for q,m,v,dd in L]),1.6,.24,5200)
+# melodia nossa, na escala miyako-bushi de re (re, mi bemol, sol, la, si bemol)
+def koto():      # suspense: perguntas curtas, com silencio entre elas
+    return _koto([(0,50,.9,0),(0,62,.7,0),(1,69,.8,0),(1.5,70,.75,0),(2,69,.8,-1),(3.5,67,.6,0),(4,57,.8,0),(4,63,.75,0),(5,62,.7,0),(7,69,.55,0),(8,50,.9,0),(8,74,.8,0),(9,70,.75,0),(9.5,69,.7,0),(10,67,.7,0),(11,63,.8,1),(12,45,.8,0),(12,62,.8,0),(13.5,63,.45,0),(14,62,.5,0)],10.6,.60)
+def koto_curto():   # tres notas de aviso
+    return _koto([(0,50,1.,0),(0,69,.8,0),(.8,70,.8,0),(1.6,63,.9,-1)],3.6,.55)
+def koto_triste():  # o pedido: devagar, descendo
+    return _koto([(0,50,.7,0),(.5,57,.5,0),(1,62,.7,0),(2,70,.75,0),(3,69,.7,0),(4,55,.6,0),(4,67,.7,0),(5.5,63,.75,0),(6,62,.7,0),(8,46,.7,0),(8.5,58,.5,0),(9,65,.65,0),(10,70,.7,0),(11,69,.75,-1),(12,50,.7,0),(12,62,.7,0)],10.4,.66)
+def koto_cha():     # a virada e a cura: pentatonica maior, leve e meio engracada
+    return _koto([(0,55,.8,0),(0,67,.8,0),(.5,71,.7,0),(1,74,.8,0),(1.5,71,.6,0),(2,76,.85,0),(2.5,74,.7,0),(3,71,.7,0),(4,57,.7,0),(4,69,.8,0),(4.5,71,.65,0),(5,67,.8,0),(6,50,.7,0),(6,62,.7,0),(6.5,64,.65,0),(7,67,.9,0),(8,55,.7,0),(8,79,.7,0),(8.5,76,.6,0),(9,74,.8,0),(10,71,.7,0),(10.5,74,.7,0),(11,67,.95,0)],7.2,.40)
 def grava(nome,x,pico=.7):
     x=x/np.abs(x).max()*pico;n=int(.008*R);x[-n:]*=np.linspace(1,0,n);os.makedirs(os.path.dirname(nome),exist_ok=True);w=wave.open(nome,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
 if __name__=='__main__':
-    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira,lata,lata_treme,carimbo,moedas,moeda_cai,batida,blocos,sopro,tique,grilos,sineta,pilha,lamento,lamento_curto,lamento_alegre,fanfarra,galope,casco_manco,relincho,bufada,colosso_geme,passo_gigante,tomba,baleia,flecha,golpe_luz,confete_,fumaca_,chave,cadeados,luz_desce,pedra_cai,barro,corte_luz,corte_luz2,petalas_,pe_descalco,risca,risca_muitos,riscos_volta,ricochete,tema_pote,tema_terno,plim,carrega,confete_murcho,assobio,corvo,pagina,papelada,cofre,tema_colar);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
+    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira,lata,lata_treme,carimbo,moedas,moeda_cai,batida,blocos,sopro,tique,grilos,sineta,pilha,lamento,lamento_curto,lamento_alegre,fanfarra,galope,casco_manco,relincho,bufada,colosso_geme,passo_gigante,tomba,baleia,flecha,golpe_luz,confete_,fumaca_,chave,cadeados,luz_desce,pedra_cai,barro,corte_luz,corte_luz2,petalas_,pe_descalco,risca,risca_muitos,riscos_volta,ricochete,tema_pote,tema_terno,plim,carrega,confete_murcho,assobio,corvo,pagina,papelada,cofre,tema_colar,tosse,tosse_abafada,fio_puxa,taiko,koto,koto_curto,koto_triste,koto_cha);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
     so=sys.argv[1:]   # nomes: refaz so esses efeitos
     for f in todos:
         if not so or f.__name__ in so: rng=np.random.default_rng(7 if not so else 11);grava(f'{AUD}sfx/3d/{f.__name__}.wav',f())
