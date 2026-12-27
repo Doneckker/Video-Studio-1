@@ -14,17 +14,19 @@
 //   npm run studio -- status <slug>
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { assertSlug, paths, readJson } from "./lib/common.mjs";
+import { join } from "node:path";
+import { ROOT, assertSlug, log, paths, readJson, withLock } from "./lib/common.mjs";
 import { aiInterpret } from "./pipeline/ai-emotion.mjs";
 import { buildProduction } from "./pipeline/build.mjs";
 import { importVoice } from "./pipeline/import-voice.mjs";
 import { planProduction } from "./pipeline/plan.mjs";
 import { renderProduction } from "./pipeline/render.mjs";
 import { researchProduction } from "./pipeline/research.mjs";
-import { interpretProduction, voiceProduction } from "./pipeline/voice.mjs";
+import { interpretProduction, staleScenes, voiceProduction } from "./pipeline/voice.mjs";
 
 // Credenciais locais (ELEVENLABS_API_KEY...) ficam no .env, ignorado pelo git.
-if (existsSync(".env")) process.loadEnvFile(".env");
+const envFile = join(ROOT, ".env");
+if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 // Em redes com proxy (HTTPS_PROXY), o fetch do Node só o usa com NODE_USE_ENV_PROXY=1.
 if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
@@ -72,12 +74,30 @@ Encerramento com uma pergunta para os comentários.
 
 const voiceOptions = () => ({ provider: flags.provider, voice: flags.voice, rate: flags.rate, flat: Boolean(flags["sem-emocao"]) });
 
+/** Etapas que gravam arquivos da produção: uma de cada vez por produção. */
+const WRITES = new Set(["plan", "research", "interpret", "voice", "import-voice", "build", "make"]);
+
 async function main() {
   if (!cmd || cmd === "help") {
     console.log(readHelp());
     return;
   }
   const slug = assertSlug(slugArg);
+  if (WRITES.has(cmd)) await withLock(slug, () => run(slug));
+  else await run(slug);
+}
+
+/** Narração gravada fora (import-voice) é mantida pelo `make`: refazer gastaria créditos e apagaria a gravação. */
+function keepsImportedVoice(P) {
+  const voice = readJson(P.voice);
+  if (voice?.provider !== "importado") return false;
+  const stale = staleScenes(readJson(P.plan), voice);
+  if (stale.length) throw new Error(`A narração importada não tem mais o texto de: ${stale.join(", ")}. Importe o novo áudio (import-voice) ou gere outro (voice).`);
+  log("Narração importada mantida.");
+  return true;
+}
+
+async function run(slug) {
   const P = paths(slug);
   switch (cmd) {
     case "new":
@@ -113,8 +133,10 @@ async function main() {
     case "make":
       planProduction(slug, { force: Boolean(flags.force) });
       if (!flags["skip-research"]) await researchProduction(slug, { ai: Boolean(flags.ai) });
-      if (flags.ai) await aiInterpret(slug);
-      await voiceProduction(slug, voiceOptions());
+      if (!keepsImportedVoice(P)) {
+        if (flags.ai) await aiInterpret(slug);
+        await voiceProduction(slug, voiceOptions());
+      }
       buildProduction(slug);
       if (!flags["no-render"]) renderProduction(slug);
       break;

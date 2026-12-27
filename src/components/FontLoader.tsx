@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { continueRender, delayRender, staticFile } from "remotion";
+import { cancelRender, continueRender, delayRender, staticFile } from "remotion";
 import { FONT_FILES } from "../config/theme";
 
 let loaded: Promise<void> | null = null;
@@ -17,15 +17,20 @@ const loadAll = () => {
   return loaded;
 };
 
-/** Carrega as fontes do canal antes de renderizar o primeiro quadro. */
+/**
+ * Carrega as fontes do canal antes do primeiro quadro. Quando ficam prontas, o
+ * vídeo é desenhado de novo, já com as medidas certas (ver lib/text.ts). Se uma
+ * fonte falhar, o render para: melhor um erro que um vídeo com a letra errada.
+ */
 export const useChannelFonts = () => {
   const [handle] = useState(() => delayRender("Carregando fontes do canal"));
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     loadAll()
-      .then(() => continueRender(handle))
-      .catch((err) => {
-        console.error(err);
-        continueRender(handle);
-      });
-  }, [handle]);
+      .then(() => setReady(true))
+      .catch((err) => cancelRender(err));
+  }, []);
+  useEffect(() => {
+    if (ready) continueRender(handle);
+  }, [ready, handle]);
 };

@@ -14,7 +14,7 @@ com créditos e licenças, legendas sincronizadas palavra por palavra, trilha e 
 ## Começo rápido
 
 ```bash
-npm i
+npm ci
 npx -y @elevenlabs/cli@latest onboard init   # cria o .env com ELEVENLABS_API_KEY (não versionado)
 pip install edge-tts                         # só para a alternativa gratuita (--provider=edge)
 npm run studio -- new meu-video        # edite productions/meu-video/roteiro.md
@@ -35,6 +35,8 @@ Exemplo completo: `productions/gta6-pc-rumor-steam/` (primeiro vídeo do canal).
 | `npm run catalog` | atualiza o catálogo de poses após adicionar imagens do apresentador |
 | `npm run audio:generate` | regera a trilha e os efeitos sonoros próprios |
 | `npm run lint` | ESLint + TypeScript |
+| `npm test` | testes do pipeline, das legendas e das produções (sem internet nem créditos; uns 10 s no disco do Linux e 2 min numa pasta do Windows aberta pelo WSL) |
+| `npm run test:3d` | testes do motor 3D (uns 20 s; pede as bibliotecas de `scripts/3d/requirements.txt`) |
 | `npm run build` | bundle do Remotion (verificação) |
 
 ## Documentação

@@ -56,7 +56,8 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
    fogueira, com a descrição do roteiro em cada função. A partir daí, trocar uma cena por vez, escolhendo peças em `catalogo.png`.
 4. Testar quadros soltos: `python3 scripts/3d/film.py <slug> stills 360x640 1.5 teste.png cena:0.1 cena:0.5`.
 5. Revisar o movimento nas folhas de quadros da prévia. Mudou só uma cena? `previa <slug> cena` ou `final <slug> cena`
-   refaz só ela.
+   refaz só ela. As outras são reaproveitadas se os tempos, as falas e o tamanho forem os mesmos (`marcas.json`, na pasta das
+   partes); se não forem, são refeitas sozinhas. Quando o motor ou uma peça mudou depois, aparece um AVISO com as cenas antigas.
 6. Escrever `checagem.md`, com a fonte de cada afirmação e o que é interpretação nossa.
 7. **Entregar direto o final, sem esperar aprovação.** Pedido do dono (26/12/2026), vale para todo vídeo. A prévia é para a nossa revisão: corrigir o
    que aparecer nela e só então rodar o `final`, sozinho, sem build, download ou outro render junto. Mandar a prévia só se ele pedir.
@@ -64,7 +65,8 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
    antes de entregar, em vez de virar pergunta para ele.
 9. Vídeo entregue: seguir "No fim de cada vídeo", logo abaixo.
 
-Numa máquina de 4 núcleos, para 2min15 de vídeo: a prévia leva de 2 a 3 minutos e o final, de 10 a 15 (medido no vídeo de Sekiro: 15). Refazer três cenas no final levou 4. O que está
+Tempos do vídeo de Sekiro (2min22) num PC de 8 núcleos e 16 processos ao mesmo tempo, medidos em 27/12/2026: a prévia levou 1min14 e o final, 6min36, com uns 6 GB de
+memória. Numa máquina de 4 núcleos, com a versão anterior do motor, o final levava de 10 a 15 minutos. O que está
 guardado não pesa: abrir as cenas de todos os vídeos soma uns 2 segundos no render inteiro.
 Sem áudio, pule o `align.py`: o vídeo sai com tempos estimados e a boca parada.
 O `align.py` funciona sem internet nem créditos. Ele grava `productions/<slug>/video3d.json`, separado do `video.json`
@@ -81,7 +83,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 3. **Trocar pelo mais eficiente.** Se a nova faz o mesmo e é melhor, o código dela entra no lugar do antigo, **com o mesmo
    nome e os mesmos parâmetros**, para tudo que já usava ganhar a melhora. O antigo é apagado, sem deixar duas versões:
    o histórico do git guarda. Se a antiga for melhor, é a nova que sai.
-4. **Medir, não achar.** `estudio.py compara` (cerca de 3 minutos) desenha todas as cenas prontas com o código do GitHub e
+4. **Medir, não achar.** Mexeu no motor (`film.py`, `eng.py`, `r.c`, `estudio.py`, `align.py`)? Rodar `npm run test:3d`. `estudio.py compara` (de 3 a 5 minutos) desenha todas as cenas prontas com o código do GitHub e
    com o seu, e mostra tempo, diferença de imagem e o que quebrou. Com nomes, `compara escolha soma` mede só elas, com
    mais precisão. Rodar sozinho, sem render, lint ou build ao mesmo tempo: junto, já acusou 47% a mais onde não havia nada. Só fica a troca que:
    - faz a mesma ação e aceita os mesmos momentos e ajustes;
@@ -113,8 +115,8 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `moderno.py` | Mundo real: caixa de jogo de plástico com capa impressa, que abre com encarte e disco (`caixa_jogo('TÍTULO', ab=150)`), disco solto (`disco_jogo`) e fileira de caixas para prateleira de loja (`fileira`). Anos 80 e 90: `computador` de tubo com texto ou cena na tela, `disquete`, `videogame` genérico, `revista` com nota carimbada, `loja_jogos` com `pilha_jogos` que some caixa por caixa, `patio_escola`, `porta_firma`, `moto` com `piloto`, `capacete` e `balao_fala`. Nada tem marca |
 | `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes |
 | `don.py` | O boneco: corpo, juntas, dedos (`MAOS`), olhos acesos, capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
-| `film.py` | Motor: fala, piscar, gestos, legendas e render |
-| `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso e sempre que muda |
+| `film.py` | Motor: fala, piscar, gestos, legendas e render. No render, o `estudio.py` abre um processo por núcleo e reparte as cenas em trechos |
+| `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso e sempre que muda. Duas peças no mesmo plano: aparece a que entrou por último na cena, então o detalhe vem depois da base |
 | `align.py` | Alinha o áudio da narração ao roteiro e mede a abertura da boca |
 | `mix.py` | Junta vídeo, narração, trilha e efeitos, e acerta o volume final |
 | `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha, o lamento (triste, curto e alegre), o tema do homem do pote (`tema_pote`, engraçado, e `tema_terno`), o tema de detetive (`tema_colar`), a tosse, o tambor `taiko`, o `koto` (alegre, triste, curto e do chá), o fio de luz e o piano original. Do porquinho: `ronco`, `ronquinho`, `mastiga` e `racao_cai`. Do computador: `teclado`, `bip` e `bip_erro`. Da moto: `moto_anda`, `moto_passa`, `tombo_longe` e `capacete_rola`. `sons.py toc vidro` refaz só esses |

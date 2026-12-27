@@ -1,6 +1,14 @@
 import { COLORS, FONTS, GRADIENTS, TEXT_SHADOW, TYPE } from "../config/theme";
+import { fitLines } from "../lib/text";
 
-/** Placa de título (cenário aberto): ferro escuro, borda dourada e texto em Cinzel. */
+const FONT = { family: FONTS.title, weight: 800, size: TYPE.plaque, letterSpacing: 2 };
+const MAX_WIDTH = 900;
+const PADDING_X = 38;
+
+/**
+ * Placa de título (cenário aberto): ferro escuro, borda dourada e texto em Cinzel.
+ * No máximo duas linhas: com três, cobriria o conteúdo.
+ */
 export const Plaque: React.FC<{ text: string; y: number; progress: number }> = ({ text, y, progress }) => (
   <div
     style={{
@@ -17,17 +25,17 @@ export const Plaque: React.FC<{ text: string; y: number; progress: number }> = (
     <div style={{ padding: 4, borderRadius: 14, background: GRADIENTS.ironBorder, boxShadow: "0 0 30px rgba(255,110,30,0.4)" }}>
       <div
         style={{
-          padding: "14px 38px",
+          padding: `14px ${PADDING_X}px`,
           borderRadius: 11,
           background: `linear-gradient(180deg, ${COLORS.blood} 0%, #6e0b0f 100%)`,
           fontFamily: FONTS.title,
-          fontWeight: 800,
-          fontSize: TYPE.plaque,
+          fontWeight: FONT.weight,
+          fontSize: fitLines(text.toUpperCase(), MAX_WIDTH - 2 * PADDING_X, 2, FONT),
           color: COLORS.goldPale,
-          letterSpacing: 2,
+          letterSpacing: FONT.letterSpacing,
           textTransform: "uppercase",
           textShadow: TEXT_SHADOW.strong,
-          maxWidth: 900,
+          maxWidth: MAX_WIDTH,
           textAlign: "center",
         }}
       >

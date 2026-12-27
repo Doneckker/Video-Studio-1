@@ -1,4 +1,4 @@
-import type { Layout, Scene, VideoData } from "./types";
+import type { Scene, VideoData } from "./types";
 
 // Prévia de todos os layouts com dados fictícios de demonstração (sem narração),
 // para revisar a composição no Studio: `npm run dev` → Estudio/preview-layouts.
@@ -28,5 +28,3 @@ export const previewData: VideoData = {
   sfx: [],
   ambience: { src: "audio/music/fogueira-ambiente.mp3", volume: 0.12 },
 };
-
-export const LAYOUT_ORDER: Layout[] = demo.map((d) => d.layout);

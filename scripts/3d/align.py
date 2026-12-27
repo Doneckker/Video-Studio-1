@@ -29,16 +29,16 @@ speech=(end-beg)-sum(b-a for a,b in G[1:-1]);rate=cum[-1]/speech
 def pen(w,d):   # custo de uma pausa d depois da palavra w
     p=0 if re.search(r'[.!?…]$',w) else .12 if re.search(r'[,:;]$',w) else 1.1+3*max(0,d-.12)+(2 if len(re.sub(r'\W','',w))<3 else 0);return p   # ninguem para depois de "o", "a", "de"
 skip=lambda i,j:sum(1.4 if re.search(r'[.!?…]$',w) else .35 if re.search(r'[,:;]$',w) else 0 for w in W[i:j-1])
-K=len(G);best=np.full((K,N+1),1e9);bk={};best[0,0]=0
+K=len(G);best=np.full((K,N+1),1e9);bk=np.zeros((K,N+1,2),int);best[0,0]=0
+# trecho de fala entre as pausas g0 e g = palavras i ate j (22 no maximo). Coluna: j; linha: i=j-22 ... j-1. As contas que nao dependem das pausas sao feitas uma vez so
+J=np.arange(N+1);Is=J-np.arange(22,0,-1)[:,None];fora=Is<0;Is=np.maximum(Is,0);est=(cum[J]-cum[Is])/rate;pula=np.array([[0 if f else skip(i,j) for j,(i,f) in enumerate(zip(*l))] for l in zip(Is,fora)],float)
 for g in range(1,K):
+    fim=np.array([0]+[0 if j==N else pen(W[j-1],G[g][1]-G[g][0]) for j in range(1,N+1)],float)
     for g0 in range(max(0,g-5),g):
         ign=sum(.5+6*max(0,G[m][1]-G[m][0]-.12) for m in range(g0+1,g));dur=G[g][0]-G[g0][1]
-        for j in range(1,N+1):
-            if g==K-1 and j<N: continue
-            for i in range(max(0,j-22),j):
-                if best[g0,i]>1e8: continue
-                est=(cum[j]-cum[i])/rate;c=best[g0,i]+ign+((dur-est)/(.09+.11*est))**2*.5+skip(i,j)+(0 if j==N else pen(W[j-1],G[g][1]-G[g][0]))
-                if c<best[g,j]: best[g,j]=c;bk[g,j]=(g0,i)
+        c=np.where(fora|(best[g0][Is]>1e8),np.inf,best[g0][Is]+ign+((dur-est)/(.09+.11*est))**2*.5+pula+fim);k=c.argmin(0);c=c[k,J];m=c<best[g]
+        if g==K-1: m[:N]=False   # a ultima pausa fecha o texto todo
+        best[g,m]=c[m];bk[g,m,0]=g0;bk[g,m,1]=Is[k,J][m]
 g,j=K-1,N;seg=[]
 while g>0: g0,i=bk[g,j];seg.append((i,j,G[g0][1],G[g][0]));g,j=g0,i
 seg=seg[::-1];ws=[]
@@ -61,10 +61,11 @@ for k,c in enumerate(cs):
         if sc[m]==k: ws[m][1]+=sh;ws[m][2]+=sh
     e=EX.get(f'{slug}/{c}',EX.get(c,0));out.append(np.zeros(int(e*SR),np.float32));z=ini if k==0 else 0;scenes.append(dict(id=plan[k]['id'],start=round(a+sh-z,3),duration=round(b-a+e+z,3),text=plan[k]['text']));sh+=e
 y=np.concatenate(out);V=f'{ROOT}/public/productions/{slug}/voice';os.makedirs(V,exist_ok=True)
-subprocess.run(['ffmpeg','-y','-loglevel','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-',V+'/narracao.wav'],input=y.tobytes(),check=True)
+subprocess.run(['ffmpeg','-y','-loglevel','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-',V+'/narracao-nova.wav'],input=y.tobytes(),check=True)
 # abertura da boca a 60/s: energia 200-3500 Hz
 from scipy.signal import butter,sosfiltfilt
 v=sosfiltfilt(butter(3,[220,3500],'band',fs=SR,output='sos'),y);H=SR//60;m=len(v)//H;r=np.sqrt((v[:m*H].reshape(m,H)**2).mean(1));r=np.convolve(r,[.25,.5,.25],'same')
 lo,hi=np.percentile(r[r>1e-4],12),np.percentile(r,94);mo=np.clip((r-lo)/(hi-lo),0,1)**.7
-json.dump(dict(cena3d=True,durationInSeconds=round(len(y)/SR,3),scenes=scenes,words=[dict(text=w,start=round(a,3),end=round(b,3)) for w,a,b in ws],mouth=[round(float(q),2) for q in mo]),open(f'{ROOT}/productions/{slug}/video3d.json','w'),ensure_ascii=False)
+json.dump(dict(cena3d=True,durationInSeconds=round(len(y)/SR,3),scenes=scenes,words=[dict(text=w,start=round(a,3),end=round(b,3)) for w,a,b in ws],mouth=[round(float(q),2) for q in mo]),open(f'{ROOT}/productions/{slug}/video3d.json.tmp','w'),ensure_ascii=False)
+os.replace(f'{ROOT}/productions/{slug}/video3d.json.tmp',f'{ROOT}/productions/{slug}/video3d.json');os.replace(V+'/narracao-nova.wav',V+'/narracao.wav')   # so trocam prontos: sem o WAV, o estudio.py refaz os dois
 print('total',len(y)/SR)

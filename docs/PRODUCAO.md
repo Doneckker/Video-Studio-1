@@ -21,6 +21,14 @@ npm run studio -- status meu-video
 
 Revisão no navegador: `npm run dev` → pasta **Producoes** → `prod-<slug>`.
 
+Proteções do estúdio:
+
+- Duas etapas não gravam na mesma produção ao mesmo tempo: a segunda para com um aviso.
+- Cada arquivo só é trocado quando o novo está pronto. Se o processo parar no meio, o anterior continua valendo.
+- Se o texto do `roteiro.md` mudou depois do plano, `plan` avisa (refazer com `--force`). Se o texto do plano mudou depois da
+  narração, `build` para e diz em quais cenas.
+- `render` confere antes de começar se todos os arquivos de `public/` existem.
+
 ## 1. Roteiro (`roteiro.md`)
 
 ```markdown
@@ -64,6 +72,8 @@ automáticas (um parágrafo por cena; parágrafos longos são divididos em frase
 - Destaques das legendas: nomes próprios e números.
 - Consultas de imagem: `imagem:` do roteiro ou nomes próprios da cena (manchetes usam o tema).
 - `--force` refaz a partir do roteiro, reaproveitando imagens e manchetes já pesquisadas.
+- Título longo encolhe até caber: uma linha na faixa do quadro (duas quando a letra ficaria menor que 20 px), duas na placa
+  vermelha, e palavra ou número comprido nunca sai da tela. Mesmo assim, até uns 22 caracteres na faixa do quadro é o que fica melhor.
 
 ## 3. Pesquisa
 
@@ -121,6 +131,10 @@ Uma imagem errada ou fraca pode ser trocada no `plan.json` (`media`) — o créd
 - As tags aparecem no alinhamento devolvido com ~0,05 s e são removidas antes das legendas; o
   silêncio das pontas de cada cena é cortado e os tempos das palavras ajustados.
 
+- **O que gasta créditos:** só as cenas cujo texto, emoção, voz ou modelo mudou; as outras são reaproveitadas. Um teste com
+  `--provider=edge` não apaga os áudios pagos. Se a ElevenLabs não responder em 3 minutos, a etapa para sem repetir o pedido,
+  porque o trecho pode ter sido cobrado: conferir os créditos antes de rodar de novo.
+
 ### Narração gerada fora do estúdio (`import-voice`)
 
 Para usar um áudio feito no site da ElevenLabs (ou gravado):
@@ -135,6 +149,7 @@ devolve o tempo de cada palavra. Com isso recalcula o início de cada cena (0,25
 primeira palavra), legendas, trocas de pose, efeitos e a animação da fala; o volume é
 normalizado (−15 LUFS). Se faltar palavra ou o texto não bater, a etapa para com a explicação.
 Requer a permissão **Forced Alignment** na chave (ElevenLabs → API Keys).
+O `make` mantém a narração importada; para trocá-la, importe outra ou rode `voice`.
 
 ### edge-tts (alternativa gratuita: `--provider=edge`)
 
@@ -144,6 +159,7 @@ Requer a permissão **Forced Alignment** na chave (ElevenLabs → API Keys).
   Vozes multilíngues também falam pt-BR: `en-US-AndrewMultilingualNeural`,
   `en-US-BrianMultilingualNeural`, `en-AU-WilliamMultilingualNeural`,
   `it-IT-GiuseppeMultilingualNeural` (`voz:` no roteiro ou `--voice=`).
+- O serviço às vezes fecha a conexão. O estúdio tenta mais três vezes; se não der, rode `voice` de novo: as cenas prontas são reaproveitadas.
 - Ajustes de pronúncia ficam em `SPOKEN` (`scripts/pipeline/voice.mjs`), sem mudar as legendas.
 
 ### Interpretação (emoção da voz)
@@ -214,7 +230,7 @@ o script usa um Chromium local (ou `REMOTION_BROWSER=/caminho`).
 
 ## Requisitos
 
-- Node.js 20.19+ / 22.13+, `npm i`
+- Node.js 20.19+ / 22.13+, `npm ci` (o `npm test` pede o 22.18 ou mais novo)
 - Python 3 com `pip install edge-tts` (narração padrão)
 - ffmpeg/ffprobe no PATH (ou o embutido via `npx remotion ffmpeg`)
 - Em redes com proxy, o CLI ativa `NODE_USE_ENV_PROXY` automaticamente.

@@ -13,8 +13,12 @@ import sys
 
 try:
     import edge_tts
+    from aiohttp import ClientError
 except ImportError:  # pragma: no cover
     sys.exit("Pacote edge-tts não encontrado. Instale com: pip install edge-tts")
+
+# O serviço é gratuito e às vezes fecha a conexão no meio: espera (em segundos) antes de cada nova tentativa.
+WAITS = (3, 8, 20)
 
 
 async def synth(seg, voice, proxy):
@@ -43,7 +47,15 @@ async def run(args):
     proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
     segments = json.load(open(args.segments, encoding="utf-8"))
     for seg in segments:
-        await synth(seg, args.voice, proxy)
+        for wait in (*WAITS, None):
+            try:
+                await synth(seg, args.voice, proxy)
+                break
+            except (edge_tts.exceptions.EdgeTTSException, ClientError, asyncio.TimeoutError) as e:
+                if wait is None:
+                    sys.exit(f"O edge-tts falhou {len(WAITS) + 1} vezes seguidas ({type(e).__name__}). Tente de novo daqui a pouco: as cenas prontas ficam guardadas.")
+                print(f"  edge-tts sem resposta ({type(e).__name__}); nova tentativa em {wait} s", flush=True)
+                await asyncio.sleep(wait)
 
 
 def main():

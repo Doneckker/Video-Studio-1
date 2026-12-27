@@ -38,6 +38,8 @@ export function elevenConfig() {
   return { model, voiceId, features, hasKey: Boolean(process.env.ELEVENLABS_API_KEY) };
 }
 
+const TIMEOUT_MS = 180000;
+
 const HELP = {
   401: "chave sem permissão de Text to Speech ou inválida (a chave começa com sk_).",
   402: "o plano da conta não permite esta voz pela API (vozes da biblioteca exigem plano pago).",
@@ -64,7 +66,18 @@ export async function elevenSpeak(text, { context } = {}) {
   const url = `https://api.elevenlabs.io/v1/text-to-speech/${cfg.voiceId}/with-timestamps?output_format=mp3_44100_128`;
   let res;
   for (let attempt = 0; attempt < 3; attempt++) {
-    res = await fetch(url, { method: "POST", headers: { "xi-api-key": key, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    try {
+      res = await fetch(url, {
+        method: "POST",
+        headers: { "xi-api-key": key, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+    } catch (e) {
+      if (e.name !== "TimeoutError") throw e;
+      // sem nova tentativa: o trecho pode ter sido gerado e cobrado
+      throw new Error(`A ElevenLabs não respondeu em ${TIMEOUT_MS / 60000} minutos. Confira os créditos no site antes de repetir.`, { cause: e });
+    }
     if (res.status !== 429 && res.status < 500) break;
     log(`ElevenLabs HTTP ${res.status}; nova tentativa…`);
     await new Promise((r) => setTimeout(r, 3000 * (attempt + 1)));

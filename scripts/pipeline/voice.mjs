@@ -13,9 +13,9 @@
 //   alinhamento por caractere (ver elevenlabs.mjs).
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { ROOT, log, norm, paths, readJson, writeJson } from "../lib/common.mjs";
 import { decodePcm, findFfmpeg, findPython, mediaDuration } from "../lib/tools.mjs";
 import { ELEVENLABS_DEFAULT_VOICE, elevenConfig, elevenSpeak, wordsFromChars } from "./elevenlabs.mjs";
@@ -249,8 +249,30 @@ export function loudnorm(input, out) {
 
 /** Provedor padrão: ElevenLabs (voz oficial do Donecker). `--provider=edge` usa o edge-tts. */
 export const DEFAULT_PROVIDER = "elevenlabs";
+const PROVIDERS = ["elevenlabs", "edge"];
+
+/**
+ * Apaga os áudios por cena da narração anterior que a nova não usa (chamar só depois de
+ * gravar o voice.json novo). Os da ElevenLabs, que custaram créditos, só saem quando a
+ * nova também é da ElevenLabs: um teste com o edge-tts não joga fora a narração paga.
+ */
+export function removeOldAudio(prev, next) {
+  if (prev?.provider === "elevenlabs" && next.provider !== "elevenlabs") return [];
+  const keep = new Set(next.scenes.map((s) => s.audio));
+  const old = [...new Set((prev?.scenes ?? []).map((s) => s.audio))].filter((a) => a && !keep.has(a));
+  for (const audio of old) for (const f of [audio, audio.replace(/\.mp3$/, ".json")]) rmSync(join(ROOT, "public", f), { force: true });
+  return old;
+}
+
+/** Cenas do plano cujo texto não é o que foi narrado (roteiro mudou depois da etapa voice). */
+export function staleScenes(plan, voice) {
+  const said = new Map(voice.scenes.map((s) => [s.id, voice.segments ? "" : null]));
+  for (const g of voice.segments ?? []) said.set(g.scene, `${said.get(g.scene) ?? ""} ${g.text}`);
+  return plan.scenes.filter((s) => !said.has(s.id) || (said.get(s.id) !== null && norm(said.get(s.id)) !== norm(s.text))).map((s) => s.id);
+}
 
 export async function voiceProduction(slug, { provider = process.env.TTS_PROVIDER || DEFAULT_PROVIDER, voice, rate = DEFAULT_RATE, flat = false } = {}) {
+  if (!PROVIDERS.includes(provider)) throw new Error(`Provedor de voz desconhecido: "${provider}". Use ${PROVIDERS.join(" ou ")}.`);
   const P = paths(slug);
   const ff = findFfmpeg();
   if (!ff) throw new Error("ffmpeg não encontrado.");
@@ -332,7 +354,10 @@ export async function voiceProduction(slug, { provider = process.env.TTS_PROVIDE
     files.map((_, i) => `[a${i}]`).join("") +
     `concat=n=${files.length}:v=0:a=1[out]`;
   execFileSync(ff[0], [...ff.slice(1), "-y", "-loglevel", "error", ...files.flatMap((sg) => ["-i", sg.mp3]), "-filter_complex", filter, "-map", "[out]", tmp]);
-  loudnorm(tmp, out);
+  // troca só com o arquivo pronto: uma falha aqui não estraga a narração anterior
+  const ready = join(dir, "narracao-nova.mp3");
+  loudnorm(tmp, ready);
+  renameSync(ready, out);
   rmSync(tmp, { force: true });
 
   const total = +cursor.toFixed(3);
@@ -344,18 +369,13 @@ export async function voiceProduction(slug, { provider = process.env.TTS_PROVIDE
     interpretation: flat ? "sem-emocao" : "emocional",
     durationInSeconds: total,
     narration: `${P.publicRel}/voice/narracao.mp3`,
-    scenes: scenes.map(({ audio, ...rest }) => ({ ...rest, audio: audio.slice(join(ROOT, "public").length + 1) })),
+    scenes: scenes.map(({ audio, ...rest }) => ({ ...rest, audio: `${P.publicRel}/voice/${basename(audio)}` })),
     segments,
     words,
     envelope: envelope(out, total),
   };
-  // limpa áudios antigos que não pertencem mais ao roteiro
-  for (const old of prev.scenes ?? []) {
-    if (!result.scenes.some((x) => x.audio === old.audio)) {
-      for (const f of [old.audio, old.audio.replace(/\.mp3$/, ".json")]) rmSync(join(ROOT, "public", f), { force: true });
-    }
-  }
   writeJson(P.voice, result);
+  removeOldAudio(prev, result);
   log(`Narração: ${total.toFixed(1)}s, ${words.length} palavras, ${segments.length} trechos → ${out}`);
   return result;
 }
