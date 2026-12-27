@@ -26,7 +26,10 @@ x > 930 entre y 1000–1700) não recebem texto importante. Revise com `--safe-z
 - Paleta: noite/carvão (`#0b0705`, `#140d09`), brasa (`#ff7a1a`), dourado (`#f2b84b`),
   vermelho-sangue (`#b3141b`), texto claro (`#fbf3e6`).
 - Âmbar e dourado são luz e acabamento (bordas, reflexos, números); texto corrido é claro.
-- Proibido: estética tecnológica/futurista, neon, interfaces "sci-fi", fundos genéricos.
+- **Coisas modernas entram quando a cena pede:** caixa e disco de jogo, console, televisão, controle, celular, computador, loja,
+  quarto, roupa atual. Vale quando a fala trata do mundo real (jogadores, internet, vendas, estúdio). O que é do universo do
+  jogo continua com o visual do jogo. A luz quente e o contraste são os mesmos nos dois.
+- Proibido: visual futurista como enfeite, neon, interfaces "sci-fi", fundos genéricos.
 
 ## 3. Cenário oficial (permanente)
 
