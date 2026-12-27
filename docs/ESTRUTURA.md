@@ -41,9 +41,9 @@ scripts/
   pipeline/                     roteiro, plan, sources, research, ai-check, emotion (interpretação
                                 da voz), ai-emotion, elevenlabs, voice, build, render
   3d/                           Donecker em 3D low poly: modelo, peças prontas, sincronia da boca, mixagem
-  3d/thumbs/                    Thumbs do Shorts e do TikTok, com letra por tema e simulação dos cortes
     cenas/                      um arquivo por vídeo 3D: cenas, emoções, textos e som
     planos/                     catálogo das cenas prontas, para usar em outros vídeos
+    thumbs/                     thumbs do Shorts e do TikTok, com letra por tema e simulação dos cortes
     povo.py                     figurantes: moradores com rosto, mãos, roupa e ritmo próprios
     bichos.py                   raposinha, cachorro e gato, cavalo, a praga e quem cai em ossinhos
     gigantes.py                 gigante de pedra, baleia, garota do véu, sombra com chifres, vale, ponte, salão e deserto
