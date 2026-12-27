@@ -96,6 +96,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `bichos.py` | A raposinha do Donecker, cachorro e gato: poses, caras, rabo e cachecol. Também a praga (`doente`, `praga`) e quem cai em ossinhos (`cai`, `ergue`), e o cavalo, com passo, galope, empinada e o Donecker montado |
 | `gigantes.py` | Gigante de pedra que anda, senta, cai e vira morro; baleia do céu; garota do véu; Donecker de sombra, com chifres; fumaça, feixe de luz, poeira, confete, arco, chave e cadeado; vale, deserto, ponte longa, penhasco, salão das estátuas e saleta |
 | `duelo.py` | O homem do pote (só o personagem do jogo, nunca o rosto), rastro de golpe (`talho`), pétalas, texto em 3D que racha, campo de flores, porta de névoa, parede de riscos, barra de vida, corpo no ar e de bruços, chapéu solto, microfone e caixa de presente |
+| `pistas.py` | Peças de mistério: colar que brilha (na mão, no pescoço ou solto), sombra de quem não é retratado, microfone de haste, balcão com presentes, chave, bomba, anel, luneta, etiqueta, porta com grade, tesouro, chefão, quadro de detetive com fio vermelho, pergaminho, monte de papéis, cofre, calendário que vira, golem de cristal, portal, lago, portão de encaixe e letras soltas |
 | `lugares.py` | Praça de feira, cidade vista de cima, templo na selva, estrada com cidade murada, rua e prédio de hoje, escritório, corredor, porão, palco, loja e mapa de mesa, e os climas deles |
 | `objetos.py` | Caixa de jogo com brasa, lixeira, mão de terno, gravata, contrato, relógio, controle, gaiola, teias, castelo de blocos, o escritório cheio de gente, texto preso a um ponto da cena (`nome_no`) e imagem com defeito (`rasga`) |
 | `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes |
@@ -104,7 +105,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso e sempre que muda |
 | `align.py` | Alinha o áudio da narração ao roteiro e mede a abertura da boca |
 | `mix.py` | Junta vídeo, narração, trilha e efeitos, e acerta o volume final |
-| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha, o lamento (triste, curto e alegre), o tema do homem do pote (`tema_pote`, engraçado, e `tema_terno`) e o piano original. `sons.py toc vidro` refaz só esses |
+| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha, o lamento (triste, curto e alegre), o tema do homem do pote (`tema_pote`, engraçado, e `tema_terno`), o tema de detetive (`tema_colar`) e o piano original. `sons.py toc vidro` refaz só esses |
 | `modelo.py`, `catalogo.py` | Geram `modelo.png` e `catalogo.png` |
 
 Também dá para usar uma peça que ficou no arquivo de outro vídeo: `from cenas.dark_souls_lenha import templo`.
@@ -188,6 +189,19 @@ Parado, o Donecker mexe os dedos sozinho, e a mão abre nos gestos da fala. Para
 - `no_ar(pose,centro,giro)` gira o corpo em volta da barriga e `de_brucos(t)` é o estatelado no chão. Derrota sem violência: voar para fora do quadro.
 - `abre_visao(q,olho,rosto,r)` tira as pétalas que passariam na frente do rosto.
 - `rota([(tempo,ponto),...],u)` leva alguém por uma lista de pontos, com partida e chegada suaves.
+
+### Colar, sombra e quadro de detetive
+
+    q=posed(pose,None,t=t,hand=(('R',(-1.3,6.6,2.2)),),maos={'R':'pinca'});dm,p=segura(q,1.6,10*math.sin(t*2),0)   # boneco com o colar; p é o centro do pingente
+    X=[luz_colar(p,1.,t)]                                                    # a luz é sempre esta: o brilho não muda de uma cena para outra
+    s_,g_=vulto(t,(0,1.2),-6.7,1.9,pose)                                      # sombra genérica na parede do plano z
+    cal=calendario((0,12,-4.6),x,[3,4,5,6]);cf=cofre((0,3,-2),ab=60,roda=200,dentro=malha)   # x=2.4: a terceira folha no meio da virada
+
+- `segura(q,comprimento,x,z)` pendura o colar na mão, com o balanço em graus; `colar_pescoco(W)` põe no pescoço; `colar(mao,p,queb=True)` é o quebrado.
+- `raios(im,cam,p,k,t)` são os raios que saem dele, por cima do quadro. Acima de `k=1.5` lavam o rosto.
+- `vulto` recebe `hand`, `maos` e `pulso` como `morador()`. É o jeito de mostrar uma pessoa real: sem rosto, sem nome no desenho e sem traço que a identifique.
+- `quadro_pistas()` + `fios_pistas()` são o quadro sem fim. Quanto mais longe a câmera, maior a obsessão. `enrolado(W,t)` prende o fio no boneco.
+- `golem(t,x)` se parte em `x=0`; `portal(o,t,k)` abre de 0 a 1; `portao(cor)` tem um encaixe redondo que parece feito para o colar.
 
 ### Cair em ossinhos e levantar
 
@@ -287,6 +301,14 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Tema que volta:** a mesma melodia em `sons.py`, com notas trocadas, vira a versão alegre (`_lamento(...,maior=1)`). Na hora dela, a trilha cai para quase zero em `curvas`.
 - **Melodia junto com a fala:** volume até .6 nos lamentos. Com .85 a .95 a voz ficou só 3 a 6 dB acima. Para corrigir som não precisa gerar o vídeo de novo: `mix.py <slug> pronto.mp4 novo.mp4` leva 15 segundos.
 - **Som novo dá erro calado:** `sons.py` para no primeiro que falha e os seguintes não são gravados. Gerar um por vez e conferir se cada `.wav` existe.
+- **Objeto que é a estrela do vídeo:** uma função só para ele e uma só para a luz dele (`segura` e `luz_colar`). Assim ele sai igual em todas as cenas. Conferir em cada uma se
+  a legenda, a aba do chapéu ou a capa não o tapam: foi o defeito que mais apareceu no vídeo do colar.
+- **Piada de "não acontece nada":** a preparação precisa ser enorme (tremor, raios, música subindo) e o resultado, minúsculo e em silêncio. Deixar a trilha em zero por meio segundo.
+  O resultado pequeno (um confete) tem que cair longe do rosto e ter cor que não se confunda com a roupa.
+- **Cortes dentro da cena:** em cena de 8 a 15 segundos, cada corte é um `if u<b1`, com `b1` um pouco antes da palavra (0,12 a 0,30s). O vídeo do colar tem de 2 a 5 por cena.
+- **Duas folhas quase no mesmo lugar piscam** (letras de um mês apareciam em cima do outro). Desenhar a de baixo só quando a de cima começa a sair.
+- **Texto que bate:** `zoom` deixava o desenho do fundo vazar dentro da letra enquanto ela crescia. Corrigido em `pecas.py`, e vale para todos os vídeos.
+- **Palavra curta e pausa no `align.py`:** ele punha a pausa logo depois de "o", "um", "de". Agora evita: quem lê não para depois de palavra de uma ou duas letras.
 - **Som e texto de cena que vai para o catálogo:** em `EV` e `titulos`, escrever `em('cena','palavra')` por extenso. O catálogo só enxerga essa forma (e o atalho `e=em_('cena')`
   dentro da própria cena); palavra que ele não vê dispara no começo quando a cena é emprestada.
 

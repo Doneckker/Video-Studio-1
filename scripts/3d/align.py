@@ -27,7 +27,7 @@ N=len(W);wt=np.array([.6+falado(w) for w in W],float);cum=np.concatenate([[0],np
 beg=S[0][1] if S[0][0]<.05 else 0;end=S[-1][0] if S[-1][1]>n/100-.1 else n/100;G=[(0,beg)]+[s for s in S if s[0]>beg+.05 and s[1]<end-.05]+[(end,n/100)]
 speech=(end-beg)-sum(b-a for a,b in G[1:-1]);rate=cum[-1]/speech
 def pen(w,d):   # custo de uma pausa d depois da palavra w
-    p=0 if re.search(r'[.!?…]$',w) else .12 if re.search(r'[,:;]$',w) else 1.1+3*max(0,d-.12);return p
+    p=0 if re.search(r'[.!?…]$',w) else .12 if re.search(r'[,:;]$',w) else 1.1+3*max(0,d-.12)+(2 if len(re.sub(r'\W','',w))<3 else 0);return p   # ninguem para depois de "o", "a", "de"
 skip=lambda i,j:sum(1.4 if re.search(r'[.!?…]$',w) else .35 if re.search(r'[,:;]$',w) else 0 for w in W[i:j-1])
 K=len(G);best=np.full((K,N+1),1e9);bk={};best[0,0]=0
 for g in range(1,K):
@@ -49,7 +49,8 @@ for i,j,a,b in seg: print(f"{a:7.2f}-{b:7.2f} x{(b-a)/((cum[j]-cum[i])/rate):.2f
 # respiros extras (cena: segundos) para a acao respirar
 EX={'lixeira':.45,'portinha':.3,'quase-largou':.75,'quarenta-e-oito':1.9,'parado':.7,'final':1.3,'fogo-ou-escuro':.5,'frasco':.4,'lembrou':.3,'broche':.35,'vazia':.7,'verdade-ou-mentira':.75,'raposa':.35,'bolsa':.35,'colo':.8,
  'musica':.5,'escalada':.55,'ponte':.7,'redea':.5,'virou-gigante':1.0,'acorda':.5,'cavalo-volta':.9,'sim-ou-nao':.8,
- 'a-chefe':.35,'fila':.25,'senta-ai':.6,'danca':1.15,'proximo':.55,'riscos':.45,'entrevista':.2,'presente':.45,'antes':.7,'duas-maos':.6,'quase':.4,'voltou':.8,'chapeu-no-pote':1.05};INI={'pote':.22,'musica':.22,'lixeira':.22,'lenha':.22,'monstro':.22,'raposa':.22};starts=[0]   # INI: silencio antes da primeira palavra
+ 'a-chefe':.35,'fila':.25,'senta-ai':.6,'danca':1.15,'proximo':.55,'riscos':.45,'entrevista':.2,'presente':.45,'antes':.7,'duas-maos':.6,'quase':.4,'voltou':.8,'chapeu-no-pote':1.05,
+ 'colar':.35,'larga-a-chave':.25,'porta-trancada':.35,'tentativas':.35,'quadro':.35,'nao-conta':.25,'portal':.35,'confissao':.55,'desaba':.95,'outra-frase':.3,'lembranca':.3,'roda':.4,'de-novo':1.0};INI={'colar':.22,'pote':.22,'musica':.22,'lixeira':.22,'lenha':.22,'monstro':.22,'raposa':.22};starts=[0]   # INI: silencio antes da primeira palavra
 for k in range(1,len(cs)): f=sc.index(k);starts.append(max((ws[f-1][2]+ws[f][1])/2,ws[f][1]-.16))
 ini=INI.get(cs[0],0);out=[np.zeros(int(ini*SR),np.float32)];sh=ini;scenes=[];tot=len(x)/SR
 for k,c in enumerate(cs):

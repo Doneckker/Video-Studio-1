@@ -275,10 +275,36 @@ def tema_terno(): # a mesma melodia, no piano, devagar
     b=.29;L=[(q*b+rng.uniform(0,.02),nota(m,2.8,.50*v)) for q,m,v in TEMA]
     for q,m in ANDA: L+=[(q*b+.02,nota(m,3.2,.34)),((q+2)*b,nota(m+7,2.6,.20))]
     return eco(soma(28*b+3.2,*L),2.6,.5,3200)
+# ---- o colar que nao fazia nada (misterio com graca)
+def plim():      # um brilho pequeno: a assinatura do colar
+    return eco(soma(1.2,(0,sino(1865,1.1,((1,1),(2.01,.35),(3.03,.22),(5.2,.10)),5.)),(.06,sino(2794,1.1,((1,.45),(2.7,.15)),6.))),1.1,.35,9000)
+def carrega():   # a luz cresce, cresce... e quem corta e a cena
+    d=3.;t=T(d);k=t/d;f=150*2**(1.7*k**1.4);x=sum(a*np.sin(2*np.pi*np.cumsum(f*m*(1+.004*np.sin(2*np.pi*(5+i)*t)))/R) for i,(m,a) in enumerate(((1,.6),(1.5,.4),(2,.4),(3.01,.25),(4.02,.16))));x*=(.25+.75*k**1.6)*(1+.35*np.sin(2*np.pi*np.cumsum(5+13*k)/R));return np.tanh(x*.9+fil(ru(d),35,150,2)*3.2*k**2+fil(ru(d),2500,9000)*.16*k**2)*env(d,(0,0),(.12,1),(2.97,1),(3,0))
+def confete_murcho():   # estouro de festa que nao teve forca: um poc e a lingua-de-sogra murchando
+    d=1.15;t=T(d);f=np.interp(t,(0,.10,.32,1.15),(250,430,390,150))*(1+.035*np.sin(2*np.pi*23*t));q=np.cumsum(f)/R%1;x=fil((q*2-1)*.8+np.sign(q-.5)*.3,260,2600)*env(d,(0,0),(.07,0),(.11,1),(.34,.75),(.80,.32),(1.15,0))*(.72+.28*np.sign(np.sin(2*np.pi*31*t)));n=int(.05*R);x[:n]+=fil(rng.normal(0,1,n),300,3500)*np.exp(-np.arange(n)/(R*.008))*1.6;return eco(x,.5,.12,5000)
+def assobio():   # quem tem a chave passa assobiando
+    b=.17;L=[]
+    for q,m,n in((0,79,1),(1,81,1),(2,83,1.6),(4,79,1),(5,76,1.4),(7,81,2.6)):
+        d=b*n+.05;t=T(d);f=440*2**((m-69)/12)*(1+.012*np.sin(2*np.pi*6*t)*np.minimum(1,t*6))*(1-.05*np.exp(-t*45));L.append((q*b,(np.sin(2*np.pi*np.cumsum(f)/R)+.06*np.sin(4*np.pi*np.cumsum(f)/R)+.10*fil(ru(d),1500,5200))*env(d,(0,0),(.03,1),(d-.05,.8),(d,0))))
+    return eco(soma(10.2*b,*L),1.,.25,7000)
+def corvo():     # dois grasnidos
+    def g(d,f0,f1): t=T(d);f=np.interp(t,(0,d*.2,d),(f0*.8,f0,f1))*(1+.05*fil(ru(d),None,60)*9);q=np.cumsum(f)/R%1;x=(q<.22)*1.-.22;return (fil(x,850,1700)*1.5+fil(x,2100,3300)*.8+fil(x*ru(d),900,4200)*.7)*env(d,(0,0),(.03,1),(d*.6,.8),(d,0))*(.7+.3*np.sign(np.sin(2*np.pi*62*t)))
+    return eco(soma(.95,(0,g(.34,470,330)),(.44,g(.42,450,290))),1.,.22,6000)
+def pagina(v=1.,d=.30):   # folha de papel virando
+    t=T(d);x=fil(ru(d),1100,7800)*env(d,(0,0),(.05,.55),(.13,.25),(.19,1),(.21,.5),(d,0))*(.6+.4*fil(ru(d),None,45)*8);x+=fil(ru(d),240,900)*np.exp(-((t-.2)/.02)**2)*.9;return v*x
+def papelada():  # um quadro inteiro de papeis vindo abaixo
+    d=3.;L=[(a,pagina(rng.uniform(.3,1),rng.uniform(.2,.34))) for a in np.sort(rng.beta(2.2,2.,90)*(d-.4))];return np.tanh(soma(d,*L)*.9+fil(ru(d),45,240)*1.3*env(d,(0,0),(.9,.5),(1.4,1.),(2.2,.3),(3,0)))
+def cofre():     # porta de ferro que fecha, e os ferrolhos
+    d=1.9;t=T(d);x=sum(a*np.sin(2*np.pi*f*t+i)*np.exp(-t*q) for i,(f,a,q) in enumerate(((61,1.5,8),(97,1.1,7),(173,.8,6),(291,.5,7),(467,.35,8),(823,.2,11))));x+=fil(ru(d),80,1800)*np.exp(-t*30)*1.6;k=lambda v:v*fil(ru(.09),500,3800)*np.exp(-T(.09)*60)+0;return eco(np.tanh(soma(d,(0,x),(.36,k(.9)),(.50,k(1.1)),(.64,k(.8)))),1.4,.3,3200)
+# melodia original do detetive: contrabaixo andando em meios-tons e uma pergunta que nunca fecha (tempo em colcheias, nota, forca)
+INVESTIGA=((1,69,.8),(2,72,.7),(3,75,1),(6,74,.7),(7,72,.6),(9,68,.9),(10,71,.7),(11,74,1),(14,72,.7),(15,71,.6),(17,69,.8),(18,72,.7),(19,75,.9),(20,77,1),(22,76,.7),(23,74,.6),(25,75,.9),(27,74,.7),(29,71,.9),(30,68,1))
+PISA=(45,48,51,50,44,47,50,48,45,48,51,53,52,50,44,40)
+def tema_colar():# a investigacao: na ponta dos pes, com estalo de dedo
+    b=.165;st=lambda:fil(ru(.06),1500,5200)*np.exp(-T(.06)*75)*.55;L=[(q*b+rng.uniform(0,.008),pizz(m,.75*v,.8)) for q,m,v in INVESTIGA]+[(2*i*b,pizz(m,1.1,.9)) for i,m in enumerate(PISA)]+[((4*i+2)*b,st()) for i in range(8)];return eco(soma(32*b+1.2,*L),.9,.20,6000)
 def grava(nome,x,pico=.7):
     x=x/np.abs(x).max()*pico;n=int(.008*R);x[-n:]*=np.linspace(1,0,n);os.makedirs(os.path.dirname(nome),exist_ok=True);w=wave.open(nome,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
 if __name__=='__main__':
-    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira,lata,lata_treme,carimbo,moedas,moeda_cai,batida,blocos,sopro,tique,grilos,sineta,pilha,lamento,lamento_curto,lamento_alegre,fanfarra,galope,casco_manco,relincho,bufada,colosso_geme,passo_gigante,tomba,baleia,flecha,golpe_luz,confete_,fumaca_,chave,cadeados,luz_desce,pedra_cai,barro,corte_luz,corte_luz2,petalas_,pe_descalco,risca,risca_muitos,riscos_volta,ricochete,tema_pote,tema_terno);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
+    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira,lata,lata_treme,carimbo,moedas,moeda_cai,batida,blocos,sopro,tique,grilos,sineta,pilha,lamento,lamento_curto,lamento_alegre,fanfarra,galope,casco_manco,relincho,bufada,colosso_geme,passo_gigante,tomba,baleia,flecha,golpe_luz,confete_,fumaca_,chave,cadeados,luz_desce,pedra_cai,barro,corte_luz,corte_luz2,petalas_,pe_descalco,risca,risca_muitos,riscos_volta,ricochete,tema_pote,tema_terno,plim,carrega,confete_murcho,assobio,corvo,pagina,papelada,cofre,tema_colar);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
     so=sys.argv[1:]   # nomes: refaz so esses efeitos
     for f in todos:
         if not so or f.__name__ in so: rng=np.random.default_rng(7 if not so else 11);grava(f'{AUD}sfx/3d/{f.__name__}.wav',f())

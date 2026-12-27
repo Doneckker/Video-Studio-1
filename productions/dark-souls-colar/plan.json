@@ -1,0 +1,220 @@
+{
+  "slug": "dark-souls-colar",
+  "title": "O item de Dark Souls que enganou todo mundo por 1 ano",
+  "tema": "Dark Souls",
+  "pesquisa": "Dark Souls pendant Miyazaki prank",
+  "createdAt": "2026-12-27T06:50:58.399Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Você perdeu um ano tentando descobrir o que esse colar faz. E o criador de Dark Souls sabia a resposta o tempo todo.",
+      "script": "[dramatic] Você perdeu um ano tentando descobrir o que esse colar faz. [amused] E o criador de Dark Souls sabia a resposta o tempo todo.",
+      "title": "O que esse colar faz?",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dark Souls"
+      ],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "No começo do jogo, você escolhe um presente. Tem uma chave que abre um monte de portas. Tem bomba de fogo. E tem um colar. Na descrição tá escrito: sem efeito.",
+      "script": "[serious] No começo do jogo, você escolhe um presente. Tem uma chave que abre um monte de portas. Tem bomba de fogo. [curious] E tem um colar. Na descrição tá escrito: sem efeito.",
+      "title": "Escolhe um presente",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Tem"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "Só que aí perguntam pro criador do jogo o que ele escolheria. E ele responde: o colar. Ou nada.",
+      "script": "[curious] Só que aí perguntam pro criador do jogo o que ele escolheria. E ele responde: o colar. Ou nada.",
+      "title": "Ele escolheria isso",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "Pronto. Se o cara que fez o jogo pegaria o colar, é porque tem segredo aí! Você larga a chave, larga a bomba, e leva o colar.",
+      "script": "[excited] Pronto. Se o cara que fez o jogo pegaria o colar, é porque tem segredo aí! Você larga a chave, larga a bomba, e leva o colar.",
+      "title": "Tem segredo aí",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pronto"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Dez minutos depois, porta trancada. Quem pegou a chave, passa. Você fica do lado de fora, com um colar muito bonito.",
+      "script": "[sarcastic] Dez minutos depois, porta trancada. Quem pegou a chave, passa. Você fica do lado de fora, com um colar muito bonito.",
+      "title": "O preço",
+      "pose": "irritado",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dez"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "Você mostra o colar pra porta. Nada. Mostra pro chefe. Nada, e ainda morre com o colar na mão. Pula de um lugar alto, vai que ele te salva. Não salva. Zera o jogo inteiro carregando o colar. Nada!",
+      "script": "[amused] Você mostra o colar pra porta. Nada. Mostra pro chefe. Nada, e ainda morre com o colar na mão. Pula de um lugar alto, vai que ele te salva. Não salva. Zera o jogo inteiro carregando o colar. Nada!",
+      "title": "Tentou de tudo",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Nada",
+        "Mostra",
+        "Pula",
+        "Zera"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "E não era só você. Uma página de fãs chegou a ter mil e seiscentas palavras só sobre esse colar. É quase quatro vezes o texto deste vídeo inteiro.",
+      "script": "[serious] E não era só você. Uma página de fãs chegou a ter mil e seiscentas palavras só sobre esse colar. [amused] É quase quatro vezes o texto deste vídeo inteiro.",
+      "title": "O dossiê",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "Meses depois, perguntaram de novo. E ele disse que era segredo, e que não ia responder isso nunca, nem pelo resto da vida. Pronto. Aí é que ninguém dormiu mais.",
+      "script": "[dramatic] Meses depois, perguntaram de novo. E ele disse que era segredo, e que não ia responder isso nunca, nem pelo resto da vida. [amused] Pronto. Aí é que ninguém dormiu mais.",
+      "title": "Ele não conta",
+      "pose": "bracos-cruzados",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Meses",
+        "Pronto"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "Aí, em 2012, sai a expansão do jogo. E o que abre a passagem pra ela? Um colar! Era isso! Só que não. Era outro colar, um quebrado, que você pega bem mais pra frente. O seu continuava sem fazer nada.",
+      "script": "[excited] Aí, em 2012, sai a expansão do jogo. E o que abre a passagem pra ela? Um colar! Era isso! [sad] Só que não. Era outro colar, um quebrado, que você pega bem mais pra frente. O seu continuava sem fazer nada.",
+      "title": "Achamos!",
+      "pose": "avanco-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "2012",
+        "2012,"
+      ],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "Até que, mais de um ano depois do lançamento, o criador finalmente confessa. Era uma pegadinha. Isso mesmo: uma pegadinha! Aquele nunca, que era pro resto da vida, durou sete meses.",
+      "script": "[serious] Até que, mais de um ano depois do lançamento, o criador finalmente confessa. [amused] Era uma pegadinha. Isso mesmo: uma pegadinha! Aquele nunca, que era pro resto da vida, durou sete meses.",
+      "title": "A confissão",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Até"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "Sem segredo. Sem final escondido. No máximo, dava pra se livrar dele, trocando com um corvo. Tava escrito desde o começo: sem efeito!",
+      "script": "[sarcastic] Sem segredo. Sem final escondido. No máximo, dava pra se livrar dele, trocando com um corvo. [angry] Tava escrito desde o começo: sem efeito!",
+      "title": "Era só um colar",
+      "pose": "irritado",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Sem",
+        "Tava"
+      ],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "Mas a descrição tinha uma segunda frase, e pouca gente ligou pra ela. Dizia que boas lembranças ajudam a sobreviver numa jornada difícil.",
+      "script": "[curious] Mas a descrição tinha uma segunda frase, e pouca gente ligou pra ela. Dizia que boas lembranças ajudam a sobreviver numa jornada difícil.",
+      "title": "Tinha outra frase",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dizia"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "Agora pensa. Você testou cada porta. Leu cada teoria. Riu, passou raiva, e conversou com gente do mundo inteiro por causa de um colar.",
+      "script": "[sad] Agora pensa. Você testou cada porta. Leu cada teoria. Riu, passou raiva, e conversou com gente do mundo inteiro por causa de um colar.",
+      "title": "Pensa nisso",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Leu",
+        "Riu"
+      ],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "E você lembra disso até hoje, com um sorriso no rosto. O colar não fazia nada no jogo. O efeito era em você.",
+      "script": "[happy] E você lembra disso até hoje, com um sorriso no rosto. [confident] O colar não fazia nada no jogo. O efeito era em você.",
+      "title": "O efeito",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c15",
+      "layout": "outro",
+      "text": "E você? Qual foi a maior mentira de videogame em que você já acreditou? Escreve aqui embaixo. Mas eu ainda acho que esse colar faz alguma coisa.",
+      "script": "[curious] E você? Qual foi a maior mentira de videogame em que você já acreditou? Escreve aqui embaixo. [amused] Mas eu ainda acho que esse colar faz alguma coisa.",
+      "title": "Em qual você caiu?",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Escreve"
+      ],
+      "media": []
+    }
+  ]
+}

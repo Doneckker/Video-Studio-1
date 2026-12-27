@@ -579,9 +579,11 @@ def queima(im,txt,cy,s,t,k,cor=(251,243,230)):
     m,o=mascara(txt,cy,s);y=np.linspace(0,1,H,dtype=np.float32)[:,None];c0=cy*W/1080/H;h=s*W/1080/H;n=.55*ruido(7,int(26*W/1080)+1)+.45*np.clip(.5-(y-c0)/h*.9,0,1);kk=k*1.22-.08;viv=np.clip((n-kk)*14,0,1);bd=np.clip(1-np.abs(n-kk)*9,0,1)*(k>0)
     im=pinta(im,o*np.clip((n-kk+.05)*14,0,1),(10,5,3),.9);im=pinta(im,m*viv,cor);x=bd[...,None];e=np.array([255,96,18])*(1-x)+np.array([255,226,140])*x;mm=(m*bd)[...,None];im=im*(1-mm)+e*mm;return brilho(im,m*bd,(1,.45,.12),1.1,20)
 def zoom(f,im,e,cy):
-    """aplica f numa camada e escala em volta de cy (para o texto 'bater')"""
+    """aplica f numa camada e escala em volta de cy (para o texto 'bater'). f so pinta por cima: a cobertura e a tinta saem de f no preto e no branco,
+    e sao elas que escalam. Escalar a diferenca, como antes, deixava o desenho do fundo vazar dentro da letra"""
     if abs(e-1)<.004: return f(im)
-    k=W/1080;b=f(im);d=b-im;M_=np.array([[e,0,W/2*(1-e)],[0,e,cy*k*(1-e)]],np.float32);return np.clip(im+cv2.warpAffine(d.astype(np.float32),M_,(W,H)),0,255)
+    k=W/1080;M_=np.array([[e,0,W/2*(1-e)],[0,e,cy*k*(1-e)]],np.float32);w=lambda q:cv2.warpAffine(q.astype(np.float32),M_,(W,H));B=f(np.zeros((H,W,3),np.float32));A=1-(f(np.full((H,W,3),255,np.float32))-B)/255
+    return np.clip(im*(1-w(A))+w(B),0,255)
 GS=[0,0,0]   # [esquerda, direita, cabeca] do gesto da frase atual
 def gesto(t,am,fore=-16,arm=-4):
     l,r_,_=[g*am for g in GS];return {'foreL':(fore-58*l,0,0),'foreR':(fore-58*r_,0,0),'armL':(arm-16*l,0,5+13*l),'armR':(arm-16*r_,0,-5-13*r_)}
