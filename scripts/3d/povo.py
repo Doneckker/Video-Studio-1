@@ -28,9 +28,17 @@ TIPOS.update(escultor=_t('#b98a68','#8f8a80',('#5a4a3c','#8a7c68','#3c322a','#2e
  velhinha=_t('#cfa88c','#c9c4bc',('#6e5a78','#cfc4b4','#5e4c68','#9a7a4a'),'coque',None,None,'quimono',.98,.84,'#5a5048',.70,.26))
 TIPOS['escultor']['sem']='L';TIPOS['emma']['sob']=.45;TIPOS['velhinha']['sob']=.6   # a manga esquerda dele e vazia; sobrancelha mais fina nas duas
 FONTE=dict(hp=lambda az,el,r=1.02:HC+HR*r*np.array([math.cos(math.radians(el))*math.sin(math.radians(az)),math.sin(math.radians(el)),math.cos(math.radians(el))*math.cos(math.radians(az))]))
+def _capuz(m,c):
+    """o xale das mulheres e o capuz do cacador: panos em volta da cabeca, com aba na testa"""
+    P=lambda r,h,g:np.array([r*math.sin(math.radians(g)),h,r*math.cos(math.radians(g))-.08]);V=[(1.55,6.7),(1.50,8.5),(1.22,9.35)];t=np.array([0,9.85,-.3]);f=lambda x,y,z:np.array([x,y,z])
+    for i in range(8):
+        a,b=52+i*32,84+i*32;m.tri(P(1.22,9.35,a),P(1.22,9.35,b),t,c,'head')
+        for (r0,h0),(r1,h1) in zip(V,V[1:]): m.quad(P(r0,h0,a),P(r0,h0,b),P(r1,h1,b),P(r1,h1,a),c*.95,'head')
+    m.tri(P(1.22,9.35,52),P(1.22,9.35,-52),t,c,'head');m.quad(P(1.22,9.35,52),f(.3,9.45,.9),f(-.3,9.45,.9),P(1.22,9.35,-52),c,'head');m.quad(f(-.55,9.0,1.28),f(.55,9.0,1.28),f(.3,9.45,.9),f(-.3,9.45,.9),c*1.12,'head')
+    for k in(1,-1): m.quad(P(1.5,8.5,52*k),f(.55*k,9.0,1.28),f(.3*k,9.45,.9),P(1.22,9.35,52*k),c*1.08,'head')
 @unico
-def _corpo(nome):
-    q=TIPOS[nome];m=M();c1,c2,c3,c4=[srgb(c) for c in q['cor']];pe,ca=srgb(q['pele']),srgb(q['cabelo']);w=q['larg'];bt=srgb('#2a211e') if q['roupa']!='quimono' else srgb(q['cor'][2 if nome=='emma' else 0])*.8;hp=FONTE['hp'];rp=q['roupa'];sp=lambda v,p:math.copysign(abs(v)**p,v)
+def _corpo(nome,traje=None):
+    q=TIPOS[nome] if traje not in cabelo.SOB or traje in('sacerdote','xama') and TIPOS[nome]['chap']=='xale' else {**TIPOS[nome],'chap':None};m=M();c1,c2,c3,c4=[srgb(c) for c in q['cor']];pe,ca=srgb(q['pele']),srgb(q['cabelo']);w=q['larg'];bt=srgb('#2a211e') if q['roupa']!='quimono' else srgb(q['cor'][2 if nome=='emma' else 0])*.8;hp=FONTE['hp'];rp=q['roupa'];sp=lambda v,p:math.copysign(abs(v)**p,v)
     # cabeca
     n,ns=8,14;G_=[[HC+HR*np.array([sp(math.cos(a),.87)*sp(math.sin(b),.87),sp(math.sin(a),.87),sp(math.cos(a),.87)*sp(math.cos(b),.87)]) for b in(2*math.pi*i/ns for i in range(ns))] for a in(-math.pi/2+math.pi*k/n for k in range(n+1))]
     for k in range(n):
@@ -38,7 +46,8 @@ def _corpo(nome):
     lathe(m,[(6.3,.46),(7.2,.46)],'head',pe,seg=8)
     for s in(-1,1): lathe(m,[(-.09,.2),(0,.3),(.1,.2)],'head',pe,(s*1.27,7.82,0),rot('z',90),seg=7,sx=1.15)
     nz=q['nariz'];z0=fz(0,7.76)-.04;A,B,Cc,D_=np.array([0,7.98,z0+.02]),np.array([-.5*nz,7.62,z0]),np.array([.5*nz,7.62,z0]),np.array([0,7.64,z0+nz]);m.tri(A,B,D_,pe*.93,'head');m.tri(A,Cc,D_,pe*1.05,'head');m.tri(B,Cc,D_,pe*.72,'head')
-    r_=np.random.default_rng(sum(map(ord,nome)));cabelo.gente(m,q['cab'],ca,r_,q['chap'],rp=='vestido',c4*1.7)
+    r_=np.random.default_rng(sum(map(ord,nome)));n0=len(m.t);cabelo.gente(m,q['cab'],ca,r_,'xale' if traje=='cacador' else q['chap'],rp=='vestido',c4*1.7)
+    if traje in cabelo.SOB: cabelo.dentro(m,n0,*cabelo.SOB[traje])
     if q['barba']: cabelo.barba(m,q['barba'],ca,r_,fz)
     ch=q['chap'];o=(0,8.62,-.03);R=rot('x',-8);cc=c4
     if ch=='bone': lathe(m,[(-.12,1.24),(.08,1.46),(.38,1.36),(.62,.7),(.66,.05)],'hat',cc,o,R,seg=11);box(m,np.array(o)+R@np.array([0,-.02,1.42]),(1.5,.10,.75),'hat',cc*.75,R@rot('x',14),(.72,1))
@@ -47,12 +56,7 @@ def _corpo(nome):
         lathe(m,[(-.05,1.34),(.45,1.38),(.85,1.1),(1.05,.3)],'hat',c2,(0,8.3,-.16),rot('x',-10),seg=12)
         for i in range(13): a=-78+13*i;p0,p1=hp(a,46,1.05),hp(a+13,46,1.05);m.quad(p0,p1,p1*[1.12,1,1]+[0,.32,.18],p0*[1.12,1,1]+[0,.32,.18],c2*(1.08 if i%2 else .92),'hat')
     if ch=='faixa': lathe(m,[(-.12,1.34),(.18,1.31)],'hat',c4*1.6,(0,8.45,-.05),rot('x',-6),seg=12,cap=(0,0));spike(m,(.3,8.5,-1.2),(.7,7.5,-1.7),.2,'hat',c4*1.6)
-    if ch=='xale':
-        for i in range(8):
-            a,b=math.radians(52+i*32),math.radians(84+i*32);P_=lambda r,h,a:np.array([r*math.sin(a),h,r*math.cos(a)-.08]);V=[(1.55,6.7),(1.50,8.5),(1.22,9.35)]
-            for (r0,h0),(r1,h1) in zip(V,V[1:]): m.quad(P_(r0,h0,a),P_(r0,h0,b),P_(r1,h1,b),P_(r1,h1,a),c1*.95,'head')
-            m.tri(P_(1.22,9.35,a),P_(1.22,9.35,b),np.array([0,9.85,-.3]),c1*1.0,'head')
-        P_=lambda r,h,a:np.array([r*math.sin(a),h,r*math.cos(a)-.08]);A,B=math.radians(52),math.radians(-52);m.tri(P_(1.22,9.35,A),P_(1.22,9.35,B),np.array([0,9.85,-.3]),c1,'head');m.quad(P_(1.5,8.5,A),np.array([.55,9.0,1.28]),np.array([.3,9.45,.9]),P_(1.22,9.35,A),c1*1.08,'head');m.quad(P_(1.5,8.5,B),np.array([-.55,9.0,1.28]),np.array([-.3,9.45,.9]),P_(1.22,9.35,B),c1*1.08,'head');m.quad(np.array([-.55,9.0,1.28]),np.array([.55,9.0,1.28]),np.array([.3,9.45,.9]),np.array([-.3,9.45,.9]),c1*1.12,'head')
+    if ch=='xale': _capuz(m,c1)
     # tronco
     ve=rp=='vestido';lathe(m,[(4.45,.86*w),(5.0,.88*w),(5.8,1.05*w),(6.35,1.08*w),(6.78,.6)],'spine',c1,seg=10,sz=.78)
     f=lambda x,y,z=0:np.array([x*w,y,(.86-.10*abs(x))*w*(.92 if y<5.2 else 1.0)+z])
@@ -119,10 +123,10 @@ def ritmo(nome,k=0): r=np.random.default_rng(crc32(f'{nome}{k}'.encode()));retur
 def vive(nome,t,k=0,**p):
     """parado, mas vivo: respiracao, peso do corpo e cabeca no ritmo de cada um"""
     v,f=ritmo(nome,k);a=t*v+f;d=idle(a,hips=(0,4*math.sin(a*.6),2.2*math.sin(a*.9)),spine=(2+1.5*math.sin(a*1.3),-3*math.sin(a*.6),-2*math.sin(a*.9)));d.update(p);return d
-def morador(nome,pose=None,face='neutro',move=(0,0,0),yaw=0,t=0,s=1.,k=0,maos=None,hand=None,pulso=None,obj=None,voz=0,fera=0,corpo=0,cor=None):
+def morador(nome,pose=None,face='neutro',move=(0,0,0),yaw=0,t=0,s=1.,k=0,maos=None,hand=None,pulso=None,obj=None,voz=0,fera=0,corpo=0,cor=None,traje=None):
     """uma pessoa de TIPOS. k separa o ritmo de duas iguais; voz = boca aberta; fera 0..1 acende os olhos; corpo 0..1 faz crescer pelo, orelhas e garras
     obj=(objeto, mao, direcao do cabo[, deslize]) usa um item de OBJ. Devolve a malha e dict(W, g, ponta): g leva um ponto do boneco para o mundo"""
-    q=TIPOS[nome];T,C,Jn,E=_corpo(nome);v,f=ritmo(nome,k);W=mats(vive(nome,t,k) if pose is None else pose,(0,0,0),yaw);S=s*q['alt'];I_={'W':W}
+    q=TIPOS[nome];T,C,Jn,E=_corpo(nome,traje) if traje in cabelo.SOB else _corpo(nome);v,f=ritmo(nome,k);W=mats(vive(nome,t,k) if pose is None else pose,(0,0,0),yaw);S=s*q['alt'];I_={'W':W}
     for h in(() if not hand else (hand,) if isinstance(hand[0],str) else hand): reach(W,h[0],W['spine'][0]@np.array(h[1],float)+W['spine'][1])
     for n,x in(pulso or {}).items(): vira(W,n,*x)
     mp={n:dedos((maos.get(n) if isinstance(maos,dict) else maos) or 'solta',t*v,.55,f+i*2) for i,n in enumerate('LR')};L=[]
@@ -208,16 +212,15 @@ def _traje(nome,larg):
     if nome=='mago':
         R=rot('x',-12);o=(0,8.72,-.02);lathe(m,[(-.10,1.95),(.02,2.0),(.10,1.2),(.9,.85),(1.9,.42),(2.7,.03)],'hat',c1,o,R,seg=10,cols=[c1,c1,c1,c1,c1*1.1]);lathe(m,[(.10,1.23),(.42,1.12)],'hat',c2,o,R,seg=10,cap=(0,0));om(4,c1,0,.92);capa(c1,5.2)
     if nome=='cacador':
-        for i in range(8): a,b=math.radians(56+i*31),math.radians(87+i*31);P_=lambda r,h,a:np.array([r*math.sin(a),h,r*math.cos(a)-.08]);m.quad(P_(1.52,6.7,a),P_(1.52,6.7,b),P_(1.44,8.4,b),P_(1.44,8.4,a),c1*(.9+.1*(i%2)),'head');m.quad(P_(1.44,8.4,a),P_(1.44,8.4,b),np.array([0,9.7,-.45]),np.array([0,9.7,-.45]),c1,'head')
-        m.tri(P_(1.44,8.4,math.radians(56)),P_(1.44,8.4,math.radians(-56)),np.array([0,9.7,-.45]),c1,'head');lathe(m,[(-1.4,.34),(1.1,.38)],'spine',c2,(.35,5.6,-1.2),rot('z',-24),seg=7);[box(m,(.35+.75+.12*i,7.0+.05*i,-1.2+.1*(i%2)),(.10,.5,.10),'spine',srgb('#c9b48a'),rot('z',-24)) for i in range(3)];capa(c3,4.0)
+        _capuz(m,c1);lathe(m,[(-1.4,.34),(1.1,.38)],'spine',c2,(.35,5.6,-1.2),rot('z',-24),seg=7);[box(m,(.35+.75+.12*i,7.0+.05*i,-1.2+.1*(i%2)),(.10,.5,.10),'spine',srgb('#c9b48a'),rot('z',-24)) for i in range(3)];capa(c3,4.0)
     if nome=='ladino': lathe(m,[(7.05,1.20),(7.62,1.27)],'head',c2,(0,0,.04),seg=12,cap=(0,0));om(6,c1,0,.86);[espada(rot('z',s*140),(s*.3,5.2,-1.05),1.9,.15) for s in(-1,1)]
     if nome=='sacerdote': om(2,c2,0,.86);capa(c1,5.2);lathe(m,[(-.05,1.33),(.18,1.36)],'hat',c2,(0,8.5,-.05),rot('x',-6),seg=10,cap=(0,0));lathe(m,[(-.12,.22),(.12,.22)],'hat',srgb('#e8b23a'),(0,8.62,1.26),rot('x',90),seg=6)
     if nome=='xama': om(8,c1,1,1.);lathe(m,[(-.05,1.32),(.22,1.34)],'hat',c2,(0,8.45,-.05),rot('x',-6),seg=10,cap=(0,0));[spike(m,(x,8.6,-.9),(x*1.9,10.5-abs(x),-1.5),.22,'hat',c,4,.4) for x,c in((-.5,c3),(0,c2),(.5,c3))];capa(c3,3.4)
     if nome=='novato': espada(rot('z',-30),(0,5.5,-1.0),2.2,.16);box(m,(0,5.4,.92*w),(.24,2.4,.06),'spine',c2,rot('z',34))
     T=np.array(m.t);j=np.array(m.j);k=np.isin(j,['head','hat']);pv=np.array([0,6.95,0]);T[k]=(T[k]-pv)*1.14+pv;return T,np.array(m.c),j
 def aventureiro(nome,traje=None,*a,**k):
-    """morador() com um traje de TRAJES por cima. Bone, touca e chapeu do morador somem quando o traje cobre a cabeca"""
-    q,I_=morador(nome,*a,**k)
+    """morador() com um traje de TRAJES por cima. Bone, touca e chapeu do morador somem e o cabelo se ajusta quando o traje cobre a cabeca (cabelo.SOB)"""
+    q,I_=morador(nome,*a,traje=traje,**k)
     if traje is None: return q,I_
     T,C,Jn=_traje(traje,TIPOS[nome]['larg']);o=np.empty_like(T);W=I_['W']
     for j in set(Jn): i=Jn==j;o[i]=T[i]@W[j][0].T+W[j][1]
