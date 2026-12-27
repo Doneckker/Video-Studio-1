@@ -2,6 +2,7 @@
 Usam as mesmas juntas, poses e expressoes do Donecker (mats, idle, walk, stance, EX, MAOS). Desenho original."""
 from pecas import *
 from bichos import elipsoide
+import cabelo
 _t=lambda pele,cabelo,cor,cab=None,chap=None,barba=None,roupa='casaco',larg=1.,alt=1.,iris='#5a4030',olho=.84,nariz=.26:dict(pele=pele,cabelo=cabelo,cor=cor,cab=cab,chap=chap,barba=barba,roupa=roupa,larg=larg,alt=alt,iris=iris,olho=olho,nariz=nariz)
 # pele, cabelo, (roupa, camisa, calca/saia, detalhe)
 TIPOS=dict(
@@ -29,7 +30,7 @@ TIPOS['escultor']['sem']='L';TIPOS['emma']['sob']=.45;TIPOS['velhinha']['sob']=.
 FONTE=dict(hp=lambda az,el,r=1.02:HC+HR*r*np.array([math.cos(math.radians(el))*math.sin(math.radians(az)),math.sin(math.radians(el)),math.cos(math.radians(el))*math.cos(math.radians(az))]))
 @unico
 def _corpo(nome):
-    q=TIPOS[nome];m=M();c1,c2,c3,c4=[srgb(c) for c in q['cor']];pe,ca=srgb(q['pele']),srgb(q['cabelo']);w=q['larg'];bt=srgb('#2a211e') if q['roupa']!='quimono' else srgb(q['cor'][2 if nome=='emma' else 0])*.8;hp=FONTE['hp'];rp=q['roupa'];g=don.rng;sp=lambda v,p:math.copysign(abs(v)**p,v)
+    q=TIPOS[nome];m=M();c1,c2,c3,c4=[srgb(c) for c in q['cor']];pe,ca=srgb(q['pele']),srgb(q['cabelo']);w=q['larg'];bt=srgb('#2a211e') if q['roupa']!='quimono' else srgb(q['cor'][2 if nome=='emma' else 0])*.8;hp=FONTE['hp'];rp=q['roupa'];sp=lambda v,p:math.copysign(abs(v)**p,v)
     # cabeca
     n,ns=8,14;G_=[[HC+HR*np.array([sp(math.cos(a),.87)*sp(math.sin(b),.87),sp(math.sin(a),.87),sp(math.cos(a),.87)*sp(math.cos(b),.87)]) for b in(2*math.pi*i/ns for i in range(ns))] for a in(-math.pi/2+math.pi*k/n for k in range(n+1))]
     for k in range(n):
@@ -37,50 +38,15 @@ def _corpo(nome):
     lathe(m,[(6.3,.46),(7.2,.46)],'head',pe,seg=8)
     for s in(-1,1): lathe(m,[(-.09,.2),(0,.3),(.1,.2)],'head',pe,(s*1.27,7.82,0),rot('z',90),seg=7,sx=1.15)
     nz=q['nariz'];z0=fz(0,7.76)-.04;A,B,Cc,D_=np.array([0,7.98,z0+.02]),np.array([-.5*nz,7.62,z0]),np.array([.5*nz,7.62,z0]),np.array([0,7.64,z0+nz]);m.tri(A,B,D_,pe*.93,'head');m.tri(A,Cc,D_,pe*1.05,'head');m.tri(B,Cc,D_,pe*.72,'head')
-    fio=lambda az,el,le,dr=0,ww=.33,r=1.12,cc=ca:spike(m,hp(az,el,1.03),hp(az+dr,el-le*52,r),ww,'head',cc,4,.45);cb=q['cab']
-    if cb!='careca':
-        lathe(m,[(-.25,1.25),(.45,1.2),(.85,.85),(1.12,.2)],'head',ca,(0,8.3,-.14),seg=12,cap=(0,1))
-        for az in range(80,285,22): la=abs(math.sin(math.radians(az)))>.8;fio(az,30,1.0,0,.36,1.05 if la else 1.12);fio(az+8,0,.8 if cb!='longo' else 1.5,0,.36,1.03 if la else 1.14)
-    else:
-        for az in range(94,270,20): fio(az,2,.7,0,.30,1.05)
-    if cb in('curto','baguncado','longo'):
-        for az,el,le,dr in((-46,48,.62,-12),(-20,54,.55,-8),(8,54,.6,10),(34,50,.6,10),(58,40,.9,8),(-64,38,.9,-8)): fio(az,el,le*(1.15 if cb=='baguncado' else .9),dr*(1.6 if cb=='baguncado' else 1),.36)
-    if cb=='baguncado' and not q['chap']:
-        for i in range(11): a=g.uniform(0,360);b=hp(a,60,1.05);spike(m,b,b+np.array([.55*math.sin(math.radians(a)),g.uniform(.3,.8),.55*math.cos(math.radians(a))]),.3,'head',ca,4,.5)
-    if cb in('coque','trancas'):
-        for az,dr in((-30,-40),(30,40),(-8,-46),(8,46)): fio(az,60,.55,dr,.42,1.08)
-    if cb=='coque': lathe(m,[(-.5,.2),(-.2,.55),(.2,.55),(.5,.2)],'head',ca,(0,9.25,-.62),rot('x',-30),seg=8)
-    if cb=='trancas':
-        for s in(-1,1):
-            for k in range(4): lathe(m,[(-.24,.10),(0,.25),(.2,.12)],'head',ca if k<3 else srgb('#b9a98f'),(s*(1.22+.05*k),7.5-.42*k,-.05+.10*k),seg=6)
-    if cb=='longo' and q['roupa']=='vestido':
-        for s in(-1,1):
-            for k in range(3): spike(m,(s*(1.05-.05*k),7.9,-.1-.35*k),(s*(1.25-.2*k),5.9,.1-.5*k),.4,'head',ca,4,.5)
-    if cb=='juba':   # cabeleira grisalha ate os ombros, desgrenhada
-        for i in range(30):
-            a=math.radians(52+i*256/29);tr=1-abs(i-14.5)/14.5;y=8.75-.35*g.random();r1=g.uniform(1.42,1.78);p=np.array([1.05*math.sin(a),y,1.02*math.cos(a)-.05]);L_=g.uniform(1.9,2.6)+.5*tr;spike(m,p,(r1*math.sin(a)+g.uniform(-.18,.18),y-L_,r1*.92*math.cos(a)-.12-.25*tr),.38,'head',ca*g.uniform(.72,1.12),4,.55)
-        for i in range(26): a=g.uniform(.9,5.4);p=np.array([.75*math.sin(a),9.12-.25*g.random(),.75*math.cos(a)-.12]);spike(m,p,p+np.array([.95*math.sin(a+g.uniform(-.5,.5)),g.uniform(-.85,.28),.95*math.cos(a)-.1]),.42,'head',ca*g.uniform(.8,1.2),4,.5)
-        for az,le,dr in((-58,1.2,-4),(-38,.66,-16),(-17,.52,14),(4,.60,-10),(22,.50,14),(41,.70,10),(60,1.25,4)): fio(az,60,le,dr,.38,1.13,ca*g.uniform(.85,1.12))
-    if cb=='rabo':   # preso atras com fita, com duas mechas dos lados do rosto
-        for az,el,le,dr in((-88,56,1.5,2),(-72,58,1.45,0),(-58,62,1.12,-6),(-42,62,.92,-12),(-26,62,.72,-18),(-10,62,.56,-18),(6,62,.50,22),(18,62,.66,20),(32,62,.84,16),(46,62,.98,10),(60,62,1.2,6),(74,58,1.45,0),(90,56,1.5,-2)): fio(az,el,le,dr,.42,1.10)
-        for s in(-1,1): spike(m,(s*1.10,8.45,.62),(s*1.16,6.35,.92),.17,'head',ca,4,.6);spike(m,(s*1.06,8.55,.42),(s*1.20,7.0,.70),.20,'head',ca*1.2,4,.6)
-        lathe(m,[(-.16,.30),(.16,.30)],'head',c4*1.7,(0,8.72,-1.28),rot('x',62),seg=7)
-        for i,(x,l) in enumerate(((-.16,2.6),(.0,3.1),(.16,2.7),(-.05,2.2))): spike(m,(x,8.62,-1.40-.05*i),(x*2.2,8.6-l,-1.75-.10*i),.30,'head',ca*(1+.12*(i%2)),5,.7)
-    bb=q['barba']
-    if bb in('cheia','longa'):
-        L=1.0 if bb=='longa' else .5
-        for x in np.linspace(-1,1,9): x_=x*.96;y=7.02+.42*abs(x)**2;z=fz(x_,max(7.05,y));spike(m,(x_,y+.10,z-.04),(x_*(.55 if bb=='longa' else .9),y-L*(1.15-.5*abs(x)),z+.12),.25,'head',ca*(1+.1*(-1)**int(4*x)),4,.6)
-    if bb in('bigode','longa','cheia'):
-        for s in(-1,1): spike(m,(s*.03,7.60,fz(0,7.6)+.07),(s*.56,7.44,fz(.5,7.44)+.10),.10,'head',ca,4,.7)
-    if bb in('costeleta','cheia'):
-        for s in(-1,1): spike(m,(s*1.08,7.95,.42),(s*.92,7.12,.72),.24,'head',ca,4,.6)
+    r_=np.random.default_rng(sum(map(ord,nome)));cabelo.gente(m,q['cab'],ca,r_,q['chap'],rp=='vestido',c4*1.7)
+    if q['barba']: cabelo.barba(m,q['barba'],ca,r_,fz)
     ch=q['chap'];o=(0,8.62,-.03);R=rot('x',-8);cc=c4
     if ch=='bone': lathe(m,[(-.12,1.24),(.08,1.46),(.38,1.36),(.62,.7),(.66,.05)],'hat',cc,o,R,seg=11);box(m,np.array(o)+R@np.array([0,-.02,1.42]),(1.5,.10,.75),'hat',cc*.75,R@rot('x',14),(.72,1))
     if ch=='aba': lathe(m,[(-.10,1.78),(.02,1.86),(.09,1.74),(.13,1.14),(.75,1.02),(.98,.8),(.88,.05)],'hat',cc*.8,o,R@rot('z',4),seg=12);lathe(m,[(.12,1.17),(.34,1.15)],'hat',cc*.45,o,R@rot('z',4),seg=12,cap=(0,0))
     if ch=='touca':
         lathe(m,[(-.05,1.34),(.45,1.38),(.85,1.1),(1.05,.3)],'hat',c2,(0,8.3,-.16),rot('x',-10),seg=12)
         for i in range(13): a=-78+13*i;p0,p1=hp(a,46,1.05),hp(a+13,46,1.05);m.quad(p0,p1,p1*[1.12,1,1]+[0,.32,.18],p0*[1.12,1,1]+[0,.32,.18],c2*(1.08 if i%2 else .92),'hat')
-    if ch=='faixa': lathe(m,[(-.12,1.26),(.18,1.24)],'hat',c4*1.6,(0,8.45,-.05),rot('x',-6),seg=12,cap=(0,0));spike(m,(.3,8.5,-1.2),(.7,7.5,-1.7),.2,'hat',c4*1.6)
+    if ch=='faixa': lathe(m,[(-.12,1.34),(.18,1.31)],'hat',c4*1.6,(0,8.45,-.05),rot('x',-6),seg=12,cap=(0,0));spike(m,(.3,8.5,-1.2),(.7,7.5,-1.7),.2,'hat',c4*1.6)
     if ch=='xale':
         for i in range(8):
             a,b=math.radians(52+i*32),math.radians(84+i*32);P_=lambda r,h,a:np.array([r*math.sin(a),h,r*math.cos(a)-.08]);V=[(1.55,6.7),(1.50,8.5),(1.22,9.35)]
@@ -113,7 +79,7 @@ def _corpo(nome):
         for s,z,k in((-1,.0,.82),(1,.07,1.)):
             for a,b_,cc,dz in((.17,.36,c2,.05),(.36,.60,c1*1.28*k,.0)): m.quad(F(s*a,6.80,.64+z+dz),F(s*b_,6.74,.56+z+dz),F(-s*(.62-b_),5.12,.86+z+dz),F(-s*(.62-a+.12),5.12,.84+z+dz),cc*k,'spine')
         lathe(m,[(4.42,.98*w),(5.18,.97*w)],'spine',c4,seg=11,sz=.84,cap=(0,0));lathe(m,[(4.72,1.0*w),(4.88,1.0*w)],'spine',c4*.55,seg=11,sz=.86,cap=(0,0))
-        if rp=='quimono' and not bb: box(m,(0,4.86,-.98*w),(1.05,.95,.34),'spine',c4*1.15,tap=(1.1,1))   # laco atras, nas mulheres
+        if rp=='quimono' and not q['barba']: box(m,(0,4.86,-.98*w),(1.05,.95,.34),'spine',c4*1.15,tap=(1.1,1))   # laco atras, nas mulheres
     # saia, casaco comprido ou calca
     if rp=='quimono':
         lathe(m,[(.14,1.32*w),(1.6,1.24*w),(3.4,1.14*w),(4.55,.92*w)],'hips',c3 if nome=='emma' else c1*.94,seg=12,sz=.86)
