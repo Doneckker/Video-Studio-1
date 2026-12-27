@@ -124,7 +124,7 @@ Também dá para usar uma peça que ficou no arquivo de outro vídeo: `from cena
 - `rampa(u,a,b)` vai de 0 a 1 entre dois instantes; `mix(a,b,k)` e `pm(pose1,pose2,k)` misturam pontos e poses.
 - `e=em_('nome')` é um atalho: depois, `e('fogo')` vale por `em('nome','fogo')`. O catálogo de cenas entende os dois.
 - Cenário novo: função com `@unico` que começa com `semente(n)`. Assim ele é montado uma vez e sai sempre igual.
-- `EV['cena']` lista `(som, instante, volume[, segundos])`; o último valor corta o som com saída suave. `curvas()` traz os volumes da trilha, da fogueira e do piano.
+- `EV['cena']` lista `(som, instante, volume[, segundos])`; o último valor corta o som com saída suave. `curvas()` traz os volumes da trilha, da fogueira e do piano. O volume do piano pode ser um número ou uma lista `[(segundos desde que ele entrou, volume), ...]`.
 - `align.py`: `INI` é o silêncio antes da primeira palavra e `EX`, os respiros no fim de cada cena.
 
 ### Mãos
@@ -299,6 +299,8 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Rosto deitado:** virar a cabeça para o lado da câmera, uns 35 graus. Virada para o outro lado, só aparecem orelha e cabelo, e parece uma mancha.
 - **Texto grande de 6 letras:** tamanho até 180. `VENCEU` com 212 já passou da borda.
 - **Tema que volta:** a mesma melodia em `sons.py`, com notas trocadas, vira a versão alegre (`_lamento(...,maior=1)`). Na hora dela, a trilha cai para quase zero em `curvas`.
+- **O piano tem 14,6 segundos e não se repete.** No vídeo do colar, a roda da fogueira ia ficar sem música nenhuma. O `mix.py` agora avisa quando o trecho pedido é maior que ele. Para um
+  final longo, usar dois trechos, o segundo entrando na cena mais importante. O começo dele é forte: durante a fala, volume perto de .35 a .45.
 - **Melodia junto com a fala:** volume até .6 nos lamentos. Com .85 a .95 a voz ficou só 3 a 6 dB acima. Para corrigir som não precisa gerar o vídeo de novo: `mix.py <slug> pronto.mp4 novo.mp4` leva 15 segundos.
 - **Som novo dá erro calado:** `sons.py` para no primeiro que falha e os seguintes não são gravados. Gerar um por vez e conferir se cada `.wav` existe.
 - **Objeto que é a estrela do vídeo:** uma função só para ele e uma só para a luz dele (`segura` e `luz_colar`). Assim ele sai igual em todas as cenas. Conferir em cada uma se

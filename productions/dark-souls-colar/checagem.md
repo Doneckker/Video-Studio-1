@@ -51,3 +51,4 @@ Marcado com [x]: a fonte confirma o que o roteiro diz. Marcado com [~]: confirma
 - O colar, o colar quebrado, a passagem e os presentes são desenho nosso, sem copiar a arte do jogo. As letras no verso do pingente são riscos, não a descrição real.
 - O calendário da cena `nao-conta` começa em abril de 2012, a data da promessa, e o da `confissao` vai de abril a novembro.
 - O cofre, a mesa com o microfone e o quadro de detetive são metáforas nossas.
+- A trilha é a do canal. O tema de detetive, os efeitos novos e o piano são síntese própria (`scripts/3d/sons.py`); nenhuma música do jogo. Os sons foram conferidos por medição, sem audição.

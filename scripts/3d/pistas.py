@@ -2,7 +2,7 @@
 porta com grade, chefao, quadro de detetive, cofre, calendario, golem de cristal e portal."""
 from duelo import *
 from objetos import *
-from gigantes import brilhinho,desmonta,pedras_de,poeirao,fumaca
+from gigantes import brilhinho,desmonta,pedras_de,poeirao,fumaca,chave,EM_PE
 from bichos import passaro
 import povo
 OURO='#e3a02c'
@@ -90,7 +90,12 @@ def micro(o,alvo,s=1.,cabo_=6.):
     d=V(*alvo)-V(*o);d/=np.linalg.norm(d);R=align(V(0,1,0),d);m=M();lathe(m,[(-cabo_,.13),(-1.2,.15)],'x',srgb('#4a4148'),seg=6);return put(join(microfone(),static(m)),V(*o)-R@V(0,1.75*s,0),s=s,R=R)
 MURO='#6d7689'   # pedra fria, para o dourado saltar
 pecas.G.update(frio=dict(sun=(-.45,.75,.55),sunc=(.50,.58,.80,.55),amb=((.085,.09,.13),(.17,.19,.28)),fog=((.045,.050,.085),.013,(.018,.020,.040),.9),expo=1.3,bloom=.55),
- estudio=dict(sun=(.2,.9,.4),sunc=(.16,.18,.26,.4),amb=((.05,.05,.075),(.085,.095,.14)),fog=((.022,.024,.042),.012,(.010,.011,.022),.9),expo=1.35,bloom=.6))
+ estudio=dict(sun=(.2,.9,.4),sunc=(.16,.18,.26,.4),amb=((.05,.05,.075),(.085,.095,.14)),fog=((.022,.024,.042),.012,(.010,.011,.022),.9),expo=1.35,bloom=.6),
+ dia_=dict(sun=(-.5,.7,.45),sunc=(1.0,.86,.62,.6),amb=((.16,.14,.14),(.26,.28,.36)),fog=((.62,.52,.42),.0035,(.30,.36,.50),.9),expo=1.05,bloom=.4),
+ quadro=dict(sun=(.3,.8,.6),sunc=(.30,.28,.34,.4),amb=((.07,.055,.055),(.13,.12,.16)),fog=((.030,.020,.022),.0045,(.016,.012,.018),.9),expo=1.3,bloom=.5),
+ cristal=dict(sun=(.25,.75,.55),sunc=(.50,.52,.70,.5),amb=((.07,.08,.14),(.17,.18,.30)),fog=((.12,.12,.25),.0085,(.045,.045,.11),.9),expo=1.4,bloom=.55),
+ mesa_=dict(sun=(.3,.8,.6),sunc=(.36,.32,.34,.4),amb=((.07,.055,.05),(.14,.12,.14)),fog=((.03,.022,.022),.004,(.018,.013,.018),.9),expo=1.3,bloom=.5),
+ achou=dict(sun=(-.35,.7,.55),sunc=(1.05,.74,.42,.5),amb=((.10,.075,.055),(.20,.16,.15)),fog=((.10,.065,.05),.006,(.05,.03,.035),.9),expo=1.3,bloom=.5))
 # ---- os presentes do comeco
 @unico
 def balcao(n=5,passo=3.,cor='#7d8296'):
@@ -106,14 +111,7 @@ def balcao(n=5,passo=3.,cor='#7d8296'):
     return static(m)
 def lugar_presente(i,n=5,passo=3.): return V((i-(n-1)/2)*passo,4.34,.15)
 @unico
-def chave_ouro():
-    """chave antiga em pe: a argola em cima, os dentes embaixo, virados para +x. 2.6 de altura, centro na origem"""
-    m=M();c=srgb('#e0a63c')
-    for i in range(12): a,b=[V(.42*math.cos(q),.86+.42*math.sin(q),0) for q in(2*math.pi*i/12,2*math.pi*(i+1)/12)];d=b-a;box(m,(a+b)/2,(.15,np.linalg.norm(d)+.05,.17),'x',c,align(V(0,1,0),d))
-    for a in(90,210,330): lathe(m,[(-.10,.12),(.10,.12)],'x',c*1.2,(.44*math.cos(math.radians(a)),.86+.44*math.sin(math.radians(a)),0),rot('x',90),seg=7)
-    lathe(m,[(-1.30,.11),(.45,.12)],'x',c,seg=8);[lathe(m,[(y-.06,.19),(y+.06,.19)],'x',c*1.15,seg=8) for y in(.28,.06)]
-    for y,l in((-1.12,.52),(-.84,.36),(-.56,.52)): box(m,(l/2+.05,y,0),(l,.17,.14),'x',c)
-    return static(m)
+def chave_ouro(): return put(put(chave(),(0,0,.585)),(0,0,0),0,1/1.319,EM_PE.T)   # em pe: a argola em cima, os dentes virados para +x. 2.6 de altura, centro na origem
 @unico
 def _bomba():
     m=M();c=srgb('#3b3140');lathe(m,[(-.80,.16),(-.62,.52),(-.25,.78),(.15,.80),(.52,.58),(.72,.30)],'x',c,seg=11);lathe(m,[(.66,.30),(.92,.27)],'x',srgb('#8a5a30'),seg=8);lathe(m,[(-.10,.83),(.10,.83)],'x',srgb('#b07a3a'),seg=11,cap=(0,0));lathe(m,[(-.1,.83),(.1,.83)],'x',srgb('#b07a3a')*.8,(0,0,0),rot('x',90),seg=11,cap=(0,0))

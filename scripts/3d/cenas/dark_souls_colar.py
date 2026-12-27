@@ -188,7 +188,6 @@ def cume():
     m=M();r=don.rng;c=srgb('#8a6f60');lathe(m,[(-46,26),(-20,12),(-6,5.2),(1.2,3.2),(2.35,2.3)],'x',c,seg=9)
     for i in range(22): a=r.uniform(0,6.28);y=r.uniform(-9,1.6);d=2.4+(1.8-y)*.62;rock(m,(d*math.sin(a),y,d*math.cos(a)),r.uniform(.5,1.5),'#7d6458')
     return static(m)
-pecas.G.update(dia_=dict(sun=(-.5,.7,.45),sunc=(1.0,.86,.62,.6),amb=((.16,.14,.14),(.26,.28,.36)),fog=((.62,.52,.42),.0035,(.30,.36,.50),.9),expo=1.05,bloom=.4))
 # ---- 7. o quadro de detetive
 def s_quadro(u,D,t):
     e=em_('quadro');b1=e('só',1)-.10;b2=e('é')-.14;x=u;Q=[quadro_pistas(),fios_pistas()];co=colar((0,1.75,.5),(.03*math.sin(t*1.7),0,.62),0,1.15)
@@ -203,7 +202,6 @@ def s_quadro(u,D,t):
     q=posed(idle(t,head=(6-26*k+20*rampa(u,e('texto')+.1,e('vídeo')),-24+14*k,6),spine=(3,-8,0)),mixe(expr('curioso',oy=.05),expr('surpreso',ab=.2),k),(-1.0,0,-1.6),0,t=t,wind=.1,hand=(('R',(-1.55,6.3,1.4)),('L',(1.1,5.0,1.4))),maos={'R':'pinca'},pulso=PINCA['pulso']);dm,p=segura(q,1.0,8*math.sin(t*3),0)
     return tela(join(*BD,dm,enrolado(q[3],t,7),rolo((-3.1,13.4,1.4),1.,2.1,h1,6,3,t),rolo((2.9,13.4,1.4),k*.97+.03,2.1,h2,-6,5,t)),mix((.8,7.2,21.5),(.1,7.6,20.4),z),mix((0,7.4,0),(0,7.7,0),z),48,'quadro',[(3,12,11,1.8,1.3,.8,15),luz_colar(p,.7,t)],t=t,ext=26,cen=(0,8,0),shake=.01+.05*max(0,1-abs(u-e('texto'))/.12))
 def tira_fio(a,b,w=.07): d=b-a;m=M();box(m,(a+b)/2,(w,np.linalg.norm(d),w),'x',srgb('#c81e26'),align(V(0,1,0),d));return static(m)
-pecas.G.update(quadro=dict(sun=(.3,.8,.6),sunc=(.30,.28,.34,.4),amb=((.07,.055,.055),(.13,.12,.16)),fog=((.030,.020,.022),.0045,(.016,.012,.018),.9),expo=1.3,bloom=.5))
 # ---- 8. ele nao conta
 def s_nao_conta(u,D,t):
     e=em_('nao-conta');b1=e('e')-.12;b2=e('nunca')-.32;b3=e('pronto')-.14;W0=PAR();SP=[(1.5,13.5,1.0,3.4,2.05,.95,11),(5,12,15,.55,.50,.55,9)]
@@ -221,9 +219,6 @@ def s_nao_conta(u,D,t):
     q=posed(sitp(t,bob=-3.05,head=(9,-3+2*math.sin(t*9)*.3,0),spine=(16,0,0),thighL=(-104,0,9),thighR=(-104,0,-9),shinL=(112,0,0),shinR=(112,0,0)),olho_treme(expr('medo',ab=0,sorr=-.1,pal=0,olho=1.16,iris=.55,baixo=.22),x,.55),(-.4,-.55,1.5),4,t=t,wind=.05,hand=(('R',(-.78,4.0,2.35)),('L',(.72,3.7,2.2))),maos={'R':'pinca','L':'segurar'},pulso={'R':((0,-.2,1),(0,-1,0))},sem=('sword',));dm,p=segura(q,1.15,10*math.sin(t*2.2),0,n='R',giro=4)
     return tela(join(put(muro(cor='#5a627a'),(0,0,-5)),calendario((.6,12.7,-4.6),v,M_,1.12),dm,vela((3.4,0,2.6),t,1.),vela((-4.0,0,.8),t+3,1.)),mix((1.2,6.2,18.4),(.2,6.0,15.0),z),mix((.1,5.5,0),(.0,5.0,0),z),50,'vigilia',[(3.4,3.2,3.2,2.3,1.25,.42,8),(-4,3.2,1.6,1.5,.8,.3,6),(1,13,3,.55,.50,.52,8),luz_colar(p,.7,t,3.)],t=t,ext=24,cen=(0,6,0),shake=.006)
 # ---- 9. a falsa vitoria
-pecas.G.update(cristal=dict(sun=(.25,.75,.55),sunc=(.50,.52,.70,.5),amb=((.07,.08,.14),(.17,.18,.30)),fog=((.12,.12,.25),.0085,(.045,.045,.11),.9),expo=1.4,bloom=.55),
- mesa_=dict(sun=(.3,.8,.6),sunc=(.36,.32,.34,.4),amb=((.07,.055,.05),(.14,.12,.14)),fog=((.03,.022,.022),.004,(.018,.013,.018),.9),expo=1.3,bloom=.5),
- achou=dict(sun=(-.35,.7,.55),sunc=(1.05,.74,.42,.5),amb=((.10,.075,.055),(.20,.16,.15)),fog=((.10,.065,.05),.006,(.05,.03,.035),.9),expo=1.3,bloom=.5))
 @unico
 def margem():
     """beira de pedra do lago, com picos ao longe"""
@@ -411,21 +406,21 @@ DESC={'colar': 'De perto, o colar balança na direção da câmera e brilha cada
  'roda': 'A cena `fogueira` com o colar na mão dele e um viajante a mais se sentando na roda a cada pedaço da volta da câmera.',
  'de-novo': 'O Donecker balança o colar como um hipnotizador e aponta para baixo. A câmera chega perto, o brilho cresce e o chão treme: emenda no gancho.'}
 MOMENTO={
- 'colar':dict(ano='1 ANO bate na parede e o chão treme',descobrir='o estouro, e um confete só',que='corte: ele olha o confete e depois o colar',e_1='corte: a sombra na parede',criador='a sombra cruza os braços',tempo='ele olha para trás'),
- 'presentes':dict(tem='corte: a chave',chave='a chave sobe e gira',tem_1='corte: a bomba',bomba='solta faísca e ele recua',tem_2='corte: o colar no suporte',escrito='a etiqueta vira',sem='só o som: carimbo',efeito='ele olha para a câmera'),
- 'sombra-escolhe':dict(perguntam='a sombra leva a mão ao queixo',escolheria='corte: o balcão, e a mão vem de cima',ele_1='a mão passa pela chave',responde='passa pela bomba',colar='pega o colar e os microfones se viram',nada='a mão abre e o colar cai'),
- 'larga-a-chave':dict(cara='ele olha de lado',segredo='os olhos brilham',você='corte: abre para a multidão',chave='todos largam a chave',bomba='todos largam a bomba',leva='todos pegam o colar',colar_1='todos erguem o colar'),
- 'porta-trancada':dict(porta='corte: o colar na fechadura',trancada='gira e nada',quem='corte: o outro jogador chega assobiando',chave='a porta abre',passa='ele entra e fecha',você='corte: do lado de fora',com='ele ergue o colar',bonito='o olho treme'),
- 'tentativas':dict(nada='nada acontece no portão',mostra_1='corte: o chefe',nada_1='corte: o chefe olha o colar',morre='corte: a pancada',mão='só o braço de fora',pula='corte: a beira do penhasco',vai='corte: visto de cima',não='uma nuvenzinha de poeira',zera='corte: braço erguido no sol',nada_2='o passarinho pousa'),
- 'quadro':dict(mil='o número 1.600 bate',seiscentas='texto PALAVRAS',só_1='corte: ele enrolado no fio',é='corte: os dois papéis',quase='o rolo começa a descer',texto='o rolo para'),
- 'nao-conta':dict(e='corte: mais perto',segredo='a sombra pede silêncio',não='faz que não com o dedo',nunca='corte: o cofre fecha',pronto='corte: ele acordado, com o calendário',aí='maio, e as folhas não param',ninguém='junho',dormiu='julho'),
- 'portal':dict(sai='o gigante de cristal se parte',jogo='o colar cai',abre='corte: a passagem se abre',um='corte: ele chora de alegria',era='corte: ele corre',só='ele para, e nada',não='ele olha para trás',era_1='corte: o outro colar',você='a câmera se afasta',seu='corte: ele sentado',continuava='sacode o colar',sem='encosta no ouvido',nada='olha para a câmera'),
- 'confissao':dict(finalmente='a sombra se inclina',era='corte: as letras caem',isso='corte: a cara dele',pegadinha_1='a sombra dá de ombros',aquele='corte: o calendário corre de abril a novembro',durou='o cofre abre sozinho',sete='texto 7 MESES'),
- 'desaba':dict(segredo='o primeiro papel cai no chapéu',final='o segundo, na cara',escondido='o quadro desaba',máximo='corte: o monte, com o braço de fora',corvo='o corvo pousa',tava='corte: de perto',escrito='a etiqueta vira',efeito='mais um confete'),
- 'outra-frase':dict(segunda='a luz bate no verso e ele para',ligou='traz para perto dos olhos',dizia='corte: pelos olhos dele',boas='texto BOAS LEMBRANÇAS',sobreviver='corte: o rosto dele',difícil='ele sorri'),
+ 'colar':dict(ano='1 ANO bate na parede e o chão treme',descobrir='o estouro, e um confete só',que='corte: ele olha o confete e depois o colar',e_1='corte: a sombra na parede',criador='a sombra cruza os braços',tempo='ele olha para trás',dark='a sombra termina de cruzar os braços'),
+ 'presentes':dict(tem='corte: a chave',chave='a chave sobe e gira',tem_1='corte: a bomba',bomba='solta faísca e ele recua',tem_2='corte: o colar no suporte',escrito='a etiqueta vira',sem='só o som: carimbo',efeito='ele olha para a câmera',abre='só o som: a chave tilinta',fogo='só o som: ele pisa para trás',colar='só o som: o brilho do colar',descrição='a câmera desce para a etiqueta'),
+ 'sombra-escolhe':dict(perguntam='a sombra leva a mão ao queixo',escolheria='corte: o balcão, e a mão vem de cima',ele_1='a mão passa pela chave',responde='passa pela bomba',colar='pega o colar e os microfones se viram',nada='a mão abre e o colar cai',criador='só o som: um tique',ou='a mão para com o colar no alto'),
+ 'larga-a-chave':dict(cara='ele olha de lado',segredo='os olhos brilham',você='corte: abre para a multidão',chave='todos largam a chave',bomba='todos largam a bomba',leva='todos pegam o colar',colar_1='todos erguem o colar',pronto='só o som: um tique'),
+ 'porta-trancada':dict(porta='corte: o colar na fechadura',trancada='gira e nada',quem='corte: o outro jogador chega assobiando',chave='a porta abre',passa='ele entra e fecha',você='corte: do lado de fora',com='ele ergue o colar',bonito='o olho treme',fica='só o som: grilos',muito='o colar chega ao alto'),
+ 'tentativas':dict(nada='nada acontece no portão',mostra_1='corte: o chefe',nada_1='corte: o chefe olha o colar',morre='corte: a pancada',mão='só o braço de fora',pula='corte: a beira do penhasco',vai='corte: visto de cima',não='uma nuvenzinha de poeira',zera='corte: braço erguido no sol',nada_2='o passarinho pousa',porta='só o som: o colar encosta no portão',chefe='só o som: o chefe rosna',ainda='só o som: a dúvida do chefe',alto='ele salta'),
+ 'quadro':dict(mil='o número 1.600 bate',seiscentas='texto PALAVRAS',só_1='corte: ele enrolado no fio',é='corte: os dois papéis',quase='o rolo começa a descer',texto='o rolo para',vídeo='ele termina de levantar a cabeça'),
+ 'nao-conta':dict(e='corte: mais perto',segredo='a sombra pede silêncio',não='faz que não com o dedo',nunca='corte: o cofre fecha',pronto='corte: ele acordado, com o calendário',aí='maio, e as folhas não param',ninguém='junho',dormiu='julho',perguntaram='sobem mais microfones',novo='todos os microfones no lugar'),
+ 'portal':dict(sai='o gigante de cristal se parte',jogo='o colar cai',abre='corte: a passagem se abre',um='corte: ele chora de alegria',era='corte: ele corre',só='ele para, e nada',não='ele olha para trás',era_1='corte: o outro colar',você='a câmera se afasta',seu='corte: ele sentado',continuava='sacode o colar',sem='encosta no ouvido',nada='olha para a câmera',**{'2012':'texto 2012'},passagem='a passagem está aberta',que_1='só o som: grilos',outro='o colar quebrado termina de chegar perto',frente='o colar quebrado já está longe',fazer='só o som: grilos'),
+ 'confissao':dict(finalmente='a sombra se inclina',era='corte: as letras caem',isso='corte: a cara dele',pegadinha_1='a sombra dá de ombros',aquele='corte: o calendário corre de abril a novembro',durou='o cofre abre sozinho',sete='texto 7 MESES',criador='a sombra se aproxima da mesa',confessa='a sombra termina de se inclinar',uma='ele abaixa a cabeça'),
+ 'desaba':dict(segredo='o primeiro papel cai no chapéu',final='o segundo, na cara',escondido='o quadro desaba',máximo='corte: o monte, com o braço de fora',corvo='o corvo pousa',tava='corte: de perto',escrito='a etiqueta vira',efeito='mais um confete',trocando='só o som: asas',começo='a luz da etiqueta começa a acender',sem_2='só o som: o brilho da etiqueta'),
+ 'outra-frase':dict(segunda='a luz bate no verso e ele para',ligou='traz para perto dos olhos',dizia='corte: pelos olhos dele',boas='texto BOAS LEMBRANÇAS',sobreviver='corte: o rosto dele',difícil='ele sorri',ajudam='o texto some e, logo depois, corte para o rosto dele',jornada='começa o sorriso'),
  'lembranca':dict(teoria='o brilho do colar cresce',riu='a cor volta'),
  'roda':dict(lembra='chega o segundo viajante',nada='chega mais um',efeito='a roda está cheia'),
- 'de-novo':dict(escreve='corte: ele abaixa o colar',aqui='aponta para baixo',mas='corte: a câmera começa a chegar',colar='o brilho começa a crescer',coisa='o chão treme')}
+ 'de-novo':dict(escreve='corte: ele abaixa o colar',aqui='aponta para baixo',mas='corte: a câmera começa a chegar',colar='o brilho começa a crescer',coisa='o chão treme',maior='a cara muda de irônica para curiosa',mentira='a cara já é curiosa',faz='ele começa a olhar para o colar')}
 CORTE=.35
 def _ev_larga(d):
     e=em_('larga-a-chave');q=e('chave')+.90;b=e('bomba')+.82
@@ -456,7 +451,7 @@ EV={
  'tentativas':_ev_tentativas,
  'quadro':lambda d:[('3d/tema_colar',.0,.58),('3d/petalas_',.5,.30),('impact',em('quadro','mil')-.03,.80),('3d/toc',em('quadro','seiscentas')-.02,.50),('3d/pagina',em('quadro','só',1)+.05,.45),('3d/petalas_',em('quadro','quase')-.02,.45),('3d/batida',em('quadro','texto')-.05,.50)],
  'nao-conta':_ev_nao_conta,'portal':_ev_portal,'confissao':_ev_confissao,'desaba':_ev_desaba,
- 'outra-frase':lambda d:[('whoosh',.10,.35),('3d/corrente',1.02,.20,.5),('3d/plim',em('outra-frase','segunda')+.0,1.),('3d/cura',em('outra-frase','ligou')-.05,.24),('3d/plim',em('outra-frase','boas')-.02,.40)],
+ 'outra-frase':lambda d:[('whoosh',.10,.35),('3d/corrente',1.02,.20,.5),('3d/plim',em('outra-frase','segunda'),.75),('3d/cura',em('outra-frase','ligou')-.05,.24),('3d/plim',em('outra-frase','boas')-.02,.40)],
  'lembranca':lambda d:[('3d/vento',0,.22,4.),('3d/plim',d*.40,.45),('3d/cura',d*.44,.40),('3d/apaga',d*.90,.24)],
  'roda':lambda d:[('3d/pe_descalco',.25+at*(d-1.5)+.17*j,.26) for *_,at in RODA for j in range(3)]+[('3d/plim',em('roda','em')-.05,.40)],
  'de-novo':lambda d:[('3d/tique',.10+.952*i,.30) for i in range(5)]+[('3d/tema_colar',.05,.34,4.),('3d/toc',em('de-novo','aqui')-.02,.50),('3d/toc',em('de-novo','aqui')+.35,.50),('3d/plim',em('de-novo','colar')-.02,.55),('3d/carrega',d-1.55,.30),('3d/ruir',d-1.3,.26,1.3)]}
@@ -467,4 +462,5 @@ def curvas(S,tot):
     tr+=[(f('quadro')+.2,.16),(a('quadro','mil'),.34),(z('quadro'),.24),(a('nao-conta','nunca'),.34),(a('nao-conta','pronto'),.10),(z('nao-conta'),.10),(f('portal')+.3,.46),(a('portal','sai'),.72),(a('portal','jogo'),.40),(a('portal','passagem'),.78),(a('portal','um'),.70),(a('portal','só')-.16,.70),(a('portal','só')-.04,.0),(a('portal','outro'),.10),(a('portal','frente'),.24),(a('portal','seu'),.08),(z('portal'),.04),(f('confissao')+.15,.0),(a('confissao','isso'),.0),(a('confissao','aquele'),.24),(a('confissao','sete'),.34),(f('desaba'),.18),(a('desaba','escondido'),.46),(a('desaba','máximo'),.14),(z('desaba'),.10),(f('outra-frase')+1.,.0),(z('roda')-.5,.0)]
     tr+=[(f('de-novo')+.4,.18),(a('de-novo','mas'),.22),(a('de-novo','colar'),.28),(tot-.04,.40)]
     fo=[(0,0),(f('lembranca')+S['lembranca'][1]*.46,0),(f('lembranca')+S['lembranca'][1]*.54,.55),(z('lembranca')-.6,.55),(z('lembranca')-.2,.10),(f('roda')+.2,.85),(z('roda')-.15,.80),(z('roda'),0),(tot,0)]
-    return sorted(tr,key=lambda p:p[0]),fo,[(a('outra-frase','segunda')+.25,z('roda')-.05,.62)],.03
+    p0=a('outra-frase','segunda')+.25   # o piano (14,6s) entra baixinho com a segunda frase e recomeca na roda da fogueira
+    return sorted(tr,key=lambda p:p[0]),fo,[(p0,p0+14.6,[(0,.34),(z('outra-frase')-p0-1.,.34),(z('outra-frase')-p0+1.,.62)]),(f('roda')-.30,z('roda')-.05,.44)],.03

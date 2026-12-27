@@ -21,7 +21,7 @@ def mistura(slug,camadas=None):
     tr,fo,pi,fim=getattr(M,'curvas',padrao)(S,tot);laco=lambda x:np.tile(x,(n//len(x)+1,1))[:n]
     fun+=laco(le(A+'music/trilha-fogueira-sombria.mp3'))*curva(tr,n)*(.62 if nv else 1.4)+laco(le(A+'music/fogueira-ambiente.mp3'))*curva(fo,n)*.75
     for a,b,v in pi:
-        x=le(A+'music/piano-das-cinzas.mp3')[:int((b-a)*R)].copy();q=min(len(x),int((1.6 if b-a>5 else .07)*R));x[-q:]*=np.linspace(1,0,q)[:,None]**2;poe(fun,x,a,v)
+        x=le(A+'music/piano-das-cinzas.mp3')[:int((b-a)*R)].copy();len(x)>(b-a-.5)*R or print(f'VER   piano: o trecho de {a:.1f}s a {b:.1f}s pede {b-a:.1f}s e a musica tem {len(x)/R:.1f}s; depois disso fica sem piano');q=min(len(x),int((1.6 if b-a>5 else .07)*R));x[-q:]*=np.linspace(1,0,q)[:,None]**2;poe(fun,x*(curva(v,len(x)) if isinstance(v,list) else v),a,1)   # v: um volume, ou [(segundos desde o comeco do piano, volume), ...]
     for i,(c,(a,d)) in enumerate(S.items()):
         f=film.SC[c];L=(f.som if isinstance(f,film.usa) and c not in getattr(M,'EV',{}) else getattr(film.MOD[c],'EV',{}).get(c,lambda d:[]))(d);v=getattr(M,'CORTE',0)
         if i and v: L=L+[('whoosh',0,v)]
