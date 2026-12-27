@@ -393,7 +393,7 @@ Acessório que o Donecker usa no vídeo (no Sekiro, o braço de madeira) aparece
 Segundo exemplo: `thumbs/fromsoftware_porco.py` (letra `medieval`, raios laranja, dois rostos na frente e o cavaleiro atrás). O objeto que explica a frase da faixa (ali, o prato) fica acima dela, nunca tampado.
 Relato não confirmado leva "dizem" também na thumb. Importar `letreiro` e `faixa` de `base` depois da cena do vídeo, que pode ter funções com o mesmo nome.
 
-**Para chamar mais atenção** (com a skill `yt-package`, comparado em tamanho de celular; ainda sem número de cliques): faixa curta, de 2 ou 3 palavras em uma linha, que a skill confere com
+**Para chamar mais atenção** (estilo escolhido pelo dono na thumb do porquinho, no lugar da versão sem raios e com frase longa; feito com a skill `yt-package`, ainda sem número de cliques): faixa curta, de 2 ou 3 palavras em uma linha, que a skill confere com
 `python3 .claude/skills/yt-package/title.py --title "..." --thumb "PALAVRA FAIXA"`; `raios()` no fundo; `contorno()` claro em volta de quem importa, com `silhueta()`; e alguém encarando a câmera.
 Frase que só descreve a cena ("JANTAR SERVIDO") dispensa o "dizem", porque não afirma o relato.
 
