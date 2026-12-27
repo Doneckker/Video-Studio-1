@@ -37,8 +37,8 @@ def s_fio(u,D,t):
     pu=rampa(u,1.92,2.30);v_=velho_janela(t,u-c_);L=[A,serra(),LUA,put(janela_vulto((v_[0]-V(1.1,0,0),v_[1],v_[2])),JAN)]
     if u<f0+.75: L+=[q_,espada_voa(x),neve_pula((0,.4,3),x,1.5),anel((0,.05,1),x,r=15),poeirao((0,.1,1.5),x,60,3,.42,1.1,'#c3cee6',.30)]
     if u>b-.12 and u<f0+.6:   # VOCE MORREU cai do ceu e crava no caminho, virado para a camera
-        for i,(txt,z,h) in enumerate((('VOCÊ',-9.4,2.35),('MORREU',-6.1,1.85))):
-            y=u-b-.03-.10*i;k=max(0,min(1,1+y/.17));L.append(put(letras(txt,h,.8,'#c2242c',cor2='#5a1218',e=.45),mix((0,16.,z+12),(0,.2+(.5 if y>0 else 0)*math.exp(-max(0,y)*9)*abs(math.sin(y*22)),z),k**2),0,1.,rot('x',-52))) if y>-.17 else None
+        for i,(txt,z,h) in enumerate((('VOCÊ',-11.0,2.15),('MORREU',-7.75,1.72))):
+            y=u-b-.03-.10*i;k=max(0,min(1,1+y/.17));L.append(put(letras(txt,h,.8,'#c2242c',cor2='#5a1218',e=.45),mix((.3,16.,z+12),(.3,.2+(.5 if y>0 else 0)*math.exp(-max(0,y)*9)*abs(math.sin(y*22)),z),k**2),0,1.,rot('x',-52))) if y>-.17 else None
     if u>1.92: L.append(fio(FIOG,t,1-pu if u<2.3 else 0,1,.13+.05*rampa(u,f0,f1),e=2.5))
     if 2.24<u<f0+.4: p=W['spine'][0]@V(0,5.7,1.3)+W['spine'][1];g=rampa(u,2.24,2.4);L.append(brasas_peito(p,t,g))
     if u<f0:
@@ -342,7 +342,7 @@ def s_sorte(u,D,t):
         x=u-b2;z=sm(x/(b3-b2));T_=[e('trinta')+.02,e('cento')+.0,e('uns')-.02,e('três')-.02];L=[parede_templo()]
         for i,(tx,px,py) in enumerate(PLA):
             y_=u-b2-.10-.22*i;py+=7*(1-livre(max(0,y_)/.30))+(.35*math.sin(y_*17)*math.exp(-y_*4) if y_>.30 else 0);a=T_[i];k=min(1,max(0,(u-a+.10)/.24));vi=180*(1-livre(k))+(14*math.sin((u-a-.14)*20)*math.exp(-(u-a-.14)*6) if u>a+.14 else 0);nx=T_[i+1] if i<3 else 99;ap=rampa(u,nx,nx+.2);g=.80+.24*max(0,1-abs(u-a-.14)/.16)*(u>a)+(.16 if i==3 and u>a else 0);pl=placa(tx if vi<90 else '','#8f1d1a' if i==3 else '#2a1410',vi);pl=(pl[0]*g,pl[1]*(1-.62*ap),pl[2]);L+=[put(pl,(px,py,1.0)),slab((px-.9,py+1.6,.9),(.08,1.8,.08),'#a8342a'),slab((px+.9,py+1.6,.9),(.08,1.8,.08),'#a8342a')]
-        ds=rampa(u,T_[3],T_[3]+.25);lv=max([0]+[1-i*.33 for i,a in enumerate(T_) if u<a]);q,W=don_m(idle(t,head=(-20+27*ds,6*math.sin(t*1.4)*(1-ds),0),spine=(-6+9*ds,0,0)),mixe(expr('curioso',oy=.12),expr('triste',oy=-.10,pal=.22),ds),(-.1,-2.55,4.2),0,t,hand=(('R',tuple(mix((-.8,5.6,1.9),(-1.4,4.0,.9),ds))),('L',tuple(mix((.8,5.6,1.9),(1.4,4.0,.9),ds)))),maos=('dois','solta',ds))
+        ds=rampa(u,T_[3],T_[3]+.25);lv=max([0]+[1-i*.33 for i,a in enumerate(T_) if u<a]);q,W=don_m(idle(t,head=(-20+17*ds,6*math.sin(t*1.4)*(1-ds),0),spine=(-6+7*ds,0,0)),mixe(expr('curioso',oy=.12),expr('triste',oy=.02,pal=.18),ds),(-.1,-2.0,4.2),0,t,hand=(('R',tuple(mix((-.8,5.6,1.9),(-1.4,4.0,.9),ds))),('L',tuple(mix((.8,5.6,1.9),(1.4,4.0,.9),ds)))),maos=('dois','solta',ds))
         p3=max(0,1-abs(u-T_[3]-.12)/.15);return tela(J_(*L,q),mix((-1.0,8.0,23.4),(.2,8.4,21.2),z),mix((0,7.9,0),(0,8.1,0),z),47,'templo',[(-3.5,13,12,1.45,1.10,.78,16),(4,6,10,.45,.42,.45,10)],t=t,ext=26,cen=(0,8,2),shake=.012+.30*p3)
     x=u-b3;z=sm(x/(D-b3));nu=rampa(u,b4-.02,b4+.35);nao=rampa(u,b3+.12,b3+.36)*(1-nu)   # "matar, nao mata": quem responde e ela
     dd=math.sin((u-b3)*13)*nao;q,I_=sentado('velhinha',seiza(t,head=(2,14+7*dd,3*dd),spine=(5,4,0)),mixe(expr('sereno'),expr('feliz',ab=.05,sorr=.6),max(nao,.4)),(-2.05,0,-.4),20,t,-9,1.12,mao_=None,hand=(('R',tuple(mix((-.85,4.7,1.9),(-1.05+.55*dd,6.5,2.0),nao))),('L',(.75,4.55,1.9))),maos={'R':('segurar','um',nao),'L':'segurar'},pulso={'R':((.45*dd,1,.12),(0,0,1),nao)} if nao>.02 else None)
@@ -392,9 +392,9 @@ def vulto_porta(q,x=-2.35): T=q[0].copy();T=T+V(x,1.25,0);T[...,2]=.02+.012*np.c
 def _x_preco(s): return 1-29.5*sm(s.u/s.D*.98)
 def com_tres(s,q,F):
     """a camera passa do ultimo Donecker e chega aos tres, coloridos, com a lanterna acesa. A cena inteira anda no lugar da camera"""
-    u,D,t=s.u,s.D,s.t;e=em_(s.nome);x=_x_preco(s);k=rampa(u,e('assustar')-.75,e('fez')+.35);X=mix([x],[-33.62],k)[0];o=e('importar');L=[]
-    for i,(n,dx,dz,yw) in enumerate((('escultor',-2.35,-1.0,34),('velhinha',.0,.2,24),('vendedor',2.35,-1.2,20))): ac=rampa(u,o+.1*i,o+.4+.1*i);L.append(morador(n,vive(n,t,i,head=(2-4*ac,8*(1-ac),0)),mixe(expr('triste',pal=.12),expr('sereno',sorr=.5),ac),(-34.6+dx,0,dz),yw*(1-ac)+6*ac,t+i,.9,hand=(('R',(-1.3,5.4,1.9)),) if n=='vendedor' else None,maos={'R':'punho'} if n=='vendedor' else None)[0])
-    lp=V(-34.6+2.35-1.05,4.9,.9);L.append(balanca(lanterna(1.),tuple(lp),t,1,4,.62));m_=join(q,*L);d=V(x-X,0,0);F=[(f[0]+d[0],*f[1:]) for f in F];return (m_[0]+d,m_[1],m_[2]),[*F,(-34.6+d[0],9,11,2.2*k,1.65*k,1.1*k,14),(lp[0]+d[0],lp[1]-1,lp[2]+1.2,1.1*k,.6*k,.24*k,6)]
+    u,D,t=s.u,s.D,s.t;e=em_(s.nome);x=_x_preco(s);k=rampa(u,e('assustar')-.75,e('fez')+.35);X=mix([x],[-33.45],k)[0];o=e('importar');L=[]
+    for i,(n,dx,dz,yw) in enumerate((('escultor',-2.1,-1.0,34),('velhinha',.0,.2,24),('vendedor',2.1,-1.2,20))): ac=rampa(u,o+.1*i,o+.4+.1*i);L.append(morador(n,vive(n,t,i,head=(2-4*ac,8*(1-ac),0)),mixe(expr('triste',pal=.12),expr('sereno',sorr=.5),ac),(-34.6+dx,0,dz),yw*(1-ac)+6*ac,t+i,.84,hand=(('R',(-1.3,5.4,1.9)),) if n=='vendedor' else None,maos={'R':'punho'} if n=='vendedor' else None)[0])
+    lp=V(-34.6+2.1-1.0,4.6,.75);L.append(balanca(lanterna(1.),tuple(lp),t,1,4,.62));m_=join(q,*L);d=V(x-X,0,0);F=[(f[0]+d[0],*f[1:]) for f in F];return (m_[0]+d,m_[1],m_[2]),[*F,(-34.6+d[0],9,11,2.2*k,1.65*k,1.1*k,14),(lp[0]+d[0],lp[1]-1,lp[2]+1.2,1.1*k,.6*k,.24*k,6)]
 def ator_fila_m(s,n,*a,**k): return don_m(*a,**k)[0] if not isinstance(n,str) else None
 # ---- 16. cura ou guarda. Termina na pose e na camera do primeiro quadro
 def quase(j,tt,yaw,face):
@@ -443,22 +443,22 @@ DESC={
  'importar':'A cena `preco`: a fila de Doneckers perde a cor, e no fim dela estão os três, coloridos, com uma lanterna acesa.',
  'cura-ou-guarda':'A gota numa mão, a outra fechada, e as plaquinhas CURA e GUARDA caem do céu. Ele pisca para a câmera, escuta a tosse, vira, leva um golpe e cai: emenda no gancho.'}
 MOMENTO={
- 'fio':dict(pessoa='o velho tosse na janela, no fim da palavra'),
+ 'fio':dict(pessoa_fim='o velho tosse na janela, no fim da palavra'),
  'cai-levanta':dict(cai='cai no telhado',levanta='o fio entra e ele sobe',cai_1='corte: cai na ponte',levanta_1='sobe de novo',parece='corte: a pose no portão',poder='abre os braços',errou='leva o golpe',levanta_2='sobe e puxa a espada'),
- 'tosse':dict(tosse='a tosse vem depois da palavra e ele para de sorrir',velho='corte: o velho de costas',braço='ele olha o braço de madeira',novo='abre e fecha a mão',antes='corte: a lembrança dourada',tava='o velho ri',bem='só o brilho do braço',agora='corte: o velho doente',consegue='ele tenta falar e larga a madeira',você_1='ele tosse no fim da palavra'),
- 'bolsa':dict(item='a bolsa abre e solta fumaça',estranho='ele joga o corpo para trás',descrição='corte: dentro da bolsa, e a etiqueta sobe',avisa='a pedra pulsa',tem='corte: ele procura em volta',tossindo='olha para o outro lado',parar='fecha a bolsa, e ela tosse'),
+ 'tosse':dict(tosse_fim='a tosse vem depois da palavra e ele para de sorrir',velho='corte: o velho de costas',braço='ele olha o braço de madeira',novo='abre e fecha a mão',antes='corte: a lembrança dourada',tava='o velho ri',bem='só o brilho do braço',agora='corte: o velho doente',consegue='ele tenta falar e larga a madeira',você_1_fim='ele tosse no fim da palavra'),
+ 'bolsa':dict(item='a bolsa abre e solta fumaça',estranho='ele joga o corpo para trás',descrição='corte: dentro da bolsa, e a etiqueta sobe',avisa='a pedra pulsa',tem='corte: ele procura em volta',tossindo='olha para o outro lado',parar_fim='fecha a bolsa, e ela tosse'),
  'medica':dict(você='corte: ela encosta no peito dele',força='os fios saem',sair='o segundo fio',algum='o terceiro fio, para cima',ela='corte: a câmera sobe e a vila aparece',pessoas='os fios chegam às janelas',cada='corte: de volta ao rosto',volta_1='o fio pulsa',pedaço='o fio pulsa',vida='o fio pulsa',alguém='o fio pulsa e ele entende'),
  'espalha':dict(morre='cai, e a onda apaga uma janela',agora='corte: o vendedor na barraca',vendedor='ele tosse e larga a caixa',morre_1='cai de novo',velhinha='corte: a velhinha na porta, tossindo',pode='corte: as janelas se apagam uma a uma'),
  'placar':dict(tem='corte: o chefe no meio da vila',sozinho='a pancada, e a vila se apaga'),
  'panico':dict(teve='corte: o jogador na loja',comprar='devolve o jogo para a estante',gente_1='corte: ela empurra o ponteiro',voltar='o ponteiro anda para trás',save='o ponteiro escapa',todo='corte: os balões viram interrogação',eles='o balão ELES VÃO MORRER?',e='só o som: os balões batendo'),
  'rosto':dict(antes='corte: o relógio',morrer='o ponteiro corre',tempo='ele dá de ombros',agora='corte: a lâmina desce',cada='o rosto do velho no aço',erro='o rosto do vendedor',rosto='o rosto da velhinha',você_1='corte: ele salta e a lâmina bate no chão',nem='corte: ele olha para a vila'),
  'fresta-cha':dict(gente='corte: ele vira e levanta a mão para bater',sabe='corte: por dentro, a porta abre uma fresta',nenhuma='corte: os três tomando chá'),
- 'sorte':dict(trava='o pergaminho emperra e o cadeado cai',acaba='corte: a moeda escapa',sorte='a moeda cai no ralo, no fim da palavra',chance='corte: as plaquinhas descem',trinta='vira 30%',cento='vira 20%',uns='vira 10%',três='vira 3%',mas='corte: a velhinha faz que não',nunca='ele abaixa a cabeça e ela sorri'),
+ 'sorte':dict(trava='o pergaminho emperra e o cadeado cai',acaba='corte: a moeda escapa',sorte_fim='a moeda cai no ralo, no fim da palavra',chance='corte: as plaquinhas descem',trinta='vira 30%',cento='vira 20%',uns='vira 10%',três='vira 3%',mas='corte: a velhinha faz que não',nunca='ele abaixa a cabeça e ela sorri'),
  'pedido':dict(difícil='ele para na porta',ir='ajoelha',olhar='abaixa a cabeça',pedir='estende o vidrinho',amostra='ela segura a mão dele',adoeceu='corte: o rosto dele com o vidro cheio',causa='o vidro pulsa'),
  'cura':dict(gota='a gota escorrega da mão',todo='corte: a onda acende a vila',tosse='corte: os três tossindo',para='eles param e se olham'),
- 'guarda':dict(rara='só o brilho da gota',então='corte: a sombra na porta atrás dele',tosse='a sombra tosse',pensa='ele olha para a porta',depois='a mão fecha',curo='a luz da gota se apaga'),
+ 'guarda':dict(rara='só o brilho da gota',então='corte: a sombra na porta atrás dele',guarda='ele puxa a gota para perto',tosse='a sombra tosse',pensa='ele olha para a porta',depois='a mão fecha',curo='a luz da gota se apaga'),
  'importar':dict(assustar='a câmera deixa a fila e chega aos três',fez='os três ganham cor',importar='eles sorriem'),
- 'cura-ou-guarda':dict(curava='cai a plaquinha CURA',guardava='cai a plaquinha GUARDA',escreve='a CURA cresce',guarda_1='a GUARDA cresce',vê='corte: ele faz que não com o dedo',tem='o dedo desce',tossindo='a tosse, no fim da palavra, e ele se vira')}
+ 'cura-ou-guarda':dict(curava='cai a plaquinha CURA',guardava='cai a plaquinha GUARDA',escreve='a CURA cresce',guarda_1='a GUARDA cresce',vê='corte: ele faz que não com o dedo',tem='o dedo desce',tossindo_fim='a tosse, no fim da palavra, e ele se vira')}
 # ---- som. A tosse e sempre o mesmo arquivo: quem assiste aprende a reconhecer antes de ver quem e
 CORTE=.35
 def _ev_fio(d):

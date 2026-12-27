@@ -56,7 +56,7 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
    antes de entregar, em vez de virar pergunta para ele.
 9. Vídeo entregue: seguir "No fim de cada vídeo", logo abaixo.
 
-Numa máquina de 4 núcleos, para 2min15 de vídeo: a prévia leva de 2 a 3 minutos e o final, de 10 a 14 (conta por amostra de quadros dos quatro últimos vídeos). O que está
+Numa máquina de 4 núcleos, para 2min15 de vídeo: a prévia leva de 2 a 3 minutos e o final, de 10 a 15 (medido no vídeo de Sekiro: 15). Refazer três cenas no final levou 4. O que está
 guardado não pesa: abrir as cenas de todos os vídeos soma uns 2 segundos no render inteiro.
 Sem áudio, pule o `align.py`: o vídeo sai com tempos estimados e a boca parada.
 O `align.py` funciona sem internet nem créditos. Ele grava `productions/<slug>/video3d.json`, separado do `video.json`
@@ -73,7 +73,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 3. **Trocar pelo mais eficiente.** Se a nova faz o mesmo e é melhor, o código dela entra no lugar do antigo, **com o mesmo
    nome e os mesmos parâmetros**, para tudo que já usava ganhar a melhora. O antigo é apagado, sem deixar duas versões:
    o histórico do git guarda. Se a antiga for melhor, é a nova que sai.
-4. **Medir, não achar.** `estudio.py compara` (cerca de 1 minuto) desenha todas as cenas prontas com o código do GitHub e
+4. **Medir, não achar.** `estudio.py compara` (cerca de 3 minutos) desenha todas as cenas prontas com o código do GitHub e
    com o seu, e mostra tempo, diferença de imagem e o que quebrou. Com nomes, `compara escolha soma` mede só elas, com
    mais precisão. Rodar sozinho, sem render, lint ou build ao mesmo tempo: junto, já acusou 47% a mais onde não havia nada. Só fica a troca que:
    - faz a mesma ação e aceita os mesmos momentos e ajustes;
@@ -332,8 +332,11 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Queda vista de cima:** o corpo já começa quase deitado, com os pés para longe. De pé, o chapéu tapa o rosto inteiro.
 - **Rosto na altura da legenda:** com texto grande em cima e o Donecker embaixo, a legenda caiu bem nos olhos dele. Juntar o texto no alto e afastar a câmera até o queixo ficar
   acima dela.
+- **Texto deitado no chão:** deixar longe dos pés. A bota tapou metade de um R e VOCÊ MORREU virou outra palavra; só apareceu na conferência do vídeo final.
 - **Ele olhando para uma porta:** a câmera fica ao lado da porta e o corpo gira só até 130 graus. Com 160, só se vê a nuca.
 - **Cena `preco` com alguém no fim da fila:** a função de `com` anda com a malha inteira no lugar da câmera (`com_tres`, em `cenas/sekiro_tosse.py`).
+- **Nome de cena repetido** (`cura`, `bolsa`): o último vídeo em ordem alfabética ganha quando se escreve só o nome. Para a outra, usar `'video/cena'`. O `planos` parava com erro
+  nesse caso; corrigido.
 - **Som e texto de cena que vai para o catálogo:** em `EV` e `titulos`, escrever `em('cena','palavra')` por extenso. O catálogo só enxerga essa forma (e o atalho `e=em_('cena')`
   dentro da própria cena); palavra que ele não vê dispara no começo quando a cena é emprestada.
 
