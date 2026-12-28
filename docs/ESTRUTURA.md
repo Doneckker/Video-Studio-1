@@ -64,10 +64,14 @@ src/                            Motor de vídeo (Remotion + React)
                                 AudioTrack, SceneFlash, SafeZones, FontLoader
   scenes/                       um componente por layout (Host, Frame, Showcase, Headline,
                                 Fact, Quote, Outro)
-  lib/                          catálogo, linha do tempo, movimento, assets
+  lib/                          catálogo, linha do tempo, movimento, assets, páginas das legendas (captions.ts)
+                                e tamanho da letra para títulos longos (text.ts)
   Video.tsx                     ordem das camadas
   Root.tsx, productions.ts      registra uma composição por productions/<slug>/video.json
   preview.ts                    composição "preview-layouts" com todos os layouts
+
+tests/                          Testes automáticos: `npm test` (pipeline e 2D) e `npm run test:3d` (motor 3D e edge-tts).
+                                elevenlabs-falsa.mjs faz o papel da ElevenLabs, sem rede nem créditos
 
 .claude/skills/yt-*/            Skills de YouTube de terceiros (MIT), com gancho e título adaptados
                                 ao português (yt-script/pt_br.py); uso e limites no CLAUDE.md

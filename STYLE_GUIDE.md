@@ -48,6 +48,7 @@ maior parte do tempo (o apresentador fica à esquerda dela).
 ## 4. Tipografia
 
 - Títulos, placas e números: **Cinzel** (serifada de inscrição romana/medieval), peso 800–900.
+- Título longo diminui até caber (`src/lib/text.ts`); nunca é cortado nem sai da tela. O tamanho do tema é o máximo.
 - Legendas e textos: **Alegreya Sans** Black/ExtraBold — humanista, forte e legível.
 - Legendas em caixa alta, 3–4 palavras por vez, contorno escuro; a palavra falada fica em laranja
   brasa, nomes e números do roteiro em dourado.

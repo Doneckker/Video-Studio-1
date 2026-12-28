@@ -8,13 +8,13 @@
 // recalcula o início de cada cena, legendas, trocas de pose e a animação da fala.
 // Requer ELEVENLABS_API_KEY com a permissão "Forced Alignment".
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { ROOT, log, paths, readJson, warn, writeJson } from "../lib/common.mjs";
 import { findFfmpeg, mediaDuration } from "../lib/tools.mjs";
 import { performScene } from "./emotion.mjs";
-import { GAP, alignWords, envelope, loudnorm } from "./voice.mjs";
+import { GAP, alignWords, envelope, loudnorm, removeOldAudio } from "./voice.mjs";
 
 async function forcedAlignment(file, text) {
   const key = process.env.ELEVENLABS_API_KEY;
@@ -68,7 +68,8 @@ export async function importVoice(slug, file) {
   try {
     const norm = join(work, "norm.mp3");
     loudnorm(file, norm);
-    execFileSync(ff[0], [...ff.slice(1), "-y", "-loglevel", "error", "-i", norm, "-af", `apad=whole_dur=${total}`, "-t", String(total), "-ar", "44100", "-ac", "1", "-b:a", "192k", out]);
+    execFileSync(ff[0], [...ff.slice(1), "-y", "-loglevel", "error", "-i", norm, "-af", `apad=whole_dur=${total}`, "-t", String(total), "-ar", "44100", "-ac", "1", "-b:a", "192k", join(dir, "narracao-nova.mp3")]);
+    renameSync(join(dir, "narracao-nova.mp3"), out); // troca só com o arquivo pronto
   } finally {
     rmSync(work, { recursive: true, force: true });
   }
@@ -103,11 +104,8 @@ export async function importVoice(slug, file) {
     words: all.map((w) => ({ text: w.text, start: +w.start.toFixed(3), end: +w.end.toFixed(3) })),
     envelope: envelope(out, total),
   };
-  // remove os áudios por cena da narração anterior (o importado é um arquivo só)
-  for (const old of prev.scenes ?? []) {
-    if (old.audio !== rel) for (const f of [old.audio, old.audio.replace(/\.mp3$/, ".json")]) rmSync(join(ROOT, "public", f), { force: true });
-  }
   writeJson(P.voice, result);
+  removeOldAudio(prev, result); // o importado é um arquivo só
   log(`Narração importada: ${total.toFixed(1)}s, ${all.length} palavras, ${scenes.length} cenas → ${out}`);
   log("Próximo passo: npm run studio -- build " + slug + " && npm run studio -- render " + slug);
   return result;

@@ -37,14 +37,12 @@ def spike(m,b,t,w,j,c,n=4,flat=.6):
     rg=[b+w*(a*math.cos(2*math.pi*i/n)+k*flat*math.sin(2*math.pi*i/n)) for i in range(n)]
     for i in range(n): m.tri(rg[i],rg[(i+1)%n],t,col(c,.16),j)
 HC=np.array([0,8.0,.05]);HR=np.array([1.24,1.18,1.12])
-def fz(x,y): return HC[2]+HR[2]*math.sqrt(max(.02,1-abs((x-HC[0])/HR[0])**2.3-abs((y-HC[1])/HR[1])**2.3))
+def fz(x,y): return HC[2]+HR[2]*np.sqrt(np.maximum(.02,1-abs((x-HC[0])/HR[0])**2.3-abs((y-HC[1])/HR[1])**2.3))   # frente do rosto em (x,y); aceita listas de pontos
+def colado(p,eps): p=np.asarray(p,float);return np.stack([p[...,0],p[...,1],fz(p[...,0],p[...,1])+eps],-1)   # pontos (x,y) encostados no rosto
 def decal(m,pts,c,eps,j='head',e=0):
     """polygon on the face, subdivided so it hugs the head"""
-    pts=[np.array(p,float) for p in pts];ce=sum(pts)/len(pts);k=col(c,0)
-    f=lambda p:np.array([p[0],p[1],fz(*p)+eps])
-    for i in range(len(pts)):
-        a,b=pts[i],pts[(i+1)%len(pts)];h=(a+b)/2;ma=(a+ce)/2;mb=(b+ce)/2
-        for t in((ce,ma,mb),(ma,a,h),(ma,h,mb),(mb,h,b)): m.tri(*[f(p) for p in t],k,j,e)
+    a=np.array(pts,float);n=len(a);ce=sum(a)/n;k=col(c,0);b=np.roll(a,-1,0);q=colado(np.stack([np.tile(ce,(n,1)),a,b,(a+b)/2,(a+ce)/2,(b+ce)/2],1),eps)   # por lado: centro, a, b, meio de ab, meio de a e de b ate o centro
+    m.t+=list(q[:,[[0,4,5],[4,1,3],[4,3,5],[5,3,2]]].reshape(-1,3,3));m.c+=[k]*(4*n);m.j+=[j]*(4*n);m.e+=[e]*(4*n)
 def ell(cx,cy,rx,ry,n=10,r=0):
     return [(cx+rx*math.cos(a)*math.cos(r)-ry*math.sin(a)*math.sin(r),cy+rx*math.cos(a)*math.sin(r)+ry*math.sin(a)*math.cos(r)) for a in np.linspace(0,2*math.pi,n,endpoint=False)]
 def donecker(face='neutro'):
@@ -262,9 +260,8 @@ EX={'neutro':dict(angL=.12,angR=.12,inc=.12),
 def expr(n,**k): d=dict(BASE);d.update(EX[n]);d.update(k);return d
 def mixe(a,b,k): return {q:a[q]*(1-k)+b[q]*k for q in a}
 def strip(m,top,bot,c,eps):
-    k=col(c,0) if isinstance(c,str) else c;f=lambda p:np.array([p[0],p[1],fz(*p)+eps])
-    for i in range(len(top)-1):
-        a,b,d,e=f(top[i]),f(top[i+1]),f(bot[i+1]),f(bot[i]);m.tri(a,b,d,k,'head');m.tri(a,d,e,k,'head')
+    k=col(c,0) if isinstance(c,str) else c;t,b=colado(top,eps),colado(bot,eps);n=2*len(t)-2
+    m.t+=list(np.stack([t[:-1],t[1:],b[1:],t[:-1],b[1:],b[:-1]],1).reshape(-1,3,3));m.c+=[k]*n;m.j+=['head']*n;m.e+=[0]*n
 def _olho(m,e,s,S,iris,branco='white',preto='blk',up=0):
     """um olho completo (globo, iris, brilho e palpebras) no lado s; up afasta do rosto"""
     x=s*.47;y=8.02;z=e['olho'];rx,ry=.27*z,.33*z;ab_=e['pal']<.86

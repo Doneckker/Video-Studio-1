@@ -2,6 +2,7 @@ import { AbsoluteFill } from "remotion";
 import { Plaque } from "../components/Plaque";
 import { LAYOUTS } from "../config/layout";
 import { COLORS, FONTS, GRADIENTS, TEXT_SHADOW, TYPE } from "../config/theme";
+import { fitWords } from "../lib/text";
 import type { SceneProps } from "./common";
 import { useSceneMotion } from "./common";
 
@@ -22,6 +23,7 @@ export const FactScene: React.FC<SceneProps> = ({ scene, durationInFrames }) => 
   const { inAt, frame, fps } = useSceneMotion(durationInFrames);
   const box = LAYOUTS.fact.content;
   const fact = scene.fact ?? { value: "", label: "" };
+  const fontSize = fitWords(fact.value, box.w, { family: FONTS.title, weight: 900, size: TYPE.factValue });
   const p = inAt(2);
   const count = Math.min(1, frame / (fps * 1.1));
   return (
@@ -53,7 +55,7 @@ export const FactScene: React.FC<SceneProps> = ({ scene, durationInFrames }) => 
           style={{
             fontFamily: FONTS.title,
             fontWeight: 900,
-            fontSize: TYPE.factValue,
+            fontSize,
             lineHeight: 1,
             backgroundImage: GRADIENTS.fireText,
             WebkitBackgroundClip: "text",

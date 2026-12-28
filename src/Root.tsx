@@ -1,10 +1,9 @@
 import { Composition, Folder } from "remotion";
 import { VIDEO } from "./config/video";
+import { totalFrames } from "./lib/timeline";
 import { productions } from "./productions";
 import { previewData } from "./preview";
 import { Video } from "./Video";
-
-const durationOf = (s: number) => Math.max(1, Math.ceil(s * VIDEO.fps));
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -17,7 +16,7 @@ export const RemotionRoot: React.FC = () => (
           width={VIDEO.width}
           height={VIDEO.height}
           fps={VIDEO.fps}
-          durationInFrames={durationOf(data.durationInSeconds)}
+          durationInFrames={totalFrames(data, VIDEO.fps)}
           defaultProps={{ data }}
         />
       ))}
@@ -29,7 +28,7 @@ export const RemotionRoot: React.FC = () => (
         width={VIDEO.width}
         height={VIDEO.height}
         fps={VIDEO.fps}
-        durationInFrames={durationOf(previewData.durationInSeconds)}
+        durationInFrames={totalFrames(previewData, VIDEO.fps)}
         defaultProps={{ data: previewData }}
       />
     </Folder>

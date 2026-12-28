@@ -88,7 +88,8 @@ export async function researchProduction(slug, { refresh = false, ai = false } =
 
   // 4) Imagens
   research.images ??= [];
-  const used = new Set(plan.scenes.flatMap((s) => (s.media ?? []).map((m) => m.sourceUrl ?? m.src)));
+  // página de origem + arquivo: uma página da Steam tem várias capturas diferentes
+  const used = new Set(research.images.map((i) => i.sourceUrl + i.url));
   const mediaDir = join(P.publicDir, "media");
   for (const s of plan.scenes) {
     if (!s.imageQueries?.length || (s.media?.length ?? 0) >= IMAGES_PER_SCENE) continue;

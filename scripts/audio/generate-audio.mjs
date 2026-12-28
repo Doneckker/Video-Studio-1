@@ -7,9 +7,8 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { findFfmpeg } from "../lib/tools.mjs";
+import { ROOT, findFfmpeg } from "../lib/tools.mjs";
 
-const ROOT = new URL("../..", import.meta.url).pathname;
 const SR = 44100;
 const SFX = join(ROOT, "public/audio/sfx");
 const MUSIC = join(ROOT, "public/audio/music");

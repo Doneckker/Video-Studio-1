@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, log, norm, paths, readJson, writeJson } from "../lib/common.mjs";
+import { staleScenes } from "./voice.mjs";
 
 const SFX = {
   whoosh: "audio/sfx/whoosh.wav",
@@ -75,6 +76,8 @@ export function buildProduction(slug, { safeZones = false } = {}) {
   const plan = readJson(P.plan);
   const voice = readJson(P.voice);
   if (!plan || !voice) throw new Error("Rode as etapas plan e voice primeiro.");
+  const stale = staleScenes(plan, voice);
+  if (stale.length) throw new Error(`O texto mudou depois da narração em: ${stale.join(", ")}. Rode a etapa voice de novo (só essas cenas são geradas).`);
   const catalog = JSON.parse(readFileSync(join(ROOT, "public/assets/pose-catalog/catalog.json"), "utf8"));
   const timing = new Map(voice.scenes.map((s) => [s.id, s]));
 

@@ -27,6 +27,8 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "lint": "eslint src && tsc",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:3d": "python3 -W ignore::ResourceWarning -m unittest discover tests",
     "compositions": "remotion compositions",
     "studio": "node scripts/studio.mjs",
     "catalog": "node scripts/catalog.mjs",

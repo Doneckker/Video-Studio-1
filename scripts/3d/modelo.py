@@ -7,4 +7,4 @@ cima=[rotulo(render(*posed(P0,'confiante',yaw=y)[:3],400,560,(0,6.2,24),(0,5.1,0
 cima.append(rotulo(render(*posed({'spine':(4,-10,0),'head':(0,10,0)},'determinado',sword=((-.05,4.75,1.55),(-.6,.8,.45)))[:3],400,560,(0,6.2,24),(0,5.1,0),28,**L),'duas maos'))
 baixo=[rotulo(render(*posed({'head':(-2,6,0)},n)[:3],250,250,(1.2,8.3,14),(0,8.25,0),21,**L),n) for n in EX];baixo.append(np.zeros_like(baixo[0]))
 f=[np.hstack(cima)]+[np.hstack(baixo[i:i+8]) for i in(0,8)]
-cv2.imwrite(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'modelo.png'),np.vstack(f)[:,:,::-1])
+cv2.imwrite(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'modelo.png'),np.vstack(f)[:,:,::-1],[cv2.IMWRITE_PNG_COMPRESSION,9])
