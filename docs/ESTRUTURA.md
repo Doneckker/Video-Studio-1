@@ -48,6 +48,7 @@ scripts/
     bichos.py                   raposinha, cachorro e gato, cavalo, a praga e quem cai em ossinhos
     gigantes.py                 gigante de pedra, baleia, garota do véu, sombra com chifres, vale, ponte, salão e deserto
     pistas.py                   colar que brilha, sombra de quem não é retratado, chefão, quadro de detetive, cofre, calendário, golem e portal
+    truques.py                  a bota com vida própria, a luva, a isca que brilha, alçapão, setas e placas, armadura redonda, poço e armadilhas
     lugares.py                  praça, cidade de cima, templo, estrada, rua de hoje, escritório, porão, palco, loja e mapa
     objetos.py                  caixa de jogo, lixeira, mão de terno, gravata, contrato, relógio, controle, gaiola e outros
     cabelo.py                   cabelo e barba em mechas, do Donecker e dos outros personagens
