@@ -380,6 +380,30 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 
 ## Thumbs (YouTube Shorts e TikTok)
 
+### Sistema novo: luz de verdade e composições por estilo
+
+    python3 scripts/3d/thumbs/gera.py colar <pasta> --previa                       # todos os estilos, 1/3 do tamanho, segundos cada
+    python3 scripts/3d/thumbs/gera.py colar <pasta> --estilo cine --formato shorts  # final, 1080x1920
+
+Sai um PNG por estilo e formato e uma `comparacao.png`, já com o corte de cada rede e a miniatura do celular.
+
+| Arquivo | O que faz |
+|---|---|
+| `luz.c`, `luz.py` | Render só das thumbs: sombra macia, luz rebatida, reflexo no metal e nos olhos, foco de lente. Pega as MESMAS malhas do vídeo, arredonda as quinas das caixas (dedos, botas) e alisa as curvas (chapéu, rosto). O motor do vídeo (`r.c`, `eng.py`) não muda |
+| `cine.py` | Direção: `donecker_t` (o boneco pronto para o close, com cabelo preto), `esquema` de luz (`fogueira`, `misterio`, `epico`, `humor`, `terror`, `limpo`), `plano` de câmera (`close`, `medio`, `baixo`, `detalhe`), `feixes`, `revela`, `palavra`, `etiqueta` e `confere` |
+| `colar.py`, `porco.py` | Exemplos. `ESTILOS` liga cada estilo a uma função que recebe o formato e devolve peças, câmera, luz e textos |
+| `gera.py` | Gera, confere e monta a folha de comparação |
+
+- **Vídeo novo:** copiar `colar.py`, trocar a cena e escolher o momento mais interessante do roteiro. Cada estilo tem pose, câmera, luz e palavra próprias.
+- **Cada formato tem seu enquadramento:** `f` é `shorts` ou `tiktok`. No TikTok, chegar perto e mudar o ângulo, em vez de afastar a câmera.
+- **`confere` avisa** texto fora da área livre, texto em cima de rosto ou objeto, e rosto pequeno ou cortado. Só publicar com `ok`.
+- **Cenário fica facetado** (`peca(q,0)`), personagem fica liso (`peca(q)`): o contraste ajuda a separar os dois. `grupo` 0 a 3 dá a máscara de quem fica na frente dos raios.
+- **Mão à mostra:** palma virada para a câmera (`pulso`) e longe do chapéu. Mão na frente de cabelo preto some.
+- **Luz perto de ouro estoura:** luz extra no objeto de até 1,5. Fundo frio separa melhor quando a cena é toda laranja.
+- Os arquivos antigos (`base.py`, `sekiro.py`, `fromsoftware_porco.py`) continuam funcionando do mesmo jeito.
+
+### Sistema anterior
+
 `python3 scripts/3d/thumbs/<video>.py <pasta de saida>` gera `thumb-shorts.png`, `thumb-tiktok.png` (1080x1920) e `simulacao-cortes.png`.
 `thumbs/base.py` tem os textos, a faixa e a simulação; cada vídeo tem um arquivo com a cena (exemplo: `thumbs/sekiro.py`).
 

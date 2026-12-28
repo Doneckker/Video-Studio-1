@@ -43,7 +43,7 @@ scripts/
   3d/                           Donecker em 3D low poly: modelo, peças prontas, sincronia da boca, mixagem
     cenas/                      um arquivo por vídeo 3D: cenas, emoções, textos e som
     planos/                     catálogo das cenas prontas, para usar em outros vídeos
-    thumbs/                     thumbs do Shorts e do TikTok, com letra por tema e simulação dos cortes
+    thumbs/                     thumbs do Shorts e do TikTok, com letra por tema e simulação dos cortes; `gera.py` com luz própria e um estilo por composição
     povo.py                     figurantes: moradores com rosto, mãos, roupa e ritmo próprios
     bichos.py                   raposinha, cachorro e gato, cavalo, a praga e quem cai em ossinhos
     gigantes.py                 gigante de pedra, baleia, garota do véu, sombra com chifres, vale, ponte, salão e deserto
