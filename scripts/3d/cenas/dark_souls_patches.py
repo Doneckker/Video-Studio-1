@@ -213,7 +213,7 @@ def s_receita(u,D,t):
         fc=mixe(mixe(expr('curioso'),expr('serio',pal=.40,ox=-.10),des),expr('feliz',oy=-.07,olho=1.2,iris=1.25,pal=0,ab=.42,baixo=.12),rampa(u,e('olhar')+.05,e('amigo')+.1) if u>c else 0);q,_=dk(p,fc,tuple(o),YB,t,fala=False,wind=.2)
         z=rampa(u,c-.45,c+.35);eye=mix(DIR*15+PER*1.0+V(0,8.6,0),DIR*15.2+V(0,8.8,0),z);at=mix(-DIR*3.4+V(0,2.9,0),-DIR*4.6+V(0,4.4,0),z);P=mix(DIR*.2+PER*.2+V(0,-1.2,0),DIR*1.2+V(0,-.2,0),z);s_,F=isca(P,t,eye,lz,mix(1.35,1.1,z),t-u+br);L=[ruina_b(),q,s_];h0_=b+.55
         LA=-DIR*5.6+PER*2.45
-        if h0_<u<c-.22: k_=(u-h0_)/(c-.22-h0_);L.append(tp(na_ponta(u*9.5,head=(-4,-20,0)),'assobio',-DIR*12.5+PER*mix(-8.5,8.8,k_),YB+90,t,maos='garra'))   # passa la atras, na ponta dos pes
+        if h0_<u<c-.22: k_=(u-h0_)/(c-.22-h0_);L.append(tp(na_ponta(u*9.5,head=(-4,20,0)),'assobio',-DIR*12.5+PER*mix(-8.5,8.8,k_),YB-90,t,maos='garra'))   # passa la atras, na ponta dos pes
         if x>-.22:   # chega do lado, todo simpatico, e aponta para baixo
             en=rampa(x,-.22,.42);ap=rampa(u,e('pode')-.20,e('pode')+.06);ac=rampa(x,.45,.65)*(1-rampa(u,e('diz')+.05,e('pode')-.15));no=.5*max(0,math.sin((u-e('simpático'))*9))*(u<e('diz'));fim=rampa(u,e('amigo')+.1,e('amigo')+.5)
             pt=pm(corre(u*13,.6),parado(t,head=(4*no+8*ap,34*(1-ap)+14*ap,5*(1-ap)),spine=(3+3*ap,16*ap,0)),rampa(en,.72,1.));kw={}
@@ -281,9 +281,9 @@ def s_nome_dele(u,D,t):
         p0=e('patches');pl=u-(p0-.06);sw=9*math.exp(-3.2*max(0,pl))*math.cos(9*max(0,pl)) if pl>0 else 0;dy=8*(1-min(1,max(0,(pl+.22)/.22)))**2;vi=rampa(u,.12,.42);bal=math.sin(u*7)*vi*(1-rampa(u,p0-.1,p0+.1));bx=1.62
         la=tp(parado(t,spine=(-4*vi,-8*bal,-5*bal),head=(2,-10*bal-22*rampa(u,p0,p0+.25),6*bal),armL=(16*vi,0,30*vi+4),armR=(16*vi,0,-30*vi-4),foreL=(-46*vi-10,0,0),foreR=(-46*vi-10,0,0)),cara_patches('assobio' if .30<u<p0+.05 else 'sorrisao',ox=.9*(u<p0)*math.copysign(1,bal+.01) if u>.3 else 0),(bx+.18*bal,0,4.4),-58*(1-vi),t,s=1.02,sacola=1.32,maos='aberta')
         fl=max(0,1-abs(u-p0-.34)/.09);z=sm(u/b);return tela(J_(parede_ficha(),la,put(tabua_nome(),(-2.95,2.25+dy,4.2),0,.80,rot('z',sw*.4))),mix((-.2,6.4,25.5),(-.2,6.1,23.5),z),(-.2,4.7,0),44,'ficha',[(4,10,14,1.3+5*fl,1.05+5*fl,.8+5*fl,18)],t=t,ext=16,cen=(0,4,2),expo=1.22+.9*fl)
-    if u<c:   # o calendario corre para tras ate 2008, e ele anda de costas em cima
-        x=(u-b)/(e('oito')-.02-b);k=min(1,max(0,x));n=(k**1.25)*(len(ANOS)-1);ba=max(0,u-e('oito')+.02);z=sm((u-b)/(c-b));pt=pm(dict(walk(-u*11,.9),head=(-4,34,0)),parado(t,head=(4,0,0)),rampa(k,.92,1.))
-        la=tp(pt,'sorrisao' if k>=1 else 'assobio',(mix(-2.4,2.3,k),10.36,1.35),mix(-90,-6,rampa(ba,0,.22)),t,s=.47,**(tchau(t,'L',rampa(ba,.05,.25)) if ba>.05 else {}))
+    if u<c:   # o calendario corre para tras ate 2008, e ele anda em cima
+        x=(u-b)/(e('oito')-.02-b);k=min(1,max(0,x));n=(k**1.25)*(len(ANOS)-1);ba=max(0,u-e('oito')+.02);z=sm((u-b)/(c-b));pt=pm(dict(walk(u*11,.9),head=(-4,-34,0)),parado(t,head=(4,0,0)),rampa(k,.92,1.))
+        la=tp(pt,'sorrisao' if k>=1 else 'assobio',(mix(-2.4,2.3,k),10.36,1.35),mix(90,-6,rampa(ba,0,.22)),t,s=.47,**(tchau(t,'L',rampa(ba,.05,.25)) if ba>.05 else {}))
         return tela(J_(muro(-24,24,40,'#6e5f5a'),cal_volta(n,(0,10.2,.6),1.0),la),mix((.6,8.6,21.0),(.2,8.6,19.4),z),(0,8.1,0),46,'ficha',[(5,13,14,1.0,.78,.55,18)],t=t,ext=16,cen=(0,6,2),shake=.30*max(0,1-ba/.14)*(ba>0))
     # ele cresce ate virar um robo gigante, com a mesma careca e as mesmas botas
     g1,g2,g3=e('começo'),e('ele',1)-.02,e('pilotava')+.02;r1=e('robô')-.12;pul=lambda h,d=.16:min(1,max(0,(u-h)/d));est=lambda h:1+.12*math.sin(min(1,max(0,(u-h)/.32))*math.pi)*(1 if u>h else 0)

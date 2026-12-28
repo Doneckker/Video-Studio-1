@@ -299,6 +299,7 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Sombra conta a história sem mostrar violência.** Para ler como fera: cabeça de perfil, braços abertos e poucas sombras por
   vez. Dez juntas viram uma mancha preta.
 - **Gola e chapéu escondem o rosto.** Com ele ajoelhado ou de cabeça baixa, descer a câmera até a altura do peito.
+- **Quem anda, anda de frente para onde vai.** Virar o corpo para o lado do movimento; de costas, só se o roteiro pedir (o dono viu isso em dois trechos do Patches). Nenhum teste acusa: conferir em quadros seguidos.
 - **Objeto na mão:** virar a frente dele para a câmera e segurar abaixo do queixo. De costas, a tampa tapa o rosto.
 - **Primeira pessoa:** `sem` com `head` e `cape` deixa só os braços. Foi assim que ele tocou a caixinha.
 - **Neblina e câmera longe não combinam.** Quando `perto` ou `alto` afastam a câmera, usar um clima com menos neblina: `limpo(.004,'florada')` é o mesmo clima com a neblina que você quiser.
