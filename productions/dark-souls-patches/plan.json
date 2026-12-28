@@ -1,0 +1,244 @@
+{
+  "slug": "dark-souls-patches",
+  "title": "\"Dark Souls: quem te chutou no buraco?\"",
+  "tema": "Dark Souls",
+  "pesquisa": "Dark Souls Patches Miyazaki",
+  "createdAt": "2026-12-28T16:39:00.946Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Esse cara te chutou num buraco. E já te enganou em outros cinco jogos. E você nunca aprende.",
+      "script": "[dramatic] Esse cara te chutou num buraco. [amused] E já te enganou em outros cinco jogos. E você nunca aprende.",
+      "title": "De novo?!",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Funciona sempre igual. Você chega na beira de um buraco, e lá embaixo tem um brilho de tesouro. Do seu lado, um sujeito simpático diz: pode olhar, amigo. Você olha. E aí vem a bota.",
+      "script": "[serious] Funciona sempre igual. Você chega na beira de um buraco, e lá embaixo tem um brilho de tesouro. Do seu lado, um sujeito simpático diz: pode olhar, amigo. [dramatic] Você olha. E aí vem a bota.",
+      "title": "A receita",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Funciona"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "O nome dele é Patches. E ele apronta desde dois mil e oito. Só que, no começo, ele pilotava um robô!",
+      "script": "[curious] O nome dele é Patches. E ele apronta desde dois mil e oito. [excited] Só que, no começo, ele pilotava um robô!",
+      "title": "Desde 2008",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Patches"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "Foi num Armored Core. Ele atirava em você lá de longe, bem escondido. E se a briga apertava, desistia e ia embora.",
+      "script": "[amused] Foi num Armored Core. Ele atirava em você lá de longe, bem escondido. E se a briga apertava, desistia e ia embora.",
+      "title": "Lá de longe",
+      "pose": "posicao-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Armored Core"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "No ano seguinte, sai Demon's Souls. Sem robô, mas com o mesmo caráter. Ele te leva pra duas armadilhas mortais, de olho no que você vai deixar cair.",
+      "script": "[serious] No ano seguinte, sai Demon's Souls. Sem robô, mas com o mesmo caráter. Ele te leva pra duas armadilhas mortais, de olho no que você vai deixar cair.",
+      "title": "Duas armadilhas",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Demon's Souls",
+        "Sem"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "Em Dark Souls, o título dele é Patches, o Confiável. Confiável! Ele te chuta num buraco no escuro. E depois abre uma lojinha, e vende pra você como se nada tivesse acontecido.",
+      "script": "[serious] Em Dark Souls, o título dele é Patches, o Confiável. [angry] Confiável! Ele te chuta num buraco no escuro. [sarcastic] E depois abre uma lojinha, e vende pra você como se nada tivesse acontecido.",
+      "title": "O Confiável",
+      "pose": "irritado",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dark Souls",
+        "Patches",
+        "Confiável"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "Mas por que ele não some nunca? O diretor, Hidetaka Miyazaki, contou que gosta de trazer de volta os personagens favoritos. E na época de Dark Souls, decidiu: tudo que a gente fizer daqui pra frente vai ter Patches.",
+      "script": "[curious] Mas por que ele não some nunca? O diretor, Hidetaka Miyazaki, contou que gosta de trazer de volta os personagens favoritos. [amused] E na época de Dark Souls, decidiu: tudo que a gente fizer daqui pra frente vai ter Patches.",
+      "title": "Tudo vai ter Patches",
+      "pose": "bracos-cruzados",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Hidetaka Miyazaki",
+        "Dark Souls",
+        "Patches"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "E ele levou a sério. Em Bloodborne, o Patches virou uma aranha gigante, com cabeça de gente. Ninguém pediu isso.",
+      "script": "[happy] E ele levou a sério. Em Bloodborne, o Patches virou uma aranha gigante, com cabeça de gente. [fearful] Ninguém pediu isso.",
+      "title": "Uma aranha",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Bloodborne",
+        "Patches",
+        "Ninguém"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "Em Dark Souls três, ele roubou a armadura de um cavaleiro gente boa, e deixou o coitado pelado no fundo de um poço.",
+      "script": "[amused] Em Dark Souls três, ele roubou a armadura de um cavaleiro gente boa, e deixou o coitado pelado no fundo de um poço.",
+      "title": "A armadura",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dark Souls"
+      ],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "Em Elden Ring, ele te ataca numa caverna. E quando tá perdendo, implora por perdão.",
+      "script": "[serious] Em Elden Ring, ele te ataca numa caverna. [sarcastic] E quando tá perdendo, implora por perdão.",
+      "title": "Desculpa, vai",
+      "pose": "espada-sobre-ombro",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Elden Ring"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "E dos três Dark Souls, ele só faltou no segundo. Sabe por quê? Porque foi justo o que o Miyazaki não dirigiu.",
+      "script": "[curious] E dos três Dark Souls, ele só faltou no segundo. Sabe por quê? [dramatic] Porque foi justo o que o Miyazaki não dirigiu.",
+      "title": "Só faltou um",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dark Souls",
+        "Sabe",
+        "Miyazaki"
+      ],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "Aí os fãs juntaram as peças. Um cara simpático, que te mostra um tesouro e te joga numa armadilha. Será que o Patches é o próprio Miyazaki? É só teoria de fã. Mas pensa: quem colocou todas as outras armadilhas?",
+      "script": "[serious] Aí os fãs juntaram as peças. Um cara simpático, que te mostra um tesouro e te joga numa armadilha. [curious] Será que o Patches é o próprio Miyazaki? [amused] É só teoria de fã. Mas pensa: quem colocou todas as outras armadilhas?",
+      "title": "A teoria",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Será",
+        "Patches",
+        "Miyazaki"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "E teve uma vez que foi diferente. Em Dark Souls três, ele perde a memória. Vira um cavaleiro que não lembra quem é, e que te ajuda de verdade.",
+      "script": "[sad] E teve uma vez que foi diferente. Em Dark Souls três, ele perde a memória. Vira um cavaleiro que não lembra quem é, e que te ajuda de verdade.",
+      "title": "Sem memória",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dark Souls",
+        "Vira"
+      ],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "E no fim, ele te engana uma última vez. Só que, dessa vez, te joga pro caminho certo.",
+      "script": "[happy] E no fim, ele te engana uma última vez. [confident] Só que, dessa vez, te joga pro caminho certo.",
+      "title": "O último chute",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c15",
+      "layout": "host",
+      "text": "Por isso ninguém consegue ficar com raiva dele. Todo mundo já conhece o truque. E todo mundo vai lá olhar o brilho de novo.",
+      "script": "[serious] Por isso ninguém consegue ficar com raiva dele. Todo mundo já conhece o truque. [happy] E todo mundo vai lá olhar o brilho de novo.",
+      "title": "Brilhou, desconfia",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Todo"
+      ],
+      "media": []
+    },
+    {
+      "id": "c16",
+      "layout": "outro",
+      "text": "E você? Perdoou o Patches, ou acabou com ele ali mesmo? Escreve aqui: perdoei, ou não perdoei. Ah, e olha ali embaixo. Tem um tesouro brilhando.",
+      "script": "[curious] E você? Perdoou o Patches, ou acabou com ele ali mesmo? Escreve aqui: perdoei, ou não perdoei. [amused] Ah, e olha ali embaixo. Tem um tesouro brilhando.",
+      "title": "Perdoou?",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Perdoou",
+        "Patches",
+        "Escreve",
+        "Tem"
+      ],
+      "media": []
+    }
+  ]
+}

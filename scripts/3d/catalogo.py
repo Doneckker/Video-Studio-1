@@ -140,4 +140,26 @@ foto('computador(liga,linhas,t)',no(CM,put(mo.computador(1.,('> OLA','1986'),t),
 foto('videogame() revista(nota)',no(CM,put(mo.videogame(),(-1.6,0,1),-14,.8),put(mo.revista('JOGOS','#8a2a2a','#c9a24a','2 DE 5',3),(2.2,2.2,0),-10)),(0,5,16),(0,1.8,0),40,'sala',LP)
 foto('moto() piloto() capacete()',no(CM,put(no(mo.moto(1.),mo.piloto(t)),(-.6,0,0),38),put(mo.capacete(),(4.2,1.1,4.0),-30)),(2,6,28),(.6,3.6,0),40,'noite',LP)
 for n_,q_,e_,a_ in(('loja_jogos() pilha_jogos(n)',no(*mo.loja_jogos(),put(mo.pilha_jogos(15),(-1.5,4.28,.1),0,.66)),(-1,9,25),(0,7.6,0)),('patio_escola()',mo.patio_escola(),(4,9,34),(2,8,0)),('porta_firma() balao_fala()',no(CM,put(mo.porta_firma('#5d6b7e'),(-1.6,0,0)),put(mo.balao_fala(),(3.4,7.4,.5))),(1,6,24),(.6,5,0))): foto(n_,q_,e_,a_,46,'dia' if 'patio' in n_ else 'loja90' if 'loja' in n_ else 'sala',LP)
+# ---- pecas de pegadinha (truques.py)
+import truques as tq
+VT=lambda *q:np.array(q,float);LT=[(5,9,12,1.6,1.2,.8,16)]
+foto('bota(cano,lado,ponta)',no(CM,tq.bota((-2.6,0,0),30,1.3),tq.bota((.4,0,1),30,1.3,cano=46),tq.bota((3.2,0,-.5),30,1.3,ponta=24,lado=18)),(0,5,19),(.4,2.2,0),40,'dia',LT)
+foto('luva_em(...) vem(t) selo_bota()',no(CM,tq.luva_em((1.6,4.2,1),(-1,.25,0),(0,1,0),t,tq.vem(t)[0],2.3),put(tq.selo_bota(),(-2.6,4.4,0),0,1.1)),(0,5,18),(0,3.8,0),42,'dia',LT)
+q_,F_=tq.isca((0,-1.2,0),t,VT(0,14,17),1.,1.7,t-1.3);foto('chao_furado() isca()',no(tq.chao_furado(4.2,fundo=20),q_),(0,14,17),(0,0,0),44,'noite',[*F_,(0,1.4,0,2.,1.3,.45,8),*LT])
+foto('seta(txt) placa_m(txt)',no(CM,put(tq.seta('TESOURO',poste=5.2),(-1.4,0,-1)),put(tq.placa_m('CUIDADO',5.2,1.8),(1.6,5.4,2.4))),(0,5,21),(0,4.2,0),42,'dia',LT)
+foto('armadura(ph,maos)',no(CM,tq.armadura((0,0,0),24,t,ph=1.0,maos=((-1.6,6.4,3.4),(1.6,6.0,3.4)),pose='garra')),(1,6.5,28),(0,5.6,0),42,'dia',LT)
+foto('poco_pedra() balde() braco_nu()',no(CM,tq.poco_pedra(),put(tq.balde(),(0,6.5,0)),tq.braco_nu((-.9,5.4,.4),(0,1,0),(0,0,1),t)),(2,8,24),(0,4.6,0),42,'dia',LT)
+foto('peca_qc(i) notas(o,x)',no(CM,*[put(tq.peca_qc(i),((-1.6,1.6)[i%2]*(1.12 if i==1 else 1),(6.6,3.4)[i//2]+(.5 if i==1 else 0),0)) for i in range(4)],tq.notas((-4.4,3,0),1.3)),(0,5,19),(0,5,0),42,'dia',LT)
+foto('machado_p() espinhos() pedrona()',no(CM,put(tq.machado_p(),(-2.4,14,0),0,1.,rot('z',20)),put(tq.espinhos(),(1,0,3)),put(tq.pedrona(2.3),(4,2.3,-2)),put(tq.bandeirinha(t),(-4,0,4))),(0,6,26),(0,5,0),42,'dia',LT)
+# ---- o trapaceiro: personagem pronto de pecas.py (guardado para outros videos; o Patches e outro, logo abaixo)
+PT={'armL':(0,0,4),'armR':(0,0,-4),'foreL':(-14,0,0),'foreR':(-14,0,0)}
+foto("trapaceiro(pose,'malandro')",no(CM,trapaceiro(PT,'malandro',(0,0,0),-24,t)[0]),(0,6.2,25),(0,4.95,0),27,'sala',LP)
+foto('trapaceiro(...) de costas',no(CM,trapaceiro(PT,'malandro',(0,0,0),158,t)[0]),(0,6.2,25),(0,4.95,0),27,'sala',LP)
+foto('CARAS_TRAP: sorrisao medo perdido',no(CM,*[put(cabeca_trap(n_,t=t),((i-1)*3.5,(4.6,1.2,4.6)[i],0),(12,0,-12)[i]) for i,n_ in enumerate(('sorrisao','medo','perdido'))]),(0,5,17),(0,4.6,0),36,'sala',LP)
+foto('cabeca_trap(so_capuz=True) saco_trap()',no(CM,cabeca_trap(o=(-1.9,2.0,0),yaw=20,so_capuz=True),put(saco_trap(),(2.1,1.8,0),160)),(0,4,15),(0,2.9,0),40,'sala',LP)
+# ---- o Patches dos jogos: personagem pronto de pecas.py
+foto("patches(pose,'malandro')",no(CM,patches(PT,'malandro',(0,0,0),-24,t)[0]),(0,6.2,25),(0,4.95,0),27,'sala',LP)
+foto('patches(...,sacola=1.3)',no(CM,patches(PT,'assobio',(0,0,0),-140,t,sacola=1.3)[0]),(0,6.2,25),(0,4.95,0),27,'sala',LP)
+foto('CARAS_PATCHES: sorrisao medo pedinte',no(CM,*[put(cabeca_patches(n_,t=t),((i-1)*3.5,(4.6,1.2,4.6)[i],0),(12,0,-12)[i]) for i,n_ in enumerate(('sorrisao','medo','pedinte'))]),(0,5,17),(0,4.6,0),36,'sala',LP)
+foto('cabeca_patches(pano=0) bota_patches()',no(CM,cabeca_patches('malandro',(-1.9,2.0,0),20,t=t,pano=0),put(bota_patches(),(2.1,.6,0),50,1.1)),(0,4,15),(0,2.9,0),40,'sala',LP)
 n=8;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalogo.png'),np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1],[cv2.IMWRITE_PNG_COMPRESSION,9])   # um terco menor, sem perda; demora uns 40 s a mais
