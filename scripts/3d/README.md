@@ -63,7 +63,7 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
    que aparecer nela e só então rodar o `final`, sozinho, sem build, download ou outro render junto. Mandar a prévia só se ele pedir.
 8. Na entrega, dizer quais cenas são novas e quais são reaproveitadas, e citar os fatos que o roteiro simplifica. Defeito que nós vimos se conserta
    antes de entregar, em vez de virar pergunta para ele.
-9. Vídeo entregue: seguir "No fim de cada vídeo", logo abaixo.
+9. Entregar só o `final` em 1080x1920, sem cópia menor para o celular (pedido do dono: ele trabalha pelo PC). Depois, seguir "No fim de cada vídeo", logo abaixo.
 
 Tempos do vídeo de Sekiro (2min22) num PC de 8 núcleos e 16 processos ao mesmo tempo, medidos em 27/12/2026: a prévia levou 1min14 e o final, 6min36, com uns 6 GB de
 memória. Numa máquina de 4 núcleos, com a versão anterior do motor, o final levava de 10 a 15 minutos. O que está
