@@ -88,7 +88,7 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
 
 ## Verificação
 
-- `npm run lint` e `npm run build` precisam passar.
+- `npm run lint`, `npm test` e `npm run build` precisam passar. Mexeu no motor 3D: também `npm run test:3d`. Os testes não usam internet nem créditos.
 - Para revisar visualmente: `npx remotion still <composição> out/x.png --frame=N`
   (no ambiente de nuvem, `--browser-executable=/opt/pw-browsers/chromium_headless_shell`).
 - Manter esta documentação, `STYLE_GUIDE.md` e `docs/` atualizados quando o projeto mudar.

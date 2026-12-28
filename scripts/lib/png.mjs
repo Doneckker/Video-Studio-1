@@ -3,11 +3,6 @@
 import { readFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 
-export function readPngSize(file) {
-  const buf = readFileSync(file);
-  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
-}
-
 export function decodePng(file) {
   const buf = readFileSync(file);
   const sig = "89504e470d0a1a0a";

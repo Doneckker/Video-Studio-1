@@ -1,6 +1,7 @@
 """Motor dos videos 3D: fala, legendas, montagem dos quadros. uso:
   python3 scripts/3d/film.py <slug> stills 540x960 1.5 saida.png cena:0.5 ...     (quadros de teste)
   python3 scripts/3d/film.py <slug> render 1080x1920 1.5 saida.mp4 1/1   (video; 2/4 = segundo quarto; nome-da-cena = so ela)
+  python3 scripts/3d/film.py <slug> fila 1080x1920 1.5   (usado pelo estudio.py: le pedidos "cena de ate saida.mp4", um por linha)
 Le productions/<slug>/video3d.json (voz pronta) ou plan.json (tempos estimados).
 As cenas ficam em cenas/ (um arquivo por video) e as pecas reaproveitaveis em pecas.py."""
 import glob,importlib,pecas
@@ -67,6 +68,8 @@ def voz(t,sc,cs,ws,mouth):
     VOZ['ab']=.6*VOZ.get('_a',0)*(abs(t-VOZ.get('_t',-9))<.05)+(.4 if abs(t-VOZ.get('_t',-9))<.05 else 1)*m;VOZ['_a']=VOZ['ab'];VOZ['forma']=.6*VOZ['forma']+.4*fo;VOZ['_t']=t
     c=int(t/2.7);h=(math.sin(c*91.7)*.5+.5)*1.9+.2;VOZ['pisca']=max(0,1-abs(t-c*2.7-h)/.075)
     b,e=F[n];am=sm((t-b)/.3)*(1-sm((t-e+.1)/.35))*(.72+.28*math.sin(t*5.2));p=n%3;GS[:]=[am*(p!=1),am*(p!=0),0];VOZ['maos']=(GS[0],GS[1])
+_V0=dict(VOZ)
+def descansa(): VOZ.clear();VOZ.update(_V0);GS[:]=[0,0,0]   # rosto e maos como no comeco de uma cena: a boca e suavizada de um quadro para o outro
 # ---- tempos e legendas
 MOUTH=None
 def falas(cs,sc,ws):
@@ -108,6 +111,20 @@ def quadros(sc,N,i):
     """quadros da cena i, com a mesma conta que o render usa para escolher a cena"""
     de=lambda j:math.ceil((sc[j][0]-1e-6)*FPS) if j<len(sc) else N
     return range(min(N,de(i)),min(N,de(i+1)))
+def filma(fr,r,saida):
+    """grava os quadros r. O arquivo so aparece quando o ffmpeg termina bem: nunca fica um video pela metade com o nome certo"""
+    tmp=f'{saida}.{os.getpid()}.mp4';n=os.environ.get('OMP_NUM_THREADS','')
+    p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{pecas.W}x{pecas.H}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','18','-preset','veryfast','-pix_fmt','yuv420p',*(['-threads',n] if n else []),tmp],stdin=subprocess.PIPE)
+    try:
+        try:
+            for i in r: p.stdin.write(fr(i/FPS).data)
+            p.stdin.close()
+        except BrokenPipeError: pass   # o ffmpeg parou antes; o codigo de saida diz
+        if p.wait(): raise RuntimeError(f'o ffmpeg falhou ao gravar {saida} (codigo {p.returncode})')
+        os.replace(tmp,saida)
+    finally:
+        if p.poll() is None: p.kill();p.wait()
+        if os.path.exists(tmp): os.remove(tmp)
 def main():
     slug,mode=sys.argv[1:3];W,H=pecas.W,pecas.H=[int(x) for x in sys.argv[3].split('x')];pecas.SS=float(sys.argv[4]);carrega(slug);cs,sc,ws=timeline(slug);PG=pages(ws,sc);tot=sc[-1][0]+sc[-1][1]
     def fr(t):
@@ -117,10 +134,15 @@ def main():
         im=[]
         for q in sys.argv[6:]: c,x=q.split(':');i=cs.index(c);im.append(fr(sc[i][0]+float(x)*sc[i][1]))
         n=8;im+= [np.zeros_like(im[0])]*(-len(im)%n);cv2.imwrite(sys.argv[5],np.vstack([np.hstack(im[i:i+n]) for i in range(0,len(im),n)])[:,:,::-1]);return
-    N=int(tot*FPS);q=sys.argv[6]
+    N=int(tot*FPS)
+    if mode=='fila':
+        for l in sys.stdin:
+            c,a,b,s=l.rstrip('\n').split(' ',3);r=quadros(sc,N,cs.index(c));descansa()
+            for i in r[:int(a)]: voz(i/FPS,sc,cs,ws,MOUTH)   # o rosto chega ao quadro a igual a quem desenhou a cena desde o comeco
+            filma(fr,r[int(a):int(b)],s);print('@pronto',flush=True)
+        return
+    q=sys.argv[6]
     if '/' in q: a,b=map(int,q.split('/'));r=range(N*(a-1)//b,N*a//b)
     else: r=quadros(sc,N,cs.index(q))
-    p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','18','-preset','veryfast','-pix_fmt','yuv420p',sys.argv[5]],stdin=subprocess.PIPE)
-    for i in r: p.stdin.write(fr(i/FPS).tobytes())
-    p.stdin.close();p.wait()
+    filma(fr,r,sys.argv[5])
 if __name__=='__main__': main()

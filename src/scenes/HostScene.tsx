@@ -1,6 +1,7 @@
 import { AbsoluteFill } from "remotion";
 import { LAYOUTS } from "../config/layout";
 import { FONTS, GRADIENTS, TYPE } from "../config/theme";
+import { fitWords } from "../lib/text";
 import type { SceneProps } from "./common";
 import { useSceneMotion } from "./common";
 
@@ -8,7 +9,9 @@ import { useSceneMotion } from "./common";
 export const HostScene: React.FC<SceneProps> = ({ scene, durationInFrames }) => {
   const { inAt } = useSceneMotion(durationInFrames);
   const box = LAYOUTS.host.content;
-  const words = (scene.title ?? "").split(/\s+/).filter(Boolean);
+  const title = (scene.title ?? "").toUpperCase();
+  const words = title.split(/\s+/).filter(Boolean);
+  const fontSize = fitWords(title, box.w, { family: FONTS.title, weight: 900, size: TYPE.hookTitle });
   return (
     <AbsoluteFill>
       {words.length ? (
@@ -35,7 +38,7 @@ export const HostScene: React.FC<SceneProps> = ({ scene, durationInFrames }) => 
                 style={{
                   fontFamily: FONTS.title,
                   fontWeight: 900,
-                  fontSize: TYPE.hookTitle,
+                  fontSize,
                   lineHeight: 1.12,
                   textTransform: "uppercase",
                   backgroundImage: GRADIENTS.fireText,

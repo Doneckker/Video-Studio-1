@@ -116,12 +116,20 @@ function scorePoses(catalog, scene, role, usage, prevPose, nextPose, emotion = n
     .sort((a, b) => b.s - a.s);
 }
 
+/** O roteiro mudou depois do plano? Compara o texto corrido, porque o plano pode dividir cenas longas. */
+export const planOutdated = (plan, roteiro) => {
+  const flat = (scenes) => scenes.map((s) => s.text).join(" ").replace(/\s+/g, " ").trim();
+  return flat(plan.scenes) !== flat(roteiro.scenes);
+};
+
 export function planProduction(slug, { force = false } = {}) {
   const P = paths(slug);
   if (!existsSync(P.roteiro)) throw new Error(`Roteiro não encontrado: ${P.roteiro}`);
   if (existsSync(P.plan) && !force) {
+    const plan = readJson(P.plan);
     log(`plan.json já existe (use --force para refazer a partir do roteiro).`);
-    return readJson(P.plan);
+    if (planOutdated(plan, parseRoteiro(P.roteiro))) warn("O texto do roteiro.md é diferente do plan.json: o vídeo sairá com o texto antigo. Use --force para refazer o plano.");
+    return plan;
   }
   const catalog = JSON.parse(readFileSync(CATALOG, "utf8"));
   // Ao refazer o plano, reaproveita imagens e manchetes já pesquisadas (mesmo texto).

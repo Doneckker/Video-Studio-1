@@ -1,6 +1,7 @@
 // Utilidades compartilhadas do pipeline.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { hostname } from "node:os";
+import { dirname, join, relative } from "node:path";
 import { ROOT } from "./tools.mjs";
 
 export { ROOT };
@@ -19,11 +20,79 @@ export const paths = (slug) => ({
   publicRel: `productions/${slug}`,
 });
 
-export const readJson = (file, fallback) => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : fallback);
-export const writeJson = (file, data) => {
+export function readJson(file, fallback) {
+  if (!existsSync(file)) return fallback;
+  try {
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch (e) {
+    throw new Error(`${relative(ROOT, file)} está danificado ou com erro de digitação (${e.message}).`, { cause: e });
+  }
+}
+
+/**
+ * Grava em um arquivo provisório e só então troca pelo definitivo: se o processo parar no
+ * meio, o arquivo anterior continua inteiro.
+ */
+export function writeFileAtomic(file, data) {
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
+  const tmp = `${file}.${process.pid}.tmp`;
+  try {
+    writeFileSync(tmp, data);
+    renameSync(tmp, file);
+  } catch (e) {
+    rmSync(tmp, { force: true });
+    throw e;
+  }
+}
+export const writeJson = (file, data) => writeFileAtomic(file, JSON.stringify(data, null, 2) + "\n");
+
+const isAlive = (pid) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (e) {
+    return e.code === "EPERM"; // existe, mas é de outro usuário
+  }
 };
+
+/**
+ * Executa `fn` com a produção reservada para este processo: duas etapas ao mesmo tempo
+ * gravariam plan.json e voice.json uma por cima da outra. A reserva fica em out/ (fora do
+ * git) e a de um processo que já terminou não vale.
+ */
+export async function withLock(slug, fn) {
+  const file = join(ROOT, "out", slug, ".estudio.lock");
+  const me = { pid: process.pid, host: `${hostname()}/${process.platform}`, since: new Date().toISOString() };
+  mkdirSync(dirname(file), { recursive: true });
+  for (let i = 0; ; i++) {
+    try {
+      writeFileSync(file, JSON.stringify(me), { flag: "wx" });
+      break;
+    } catch (e) {
+      if (e.code !== "EEXIST") throw e;
+      let other = null;
+      try {
+        other = JSON.parse(readFileSync(file, "utf8"));
+      } catch {
+        /* reserva incompleta: trata como abandonada */
+      }
+      const busy = other && (other.host === me.host ? isAlive(other.pid) : Date.now() - Date.parse(other.since) < 6 * 36e5);
+      if (busy || i >= 3) {
+        throw new Error(
+          `Outra etapa do estúdio está usando "${slug}" (processo ${other?.pid ?? "?"}, desde ${other?.since ?? "?"}). ` +
+            `Espere terminar; se ela já parou, apague ${relative(ROOT, file)}.`,
+          { cause: e },
+        );
+      }
+      rmSync(file, { force: true });
+    }
+  }
+  try {
+    return await fn();
+  } finally {
+    rmSync(file, { force: true });
+  }
+}
 
 /** minúsculas, sem acentos, só letras/números/espaços. */
 export const norm = (s) =>

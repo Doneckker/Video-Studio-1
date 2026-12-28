@@ -1,7 +1,7 @@
 """Atalhos do video 3D. uso, na raiz do projeto:
   python3 scripts/3d/estudio.py nova <slug>                   cria cenas/<slug>.py com uma cena inicial para cada cena3d do roteiro;
                                                               "<!-- 3D: usa escolha: ... -->" aproveita uma cena pronta (ver planos/README.md)
-  python3 scripts/3d/estudio.py previa <slug> [cena ...]      video inteiro em baixa, com som, e folhas de quadros (2 a 3 min);
+  python3 scripts/3d/estudio.py previa <slug> [cena ...]      video inteiro em baixa, com som, e folhas de quadros (1 a 3 min);
                                                               no fim, avisa se alguma acao caiu na palavra errada
   python3 scripts/3d/estudio.py final <slug> [cena ...]       video em 1080x1920; com nomes de cena, refaz so elas
   python3 scripts/3d/estudio.py folhas <slug> [video.mp4]     folhas de quadros de um video pronto
@@ -10,8 +10,9 @@
   python3 scripts/3d/estudio.py compara [cena ...]            antes de trocar codigo antigo por um melhor: desenha as cenas prontas com a
                                                               versao do GitHub e com a sua, e mostra tempo e diferenca de imagem de cada uma
 Os arquivos saem em out/<slug>/."""
-import sys,os,re,subprocess,time,json,numpy as np
+import sys,os,re,subprocess,time,json,hashlib,glob,numpy as np
 from concurrent.futures import ThreadPoolExecutor
+from threading import Lock
 AQUI=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(AQUI+'/../..');NP=os.cpu_count() or 4
 def roda(*c,**k): return subprocess.run([str(x) for x in c],check=True,**k)
 def quadros_de(v): return int(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=nb_frames','-of','csv=p=0',v],capture_output=True,text=True).stdout.strip() or 0) if os.path.exists(v) else 0
@@ -54,14 +55,74 @@ def voz(slug):
     """o WAV da narracao nao vai para o git; refaz a partir do MP3 quando falta"""
     V=f'{ROOT}/public/productions/{slug}/voice/narracao'
     if not os.path.exists(V+'.wav') and os.path.exists(V+'.mp3'): print('refazendo o WAV da narracao');roda(sys.executable,AQUI+'/align.py',slug,V+'.mp3',stdout=subprocess.DEVNULL)
+def cola(partes,saida):
+    """junta videos do mesmo formato sem recodificar; o arquivo so troca quando fica pronto. A duracao vai escrita porque o ffmpeg arredonda para milesimos, e os quadros sairiam da grade de 30 por segundo"""
+    lista,tmp=f'{saida}.{os.getpid()}.txt',f'{saida}.{os.getpid()}.mp4'
+    try:
+        with open(lista,'w') as f: f.write(''.join("file '"+p.replace("'","'\\''")+f"'\nduration {quadros_de(p)/30:.6f}\n" for p in partes))
+        roda('ffmpeg','-y','-loglevel','error','-f','concat','-safe',0,'-i',lista,'-c','copy',tmp);os.replace(tmp,saida)
+    finally:
+        for f in(lista,tmp):
+            if os.path.exists(f): os.remove(f)
+def desenha(slug,tam,ss,cs,n,faz,arq):
+    """desenha as cenas faz, divididas em trechos, com um processo por nucleo. Quem termina uma cena ajuda a que tem mais trechos por fazer"""
+    passo=max(30,-(-sum(n[i] for i in faz)//(NP*4)));T={i:[(a,min(n[i],a+passo)) for a in range(0,n[i],passo)] for i in faz if n[i]};falta={i:len(T[i]) for i in T};pend={i:list(T[i]) for i in T};trava=Lock();erro=[];t0=time.time();parte=lambda i,a:f'{arq(i)[:-4]}.{a}.mp4'
+    def pega(i):
+        with trava:
+            if erro: return None
+            if not pend.get(i): i=max(pend,key=lambda k:len(pend[k]),default=None)
+            if i is None or not pend[i]: return None
+            return i,*pend[i].pop(0)
+    def trabalha(_):
+        p=subprocess.Popen([sys.executable,AQUI+'/film.py',slug,'fila',tam,ss],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,env=dict(os.environ,OMP_NUM_THREADS='1'));i=None
+        try:
+            while j:=pega(i):
+                i,a,b=j;p.stdin.write(f'{cs[i]} {a} {b} {parte(i,a)}\n');p.stdin.flush()
+                while (l:=p.stdout.readline())!='@pronto\n':
+                    if not l: raise RuntimeError(f'a cena "{cs[i]}" parou no trecho {a}-{b} (o motivo esta acima)')
+                    print(l,end='')
+                with trava: falta[i]-=1;ultimo=not falta[i]
+                if ultimo:
+                    cola([parte(i,a) for a,_ in T[i]],arq(i));print(f'  {cs[i]} ({time.time()-t0:.0f}s)',flush=True)
+                    for a,_ in T[i]: os.remove(parte(i,a))
+        except Exception as e: erro.append(e)   # os outros param no fim do trecho em que estao
+        finally:
+            try: p.stdin.close()
+            except OSError: pass   # o processo ja tinha morrido; o motivo esta em erro
+            p.wait()
+    k=min(NP,sum(falta.values()))
+    try:
+        if k:
+            with ThreadPoolExecutor(k) as ex: list(ex.map(trabalha,range(k)))
+    finally:   # interrompido: nao deixa trechos soltos na pasta
+        for i in T:
+            for a,_ in T[i]:
+                for f in glob.glob(glob.escape(parte(i,a))+'*'): os.remove(f)   # o trecho e o provisorio de quem morreu gravando
+    if erro: sys.exit(f'render interrompido: {erro[0]}')
+def reserva(P):
+    """um render por vez em cada pasta; o sistema solta a trava sozinho quando o processo acaba"""
+    import fcntl;f=open(P+'/.trava','w')
+    try: fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except OSError: sys.exit(f'ja ha um render em andamento em {os.path.relpath(P,ROOT)}')
+    return f
+def marcas(slug,tam,ss,cs,sc):
+    """impressao digital do que cada cena mostra (tempos, falas, boca, tamanho) e do motor, para nao reaproveitar uma cena velha"""
+    import film;h=lambda x:hashlib.sha1(repr(x).encode()).hexdigest()[:12];_,_,ws=film.timeline(slug);b=film.MOUTH or []
+    return {c:h((tam,ss,round(a,4),round(d,4),[w for w in ws if a-1<=w[1]<a+d+1],b[int(a*60):int((a+d)*60)+2])) for c,(a,d) in zip(cs,sc)},h([open(f,'rb').read() for f in sorted(glob.glob(AQUI+'/*.py')+[AQUI+'/r.c']) if os.path.basename(f) not in('estudio.py','mix.py','align.py','catalogo.py','sons.py')])
 def monta(slug,tam,ss,pasta,saida,so=()):
     voz(slug);cs,sc,n=tempos(slug);P=f'{ROOT}/out/{slug}/{pasta}';os.makedirs(P,exist_ok=True);ruim=[c for c in so if c not in cs]
     if ruim: sys.exit(f"cena desconhecida: {', '.join(ruim)}. Cenas: {', '.join(cs)}")
-    arq=lambda i:f'{P}/{i+1:02d}-{cs[i]}.mp4';faz=[i for i in range(len(cs)) if not so or cs[i] in so or quadros_de(arq(i))!=n[i]];t0=time.time();print(f'{len(faz)} de {len(cs)} cenas, {sum(n[i] for i in faz)} quadros')
-    def um(i): roda(sys.executable,AQUI+'/film.py',slug,'render',tam,ss,arq(i),cs[i],env=dict(os.environ,OMP_NUM_THREADS='1'));print(f'  {cs[i]} ({time.time()-t0:.0f}s)',flush=True)
-    with ThreadPoolExecutor(NP) as ex: list(ex.map(um,sorted(faz,key=lambda i:-n[i])))
-    lista=P+'/lista.txt';open(lista,'w').write(''.join(f"file '{arq(i)}'\n" for i in range(len(cs)) if n[i]));mudo=P+'/mudo.mp4'
-    roda('ffmpeg','-y','-loglevel','error','-f','concat','-safe',0,'-i',lista,'-c','copy',mudo);roda(sys.executable,AQUI+'/mix.py',slug,mudo,saida);return saida
+    trava=reserva(P);arq=lambda i:f'{P}/{i+1:02d}-{cs[i]}.mp4';M=P+'/marcas.json';nova,motor=marcas(slug,tam,ss,cs,sc);t0=time.time()
+    velha=json.load(open(M)) if os.path.exists(M) else {c:[nova[c],''] for c in cs}   # pasta feita antes das marcas: vale a conta de quadros
+    serve=lambda i:quadros_de(arq(i))==n[i] and velha.get(cs[i],[''])[0]==nova[cs[i]]   # mesmos quadros, tempos e falas
+    faz=[i for i in range(len(cs)) if not so or cs[i] in so or not serve(i)];fica={cs[i]:velha[cs[i]] for i in range(len(cs)) if i not in faz};print(f'{len(faz)} de {len(cs)} cenas, {sum(n[i] for i in faz)} quadros')
+    antigo=[c for c in fica if fica[c][1]!=motor]
+    if antigo: print(f"AVISO: o motor ou as pecas mudaram depois de desenhar {', '.join(antigo)}. Para refazer tudo, rode sem nomes de cena")
+    def marca(d):
+        with open(M+'.tmp','w') as f: json.dump(d,f)
+        os.replace(M+'.tmp',M)
+    marca(fica);desenha(slug,tam,ss,cs,n,faz,arq);marca({c:fica.get(c,[nova[c],motor]) for c in cs})   # se parar no meio, as cenas refeitas ficam sem marca e nao sao reaproveitadas
+    print(f'  desenho: {time.time()-t0:.0f}s',flush=True);mudo=P+'/mudo.mp4';cola([arq(i) for i in range(len(cs)) if n[i]],mudo);roda(sys.executable,AQUI+'/mix.py',slug,mudo,saida);return saida
 def palavras(slug):
     """a busca e pelo comeco da palavra: avisa quando em('cena','e') acha outra ("empresa") ou quando nao ha tantas"""
     import film;film.carrega(slug);film.timeline(slug);F=film.pecas.FALAS;t=open(f"{AQUI}/cenas/{slug.replace('-','_')}.py").read();Q=set(re.findall(r"\b_?em\('([^']+)','([^']+)'(?:,(\d+))?\)",t));L=[]
@@ -135,7 +196,7 @@ def planos(slug):
             im=film.Image.fromarray(quadro(c,x))
             if x==.2: film.ImageDraw.Draw(im).text((6,5),c,font=nome,fill=(255,255,255),stroke_width=2,stroke_fill=(0,0,0))
             K.append(np.array(im))
-    n=12;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(f'{D}/{slug}.png',np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1])
+    n=12;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(f'{D}/{slug}.png',np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1],[cv2.IMWRITE_PNG_COMPRESSION,9])
     s=f'## {slug}\n\n![Tres momentos de cada cena]({slug}.png)\n\n| Cena | O que acontece | Segundos | Momentos, na ordem, e o que disparam | Som |\n| --- | --- | --- | --- | --- |\n'
     for c in cs: p=PLANOS[f'{slug}/{c}'];s+=f"| `{c}` | {DE.get(c,'')} | {p['dur'] or 'livre'} | {'<br>'.join(f'`{k}`: {MO.get(c,{}).get(k,"?")}' for k in p['fr']) or 'nenhum: acompanha a duração'} | {'sim' if p['som'] else 'só trilha'} |\n"
     falta=[f'{c}: {k}' for c in cs for k in PLANOS[f'{slug}/{c}']['fr'] if k not in MO.get(c,{})]

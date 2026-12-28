@@ -19,5 +19,3 @@ export const DEFAULT_POSE = "maos-abertas";
 
 /** Pose do catálogo; ids desconhecidos caem na pose padrão (nunca gera poses novas). */
 export const getPose = (id: string): PoseEntry => byId.get(id) ?? byId.get(DEFAULT_POSE) ?? poses[0];
-
-export const allPoses = poses;

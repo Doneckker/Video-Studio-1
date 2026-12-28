@@ -12,8 +12,8 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { alphaBounds } from "./lib/png.mjs";
+import { ROOT } from "./lib/tools.mjs";
 
-const ROOT = new URL("..", import.meta.url).pathname;
 const PRESENTER = join(ROOT, "public/assets/presenter");
 const OUT = join(ROOT, "public/assets/pose-catalog");
 const CATALOG = join(OUT, "catalog.json");
