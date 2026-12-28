@@ -6,7 +6,7 @@ Marcado com [x]: a fonte confirma o que o roteiro diz. Marcado com [~]: confirma
 
 ## Fatos
 
-- [x] **Já te enganou em outros cinco jogos** (`bota`). Além de Dark Souls: Armored Core: For Answer, Demon's Souls, Bloodborne, Dark Souls III e Elden Ring.
+- [x] **Já te enganou em outros cinco jogos** (`chute`). Além de Dark Souls: Armored Core: For Answer, Demon's Souls, Bloodborne, Dark Souls III e Elden Ring.
   [Wikipedia](https://en.wikipedia.org/wiki/Patches_(character))
 - [x] **Apronta desde 2008, e no começo pilotava um robô** (`nome-dele`). "Patch the Good Luck", piloto em Armored Core: For Answer (2008).
   [Wikipedia](https://en.wikipedia.org/wiki/Patches_(character)) ·
@@ -22,7 +22,7 @@ Marcado com [x]: a fonte confirma o que o roteiro diz. Marcado com [~]: confirma
 - [~] **O Miyazaki gosta de trazer de volta os favoritos, e decidiu que tudo teria Patches** (`carimbo`). Entrevista ao programa Game no Shokutaku, em tradução de fãs. A Wikipédia repete
   a informação, mas pede uma fonte melhor.
   [Wikipedia](https://en.wikipedia.org/wiki/Patches_(character)), que cita a tradução do Souls Lore
-- [x] **Em Bloodborne virou uma aranha com cabeça de gente** (`aranha-de-bota`). "Patches the Spider, a human-headed spider creature".
+- [x] **Em Bloodborne virou uma aranha com cabeça de gente** (`aranha`). "Patches the Spider, a human-headed spider creature".
   [Wikipedia](https://en.wikipedia.org/wiki/Patches_(character)) · [FandomWire](https://fandomwire.com/bloodborne-gave-us-most-unusual-version-of-patches/)
 - [x] **Em Dark Souls III roubou a armadura de um cavaleiro e o deixou num poço** (`armadura-roubada`). É o Siegward de Catarina, que espera a armadura dentro do poço.
   [Wikipedia](https://en.wikipedia.org/wiki/Patches_(character)) · [Gamepressure](https://www.gamepressure.com/darksouls3/unbreakable-patches/z98908)
@@ -30,7 +30,7 @@ Marcado com [x]: a fonte confirma o que o roteiro diz. Marcado com [~]: confirma
   [Wikipedia](https://en.wikipedia.org/wiki/Patches_(character)) · [Prima Games](https://primagames.com/gaming/elden-ring-patches-nerijus-murkwater-cave)
 - [x] **Dos três Dark Souls, só faltou no segundo, que o Miyazaki não dirigiu** (`sem-carimbo`). "Due to Miyazaki's lack of involvement in the game".
   [Wikipedia](https://en.wikipedia.org/wiki/Patches_(character)), que cita o Kotaku de 23/02/2022
-- [x] **Existe a teoria de fã de que ele é o próprio Miyazaki** (`sombra-da-bota`). A narração diz que é só teoria, e a placa na tela repete.
+- [x] **Existe a teoria de fã de que ele é o próprio Miyazaki** (`sombra-de-capuz`). A narração diz que é só teoria, e a placa na tela repete.
   [Wikipedia](https://en.wikipedia.org/wiki/Patches_(character)), que cita o PCGamesN de 22/09/2021
 - [x] **Em Dark Souls III perde a memória, vira um cavaleiro e te ajuda de verdade** (`sem-memoria`). É o Lapp, da expansão The Ringed City (2017).
   [Wikipedia](https://en.wikipedia.org/wiki/Patches_(character)) · [Prima Games](https://www.primagames.com/games/dark-souls-3/tips/dark-souls-3-ringed-city-lapps-identity-get-lapps-armor)

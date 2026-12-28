@@ -27,6 +27,13 @@ Nenhum pedido em aberto.
   Malenia saiu como uma silhueta qualquer. Quem conhece o jogo precisa reconhecer o personagem na hora. **Se o roteiro disser o contrário** ("silhueta", "sem copiar o
   desenho"), perguntar ao dono antes de modelar. Ver "NPCs importantes".
 
+- **Vale sempre: todo braço preso a um corpo que aparece na tela.** Pedido no vídeo do Patches, que saiu com mãos soltas entrando pela lateral, uma manga cortada na janela e braços
+  atravessando cabeça, poço e caixa. Nenhum braço atravessa parede, chão, objeto ou personagem, nem fica esticado, torcido ou dobrado ao contrário. Se só um braço aparece, algo na cena
+  esconde o ombro (a borda de um poço, por exemplo).
+  **Conferir:** `python3 scripts/3d/confere_bracos.py <slug>` e, no olho, imagens grandes do começo, do meio e do fim de **cada** cena. Miniatura não serve: foi nela que os defeitos passaram.
+  **Causas de sempre:** mão feita como peça separada (`luva`, em `truques.py`); `reach` para um ponto longe demais ou com o corpo no caminho; espada nas duas mãos (`grip`) e braços cruzados,
+  que empurram o outro braço para dentro da cabeça ou do peito.
+
 - **Vale sempre: coisa moderna quando a cena pede.** Pedido no vídeo de Sekiro, em que a mídia do jogo parecia um livro numa estante de templo e os jogadores,
   camponeses. Falou de comprar jogo, internet, save, console ou jogador: mostrar a coisa moderna. O medieval fica para o que é do universo do jogo.
   **Já existe:** mídia do jogo (`caixa_jogo`, `disco_jogo` e `fileira`, em `moderno.py`), controle (`objetos.py`), televisão (`sala_tv` em `pecas.py`, `quadro_tv` em `gigantes.py`) e
@@ -110,6 +117,8 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `truques.py` | Peças de pegadinha: a `bota` surrada com vida própria (olha com o cano, acena com a ponta, pula com `pulinho`), a luva solta (`luva`, `luva_em`) e o gesto de chamar (`vem`), a `isca` que brilha, o alçapão (`chao_furado`), `seta` e `placa_m` de madeira com texto, `selo_bota`, `bandeirinha`, `poco_pedra` com `balde`, `braco_nu`, a `armadura` redonda que anda sozinha, `notas` de assobio, `peca_qc` de quebra-cabeça, `machado_p`, `espinhos` e `pedrona` |
 | `japao.py` | Japão medieval na neve: vila com janelas que se apagam uma a uma, templo por fora e por dentro, portão vermelho, ponte, porta de papel, lanternas, budas, barraca e mesinha de chá. Também a tosse com fumacinha, quem senta sobre os joelhos, o braço de madeira, o fio de luz, a bolsa que tosse, a gota, o vidrinho, plaquinhas e balões de conversa |
 | `lugares.py` | Praça de feira, cidade vista de cima, templo na selva, estrada com cidade murada, rua e prédio de hoje, escritório, corredor, porão, palco, loja e mapa de mesa, e os climas deles |
+| `patches.py` | O Patches de corpo inteiro (`patches(pose, cara, ...)`): capuz remendado, sorriso torto, sacola de coisa roubada e botas grandes. Usa as poses do Donecker, curvado, e tem 10 caras (`CARAS`) |
+| `confere_bracos.py` | Procura braço solto, sem corpo na tela, atravessando alguma coisa, dobrado ao contrário ou que não alcança o ponto. `--foto` marca cada um na imagem. Sombra chapada ele não mede: olhar |
 | `cabelo.py` | Cabelo e barba em mechas, do Donecker e da gente de `povo.py`. Cortes: curto, bagunçado, longo, coque, tranças, juba, rabo e careca. A peça básica é `mecha(m, curva, largura, Tons(cor), sorteio)` |
 | `confere_cabelo.py` | Procura pele aparecendo onde devia ter cabelo, de todos os lados, no Donecker e em cada personagem. Rodar sempre que mexer em cabelo ou criar personagem |
 | `objetos.py` | Caixa de jogo com brasa, lixeira, mão de terno, gravata, contrato, relógio, controle, gaiola, teias, castelo de blocos, o escritório cheio de gente, texto preso a um ponto da cena (`nome_no`) e imagem com defeito (`rasga`) |
@@ -370,7 +379,7 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Placa e legenda:** plaquinha em cima da mesa ficou escondida atrás da legenda. Texto do cenário vai na metade de cima do quadro.
 - **`perto` menor que 1 afasta a câmera**, e ela pode entrar numa coluna que antes ficava atrás dela. Em `com`, tirar da malha o que está entre a câmera e a cena (`com_fogo`, em `cenas/fromsoftware_porco.py`).
 - **Calendário como tabuleiro:** filmar bem de cima (uns 55 graus). De lado, sobra vazio em volta e o título some.
-- **Personagem que nunca aparece:** no vídeo do Patches ele é só uma bota e uma luva. Uma peça só, com poucos gestos (`cano`, `lado`, `ponta`, `amassa`), rende o vídeo inteiro: ela espera,
+- **Bota como personagem (primeira versão do vídeo do Patches, trocada a pedido do dono pelo corpo inteiro):** ele era só uma bota e uma luva. Uma peça só, com poucos gestos (`cano`, `lado`, `ponta`, `amassa`), rende o vídeo inteiro: ela espera,
   disfarça, treme, agradece e dá tchau. Mostrar a bota no canto do quadro antes de cada chute: a graça é o público ver antes do Donecker.
 - **Piada que se repete:** cada chute entra de um lado, com uma câmera e um corte diferentes, e o último é lento e carinhoso. Repetido igual, cansa no terceiro.
 - **Trecho parado com ele de frente:** em vez de mexer a câmera, passar alguma coisa atrás dele sem ele ver. A bota na ponta do pé salvou dois segundos parados na cena `receita`.

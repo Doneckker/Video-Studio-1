@@ -115,7 +115,7 @@ def fundo_poco():
     for x,z,s in((-5.6,1.5,.8),(5.4,2.6,.6),(4.4,-5.2,1.1),(-4.8,-4.6,.9),(6.6,-1,.7)): rock(m,(x,0,z),s,'#6a5c5c')
     return static(m)
 def s_bota(u,D,t):
-    e=em_('bota');a=HIT+.17;b=2.0;c=e('outros')-.10
+    e=em_('chute');a=HIT+.17;b=2.0;c=e('outros')-.10
     if u<a:   # ele ja esta inclinado; a bota entra pela lateral e acerta
         z=sm(u/a);q,F=cena_beira(u,t,1.,u-HIT,mixe(expr('curioso'),expr('feliz'),rampa(u,.2,.8)),0.,(4*math.sin(u*3.2),0,0),1.,[ponta_b(u)] if u<.42 else ())
         if u>HIT: q=J_(q,burst(PB+V(0,4.2,0)-DIR*.4,u-HIT,34,'#ffe2a8',3,13,.20,.5))
@@ -490,7 +490,7 @@ def cabeca_som(o,s=1.,t=0):
     """so o contorno de uma cabeca careca, contra a luz da janela"""
     m=M();c=srgb('#0b080c');lathe(m,[(-1.5,1.7),(-.9,.75),(-.5,.85),(.1,1.1),(.8,1.12),(1.35,.85),(1.65,.2)],'x',c,seg=14,sz=.6);[box(m,(q*1.12,.3,0),(.3,.55,.3),'x',c) for q in(-1,1)];q=static(m);return put((q[0],q[1],np.full(len(q[2]),.001)),o,0,s,rot('z',7*math.sin(t*2.2)))
 def s_aranha(u,D,t):
-    e=em_('aranha-de-bota');ab=e('virou')-.05;ar=e('aranha')-.06;c=e('ninguém')-.16;W_,Z_=fachada_y();vem_=rampa(u,ar,ar+.55);ju=(12.6,2.2,10.5);F=[(JAN[0],JAN[1],2.4,1.9,1.15,.5,8),(-6.4,8.2,4.4,1.4,.82,.36,8),(8.6,8.2,4.4,1.4,.82,.36,8),(-3,8,18,.55,.62,.95,14)]
+    e=em_('aranha');ab=e('virou')-.05;ar=e('aranha')-.06;c=e('ninguém')-.16;W_,Z_=fachada_y();vem_=rampa(u,ar,ar+.55);ju=(12.6,2.2,10.5);F=[(JAN[0],JAN[1],2.4,1.9,1.15,.5,8),(-6.4,8.2,4.4,1.4,.82,.36,8),(8.6,8.2,4.4,1.4,.82,.36,8),(-3,8,18,.55,.62,.95,14)]
     ac=math.sin(t*8.2);lig=lum(Z_,1.5);fun=slab((JAN[0],JAN[1],-4.6),(6.2,8.4,.1),'#ffb25a',.95)
     if u<c:
         z=rampa(u,ab-.35,ar+.4);ac_d=rampa(u,1.0,1.3);L=[W_,lig,fun];o=(-3.1,0,13.2)
@@ -644,7 +644,7 @@ def chao_sala(): return put(chao_furado(2.2,'#7a4f34','#6a4430',ext=60,seed=6),B
 def masmorra():
     m=M();r=don.rng;c=srgb('#7a6a5c');blocos(m,-22,22,0,30,-6,c,6,None,(1.8,2.6),(2.8,5.),.08);[box(m,(i*1.9+(.9 if j%2 else 0),-.18,j*1.7),(1.84,.36,1.64),'x',srgb('#5d534e')*r.uniform(.75,1.15)) for i in range(-9,10) for j in range(-5,14)];return static(m)
 def s_sombra(u,D,t):
-    e=em_('sombra-da-bota');a=e('um')-.12;b=e('será')-.16;c=e('mas')-.14;F0=(-7,10,15,.60,.44,.28,14)
+    e=em_('sombra-de-capuz');a=e('um')-.12;b=e('será')-.16;c=e('mas')-.14;F0=(-7,10,15,.60,.44,.28,14)
     if u<a:   # as pecas se encaixam
         j=e('peças');x=u-j-.06;q=1-sm(u/(j+.06))**2.2;L=[put(sala_d(),(0,-8.6,-2.2))];bt=max(0,1-abs(x)/.12)
         for i,(px,py) in enumerate(PCX): r_=V(px,py,0)/1.95;o=V(px,py,0)+r_*V(1.35,2.6,0)*q+V(.3*math.sin(t*2+i),.3*math.cos(t*1.7+i),(.5+i*.4))*min(1,q*2);L.append(put(J_(peca_qc(i,'#dcc596',3.9),put(_pista(i),(0,0,.20),0,1.05)),o,0,1.,rot('z',(24,-30,-18,34)[i]*q)@rot('y',20*q*math.sin(t*2+i))))
@@ -823,49 +823,49 @@ def ponta_b(tt):
     """a ponta da bota na lateral: entra no ultimo segundo do video e recua nos primeiros decimos, para tomar impulso"""
     k=rampa(tt,-1.15,-.70)-rampa(tt,.02,.42)
     return bota(PB-DIR*(9.6-4.1*k)+V(0,0,0),YB,1.55,ponta=16*max(0,math.sin(tt*9))) if k>.01 else None
-SC={'bota':s_bota,'receita':s_receita,'nome-dele':s_nome_dele,'robo-medroso':s_robo_medroso,'duas-setas':s_duas_setas,'confiavel':s_confiavel,'carimbo':s_carimbo,'aranha-de-bota':s_aranha,'armadura-roubada':s_armadura,'bandeira':s_bandeira,'sem-carimbo':s_sem_carimbo,
- 'sombra-da-bota':s_sombra,'sem-memoria':s_sem_memoria,'ultimo-chute':s_ultimo,'na-beira':s_na_beira,'perdoou':s_perdoou}
-EMO={'bota':'surpreso ironico ironico','receita':'serio curioso serio feliz','nome-dele':'curioso ironico surpreso','robo-medroso':'determinado surpreso ironico','duas-setas':'feliz serio serio','confiavel':'serio bravo bravo serio','carimbo':'serio curioso ironico','aranha-de-bota':'feliz surpreso medo','armadura-roubada':'curioso','bandeira':'determinado sereno','sem-carimbo':'curioso surpreso','sombra-da-bota':'feliz surpreso serio curioso','sem-memoria':'curioso medo feliz','ultimo-chute':'curioso sereno feliz','na-beira':'sereno feliz','perdoou':'curioso ironico feliz surpreso curioso'}
+SC={'chute':s_bota,'receita':s_receita,'nome-dele':s_nome_dele,'robo-medroso':s_robo_medroso,'duas-setas':s_duas_setas,'confiavel':s_confiavel,'carimbo':s_carimbo,'aranha':s_aranha,'armadura-roubada':s_armadura,'bandeira':s_bandeira,'sem-carimbo':s_sem_carimbo,
+ 'sombra-de-capuz':s_sombra,'sem-memoria':s_sem_memoria,'ultimo-chute':s_ultimo,'na-beira':s_na_beira,'perdoou':s_perdoou}
+EMO={'chute':'surpreso ironico ironico','receita':'serio curioso serio feliz','nome-dele':'curioso ironico surpreso','robo-medroso':'determinado surpreso ironico','duas-setas':'feliz serio serio','confiavel':'serio bravo bravo serio','carimbo':'serio curioso ironico','aranha':'feliz surpreso medo','armadura-roubada':'curioso','bandeira':'determinado sereno','sem-carimbo':'curioso surpreso','sombra-de-capuz':'feliz surpreso serio curioso','sem-memoria':'curioso medo feliz','ultimo-chute':'curioso sereno feliz','na-beira':'sereno feliz','perdoou':'curioso ironico feliz surpreso curioso'}
 CLARO=(255,240,214)
 def titulos(a,name,u,D,t):
-    if name=='bota' and HIT-.02<=u<2.15: return np.clip(bate(a.astype(np.float32),'DE NOVO?!',330,150,u-HIT+.02,(255,206,92),1-rampa(u,1.98,2.14)),0,255).astype(np.uint8)
+    if name=='chute' and HIT-.02<=u<2.15: return np.clip(bate(a.astype(np.float32),'DE NOVO?!',330,150,u-HIT+.02,(255,206,92),1-rampa(u,1.98,2.14)),0,255).astype(np.uint8)
     return a
 DESC={
- 'bota':'O Donecker já está inclinado na beira do buraco, com o brilho no rosto. A bota entra pela lateral e acerta, DE NOVO?! bate gigante, ele cai por cima da câmera, atravessa cinco mundos, um dentro do outro, e chega ao fundo sentado, de braços cruzados, ao lado de cinco riscos na parede. Um brilho pisca no canto, e ele olha.',
+ 'chute':'O Donecker já está inclinado na beira do buraco, com o brilho no rosto. A bota entra pela lateral e acerta, DE NOVO?! bate gigante, ele cai por cima da câmera, atravessa cinco mundos, um dentro do outro, e chega ao fundo sentado, de braços cruzados, ao lado de cinco riscos na parede. Um brilho pisca no canto, e ele olha.',
  'receita':'A pegadinha passo a passo: de cima, como um mapa, com a bota na ponta do pé atrás dele; do outro lado do buraco, com a luva fazendo sinal de vem; e de lado, em câmera lenta, a bota se alongando antes do chute.',
  'nome-dele':'A ficha: a bota de frente, com a placa PATCHES pendurada. O calendário corre para trás até 2008, e ela cresce, peça por peça, até virar o pé de um robô.',
  'robo-medroso':'O Donecker entre prédios quebrados. Um tiro leva o chapéu, que volta girando para a cabeça. Lá longe, só o cano e o pé do robô para fora do prédio. Ele dá um passo, e o robô ergue a bandeirinha e vai embora de fininho.',
  'duas-setas':'Um castelo em corte, com duas setas TESOURO iguais. Na primeira o chão abre e a luva fica com a mochila. Na segunda, também, e o chapéu dele fica no ar mais um instante.',
  'confiavel':'No escuro só existe a luz da lanterna. A bota entra nela, usa a placa CONFIÁVEL, faz uma reverência, sai, e volta por trás para o chute. Corta: ela abre a lojinha, e o Donecker, todo enfaixado, faz a conta.',
  'carimbo':'A bota passa atrás dele sem ser vista. Na parede iluminada, a sombra do diretor tira a bota da gaveta. Depois a lista: cada jogo ganha o carimbo da bota, com o mesmo sininho do brilho.',
- 'aranha-de-bota':'Oito patas saem da janela, cada uma calçada com uma bota surrada. Ele acena, a cabeça só aparece como sombra, e o aceno dele fica no ar.',
+ 'aranha':'Oito patas saem da janela, cada uma calçada com uma bota surrada. Ele acena, a cabeça só aparece como sombra, e o aceno dele fica no ar.',
  'armadura-roubada':'O cavaleiro de armadura redonda faz pose, e a câmera desce: ele usa duas botas surradas. No poço, uma mão pelada pede ajuda e puxa o balde para se cobrir.',
  'bandeira':'A bota ataca, ele apara. Quando ele levanta a espada, sai de dentro do cano uma bandeirinha branca que treme.',
  'sem-carimbo':'Três caixas na estante, e só duas com carimbo. Ele puxa a do meio, olha pelo vão, e vê a sombra da cadeira do diretor, vazia, com a caneta rolando na mesa.',
- 'sombra-da-bota':'Quatro peças de quebra-cabeça se encaixam. A sombra do diretor acena, aponta o brilho e chuta com a sombra da bota. A sombra da bota vira a dele, a placa SÓ TEORIA DE FÃ cai, e no fim ele fica no meio de todas as armadilhas, com a sombra enorme de caneta na mão.',
+ 'sombra-de-capuz':'Quatro peças de quebra-cabeça se encaixam. A sombra do diretor acena, aponta o brilho e chuta com a sombra da bota. A sombra da bota vira a dele, a placa SÓ TEORIA DE FÃ cai, e no fim ele fica no meio de todas as armadilhas, com a sombra enorme de caneta na mão.',
  'sem-memoria':'A cena `nome` com a bota nas mãos do encapuzado: a cor volta e some. Depois, um cavaleiro de elmo fechado, com a bota no pé, estende a mão para o Donecker dentro do buraco, e ajuda mesmo.',
  'ultimo-chute':'Pôr do sol de cinzas. Ele já sabe, fecha os olhos e abre os braços. A bota encosta duas vezes nas costas dele e empurra. Ele cai em pé num caminho que se acende, e ela dá tchau lá de cima.',
  'na-beira':'Os dois sentados na beira, balançando os pés. Ele oferece a caneca, a bota agradece com uma reverência, e os dois se inclinam juntos para o brilho.',
  'perdoou':'Ele pergunta, com a bota tremendo do lado. As placas PERDOEI e NÃO PERDOEI caem, o brilho pisca no rodapé, ele se inclina, e a ponta da bota aparece na lateral: emenda no gancho.'}
 MOMENTO={
- 'bota':dict(outros='corte: o fundo do buraco',cinco='os cinco riscos se acendem',nunca='o brilho pisca',jogos='os cinco riscos acesos',você='ele volta a olhar para a câmera'),
+ 'chute':dict(outros='corte: o fundo do buraco',cinco='os cinco riscos se acendem',nunca='o brilho pisca',jogos='os cinco riscos acesos',você='ele volta a olhar para a câmera'),
  'receita':dict(você='corte: do outro lado do buraco',brilho='o brilho aparece',do='a luva entra chamando',você_1='corte: de lado, em câmera lenta',bota='a bota vem',buraco='ele olha para baixo, e a bota passa atrás',embaixo='ele inclina a cabeça',sujeito='ele olha para a luva',diz='volta a olhar para o brilho',pode='a luva aponta para o buraco',olhar='os olhos dele brilham',amigo='ele se inclina'),
  'nome-dele':dict(patches='a placa cai',apronta='corte: o calendário',oito='2008',só='corte: a bota cresce',robô='os olhos do robô acendem',começo='a bota cresce',ele_1='cresce mais',pilotava='vira a perna do robô'),
  'robo-medroso':dict(atirava='o tiro leva o chapéu',lá='corte: lá longe',se='ele dá um passo',desistia='corte: a bandeirinha',embora='o robô vai embora',longe='a câmera termina de chegar perto',escondido='o robô se encolhe atrás do prédio',apertava='o robô aparece tremendo'),
  'duas-setas':dict(sem='o primeiro chão abre',ele='ele pula para fora',mortais='o segundo chão abre',cair='o chapéu cai',mesmo='a luva abre a mochila',leva='ele acha a segunda seta',duas='vira para a seta',olho='a luva espera pelo chapéu'),
  'confiavel':dict(patches='a bota entra na luz',confiável_1='a placa e a reverência',chuta='o chute',depois='corte: a lojinha',confiável='a bota faz a reverência',ele='a bota sai da luz',abre='a luva põe a bota no balcão',lojinha='a placa cai',vende='a câmera chega perto da etiqueta',nada='ele olha para a câmera'),
  'carimbo':dict(o='corte: a sombra',gosta='a bota sai da gaveta',decidiu='corte: a lista',tudo='carimbo 1',fizer='carimbo 2',frente='carimbo 3',patches='carimbo 4',volta='a bota pousa na mesa',personagens='a bota dá pulinhos',favoritos='a sombra faz carinho na bota'),
- 'aranha-de-bota':dict(aranha='as patas saem da janela',ninguém='corte: o rosto dele',virou='a janela abre'),
+ 'aranha':dict(aranha='as patas saem da janela',ninguém='corte: o rosto dele',virou='a janela abre'),
  'armadura-roubada':dict(cavaleiro='corte: a pose',deixou='a câmera vai para o poço',pelado='a mão puxa o balde',fundo='corte: os dois',roubou='corte: as botas embaixo da armadura',gente='a armadura faz uma reverência',coitado='a mão sai do poço',poço='ele olha para a armadura, que assobia'),
  'bandeira':dict(ataca='o golpe',quando='ele levanta a espada',implora='corte: a bandeirinha',perdendo='a bota recua',perdão='ele abaixa a espada'),
  'sem-carimbo':dict(três='carimbo',segundo='corte: ele puxa a caixa',foi='corte: a cadeira vazia',não='a luz baixa',souls='o segundo carimbo',faltou='a câmera chega na caixa do meio',sabe='ele vira a caixa',quê='ele olha para cima',miyazaki='só o som: a caneta cai'),
- 'sombra-da-bota':dict(peças='o quebra-cabeça se encaixa',um='corte: a sombra acena',mostra='o brilho aparece',joga='o chute',será='corte: a sombra da bota',próprio='a sombra vira a dele',teoria='a placa cai',mas='corte: a masmorra',colocou='o machado',todas='os espinhos',outras='as flechas',armadilhas='a pedra',que='ele se vira',só='ele sai do buraco para ver',quem='a sombra enorme se acende'),
+ 'sombra-de-capuz':dict(peças='o quebra-cabeça se encaixa',um='corte: a sombra acena',mostra='o brilho aparece',joga='o chute',será='corte: a sombra da bota',próprio='a sombra vira a dele',teoria='a placa cai',mas='corte: a masmorra',colocou='o machado',todas='os espinhos',outras='as flechas',armadilhas='a pedra',que='ele se vira',só='ele sai do buraco para ver',quem='a sombra enorme se acende'),
  'sem-memoria':dict(em='a cor volta',perde='a cor some',vira='corte: o cavaleiro',quem='corte: a mão estendida',ajuda='ele puxa',não='ele coça o elmo'),
  'ultimo-chute':dict(só='corte: de lado',joga='o empurrão',caminho='corte: ele cai em pé',certo='as lanternas se acendem'),
  'na-beira':dict(conhece='a caneca chega',truque='a reverência',olhar='os dois se inclinam',brilho='o brilho pisca',todo='ele oferece a caneca',lá='começam a se inclinar'),
  'perdoou':dict(acabou='ele aponta para a bota',escreve='aponta para baixo',perdoei='a primeira placa',não='a segunda placa',ah='o brilho pisca',tem='corte: o quadro do gancho',perdoou='ele abre os braços',olha='ele percebe o brilho',ali_1='o rosto dele se abre',brilhando='ele termina de se inclinar')}
 def _ev_bota(d):
-    e=em_('bota');c=e('outros')-.10;og=e('nunca')+.10
+    e=em_('chute');c=e('outros')-.10;og=e('nunca')+.10
     return [('3d/sininho',0,.62,1.1),('3d/bota_pisa',.62,.55),('whoosh',HIT-.24,.60),('impact',HIT,1.15),('3d/batida',HIT,.85),('3d/petalas_',HIT+.05,.30,.7),('3d/vento',1.45,.62,2.2)]+[('whoosh',2.02+.306*i,.46) for i in range(5)]+[('3d/batida',c,.95),('3d/tomba',c+.02,.40,1.2)]+[('3d/toc',e('cinco')-.05+.085*i,.42) for i in range(5)]+[('3d/sininho',og,.62)]
 def _ev_receita(d):
     e=em_('receita');b=e('você')-.12;c=e('do')-.10;dd=e('você',1)-.12;b0=e('bota')-.10
@@ -887,7 +887,7 @@ def _ev_carimbo(d):
     e=em_('carimbo');a=e('o')-.10;g=e('gosta')-.05
     T_=[e('tudo')+.02,e('fizer')+.04,e('frente')+.04,e('patches')+.02];return [('3d/bota_pisa',.25+.42*i,.42) for i in range(4)]+[('3d/liga',a+.02,.45,1.),('3d/arrasta',g-.15,.50,.6),('3d/bota_pisa',e('volta')+.35,.75)]+[('3d/bota_pisa',e('personagens')+.30+.385*i,.40) for i in range(2)]+[('3d/petalas_',e('favoritos')-.1,.30,.6),('3d/pagina',e('decidiu')-.12,.70),('3d/pagina',e('decidiu')+.30,.35)]+[x for h in T_ for x in(('3d/carimbo',h,1.),('3d/sininho',h+.05,.42,1.3))]
 def _ev_aranha(d):
-    e=em_('aranha-de-bota');ar=e('aranha')-.06
+    e=em_('aranha');ar=e('aranha')-.06
     return [('3d/grilos',0,.22,2.6),('3d/porta',e('virou')-.10,.45,.6),('3d/toc',e('virou')-.05,.80),('riser',ar-.55,.32,.6)]+[('3d/bota_pisa',ar+.08+.07*i,.62) for i in range(8)]+[('3d/passo_gigante',ar+.50,.55,1.4),('3d/rosnado',ar+.75,.26,1.1),('whoosh',e('ninguém')-.20,.35),('3d/duvida',e('ninguém')+.35,.40)]+[('3d/bota_pisa',e('ninguém')+.5+.28*i,.35) for i in range(3)]
 def _ev_armadura(d):
     e=em_('armadura-roubada')
@@ -899,7 +899,7 @@ def _ev_sem(d):
     e=em_('sem-carimbo');a=e('segundo')-.16;b=e('foi')-.34;nd=e('não')-.05
     return [x for h in(e('três')-.02,e('souls')+.02) for x in(('3d/carimbo',h,.95),('3d/sininho',h+.05,.42,1.3))]+[('3d/duvida',e('faltou')-.02,.42),('3d/arrasta',a+.08,.55,.45),('3d/pagina',e('sabe')-.05,.40),('3d/tique',e('quê')-.08,.40),('whoosh',b,.28),('3d/porta',b+.10,.20,1.1),('3d/toc',e('miyazaki')-.45,.22),('3d/desliga',nd,.70),('3d/grilos',nd+.25,.24)]
 def _ev_sombra(d):
-    e=em_('sombra-da-bota');j=e('joga')+.06;pr=e('próprio')-.05;te=e('teoria')-.04;h=[e('colocou')+.05,e('todas')+.05,e('outras'),e('armadilhas')+.12]
+    e=em_('sombra-de-capuz');j=e('joga')+.06;pr=e('próprio')-.05;te=e('teoria')-.04;h=[e('colocou')+.05,e('todas')+.05,e('outras'),e('armadilhas')+.12]
     return [('3d/petalas_',.05,.35,1.1),('3d/toc',e('peças'),1.),('3d/monta',e('peças'),.40,.5),('3d/liga',e('um')-.10,.45,.9),('3d/sininho',e('mostra')-.02,.66),('3d/pe_descalco',e('mostra')+.40,.40),('3d/pe_descalco',e('mostra')+.66,.40),('whoosh',j-.22,.55),('impact',j,1.05),('3d/batida',j,.75),('3d/tomba',j+.60,.55,1.),('3d/liga',e('será')-.16,.40,.9),('3d/bota_pisa',e('será')+.10,.45),('3d/fumaca_',pr-.08,.55,.7),('3d/golpe_luz',pr+.10,.36,1.1),
         ('3d/pe_descalco',e('só')-.15,.35),('3d/corrente',te-.05,.35,.6),('3d/toc',te,.90),('3d/desliga',e('mas')-.14,.50),('3d/liga',e('quem')-.12,.50,.8),('whoosh',h[0]-.25,.55),('blade',h[0]-.02,.40),('whoosh',h[0]+.62,.40),('blade',h[1],.80),('3d/monta',h[1],.40,.4)]+[('3d/flecha',h[2]-.14+x,.55,.8) for x in(0,.12,.24)]+[('3d/batida',h[3],1.),('3d/passo_gigante',h[3],.75),('impact',h[3],.60),('3d/pedra_cai',h[3]+.25,.35,1.1)]
 def _ev_memoria(d):
@@ -912,14 +912,14 @@ def _ev_beira(d):
     e=em_('na-beira');return [('3d/vento',0,.18,6.5),('3d/toc',e('conhece')+.10,.50),('3d/arrasta',e('todo')-.35,.16,.4),('3d/bota_pisa',e('truque')+.10,.50),('3d/petalas_',e('olhar')-.05,.24,.5),('3d/sininho',e('brilho')-.02,.66)]
 def _ev_perdoou(d):
     e=em_('perdoou');return [('3d/lata_treme',e('acabou')-.02,.30,.9),('whoosh',e('acabou')-.08,.24)]+[('3d/bota_pisa',e('escreve')-.22+.15*i,.45) for i in range(3)]+[('3d/toc',e('escreve')+.05,.30),('3d/corrente',e('perdoei')-.10,.30,.5),('3d/toc',e('perdoei')-.03,1.),('3d/corrente',e('não')-.02,.30,.5),('3d/toc',e('não')+.05,1.),('3d/sininho',e('ah')-.06,.70),('3d/duvida',e('olha')+.05,.26,.5),('3d/sininho',e('tem')-.15,.50),('3d/bota_pisa',d-1.02,.55),('3d/sininho',d-1.25,.35)]
-EV={'bota':_ev_bota,'receita':_ev_receita,'nome-dele':_ev_nome,'robo-medroso':_ev_robo,'duas-setas':_ev_setas,'confiavel':_ev_confiavel,'carimbo':_ev_carimbo,'aranha-de-bota':_ev_aranha,'armadura-roubada':_ev_armadura,'bandeira':_ev_bandeira,'sem-carimbo':_ev_sem,'sombra-da-bota':_ev_sombra,'sem-memoria':_ev_memoria,'ultimo-chute':_ev_ultimo,'na-beira':_ev_beira,'perdoou':_ev_perdoou}
+EV={'chute':_ev_bota,'receita':_ev_receita,'nome-dele':_ev_nome,'robo-medroso':_ev_robo,'duas-setas':_ev_setas,'confiavel':_ev_confiavel,'carimbo':_ev_carimbo,'aranha':_ev_aranha,'armadura-roubada':_ev_armadura,'bandeira':_ev_bandeira,'sem-carimbo':_ev_sem,'sombra-de-capuz':_ev_sombra,'sem-memoria':_ev_memoria,'ultimo-chute':_ev_ultimo,'na-beira':_ev_beira,'perdoou':_ev_perdoou}
 CORTE=.3
 def curvas(S,tot):
     """a trilha se cala logo antes de cada chute; na virada da bota sem memoria ate a beira, so o piano"""
     a=lambda c,*k:S[c][0]+em(c,*k);f=lambda c:S[c][0];z=lambda c:sum(S[c]);mudo=lambda h,v,w:[(h-.30,v),(h-.10,.02),(h+.05,.02),(h+.35,w)]
-    tr=[(0,.40),(HIT-.25,.40),(HIT-.08,.05),(HIT+.02,.62),(3.4,.70),(3.55,.16),(z('bota'),.18),(a('receita','brilho'),.22),(a('receita','bota')-.3,.30),(z('receita')-.12,.04),(f('nome-dele')+.2,.20),(a('nome-dele','oito'),.36),(a('nome-dele','pilotava'),.44),(z('nome-dele'),.24),*mudo(a('robo-medroso','atirava')+.02,.26,.34),(a('robo-medroso','lá'),.18),(z('robo-medroso'),.16)]
-    tr+=[(f('duas-setas')+.3,.22),*mudo(a('duas-setas','sem'),.24,.10),(a('duas-setas','ele')-.3,.22),*mudo(a('duas-setas','mortais'),.24,.06),(z('duas-setas'),.08),(f('confiavel')+.5,.10),(a('confiavel','confiável',1),.14),*mudo(a('confiavel','chuta')+.18,.14,.14),(a('confiavel','depois'),.24),(a('confiavel','nada'),.12),(z('confiavel'),.10),(f('carimbo')+.4,.14),(a('carimbo','o'),.20),(a('carimbo','decidiu'),.26),(z('carimbo'),.32),(f('aranha-de-bota')+.3,.12),(a('aranha-de-bota','aranha')-.1,.10),(a('aranha-de-bota','aranha')+.1,.52),(a('aranha-de-bota','ninguém')-.2,.38),(z('aranha-de-bota'),.08)]
-    tr+=[(f('armadura-roubada')+.4,.20),(a('armadura-roubada','deixou'),.24),(z('armadura-roubada'),.10),(f('bandeira')+.2,.36),(a('bandeira','ataca'),.46),(a('bandeira','implora')-.25,.42),(a('bandeira','implora')-.08,.03),(z('bandeira'),.05),(f('sem-carimbo')+.3,.18),(a('sem-carimbo','foi'),.16),(a('sem-carimbo','não')-.05,.14),(a('sem-carimbo','não')+.05,.0),(f('sombra-da-bota'),.05),(a('sombra-da-bota','peças'),.24),(a('sombra-da-bota','mostra'),.18),*mudo(a('sombra-da-bota','joga')+.06,.20,.30),(a('sombra-da-bota','será'),.16),(a('sombra-da-bota','próprio'),.34),(a('sombra-da-bota','teoria')-.1,.24),(a('sombra-da-bota','teoria')+.1,.05),(a('sombra-da-bota','mas'),.08),(a('sombra-da-bota','quem'),.40),(a('sombra-da-bota','armadilhas')+.12,.62),(z('sombra-da-bota')-.1,.10),(f('sem-memoria')+.6,.0),(z('na-beira')-.1,.0)]
+    tr=[(0,.40),(HIT-.25,.40),(HIT-.08,.05),(HIT+.02,.62),(3.4,.70),(3.55,.16),(z('chute'),.18),(a('receita','brilho'),.22),(a('receita','bota')-.3,.30),(z('receita')-.12,.04),(f('nome-dele')+.2,.20),(a('nome-dele','oito'),.36),(a('nome-dele','pilotava'),.44),(z('nome-dele'),.24),*mudo(a('robo-medroso','atirava')+.02,.26,.34),(a('robo-medroso','lá'),.18),(z('robo-medroso'),.16)]
+    tr+=[(f('duas-setas')+.3,.22),*mudo(a('duas-setas','sem'),.24,.10),(a('duas-setas','ele')-.3,.22),*mudo(a('duas-setas','mortais'),.24,.06),(z('duas-setas'),.08),(f('confiavel')+.5,.10),(a('confiavel','confiável',1),.14),*mudo(a('confiavel','chuta')+.18,.14,.14),(a('confiavel','depois'),.24),(a('confiavel','nada'),.12),(z('confiavel'),.10),(f('carimbo')+.4,.14),(a('carimbo','o'),.20),(a('carimbo','decidiu'),.26),(z('carimbo'),.32),(f('aranha')+.3,.12),(a('aranha','aranha')-.1,.10),(a('aranha','aranha')+.1,.52),(a('aranha','ninguém')-.2,.38),(z('aranha'),.08)]
+    tr+=[(f('armadura-roubada')+.4,.20),(a('armadura-roubada','deixou'),.24),(z('armadura-roubada'),.10),(f('bandeira')+.2,.36),(a('bandeira','ataca'),.46),(a('bandeira','implora')-.25,.42),(a('bandeira','implora')-.08,.03),(z('bandeira'),.05),(f('sem-carimbo')+.3,.18),(a('sem-carimbo','foi'),.16),(a('sem-carimbo','não')-.05,.14),(a('sem-carimbo','não')+.05,.0),(f('sombra-de-capuz'),.05),(a('sombra-de-capuz','peças'),.24),(a('sombra-de-capuz','mostra'),.18),*mudo(a('sombra-de-capuz','joga')+.06,.20,.30),(a('sombra-de-capuz','será'),.16),(a('sombra-de-capuz','próprio'),.34),(a('sombra-de-capuz','teoria')-.1,.24),(a('sombra-de-capuz','teoria')+.1,.05),(a('sombra-de-capuz','mas'),.08),(a('sombra-de-capuz','quem'),.40),(a('sombra-de-capuz','armadilhas')+.12,.62),(z('sombra-de-capuz')-.1,.10),(f('sem-memoria')+.6,.0),(z('na-beira')-.1,.0)]
     tr+=[(f('perdoou')+.5,.16),(a('perdoou','ah')-.2,.20),(a('perdoou','ah'),.08),(a('perdoou','tem'),.24),(tot-.04,.40)]
     fo=[(0,0),(a('sem-memoria','em')-.5,0),(a('sem-memoria','em'),.30),(a('sem-memoria','perde')-.2,.30),(a('sem-memoria','perde'),0),(tot,0)]
     return sorted(tr,key=lambda p:p[0]),fo,[(f('sem-memoria')+.3,f('sem-memoria')+14.6,.36),(f('ultimo-chute')+S['ultimo-chute'][1]-.15,z('na-beira')+.4,.44)],.03
