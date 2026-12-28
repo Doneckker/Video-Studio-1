@@ -15,6 +15,11 @@ def _remendo(m,o,R,w,h,cor):
     for s in(-1,1):
         for i in range(3):
             a=(i-1)*.62;box(m,V(*o)+R@V(a*w*.5,s*h*.5,.045),(.05,.17,.035),'x',l,R@rot('z',12*s));box(m,V(*o)+R@V(s*w*.5,a*h*.5,.045),(.17,.05,.035),'x',l,R@rot('z',-10*s))
+def _calcanhar(m,c,w=1.):
+    """fecha o calcanhar da bota: o couro desce reto do cano ate a sola. Sem isto a curva do pe acaba antes e a sola sobra atras"""
+    NV=[(.165,.505,-.655,.96),(.42,.555,-.690,.90),(.78,.575,-.675,.96),(1.10,.560,-.630,1.0),(1.34,.500,-.535,1.0)];n=12;A=[-122+244*i/n for i in range(n+1)];zc=.30
+    G=[[V(rx*w*math.sin(math.radians(a)),y,zc-(zc-zb)*(math.cos(math.radians(a)) if abs(a)<90 else .55*math.cos(math.radians(a)))) for a in A] for y,rx,zb,_ in NV]
+    for k in range(len(G)-1): [m.quad(G[k][i+1],G[k][i],G[k+1][i],G[k+1][i+1],c*NV[k][3]*(1.04 if i%2 else .97),'x',v=.03) for i in range(n)]
 @unico
 def _bota():
     m=M();r=don.rng;c=srgb(COURO);n=14;G_=[]
@@ -31,11 +36,12 @@ def _bota():
     # sola, salto e tachas
     so=srgb(SOLA);bo=[(0,2.16),(.34,2.02),(.62,1.62),(.68,1.18),(.58,.55),(.50,.10),(.54,-.35),(.40,-.66),(0,-.74)];P=[V(x,0,z) for x,z in bo]+[V(-x,0,z) for x,z in bo[-2:0:-1]]
     for i in range(len(P)): a,b=P[i],P[(i+1)%len(P)];m.quad(a,b,b+V(0,.19,0),a+V(0,.19,0),so*1.3,'x');m.tri(V(0,0,.8),b,a,so,'x');m.tri(V(0,.19,.8),a+V(0,.19,0),b+V(0,.19,0),so,'x')
-    box(m,(0,.12,-.36),(1.0,.30,.62),'x',so*1.1,tap=(1.05,1.05));[box(m,(x,-.015,z),(.11,.05,.11),'x',srgb('#c9b48a')) for x,z in((0,1.85),(.32,1.5),(-.32,1.5),(.34,1.05),(-.34,1.05),(0,1.25),(.22,-.3),(-.22,-.3))]
+    [box(m,(x,-.015,z),(.11,.05,.11),'x',srgb('#c9b48a')) for x,z in((0,1.85),(.32,1.5),(-.32,1.5),(.34,1.05),(-.34,1.05),(0,1.25),(.22,-.3),(-.22,-.3))]
     # correia com fivela
     lathe(m,[(1.36,.60),(1.62,.60)],'x',srgb('#3d2517'),(0,0,-.02),seg=14,sz=1.10,cap=(0,0));Rf=rot('y',38);o=Rf@V(0,1.49,.62);[box(m,o+Rf@V(x,y,.05),sz,'x',srgb('#d9a540'),Rf) for x,y,sz in((-.19,0,(.07,.42,.09)),(.19,0,(.07,.42,.09)),(0,.19,(.42,.07,.09)),(0,-.19,(.42,.07,.09)),(.04,0,(.30,.05,.07)))]
     # os remendos, um de cada lado e um no peito do pe: e daqui que vem o nome dele
     _remendo(m,(.60,2.10,.02),rot('y',90)@rot('z',9),.64,.62,'#d08a3c');_remendo(m,(-.59,2.02,.06),rot('y',-90)@rot('z',-12),.60,.68,'#a8402e');_remendo(m,(.10,.93,1.42),rot('x',-82)@rot('z',14),.56,.50,'#5f8272');_remendo(m,(-.52,.62,.78),rot('y',-88)@rot('x',-14),.44,.36,'#d08a3c')
+    _calcanhar(m,c*.86)
     return static(m)
 def _dobra(T,cano=0.,lado=0.,ponta=0.,amassa=0.):
     T=np.array(T,float)
@@ -47,11 +53,11 @@ def _dobra(T,cano=0.,lado=0.,ponta=0.,amassa=0.):
             y,z=T[...,1]-y0,T[...,2]-pz;y,z=y*np.cos(a)-z*np.sin(a),z*np.cos(a)+y*np.sin(a);x=T[...,0];x,y=x*np.cos(b)-y*np.sin(b),y*np.cos(b)+x*np.sin(b);T[...,0]=x;T[...,1]=y0+y;T[...,2]=pz+z
     if amassa: k=1-amassa;T=T*V(k**-.5,k,k**-.5)
     return T
-def bota(o=(0,0,0),yaw=0,s=1.,R=None,cano=0.,lado=0.,ponta=0.,amassa=0.,pv=None,cor=None):
+def bota(o=(0,0,0),yaw=0,s=1.,R=None,cano=0.,lado=0.,ponta=0.,amassa=0.,pv=None,cor=None,malha=None):
     """a bota surrada, sozinha: salto na origem, ponta para +z, 3.4 de altura vezes s. Os gestos dela, em graus:
     cano: + dobra o cano para a frente (cumprimenta, ajoelha), - para tras (toma impulso). lado: + inclina para +x. ponta: levanta a ponta do pe
     amassa: -.3 estica .. .4 encolhe, sem mudar o volume. pv: ponto da bota que fica em o (padrao: o salto; (0,1.6,0) e o tornozelo, para girar no ar)"""
-    T,C,E=_bota()
+    T,C,E=malha or _bota()   # malha: outra bota com o mesmo encaixe (bota_patches() de pecas.py)
     T=_dobra(T,cano,lado,ponta,amassa)
     p=V(0,0,0) if pv is None else V(*pv);q=((T-p)*s)@(rot('y',yaw) if R is None else R).T+V(*o),C,E
     return tint(q,*cor) if cor else q

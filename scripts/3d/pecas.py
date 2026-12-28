@@ -689,3 +689,325 @@ def rota(L,u):
     for (a,p),(b,q) in zip(L,L[1:]):
         if u<b: return mix(p,q,sm((u-a)/(b-a)))
     return np.array(L[-1][1],float)
+# ---- o trapaceiro: personagem pronto, com as juntas, as poses e as maos do Donecker
+_v=lambda *q:np.array(q,float)
+def _semeia(n):   # a semente dos tons de cada peca: trocar o nome aqui muda o visual aprovado
+    def d(f): f.__name__=n;return f
+    return d
+_T_PANO,_T_PANO2,_T_TUNICA,_T_CALCA,_T_PELE,_T_LUVA,_T_SACO='#72744a','#585c3a','#5b4334','#3d3742','#d9a878','#6b4a30','#b98f58'
+_T_SOMB=srgb('#2a1a20')*.55   # o rosto debaixo do capuz
+_T_REM=('#c4452f','#4f8c86','#d8923a')
+# expressoes: a boca aparece sempre, os olhos sao dois brilhos na sombra
+# larg: largura | alto: abertura | sobe: curva do sorriso | torto: canto mais alto | den: dentes | ol: olho aberto | inc: olho malandro (+) ou assustado (-) | bico: assobio
+_CARA_TRAP=dict(larg=.60,alto=.17,sobe=.17,torto=.10,den=1,ol=.62,inc=.30,bico=0,ox=0.,oy=0.)
+CARAS_TRAP={'malandro':dict(larg=.66,alto=.22,sobe=.19),'sorrisao':dict(larg=.72,alto=.30,sobe=.22,torto=.08,ol=.50),'simpatico':dict(larg=.62,alto=.22,sobe=.20,torto=.03,ol=.85,inc=-.05),
+ 'quieto':dict(larg=.46,alto=.02,sobe=.10,torto=.12,den=0,ol=.55),'assobio':dict(larg=.13,alto=.17,sobe=0,torto=0,den=0,ol=.80,inc=-.05,bico=1),
+ 'medo':dict(larg=.55,alto=.20,sobe=-.10,torto=0,ol=1.15,inc=-.38),'triste':dict(larg=.42,alto=.02,sobe=-.13,torto=0,den=0,ol=.75,inc=-.42),
+ 'pedinte':dict(larg=.50,alto=.15,sobe=-.05,torto=.02,ol=1.05,inc=-.48),'perdido':dict(larg=.34,alto=.02,sobe=-.03,torto=0,den=0,ol=.70,inc=-.20),'sereno':dict(larg=.50,alto=.02,sobe=.13,torto=.02,den=0,ol=.55,inc=-.12)}
+def cara_trap(n,**k): d=dict(_CARA_TRAP);d.update(CARAS_TRAP[n] if isinstance(n,str) else n);d.update(k);return d
+def _t_boca(m,e,mj='head'):
+    """sorriso desenhado colado no rosto: contorno, fundo escuro e dentes (um de ouro e um faltando)"""
+    n=13;us=np.linspace(-1,1,n);y0=7.36;w=e['larg'];b=lambda u:y0+e['sobe']*(u*u-.30)+e['torto']*u*(.6+.4*abs(u));k=lambda u:max(0,1-u*u)**(.5 if e['bico'] else .42)
+    cima=[(u*w+.03,b(u)+e['alto']*.42*k(u)+.012) for u in us];baixo=[(u*w+.03,b(u)-e['alto']*.58*k(u)-.012) for u in us]
+    f=lambda A,B,c,ep:[m.quad(*colado([A[i],A[i+1],B[i+1],B[i]],ep),c,mj,v=.0) for i in range(len(A)-1)]
+    o=lambda L,d:[(a+.045*np.sign(u)*(abs(u)>.95),q+d) for (a,q),u in zip(L,us)];f(o(cima,.030),o(baixo,-.030),srgb('#2a1210'),.045)
+    if e['alto']>.06:
+        f(cima,baixo,srgb('#56161a'),.058)
+        if e['den']:
+            meio=[(a,q-(q-r)*.60) for (a,q),(_,r) in zip(cima,baixo)]
+            for i in range(1,n-1):
+                if i==4: continue   # o que falta
+                c=srgb('#f0ae2a') if i==9 else srgb('#f3e6c8')*(.97+.05*(i%2));g=.012;a,b_=cima[i],cima[i+1] if i+1<n else cima[i];p,q=meio[i],meio[i+1];m.quad(*colado([(a[0]+g,a[1]-.01),(b_[0]-g,b_[1]-.01),(q[0]-g,q[1]),(p[0]+g,p[1])],.072),c,mj,v=.0,e=.22 if i==9 else .05)
+def _t_olhos(m,e,brilho_=.9):
+    for s in(-1,1):
+        x,y=s*.44+.03,8.03;w,h=.215,.185*e['ol'];n=10;inc=-s*e['inc']*.42
+        P=[(x+w*math.cos(a)-0*h*math.sin(a),y+h*math.sin(a)+inc*w*math.cos(a)*1.0*(1 if math.sin(a)>0 else .25)) for a in(2*math.pi*i/n for i in range(n))];decal(m,P,srgb('#ffdf8c'),.06,e=brilho_)
+        dx,dy=e['ox']*.11,e['oy']*.08;r=min(.095,h*.80);decal(m,[(x+.02+dx+r*.80*math.cos(a),y+dy+r*math.sin(a)) for a in(2*math.pi*i/8 for i in range(8))],srgb('#2a1712'),.075)
+@unico
+@_semeia('_capuz_p')
+def _t_capuz():
+    """o capuz: abertura alta na frente, barra virada, remendos costurados e a ponta mole caindo para tras. Na escala da cabeca"""
+    from truques import _remendo
+    m=M();c=srgb(_T_PANO);n=15
+    pf=np.array([(0,0,1.),(.13,.27,.955),(.28,.58,.84),(.43,.83,.66),(.58,.97,.46),(.74,1.,.27),(.88,.90,.11),(1.,.66,0.)])
+    def arco(z,w,y0,y1,av=0.,baixo=0.,bico=0.):   # de um lado do queixo ao outro, passando por cima da testa. av: a testa avanca; bico: ponta no alto
+        r=[]
+        for i in range(n): u=-1+2*i/(n-1);x=np.interp(abs(u),pf[:,0],pf[:,1]);y=np.interp(abs(u),pf[:,0],pf[:,2]);r.append(_v(w*math.copysign(x,u),y0+(y1-y0)*y+bico*max(0,1-abs(u)/.2),z+av*y**2.2+baixo*(1-y)**2))
+        return r
+    A=[arco(1.06,1.18,6.58,8.98,.62,-.50),arco(1.14,1.38,6.44,9.34,.62,-.50,.05),arco(.90,1.56,6.34,9.78,.40,-.34,.08),arco(.30,1.64,6.30,10.02,.08,-.12,.08),arco(-.38,1.58,6.34,9.98,0,.06),arco(-1.0,1.34,6.52,9.60,0,.26),arco(-1.42,.92,6.86,8.95,0,.30)]
+    tom=(.62,1.22,1.05,1.0,.93,.86)
+    for k in range(len(A)-1):
+        for i in range(n-1): m.quad(A[k][i],A[k][i+1],A[k+1][i+1],A[k+1][i],c*tom[k]*(1.06 if (i+k)%2 else .96),'head',v=.05)
+    f=_v(0,7.75,-1.78)
+    for i in range(n-1): m.tri(f,A[-1][i+1],A[-1][i],c*.80,'head')
+    m.tri(f,A[-1][0],A[-1][-1],c*.7,'head')
+    D=[arco(1.02,1.11,6.64,8.88,.58,-.50),arco(.10,1.44,6.44,9.62,.10,-.10)]   # o forro, escuro
+    for i in range(n-1): m.quad(D[0][i],D[0][i+1],D[1][i+1],D[1][i],srgb('#241d1c'),'head',v=.03);m.quad(A[0][i],A[0][i+1],D[0][i+1],D[0][i],c*.5,'head',v=.0)
+    # a ponta: um cone mole que sai do alto e cai para tras, com um no no fim
+    C=[(_v(0,9.50,-.55),_v(0,.55,-1.),.98,.62),(_v(0,9.72,-1.35),_v(0,-.15,-1.),.66,.52),(_v(.12,9.42,-2.05),_v(0,-.9,-.8),.42,.38),(_v(.28,8.80,-2.42),_v(0,-1.,-.25),.25,.25),(_v(.38,8.20,-2.52),_v(0,-1,0),.13,.13)];G_=[]
+    for o,d,rx,ry in C: R=align(_v(0,1,0),d);G_.append([o+R@_v(rx*math.sin(a),0,-ry*math.cos(a)) for a in(2*math.pi*i/9 for i in range(9))])
+    for k in range(len(G_)-1):
+        for i in range(9): m.quad(G_[k][i],G_[k][(i+1)%9],G_[k+1][(i+1)%9],G_[k+1][i],c*(.98-.07*k),'hat',v=.07)
+    lathe(m,[(-.16,.05),(-.10,.20),(.10,.20),(.16,.05)],'hat',srgb(_T_REM[2]),(.40,8.10,-2.53),seg=6)
+    # remendos: um grande na testa, um do lado e um atras
+    def rem(i,k,w,h,cor,g=0,u=.5,v=.5):
+        a,b_,d,e_=A[k][i],A[k][i+1],A[k+1][i+1],A[k+1][i];p=(a*(1-u)+b_*u)*(1-v)+(e_*(1-u)+d*u)*v;x=(b_-a)+(d-e_);x/=np.linalg.norm(x);z=np.cross(x,(e_-a)+(d-b_));z/=np.linalg.norm(z);z=z if z@(p-_v(0,8,0))>0 else -z;y=np.cross(z,x);R=np.stack([x,y,z],1)@rot('z',g)
+        if np.linalg.det(R)<0: R[:,0]*=-1
+        n0=len(m.t);_remendo(m,p+z*.035,R,w,h,cor);m.j[n0:]=['head']*(len(m.t)-n0)
+    rem(8,2,.86,.80,_T_REM[0],8,.6,.2);rem(3,3,.74,.70,_T_REM[1],-10,.3,.3);rem(11,3,.66,.72,_T_REM[2],12,.4,.4);rem(6,5,.8,.7,_T_REM[1],5)
+    return m
+def _t_escala(T,j): k=np.isin(j,['head','hat']);pv=_v(0,6.95,0);T[k]=(T[k]-pv)*1.14+pv;return T
+@unico
+@_semeia('_corpo_p')
+def _t_corpo():
+    from truques import _remendo,LINHA
+    from bichos import elipsoide
+    m=M();pe,t1,t2,ca=srgb(_T_PELE),srgb(_T_TUNICA),srgb(_T_PANO),srgb(_T_CALCA);sp=lambda v,p:math.copysign(abs(v)**p,v)
+    # cabeca: a sombra do capuz termina numa linha certa, logo acima da boca
+    ns=30;e0=lambda b:-7-50*min(1,(abs(math.degrees(math.atan2(math.sin(b),math.cos(b))))/68)**2.3);hp=lambda a,b:HC+HR*_v(sp(math.cos(a),.87)*sp(math.sin(b),.87),sp(math.sin(a),.87),sp(math.cos(a),.87)*sp(math.cos(b),.87));G_=[]
+    for i in range(ns): b=2*math.pi*i/ns;e=e0(b);G_.append([hp(math.radians(a),b) for a in [*np.linspace(-90,e-7,7),e,*np.linspace(e,90,8)[1:]]])
+    for i in range(ns):
+        q=(i+1)%ns
+        for k in range(len(G_[0])-1): m.quad(G_[i][k],G_[q][k],G_[q][k+1],G_[i][k+1],pe if k<6 else pe*.38 if k==6 else _T_SOMB,'head',v=.012 if k<6 else 0)
+    lathe(m,[(6.0,.42),(7.2,.44)],'head',pe*.8,seg=8)
+    z0=fz(0,7.8);b0=[_v(-.17,7.60,fz(.17,7.6)-.03),_v(.17,7.60,fz(.17,7.6)-.03),_v(0,8.10,z0-.05)];pt=_v(.02,7.56,z0+.62);md=_v(.03,7.86,z0+.40)   # narigao de gancho, que sai da sombra
+    for a,b_,d,k in((b0[0],b0[2],md,.10),(b0[2],b0[1],md,.13),(b0[0],md,pt,.80),(md,b0[1],pt,.95),(b0[0],pt,b0[1],.58)): m.tri(a,b_,d,pe*k,'head')
+    elipsoide(m,(.01,6.93,.74),(.36,.17,.25),'head',pe*.93,5,9)   # queixo
+    for x,y in((-.30,7.06),(-.12,7.00),(.10,7.01),(.28,7.07),(.0,7.10),(-.45,7.17),(.44,7.18)): decal(m,[(x-.022,y),(x+.022,y),(x+.012,y+.07),(x-.012,y+.07)],srgb('#6d4a36'),.03)   # barba rala
+    # tronco magro, com a tunica rasgada
+    lathe(m,[(4.45,.62),(4.95,.60),(5.7,.76),(6.3,.80),(6.70,.46)],'spine',t1,seg=10,sz=.80)
+    for s in(-1,1): m.quad(_v(s*.06,6.4,.70),_v(s*.34,6.4,.64),_v(s*.26,4.8,.56),_v(s*.05,4.8,.58),t1*1.35,'spine')
+    [box(m,(0,5.0+.34*i,.63+.02*i),(.26,.045,.05),'spine',srgb(LINHA),rot('z',(-1)**i*20)) for i in range(4)]
+    n0=len(m.t);_remendo(m,(-.44,5.28,.58),rot('y',-26)@rot('z',8),.42,.46,_T_REM[2]);m.j[n0:]=['spine']*(len(m.t)-n0)
+    for i in range(11):   # barra da tunica
+        a,b_=2*math.pi*i/11,2*math.pi*(i+1)/11;P=lambda r,h,a:_v(r*math.sin(a),h,.84*r*math.cos(a));l=3.05-.42*(i%2)-.16*(i%3);m.quad(P(.66,4.62,a),P(.66,4.62,b_),P(1.02,3.45,b_),P(1.02,3.45,a),t1*(.92 if i%2 else 1.08),'hips');m.tri(P(1.02,3.45,a),P(1.02,3.45,b_),P(1.06,l,(a+b_)/2),t1*.85,'hips')
+    lathe(m,[(4.40,.70),(4.52,.76),(4.66,.70)],'spine',srgb('#c7a468'),seg=11,sz=.86,cap=(0,0));[box(m,(.30+dx,4.52-l/2,.62),(.07,l,.07),'hips',srgb('#c7a468'),rot('z',g)) for dx,l,g in((0,.62,8),(.13,.48,-9))]   # cinto de corda
+    lathe(m,[(-.34,.16),(-.26,.30),(.04,.27),(.12,.14),(.20,.20)],'hips',srgb('#8a5a34'),(-.62,4.22,.56),rot('x',-6),seg=7)   # bolsinha
+    lathe(m,[(3.75,.72),(4.55,.64)],'hips',ca,seg=9,sz=.84)
+    # a mantilha do capuz, com a barra em bicos
+    nm=len(m.t)
+    n=16;R0=[(6.98,.86,.10),(6.66,1.28,.04),(6.22,1.56,.0),(5.86,1.66,.0)]
+    P=lambda k,i:(lambda a:_v(R0[k][1]*math.sin(a),R0[k][0]-(.0 if k<3 else .16*(i%2))+.10*math.cos(a)*(-1 if k>1 else 0),.80*R0[k][1]*math.cos(a)+R0[k][2]))(2*math.pi*(i%n)/n)
+    for k in range(3):
+        for i in range(n): m.quad(P(k,i),P(k,i+1),P(k+1,i+1),P(k+1,i),t2*(1.02 if (i+k)%2 else .90)*(1-.05*k),'spine',v=.05)
+    for i in range(n): a,b_=P(3,i),P(3,i+1);m.tri(a,b_,(a+b_)/2*_v(1.03,1,1.03)-_v(0,.32+.17*((i*7)%3),0),t2*(.86 if i%2 else .98),'spine')
+    for x,y,z,g,w,h,co in((.86,6.14,.98,40,.48,.46,_T_REM[2]),(-.80,6.06,1.04,-36,.46,.50,_T_REM[1]),(-1.10,6.12,-.70,-128,.55,.46,_T_REM[0])): n0=len(m.t);_remendo(m,(x,y,z),rot('y',g)@rot('x',-14)@rot('z',7),w,h,co);m.j[n0:]=['spine']*(len(m.t)-n0)
+    m.j[nm:]=['manto']*(len(m.t)-nm)
+    spike(m,(.10,6.62,1.10),(.10,6.62,1.26),.20,'spine',srgb('#e0b04a'),6,1);lathe(m,[(0,.17),(.06,.17),(.09,.08)],'spine',srgb('#e0b04a'),(.10,6.62,1.10),rot('x',84),seg=8)   # broche roubado
+    # bracos finos, com o cotovelo coberto; luvas de couro
+    for s,N in((-1,'R'),(1,'L')):
+        Rz=rot('z',s*13);S=_v(s*1.12,6.3,0);at=lambda q:S+Rz@_v(0,-q,0);ma=srgb(_T_PANO2)
+        lathe(m,[(-1.24,.27),(-.6,.31),(-.05,.36),(.18,.18)],'arm'+N,ma,S,Rz,seg=8);elipsoide(m,at(1.16),(.29,.27,.29),'fore'+N,ma*.92,4,8);lathe(m,[(-.86,.31),(-.3,.27),(.02,.27)],'fore'+N,ma,at(1.16),Rz,seg=8)
+        n0=len(m.t);_remendo(m,at(1.16)+_v(0,0,-.27),rot('y',180),.36,.38,_T_REM[0] if s<0 else _T_REM[2]);m.j[n0:]=['fore'+N]*(len(m.t)-n0)
+        lathe(m,[(-1.24,.27),(-1.02,.31),(-.72,.44),(-.70,.38)],'fore'+N,srgb(_T_LUVA)*1.15,at(1.16),Rz,seg=9,cap=(1,0));lathe(m,[(-1.08,.315),(-.98,.335)],'fore'+N,srgb('#d9a540'),at(1.16),Rz,seg=9,cap=(0,0))
+        for _ in range(12): box(m,(0,0,0),(1,1,1),'hand'+N,srgb(_T_LUVA))
+        x=s*.52;lathe(m,[(2.35,.36),(2.75,.44),(3.4,.42),(4.40,.38)],'thigh'+N,ca,(x,0,0),seg=8)
+        lathe(m,[(1.9,.42),(2.45,.47),(2.80,.40)],'shin'+N,ca*1.1,(s*.62,0,0),seg=8)
+        n0=len(m.t);_remendo(m,(s*.55,3.12,.40),rot('x',-4)@rot('z',s*9),.42,.42,_T_REM[1] if s<0 else _T_REM[0]);m.j[n0:]=['thigh'+N]*(len(m.t)-n0)
+    T=np.array(m.t);j=np.array(m.j);h=_t_capuz();T=np.concatenate([T,np.array(h.t)]);C=np.concatenate([np.array(m.c),np.array(h.c)]);j=np.r_[j,np.array(h.j)];E=np.zeros(len(T));return _t_escala(T,j),C,E,j
+@unico
+@_semeia('_saco')
+def saco_trap():
+    """a sacola de coisa roubada, na escala do peito dele: pano gordo com remendo, corda na boca e o que nao coube saindo por cima"""
+    from truques import _remendo
+    m=M();c=srgb(_T_SACO);n=12;pf=[(-1.75,.35),(-1.62,.95),(-1.0,1.38),(-.2,1.45),(.55,1.16),(1.05,.62),(1.22,.44),(1.40,.62),(1.62,.86)];g=np.random.default_rng(5);G_=[[_v(r*math.sin(a)*(1+g.uniform(-.05,.05)),y+g.uniform(-.05,.05),.88*r*math.cos(a)*(1+g.uniform(-.05,.05))) for a in(2*math.pi*(i+.5*(k%2))/n for i in range(n))] for k,(y,r) in enumerate(pf)]
+    for k in range(len(pf)-1):
+        for i in range(n): m.quad(G_[k][i],G_[k][(i+1)%n],G_[k+1][(i+1)%n],G_[k+1][i],c*(1.06 if k>5 else .98),'x',v=.08)
+    for i in range(n): m.tri(_v(0,-1.8,0),G_[0][(i+1)%n],G_[0][i],c*.7,'x');m.tri(_v(0,1.35,0),G_[-1][i],G_[-1][(i+1)%n],srgb('#3a2a1c'),'x')
+    lathe(m,[(1.10,.52),(1.20,.60),(1.32,.52)],'x',srgb('#7a5a34'),seg=10,sz=.9,cap=(0,0))
+    _remendo(m,(.35,-.35,-1.27),rot('y',164)@rot('z',10),.92,.84,_T_REM[0]);_remendo(m,(-1.18,-.75,-.62),rot('y',-118)@rot('z',-8),.70,.66,_T_REM[1])
+    ou,pr=srgb('#e8b23a'),srgb('#aab0ba')   # o que ele roubou: castical, taca, espada curta e mapa
+    lathe(m,[(1.2,.10),(2.35,.09),(2.40,.30),(2.52,.34),(2.56,.12)],'x',ou,(-.42,0,.10),rot('z',12),seg=7);lathe(m,[(2.56,.13),(3.05,.12)],'x',srgb('#f1e6cc'),(-.42,0,.10),rot('z',12),seg=6)
+    lathe(m,[(1.3,.08),(1.95,.08),(2.02,.16),(2.20,.36),(2.62,.42),(2.55,.30)],'x',pr,(.40,.0,.22),rot('z',-14)@rot('x',8),seg=8)
+    R=rot('z',-30)@rot('x',-10);o=_v(-.05,.55,-.28);box(m,o+R@_v(0,1.35,0),(1.05,.17,.24),'x',ou,R);lathe(m,[(1.4,.11),(2.15,.11)],'x',srgb('#7c3a2c'),o,R,seg=6);lathe(m,[(2.12,.10),(2.20,.21),(2.36,.21),(2.44,.08)],'x',ou,o,R,seg=7)
+    lathe(m,[(1.1,.17),(2.55,.17)],'x',srgb('#e6d3a4'),(.02,0,-.42),rot('z',26)@rot('x',-14),seg=8);lathe(m,[(1.85,.19),(1.98,.19)],'x',srgb('#c4452f'),(.02,0,-.42),rot('z',26)@rot('x',-14),seg=8,cap=(0,0))
+    return static(m)
+@unico
+@_semeia('_alca')
+def _t_alca():
+    """a alca da sacola, atravessada no peito (junta spine)"""
+    m=M();c=srgb('#7a4a2a');P=[_v(.98,6.72,-1.05),_v(1.08,7.02,-.35),_v(.92,6.88,.60),_v(.52,6.30,1.32),_v(-.10,5.62,1.42),_v(-.72,5.05,1.04),_v(-.98,4.80,.30),_v(-.88,4.75,-.85)]
+    for a,b_ in zip(P,P[1:]): d=b_-a;l=np.linalg.norm(d);f=(a+b_)/2-_v(0,5.8,0);f-=d*(f@d)/l**2;f/=np.linalg.norm(f);R=np.stack([np.cross(d/l,f),d/l,f],1);box(m,(a+b_)/2,(.30,l+.08,.09),'x',c,R)
+    box(m,(P[3]+P[4])/2+_v(-.02,0,.08),(.42,.36,.08),'x',srgb('#d9a540'),rot('z',-42));return static(m)
+_T_BE=.92   # tamanho das botas: grandes demais para ele
+def _t_botas(W):
+    """as duas botas na escala dele, dobrando no tornozelo sem quina"""
+    from truques import _bota
+    T,C,E=_bota();L=[];y=T[...,1];w=np.clip((y-1.0)/.8,0,1);w=w*w*(3-2*w);af=1-.22*np.clip((y-1.2)/1.8,0,1)
+    for s,N in((-1,'R'),(1,'L')):
+        q=np.stack([T[...,0]*_T_BE*af,T[...,1]*_T_BE*.86,T[...,2]*_T_BE*af],-1)@rot('y',s*9).T+_v(s*.70,0,-.06);(A,a),(B,b_)=W['foot'+N],W['shin'+N];L.append(((q@A.T+a)*(1-w)[...,None]+(q@B.T+b_)*w[...,None],C,E))
+    return L
+def _t_escorre(T,W,A):
+    """o pano da mantilha para em cima do antebraco e se amontoa ali, em vez de ser furado por ele"""
+    P=T.reshape(-1,3);Q=(P-W['spine'][1])@A;h=np.hypot(Q[:,0],Q[:,2])+1e-6;N=np.stack([Q[:,0]/h*.80,np.full(len(Q),6.98),Q[:,2]/h*.70+.1],1)@A.T+W['spine'][1];k=np.ones(len(P));K=np.linspace(0,1,33)
+    X=N[:,None]+(P-N)[:,None]*K[None,:,None]   # do pescoco ate cada ponto do pano
+    for n,s in(('L',1),('R',-1)):
+        d0=rot('z',s*13)@_v(0,-1.,0);S0=_v(s*1.12,6.3,0);R,b=W['fore'+n];p=R@(S0+d0*1.10)+b;Rh,bh=W['hand'+n]
+        for q,r in((R@(S0+d0*2.40)+b,.60),(Rh@(S0+d0*3.05)+bh,.52)):
+            d=q-p;u=np.clip(((X-p)@d)/(d@d),0,1);l=np.linalg.norm(X-p-u[...,None]*d,axis=2)<r;c=l.any(1);k=np.where(c,np.minimum(k,np.maximum(K[l.argmax(1)],.22)),k);p=q
+    return (N+(P-N)*k[:,None]).reshape(T.shape)
+def trapaceiro(pose=None,face='malandro',o=(0,0,0),yaw=0,t=0,s=1.,hand=None,maos=None,pulso=None,sacola=1.,curva=1.,R=None,obj=None,vento=0.,capuz_=1,brilho_=.9):
+    """o trapaceiro inteiro, olhando para +z: malandro magro e curvado, capuz remendado que faz sombra no rosto, sorriso torto, sacola de coisa roubada e botas grandes demais.
+    O visual foi aprovado pelo dono do canal, guardado para outros videos: nao mudar. pose: as mesmas do Donecker (idle, walk, sitp...), que ele faz curvado; curva: 1 = o corpo dele, 0 = reto
+    face: nome de CARAS_TRAP ou cara_trap(nome,ox=..,oy=..). hand, maos, pulso: como em posed(). sacola: tamanho (0 tira). obj=(malha, mao, direcao do cabo[, desliza])
+    Devolve a malha e dict(W, g, mao, juntas): g leva um ponto dele para o mundo"""
+    T,C,E,Jn=_t_corpo();p=dict(idle(t) if pose is None else pose);a=p.get('spine',(0,0,0));h=p.get('head',(0,0,0));p['spine']=(a[0]+20*curva,a[1],a[2]);p['head']=(h[0]-15*curva,h[1],h[2]);W=mats(p,(0,0,0),yaw)
+    A,b_=W['spine'];d=A@_v(0,-.30,.46)*curva
+    W['manto']=W['spine']
+    for n in('head','hat'): W[n]=(W[n][0],W[n][1]+d)   # o pescoco sai para a frente: e isso que faz dele um corcunda
+    for x in(() if not hand else (hand,) if isinstance(hand[0],str) else hand): reach(W,x[0],A@_v(*x[1])+b_)
+    for n,x in(pulso or {}).items(): vira(W,n,*x)
+    mp={n:dedos((maos.get(n) if isinstance(maos,dict) else maos) or 'solta',t*1.1,.45,1+i*2) for i,n in enumerate('LR')};L=[];I_={'W':W}
+    for ob in(() if not obj else (obj,) if isinstance(obj[1],str) else obj):
+        n=ob[1];empunha(W,n,ob[2]);mp[n]=dedos('punho');c,_=palma(W,n,.12);Q=align(_v(0,1,0),W['root'][0]@(_v(*ob[2])/np.linalg.norm(ob[2])));L.append(put(ob[0],c+Q@_v(0,ob[3] if len(ob)>3 else 0,0),R=Q))
+    k=np.ones(len(T),bool) if capuz_ else ~(np.isin(Jn,['hat']));o_=np.empty_like(T)
+    for j in W:
+        i=Jn==j
+        if i.any(): o_[i]=(mao(1 if j=='handL' else -1,mp[j[-1]])[0] if j[:4]=='hand' else T[i])@W[j][0].T+W[j][1]
+    i=Jn=='manto';o_[i]=_t_escorre(o_[i],W,W['spine'][0])
+    m=M();e=cara_trap(face) if isinstance(face,str) else dict(face);c=(t+.4)%3.7;e['ol']*=1-.95*max(0,1-abs(c-.3)/.09);_t_boca(m,e);_t_olhos(m,e,brilho_);F=_t_escala(np.array(m.t),np.array(m.j))@W['head'][0].T+W['head'][1]
+    q=[(o_[k],C[k],E[k]),(F,np.array(m.c),np.array(m.e,float))];j=list(Jn[k])+['head']*len(F)
+    for x in _t_botas(W): q.append(x);j+=['shin']*len(x[2])
+    if sacola>.02:
+        Rs=A@rot('x',-10-3*math.sin(t*2.6)-vento*20)@rot('z',4*math.sin(t*1.3));x=put(saco_trap(),A@_v(-.10,5.62-.10*sacola,-1.02-1.12*sacola)+b_,s=.92*sacola,R=Rs);q.append(x);al=_t_alca();q.append((al[0]@A.T+b_,al[1],al[2]));j+=['spine']*(len(x[2])+len(al[2]))
+    q+=L;j+=['obj']*sum(len(x[2]) for x in L);r=join(*q);Q=np.eye(3) if R is None else R;g=lambda v:np.asarray(v,float)@Q.T*s+_v(*o);I_.update(g=g,juntas=np.array(j),mao={n:g(palma(W,n,.1)[0]) for n in 'LR'});return (g(r[0]),r[1],r[2]),I_
+def cabeca_trap(face='malandro',o=(0,0,0),yaw=0,s=1.,R=None,t=0.,so_capuz=False,brilho_=.9):
+    """so a cabeca encapuzada do trapaceiro (ou so o capuz), com o pescoco na origem e o rosto para +z: para por em outro corpo (aranha, robo, armadura)"""
+    if so_capuz: h=_t_capuz();T=_t_escala(np.array(h.t),np.array(h.j));q=[(T,np.array(h.c),np.zeros(len(T)))]
+    else:
+        T,C,E,j=_t_corpo();k=np.isin(j,['head','hat']);m=M();e=cara_trap(face) if isinstance(face,str) else dict(face);c=(t+.4)%3.7;e['ol']*=1-.95*max(0,1-abs(c-.3)/.09);_t_boca(m,e);_t_olhos(m,e,brilho_);q=[(T[k],C[k],E[k]),(_t_escala(np.array(m.t),np.array(m.j)),np.array(m.c),np.array(m.e,float))]
+    q=join(*q);return put((q[0]-_v(0,6.95,0),q[1],q[2]),o,yaw,s,R)
+# ---- o Patches dos jogos: careca, pano cinza no pescoco, couro gasto e a ombreira de espinhos num lado so. Desenho nosso, do zero, olhando o personagem
+_P_PELE,_P_PANO,_P_TUN,_P_COURO,_P_BRON,_P_LUVA,_P_CALCA,_P_FERRO='#e4bfa2','#55555c','#5f6653','#74502f','#876241','#5f3d27','#45414a','#b3a27c'
+P_CURVA=.55   # quanto ele anda curvado, com curva=1 (o trapaceiro e 1.)
+_oP=lambda n,**k:expr(n,**k)
+CARAS_PATCHES={'malandro':(_oP('ironico',pal=.44,altR=.12,angR=.10,altL=-.04,angL=.30),dict(larg=.50,alto=.13,sobe=.12,torto=.17)),'sorrisao':(_oP('ironico',pal=.40,baixo=.24,altR=.10,angR=.16,altL=.0,angL=.32,ox=0),dict(larg=.66,alto=.30,sobe=.24,torto=.10)),
+ 'simpatico':(_oP('feliz',pal=.26,baixo=.22),dict(larg=.60,alto=.23,sobe=.22,torto=.03)),'quieto':(_oP('serio',pal=.46,angL=.1,angR=.1),dict(larg=.38,alto=.02,sobe=.05,torto=.12,den=0)),'assobio':(_oP('curioso',pal=.30,altL=.16,altR=.16,angL=-.1,angR=-.1),dict(larg=.13,alto=.17,sobe=0,torto=0,den=0,bico=1)),
+ 'medo':(_oP('medo'),dict(larg=.52,alto=.24,sobe=-.12,torto=0)),'triste':(_oP('triste'),dict(larg=.38,alto=.02,sobe=-.13,torto=0,den=0)),'pedinte':(_oP('triste',pal=.10,oy=.06,altL=.14,altR=.14),dict(larg=.46,alto=.16,sobe=-.07,torto=.02)),
+ 'perdido':(_oP('vazio'),dict(larg=.30,alto=.02,sobe=-.03,torto=0,den=0)),'sereno':(_oP('sereno'),dict(larg=.44,alto=.02,sobe=.13,torto=.03,den=0))}
+def cara_patches(n='malandro',ox=0.,oy=0.,**k):
+    """a expressao pelo nome (CARAS_PATCHES). ox, oy: para onde ele olha, -1 a 1. Outros: pal, baixo, angL... (olhos) e larg, alto, sobe, torto (boca)"""
+    a,b=CARAS_PATCHES[n];a=dict(a);b=dict(_CARA_TRAP,**b);a['ox']+=ox*.10;a['oy']+=oy*.08;[(b if q in b and q not in('ox','oy') else a).__setitem__(q,v) for q,v in k.items()];return a,b
+def _pt_rosto(e,pisca=0.):
+    m=M();a,b=cara_patches(e) if isinstance(e,str) else e;a=dict(a);b=dict(b);pe=srgb(_P_PELE);a['pal']=a['pal']+(1-a['pal'])*pisca;a['olho']*=.84;a['iris']*=.90
+    for s,L in((-1,'R'),(1,'L')):
+        decal(m,ell(s*.47,7.98,.37,.40,12),pe*.66,.018);don._olho(m,a,s,pe*.90,srgb('#6d7f86'),up=.01)   # olho fundo
+        an=s*a['ang'+L];by=8.38+a['alt'+L]*.9;c,si=math.cos(an),math.sin(an);decal(m,[(s*.47+x*c-y*si,by+x*si+y*c) for x,y in((-.34,-.035),(0,-.05),(.34,-.035),(.36,.025),(0,.06),(-.36,.025))],pe*.56,.19)   # quase sem sobrancelha
+    # a boca: contorno fino, dentes inteiros e o canto que sobe
+    n=13;us=np.linspace(-1,1,n);w=b['larg'];y0=7.30;f=lambda u:y0+b['sobe']*(u*u-.30)+b['torto']*u*(.6+.4*abs(u));k=lambda u:max(0,1-u*u)**(.5 if b['bico'] else .42);A=[(u*w+.03,f(u)+b['alto']*.42*k(u)+.012) for u in us];B=[(u*w+.03,f(u)-b['alto']*.58*k(u)-.012) for u in us]
+    F=lambda P,Q,c,ep:[m.quad(*colado([P[i],P[i+1],Q[i+1],Q[i]],ep),c,'head',v=.0) for i in range(len(P)-1)];O=lambda L,d:[(x+.04*np.sign(u)*(abs(u)>.95),y+d) for (x,y),u in zip(L,us)];F(O(A,.026),O(B,-.030),srgb('#6b3229'),.050)
+    if b['alto']>.06:
+        F(A,B,srgb('#4a1518'),.060)
+        if b['den']:
+            for (P,Q) in((A,[(x,y-(y-r)*.58) for (x,y),(_,r) in zip(A,B)]),):
+                for i in range(1,n-1): g=.011;m.quad(*colado([(P[i][0]+g,P[i][1]-.01),(P[i+1][0]-g,P[i+1][1]-.01),(Q[i+1][0]-g,Q[i+1][1]),(Q[i][0]+g,Q[i][1])],.074),srgb('#efe2c4')*(.96+.05*(i%2)),'head',v=.0)
+    x=f(1);[don.strip(m,[(s*.27,7.70),(s*(.40+.10*w),7.50),(s*(w+.13),f(s)+.10)],[(s*.23,7.67),(s*(.36+.10*w),7.45),(s*(w+.09),f(s)+.02)],pe*.66,.030) if s>0 else don.strip(m,[(s*(w+.09),f(s)+.10),(s*(.40+.10*w),7.50),(s*.23,7.70)],[(s*(w+.05),f(s)+.02),(s*(.36+.10*w),7.45),(s*.23,7.66)],pe*.66,.030) for s in(-1,1)]   # as dobras do sorriso
+    return m
+@unico
+def _pt_corpo():
+    from bichos import elipsoide
+    m=M();pe,pn,tu,co,br,ca,fe=[srgb(c) for c in(_P_PELE,_P_PANO,_P_TUN,_P_COURO,_P_BRON,_P_CALCA,_P_FERRO)];ou=srgb('#c99a45');sp=lambda v,p:math.copysign(abs(v)**p,v);n,ns=11,22
+    def hp(a,b):   # careca: cranio alto e comprido atras, queixo mais estreito
+        q=_v(sp(math.cos(a),.87)*sp(math.sin(b),.87),sp(math.sin(a),.87),sp(math.cos(a),.87)*sp(math.cos(b),.87));y=q[1]
+        q[0]*=.94
+        if y<0: q[0]*=1-.20*y*y
+        else: q[1]*=1+.13*y
+        if q[2]<0: q[2]*=1.08
+        return HC+HR*q
+    G_=[[hp(-math.pi/2+math.pi*k/n,2*math.pi*i/ns) for i in range(ns)] for k in range(n+1)]
+    for k in range(n):
+        for i in range(ns): q=(i+1)%ns;m.quad(G_[k][i],G_[k][q],G_[k+1][q],G_[k+1][i],pe*(1.05 if k>8 else 1),'head',v=.012)
+    lathe(m,[(5.9,.46),(7.2,.45)],'head',pe*.86,seg=9)
+    for s in(-1,1):
+        lathe(m,[(-.09,.20),(0,.31),(.10,.21)],'head',pe*.97,(s*1.17,7.80,-.05),rot('z',90),seg=8,sx=1.25);decal(m,ell(s*.70,7.50,.20,.10,8),pe*1.09,.03)
+        # o osso da testa, que faz sombra no olho
+        P=[(s*x,y) for x,y in((.10,8.52),(.46,8.62),(.90,8.48))];Q=[(s*x,y) for x,y in((.10,8.40),(.46,8.49),(.92,8.34))];Z=[(s*x,y) for x,y in((.12,8.30),(.46,8.38),(.90,8.24))];p,q,z=colado(P,.0),colado(Q,.09),colado(Z,.012)
+        for i in range(2): m.quad(p[i],p[i+1],q[i+1],q[i],pe*1.05,'head',v=0);m.quad(q[i],q[i+1],z[i+1],z[i],pe*.88,'head',v=0)
+        m.tri(p[2],q[2],z[2],pe*.85,'head');m.tri(p[0],q[0],z[0],pe*.85,'head')
+    for y,w in((8.80,.44),(8.94,.34)): don.strip(m,[(-w,y-.03),(0,y+.018),(w,y-.03)],[(-w,y-.045),(0,y-.018),(w,y-.045)],pe*.80,.022)
+    z0=fz(0,7.8);T_,M_,Pt=_v(0,8.30,z0+.03),_v(0,8.00,z0+.27),_v(0,7.60,z0+.45);B_=_v(0,7.50,z0+.02)   # nariz comprido, de osso alto
+    for s in(-1,1): a,b_=_v(s*.13,8.22,z0-.02),_v(s*.25,7.60,fz(.25,7.6)-.02);c_=_v(s*.16,7.58,z0+.24);kk=1.03 if s>0 else .86;m.quad(T_,a,(a+b_)/2,M_,pe*kk,'head',v=0);m.quad(M_,(a+b_)/2,b_,c_,pe*kk*.97,'head',v=0);m.tri(M_,c_,Pt,pe*kk*1.03,'head');m.tri(Pt,c_,B_,pe*.62,'head');m.tri(c_,b_,B_,pe*.60,'head')
+    elipsoide(m,(0,7.00,.62),(.46,.21,.40),'head',pe*.97,6,11)
+    # tunica acolchoada, cintos e as correias do peito
+    lathe(m,[(4.45,.78),(5.0,.82),(5.8,.98),(6.35,1.00),(6.78,.6)],'spine',tu,seg=12,sz=.80)
+    for i in range(5): x=-.52+.26*i;m.quad(_v(x-.018,6.3,.83-.10*abs(x)),_v(x+.018,6.3,.83-.10*abs(x)),_v(x+.018,4.8,.71-.10*abs(x)),_v(x-.018,4.8,.71-.10*abs(x)),tu*.62,'spine',v=0)
+    fv=lambda c,o,R,j:[box(m,_v(*o)+R@_v(x,y,.05),sz,j,c,R) for x,y,sz in((-.15,0,(.06,.34,.08)),(.15,0,(.06,.34,.08)),(0,.15,(.34,.06,.08)),(0,-.15,(.34,.06,.08)),(.04,0,(.26,.05,.06)))]
+    lathe(m,[(4.42,.90),(4.80,.88)],'spine',co,seg=12,sz=.84,cap=(0,0));lathe(m,[(4.46,.92),(4.52,.92)],'spine',co*.6,seg=12,sz=.84,cap=(0,0));fv(ou,(.0,4.61,.76),I,'spine')
+    lathe(m,[(-.13,.98),(.13,.98)],'hips',co*.86,(0,4.16,0),rot('z',9),seg=12,sz=.86,cap=(0,0));fv(ou*.9,(-.34,4.10,.82),rot('y',-18)@rot('z',9),'hips')
+    for (a,b_,k) in((_v(-.62,6.18,.74),_v(.60,5.02,.74),1.1),(_v(-.70,5.76,.76),_v(.42,4.84,.76),.86)): d=b_-a;l=np.linalg.norm(d);box(m,(a+b_)/2,(l,.19,.09),'spine',co*k,rot('z',math.degrees(math.atan2(d[1],d[0]))))
+    fv(ou,(-.02,5.62,.80),rot('z',-43),'spine')
+    lathe(m,[(-.40,.18),(-.30,.34),(.02,.30),(.10,.15),(.18,.22)],'hips',co*1.2,(.74,3.92,.52),rot('x',-6),seg=8);box(m,(-.86,3.86,.40),(.46,.50,.30),'hips',co,rot('y',-52));box(m,(-.90,4.00,.44),(.50,.24,.32),'hips',co*.72,rot('y',-52))   # bolsa de moedas e estojo
+    for i in range(12):   # a barra da tunica, aberta na frente, com vies de couro
+        a,b_=2*math.pi*(i+.5)/12,2*math.pi*(i+1.5)/12
+        if i==11: continue
+        P=lambda r,h,a:_v(r*math.sin(a),h,.86*r*math.cos(a));l=2.72+.10*(i%3);k=.86 if i%2 else 1.;m.quad(P(.82,4.5,a),P(.82,4.5,b_),P(1.16,l,b_),P(1.16,l,a),tu*.88*k,'hips');m.quad(P(1.17,l+.16,a),P(1.17,l+.16,b_),P(1.19,l,b_),P(1.19,l,a),co*.8,'hips',v=.03)
+    lathe(m,[(3.75,.80),(4.55,.74)],'hips',ca,seg=9,sz=.84)
+    # o pano enrolado no pescoco, com o capuz caido nas costas
+    nm=len(m.t);nn=18;R0=[(7.06,.74,.14),(7.02,1.06,.16),(6.80,1.24,.15),(6.60,1.16,.12),(6.62,1.40,.10),(6.36,1.56,.06),(6.08,1.60,.02),(5.84,1.58,.0)]
+    def P(k,i): a=2*math.pi*(i%nn)/nn;y,r,z=R0[k];fr=max(0,math.cos(a))**2;w_=.045*math.sin(3*a+k*1.7);return _v(r*(1+w_)*math.sin(a),y+w_-(.10*(k>1)+.34*(k-4)/3*(k>4))*fr+.04*math.sin(5*a+k),(.80 if k<4 else .76)*r*(1+w_)*math.cos(a)+z)
+    for k in range(len(R0)-1):
+        for i in range(nn): m.quad(P(k,i),P(k,i+1),P(k+1,i+1),P(k+1,i),pn*((1.0,1.22,.74,.62,1.18,1.0,.90)[k])*(1.04 if (i+k)%2 else .95),'spine',v=.04)
+    for a0,a1 in((2,6),(-5,-1)):   # duas dobras por cima, em diagonal
+        for q in range(a0,a1): u=P(4,q)+_v(0,.05,.03);w_=P(4,q+1)+_v(0,.05,.03);m.quad(u,w_,P(6,q+1)*_v(1.03,1,1.05),P(6,q)*_v(1.03,1,1.05),pn*(1.12 if q%2 else .84),'spine',v=.03)
+    elipsoide(m,(0,6.66,-1.02),(.92,.46,.50),'spine',pn*.95,5,10);elipsoide(m,(0,6.40,-1.20),(.62,.52,.36),'spine',pn*.82,5,9);m.j[nm:]=['manto']*(len(m.t)-nm)
+    for s,N in((-1,'R'),(1,'L')):
+        Rz=rot('z',s*13);S=_v(s*1.12,6.3,0);at=lambda q:S+Rz@_v(0,-q,0)
+        lathe(m,[(-1.24,.31),(-.6,.36),(-.05,.42),(.18,.22)],'arm'+N,tu*.92,S,Rz,seg=9);elipsoide(m,at(1.16),(.32,.30,.32),'fore'+N,tu*.72,4,8)
+        lathe(m,[(-1.02,.30),(-.80,.34),(-.30,.40),(-.02,.47),(.02,.36)],'fore'+N,br,at(1.16),Rz,seg=9)   # bracadeira de couro com cintas de metal
+        for y,r in((-.94,.335),(-.56,.385),(-.14,.455)): lathe(m,[(y-.06,r),(y+.06,r+.012)],'fore'+N,fe if y!=-.56 else co*.7,at(1.16),Rz,seg=9,cap=(0,0))
+        for y in(-.75,-.36): spike(m,at(1.16)+Rz@_v(s*.37,y,0),at(1.16)+Rz@_v(s*.46,y,0),.07,'fore'+N,ou,5,1)
+        lathe(m,[(-1.24,.27),(-1.00,.32)],'fore'+N,srgb(_P_LUVA)*1.1,at(1.16),Rz,seg=9,cap=(1,0))
+        for _ in range(12): box(m,(0,0,0),(1,1,1),'hand'+N,srgb(_P_LUVA))
+        x=s*.52;lathe(m,[(2.35,.38),(2.75,.46),(3.4,.48),(4.40,.42)],'thigh'+N,ca,(x,0,0),seg=9);lathe(m,[(1.9,.43),(2.45,.48),(2.80,.42)],'shin'+N,ca*1.1,(s*.62,0,0),seg=9)
+        for y,r in((3.02,.50),(3.38,.51)): lathe(m,[(-.075,r),(.075,r)],'thigh'+N,co*1.05,(x,y,0),rot('z',s*5),seg=9,cap=(0,0));box(m,(x+s*.10,y,.50),(.16,.20,.07),'thigh'+N,ou)
+        if s<0:   # ombro direito: so uma capa de couro
+            for y0,r,k in((.24,.40,1.15),(-.02,.56,1.),(-.30,.60,.82)): lathe(m,[(-.30,r),(-.04,r*.97),(.10,r*.72)],'arm'+N,co*k,at(-y0),Rz,seg=9,sz=.94)
+        else:   # ombro esquerdo: placas gastas em camadas, com os espinhos
+            for y0,r,k in((-.56,.60,.72),(-.30,.66,.86),(-.02,.68,1.02),(.24,.52,1.18)): lathe(m,[(-.26,r),(-.20,r*1.02),(.06,r*.86),(.15,r*.52)],'arm'+N,fe*k,at(-y0),Rz,seg=10,sz=.96);lathe(m,[(-.27,r*1.015),(-.19,r*1.035)],'arm'+N,ou*.8*k,at(-y0),Rz,seg=10,sz=.96,cap=(0,0))
+            for g,y in((62,-.18),(96,-.30),(126,-.20)): d=Rz@rot('y',g-90)@_v(1,0,0);o=at(-y)+d*.56;spike(m,o,o+d*.62+_v(.0,-.30,0),.19,'arm'+N,srgb('#d6d3cb'),5,1)
+    T=np.array(m.t);j=np.array(m.j);C=np.array(m.c);return _t_escala(T,j),C,np.zeros(len(T)),j
+@unico
+def bota_patches():
+    """a bota dele: couro escuro, cano com duas correias e barra virada. Mesmo encaixe da bota de truques.py: salto na origem, ponta para +z, 3.4 de altura"""
+    from truques import _PERFIL,_calcanhar
+    m=M();r=don.rng;c=srgb('#5b3b28');co=srgb('#2f2019');n=12;G_=[]
+    for y,z,ph,w,h in _PERFIL: q=math.radians(ph);G_.append([_v(w*.94*math.sin(a),max(.17,y+h*.92*math.cos(a)*math.cos(q)),z*.97+h*math.cos(a)*math.sin(q)) for a in(2*math.pi*i/n for i in range(n))])
+    tom=(1.35,1.25,1.05,.95,.88,.86,.95,1.02,1.0)
+    for k in range(len(G_)-1):
+        for i in range(n): m.quad(G_[k][i],G_[k][(i+1)%n],G_[k+1][(i+1)%n],G_[k+1][i],c*tom[k]*r.uniform(.92,1.08),'x',v=.04)
+    pt=_v(0,.42,2.02);[m.tri(pt,G_[0][(i+1)%n],G_[0][i],c*1.4,'x') for i in range(n)]
+    lathe(m,[(2.62,.72),(2.72,.80),(3.26,.86),(3.38,.78)],'x',srgb('#7c5230'),(0,0,-.03),seg=12,sz=1.06,cap=(0,0));m.tri(_v(-.6,3.3,0),_v(.6,3.3,0),_v(0,3.3,-.7),co*.4,'x');lathe(m,[(3.05,.70),(3.10,.05)],'x',co*.4,(0,0,-.03),seg=12)
+    so=co*.8;bo=[(0,2.10),(.32,1.98),(.58,1.58),(.64,1.16),(.54,.55),(.47,.10),(.50,-.35),(.38,-.64),(0,-.72)];P=[_v(x,0,z) for x,z in bo]+[_v(-x,0,z) for x,z in bo[-2:0:-1]]
+    for i in range(len(P)): a,b=P[i],P[(i+1)%len(P)];m.quad(a,b,b+_v(0,.19,0),a+_v(0,.19,0),so*1.5,'x');m.tri(_v(0,0,.8),b,a,so,'x');m.tri(_v(0,.19,.8),a+_v(0,.19,0),b+_v(0,.19,0),so,'x')
+    _calcanhar(m,c*.90,.97)
+    for y in(1.42,2.10):
+        lathe(m,[(y-.10,.60 if y<2 else .66),(y+.10,.60 if y<2 else .67)],'x',co*1.3,(0,0,-.02),seg=12,sz=1.08,cap=(0,0));Rf=rot('y',40);o=Rf@_v(0,y,.64 if y<2 else .70);[box(m,o+Rf@_v(x,q,.03),sz,'x',srgb('#c99a45'),Rf) for x,q,sz in((-.13,0,(.05,.30,.07)),(.13,0,(.05,.30,.07)),(0,.13,(.30,.05,.07)),(0,-.13,(.30,.05,.07)))]
+    return static(m)
+def _pt_botas(W,k=.84):
+    T,C,E=bota_patches();L=[];y=T[...,1];w=np.clip((y-1.0)/.8,0,1);w=w*w*(3-2*w);af=1-.20*np.clip((y-1.2)/1.8,0,1)
+    for s,N in((-1,'R'),(1,'L')): q=np.stack([T[...,0]*k*af,T[...,1]*k*.92,T[...,2]*k*af],-1)@rot('y',s*8).T+_v(s*.66,0,-.04);(A,a),(B,b_)=W['foot'+N],W['shin'+N];L.append(((q@A.T+a)*(1-w)[...,None]+(q@B.T+b_)*w[...,None],C,E))
+    return L
+def _pt_pisca(t): return max(0,1-abs((t+.4)%3.7-.3)/.09)
+def patches(pose=None,face='malandro',o=(0,0,0),yaw=0,t=0,s=1.,hand=None,maos=None,pulso=None,sacola=0.,curva=1.,R=None,obj=None,vento=0.):
+    """o Patches inteiro, olhando para +z. Mesmo esqueleto e mesmos argumentos do trapaceiro (poses do Donecker, hand, maos, pulso, obj), e devolve o mesmo: malha e dict(W, g, mao, juntas).
+    face: nome de CARAS_PATCHES ou cara_patches(nome,ox=..,oy=..). sacola: a sacola de roubo nas costas (0 = sem). curva: 1 = o jeito dele, 0 = reto"""
+    T,C,E,Jn=_pt_corpo();c_=curva*P_CURVA;p=dict(idle(t) if pose is None else pose);a=p.get('spine',(0,0,0));h=p.get('head',(0,0,0));p['spine']=(a[0]+20*c_,a[1],a[2]);p['head']=(h[0]-15*c_,h[1],h[2]);W=mats(p,(0,0,0),yaw);A,b_=W['spine'];d=A@_v(0,-.10,.34)*c_;W['manto']=W['spine']
+    W['head']=(W['head'][0],W['head'][1]+d)
+    for x in(() if not hand else (hand,) if isinstance(hand[0],str) else hand): reach(W,x[0],A@_v(*x[1])+b_)
+    for n,x in(pulso or {}).items(): vira(W,n,*x)
+    mp={n:dedos((maos.get(n) if isinstance(maos,dict) else maos) or 'solta',t*1.1,.45,1+i*2) for i,n in enumerate('LR')};L=[];I_={'W':W}
+    for ob in(() if not obj else (obj,) if isinstance(obj[1],str) else obj):
+        n=ob[1];empunha(W,n,ob[2]);mp[n]=dedos('punho');c,_=palma(W,n,.12);Q=align(_v(0,1,0),W['root'][0]@(_v(*ob[2])/np.linalg.norm(ob[2])));L.append(put(ob[0],c+Q@_v(0,ob[3] if len(ob)>3 else 0,0),R=Q))
+    o_=np.empty_like(T)
+    for j in W:
+        i=Jn==j
+        if i.any(): o_[i]=(mao(1 if j=='handL' else -1,mp[j[-1]])[0] if j[:4]=='hand' else T[i])@W[j][0].T+W[j][1]
+    i=Jn=='manto';o_[i]=_t_escorre(o_[i],W,A);m=_pt_rosto(face,_pt_pisca(t));F=_t_escala(np.array(m.t),np.array(m.j))@W['head'][0].T+W['head'][1];q=[(o_,C,E),(F,np.array(m.c),np.array(m.e,float))];j=list(Jn)+['head']*len(F)
+    for x in _pt_botas(W): q.append(x);j+=['shin']*len(x[2])
+    if sacola>.02: Rs=A@rot('x',-10-3*math.sin(t*2.6)-vento*20)@rot('z',4*math.sin(t*1.3));x=put(saco_trap(),A@_v(-.10,5.52-.10*sacola,-1.20-1.12*sacola)+b_,s=.92*sacola,R=Rs);q.append(x);al=_t_alca();q.append((al[0]@A.T+b_,al[1],al[2]));j+=['spine']*(len(x[2])+len(al[2]))
+    q+=L;j+=['obj']*sum(len(x[2]) for x in L);r=join(*q);Q=np.eye(3) if R is None else R;g=lambda v:np.asarray(v,float)@Q.T*s+_v(*o);I_.update(g=g,juntas=np.array(j),mao={n:g(palma(W,n,.1)[0]) for n in 'LR'});return (g(r[0]),r[1],r[2]),I_
+def cabeca_patches(face='malandro',o=(0,0,0),yaw=0,s=1.,R=None,t=0.,pano=1):
+    """so a cabeca careca do Patches, com o pescoco na origem e o rosto para +z: para por em outro corpo (aranha, robo). pano: com o pano cinza enrolado no pescoco"""
+    T,C,E,j=_pt_corpo();k=j=='head';m=_pt_rosto(face,_pt_pisca(t));q=[(T[k],C[k],E[k]),(_t_escala(np.array(m.t),np.array(m.j)),np.array(m.c),np.array(m.e,float))]
+    if pano: k=j=='manto';q.append((T[k]*_v(1,1,1)-_v(0,.12,0),C[k],E[k]))
+    q=join(*q);return put((q[0]-_v(0,6.95,0),q[1],q[2]),o,yaw,s,R)

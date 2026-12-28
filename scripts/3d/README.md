@@ -31,6 +31,7 @@ Nenhum pedido em aberto.
   atravessando cabeça, poço e caixa. Nenhum braço atravessa parede, chão, objeto ou personagem, nem fica esticado, torcido ou dobrado ao contrário. Se só um braço aparece, algo na cena
   esconde o ombro (a borda de um poço, por exemplo).
   **Conferir:** `python3 scripts/3d/confere_bracos.py <slug>` e, no olho, imagens grandes do começo, do meio e do fim de **cada** cena. Miniatura não serve: foi nela que os defeitos passaram.
+  O conferidor só mede quem ele conhece: Donecker, gente de `povo.py`, `trapaceiro` e `patches`. **Personagem novo com corpo próprio entra na lista `pronto`** de `confere_bracos.py`, senão sai "sem defeito" sem ter sido olhado.
   **Causas de sempre:** mão feita como peça separada (`luva`, em `truques.py`); `reach` para um ponto longe demais ou com o corpo no caminho; espada nas duas mãos (`grip`) e braços cruzados,
   que empurram o outro braço para dentro da cabeça ou do peito.
 
@@ -117,13 +118,12 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `truques.py` | Peças de pegadinha: a `bota` surrada com vida própria (olha com o cano, acena com a ponta, pula com `pulinho`), a luva solta (`luva`, `luva_em`) e o gesto de chamar (`vem`), a `isca` que brilha, o alçapão (`chao_furado`), `seta` e `placa_m` de madeira com texto, `selo_bota`, `bandeirinha`, `poco_pedra` com `balde`, `braco_nu`, a `armadura` redonda que anda sozinha, `notas` de assobio, `peca_qc` de quebra-cabeça, `machado_p`, `espinhos` e `pedrona` |
 | `japao.py` | Japão medieval na neve: vila com janelas que se apagam uma a uma, templo por fora e por dentro, portão vermelho, ponte, porta de papel, lanternas, budas, barraca e mesinha de chá. Também a tosse com fumacinha, quem senta sobre os joelhos, o braço de madeira, o fio de luz, a bolsa que tosse, a gota, o vidrinho, plaquinhas e balões de conversa |
 | `lugares.py` | Praça de feira, cidade vista de cima, templo na selva, estrada com cidade murada, rua e prédio de hoje, escritório, corredor, porão, palco, loja e mapa de mesa, e os climas deles |
-| `patches.py` | O Patches de corpo inteiro (`patches(pose, cara, ...)`): capuz remendado, sorriso torto, sacola de coisa roubada e botas grandes. Usa as poses do Donecker, curvado, e tem 10 caras (`CARAS`) |
 | `confere_bracos.py` | Procura braço solto, sem corpo na tela, atravessando alguma coisa, dobrado ao contrário ou que não alcança o ponto. `--foto` marca cada um na imagem. Sombra chapada ele não mede: olhar |
 | `cabelo.py` | Cabelo e barba em mechas, do Donecker e da gente de `povo.py`. Cortes: curto, bagunçado, longo, coque, tranças, juba, rabo e careca. A peça básica é `mecha(m, curva, largura, Tons(cor), sorteio)` |
 | `confere_cabelo.py` | Procura pele aparecendo onde devia ter cabelo, de todos os lados, no Donecker e em cada personagem. Rodar sempre que mexer em cabelo ou criar personagem |
 | `objetos.py` | Caixa de jogo com brasa, lixeira, mão de terno, gravata, contrato, relógio, controle, gaiola, teias, castelo de blocos, o escritório cheio de gente, texto preso a um ponto da cena (`nome_no`) e imagem com defeito (`rasga`) |
 | `moderno.py` | Mundo real: caixa de jogo de plástico com capa impressa, que abre com encarte e disco (`caixa_jogo('TÍTULO', ab=150)`), disco solto (`disco_jogo`) e fileira de caixas para prateleira de loja (`fileira`). Anos 80 e 90: `computador` de tubo com texto ou cena na tela, `disquete`, `videogame` genérico, `revista` com nota carimbada, `loja_jogos` com `pilha_jogos` que some caixa por caixa, `patio_escola`, `porta_firma`, `moto` com `piloto`, `capacete` e `balao_fala`. Nada tem marca |
-| `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes |
+| `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes. Personagem pronto: `trapaceiro(pose, cara, ...)`, o malandro de capuz remendado, sorriso torto, sacola nas costas e botas grandes, com 10 caras (`CARAS_TRAP`); `cabeca_trap` e `saco_trap` são as partes soltas. E `patches(pose, cara, ...)`, o Patches dos jogos, com os mesmos argumentos, `CARAS_PATCHES`, `cabeca_patches` e `bota_patches` |
 | `don.py` | O boneco: corpo, juntas, dedos (`MAOS`), olhos acesos, capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
 | `film.py` | Motor: fala, piscar, gestos, legendas e render. No render, o `estudio.py` abre um processo por núcleo e reparte as cenas em trechos |
 | `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso e sempre que muda. Duas peças no mesmo plano: aparece a que entrou por último na cena, então o detalhe vem depois da base |
@@ -271,6 +271,13 @@ Vale para quem tem nome e peso na história (chefe, mercador, família de algué
 4. **Mostrar ao dono antes do render final:** a foto do NPC ao lado da lista de traços.
 5. **Guardar** em `povo.py` com o nome do personagem e foto em `catalogo.py`.
 
+**`trapaceiro`** (em `pecas.py`): personagem nosso, aprovado pelo dono, para qualquer golpista ou ladrão. **Não é o Patches**, e ainda não apareceu em vídeo. **O visual não muda sem o dono pedir.** Usa as poses, as mãos
+e o `hand`/`pulso` do Donecker, curvado sozinho; a capinha escorre por cima do braço. Em outro corpo (aranha, robô, armadura), usar `cabeca_trap()` e `truques.bota`.
+
+**`patches`** (em `pecas.py`): o Patches dos jogos, também aprovado pelo dono: careca, sorriso torto, pano cinza no pescoço, couro gasto e ombreira com pontas num lado só. Mesmos argumentos do `trapaceiro`.
+O visual não muda sem o dono pedir. Em outro corpo, usar `cabeca_patches()`: a careca e o sorriso são a marca dele. **Como aranha, sem as botas:** as patas terminam em ponta (`pata`, em
+`cenas/dark_souls_patches.py`). Exemplos no mesmo arquivo: `armadura_t`, `robo_bota`, `corpo_aranha`, `cav_patches` (dentro de um elmo aberto, `_elmo_a`) e `som_patches` (sombra com o sorriso aceso).
+
 Exemplos prontos: `malenia`, com os sete traços em `productions/elden-ring-pote/checagem.md`; `escultor` e `emma`, em `productions/sekiro-tosse/checagem.md`. Nos dois últimos, barba, cabelo e
 cores são de memória: conferir em imagem oficial se eles voltarem. A imagem da Wikipédia abre daqui; as wikis de fãs, não.
 
@@ -385,6 +392,8 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Trecho parado com ele de frente:** em vez de mexer a câmera, passar alguma coisa atrás dele sem ele ver. A bota na ponta do pé salvou dois segundos parados na cena `receita`.
 - **Esconder sem sumir:** robô atrás do prédio precisa deixar uma pontinha para fora (o cano). Escondido de todo, o quadro parece vazio.
 - **Sombra na parede que interage:** achatar a malha com `som_` (em `cenas/dark_souls_patches.py`) e pôr um `halo` claro atrás. O Donecker fica entre a câmera e a parede, longe da sombra, para o chapéu não tapar.
+- **Caneca na mão:** segurar pela alça, com a caneca do lado da palma (`pega` e `caneca`, em `s_na_beira` de `cenas/dark_souls_patches.py`). Com a mão no centro da caneca, os dedos atravessam a madeira.
+- **Mão que não acha lugar:** guardar o ponto numa constante e sortear posições vizinhas, medindo cada uma com `confere_bracos.olha`. Em menos de um minuto sai uma pose sem cruzamento (`OMBRO`, `RESG` e `BRA`, no mesmo arquivo).
 - **Piso comprido perto da câmera some:** tábua que passa por trás da câmera é cortada inteira. Dividir em pedaços de umas 5 unidades.
 - **Texto em placa:** palavra comprida sai pela lateral no quadro vertical. `placa_m` aceita duas linhas (`'NÃO\nPERDOEI'`), com a altura maior.
 - **Cena pronta com outro ritmo:** `usa('nome')` leva 8 segundos para a cor voltar. Chamada de dentro de outra função (`CENA.liga('nome')`), dá para trocar o clima na palavra certa e cortar para uma câmera própria.

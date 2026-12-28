@@ -3,7 +3,7 @@ Marca antebraco e mao de todo mundo e acusa: solto (braco sem corpo), semcorpo (
 antebraco corta outra coisa), dobra (cotovelo ao contrario) e longe (o alvo da mao esta alem do braco: ele estica e o objeto fica no ar).
 Sombra chapada na parede nao da para medir: essa se confere em imagem. --foto grava out/<slug>/bracos-<cena>.png, com um quadrado em cada defeito."""
 import sys,os,math,cv2,numpy as np,multiprocessing as mp
-import don,pecas,film,povo,truques,patches
+import don,pecas,film,povo,truques
 from don import J
 PART={j:i+1 for i,j in enumerate(J)};CAPA=30;SOLTO=31;NOME={v:k for k,v in PART.items()};NOME.update({CAPA:'capa',0:'cena',SOLTO:'solto'})
 LADO={p:p[-1] for p in J if p[:3]=='arm' or p[:4] in('fore','hand')};P0=dict(n=0,ev=[],q=None,cam=None,dono={})
@@ -43,9 +43,12 @@ def instala():
         return g
     def render(T,C,E,W,H,eye,at,fov,**k): P0['q']=(T,C,E);P0['cam']=(np.array(eye,float),np.array(at,float),fov);return np.zeros((H,W,3),np.uint8) if not P0.get('foto') else rend0(T,C,E,W,H,eye,at,fov,**k)
     for v,f in((posed0,posed),(mor0,morador),(reach0,reach),(luva0,solto(luva0,'luva')),(nu0,solto(nu0,'braco nu')),(rend0,render)): troca(v,f)
-    mal0=patches.patches
-    def malandro(*a,**k): limpa();q,I_=mal0(*a,**k);b=novo('Patches');p=np.array([PART.get('spine' if j=='manto' else j,CAPA) for j in I_['juntas']]);dobra(I_['W'],'Patches');return (q[0],q[1],np.array(q[2],float)+(b+p)*U),I_
-    troca(mal0,malandro)
+    def pronto(nome):
+        """os bonecos de pecas.py que tem corpo proprio: devolvem a junta de cada triangulo em I_['juntas']"""
+        f0=getattr(pecas,nome)
+        def f(*a,**k): limpa();q,I_=f0(*a,**k);b=novo(nome);p=np.array([PART.get('spine' if j=='manto' else j,CAPA) for j in I_['juntas']]);dobra(I_['W'],nome);return (q[0],q[1],np.array(q[2],float)+(b+p)*U),I_
+        troca(f0,f)
+    for nome in('trapaceiro','patches'): pronto(nome)
 def cruza(P,Q,tri):
     """quais segmentos PQ furam os triangulos: devolve (segmento, triangulo, ponto)"""
     A,B,C=tri[:,0],tri[:,1],tri[:,2];e1,e2=B-A,C-A;S,R=[],[];D=Q-P

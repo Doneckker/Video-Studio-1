@@ -49,15 +49,18 @@ Marcado com [x]: a fonte confirma o que o roteiro diz. Marcado com [~]: confirma
 ## Interpretação nossa
 
 - "O Patches só tem a coragem de dar a cara" e a ideia de que todo mundo volta a olhar o brilho.
-- A regra visual do vídeo: ele é sempre a mesma bota, e a isca é sempre a mesma luz com o mesmo sininho.
+- A regra visual do vídeo: ele muda de corpo, mas a careca e o sorriso são sempre os mesmos, e a isca é sempre a mesma luz com o mesmo sininho.
 
 ## No desenho
 
-- O Patches nunca aparece. São a bota e a luva, desenhadas por nós, sem copiar a roupa de nenhum jogo.
+- O Patches aparece de corpo inteiro (`patches`, em `scripts/3d/pecas.py`), aprovado pelo dono do canal. Traços que ele precisa ter, e que o nosso tem: careca, pele clara, sorriso torto e olhar
+  de lado, pano cinza no pescoço, couro gasto com cintos, braçadeiras e ombreira com pontas num lado só. É uma mistura dos jogos, não a roupa exata de um deles: a malha é nossa, sem nada
+  tirado de jogo. A lança e o escudo dele ficaram de fora.
+- Os prints do jogo que iriam para o quadro na parede (`nome-dele` e `aranha`) não chegaram. O vídeo segue sem eles.
 - O diretor é uma pessoa real e aparece só como sombra. É um contorno genérico: não copia o rosto, o cabelo nem a roupa dele.
 - O cavaleiro da armadura redonda é personagem conhecido. Traços que a armadura precisa ter, e que a nossa tem: corpo redondo e estufado, elmo em forma de cebola com ponta, fresta fina para os
-  olhos, furinhos de respiro embaixo dela, ombreiras redondas, gomos no peito e metal claro. A malha é nossa; as botas surradas embaixo são a piada.
-- O cavaleiro sem memória usa um elmo fechado qualquer. **Não é a armadura do Lapp**: o que o identifica é a bota.
+  olhos, furinhos de respiro embaixo dela, ombreiras redondas, gomos no peito e metal claro. A malha é nossa. O elmo em cima da careca é a piada: no jogo ele usa a armadura fechada.
+- O cavaleiro sem memória usa um elmo aberto qualquer. **Não é a armadura do Lapp**: o que o identifica é a cara do Patches lá dentro.
 - O robô, a aranha e os cinco mundos da queda são inventados, só com o clima de cada jogo. As capas de caixa são nossas.
 - A lista do carimbo tem os quatro jogos com Patches a partir de Dark Souls: Dark Souls, Bloodborne, Dark Souls III e Elden Ring.
 - A trilha é a do canal. O sininho, a pisada da bota e os outros efeitos são síntese própria (`scripts/3d/sons.py`); nenhuma música do jogo. Os sons foram conferidos por medição, sem audição.
