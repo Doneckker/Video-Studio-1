@@ -42,6 +42,17 @@ def faixa(im,linhas,cy,tema,mx=92,gira=-2.,alt=1.2,cor=((214,22,28),(138,6,16)),
     for i,l in enumerate(linhas):
         yy=y+hh/2+(i-(len(linhas)-1)/2)*h*.88;d.text((cx+2*k,yy+6*k),l,font=f,fill=(40,0,4,230),anchor='mm',stroke_width=int(3*k),stroke_fill=(40,0,4,230));d.text((cx,yy),l,font=f,fill=(255,250,236,255),anchor='mm')
     S=S.rotate(gira,Image.BICUBIC,center=(cx,cy*k)).crop((mg,0,mg+im.width,im.height));im=im.convert('RGBA');im.alpha_composite(S);return im.convert('RGB')
+def raios(o,r,c0='#ff9a14',c1='#c2330a',n=18,e=1.2,gira=5):
+    """leque de raios atras da cena, aceso; o = centro"""
+    m=M();A=[2*math.pi*i/(2*n)+math.radians(gira) for i in range(2*n+1)];q=lambda a:np.array(o,float)+[r*math.cos(a),r*math.sin(a),0]
+    for i in range(2*n): m.tri(np.array(o,float),q(A[i]),q(A[i+1]),srgb(c1 if i%2 else c0),'x')
+    return lum(static(m),e)
+def silhueta(q,eye,at,fov,tapa):
+    """mascara 0..1 de uma malha, vista pela mesma camera; tapa: o que fica na frente ou esconde (o chao)"""
+    im=render(np.concatenate([q[0],tapa[0]]),np.concatenate([np.ones_like(q[1]),tapa[1]*0]),np.concatenate([np.full(len(q[2]),6.),tapa[2]*0]),pecas.W,pecas.H,np.array(eye,float),np.array(at,float),fov,sunc=(0,0,0,0),amb=((0,0,0),(0,0,0)),fog=((0,0,0),0,(0,0,0),0),ss=pecas.SS,bloom=0);return np.clip(np.asarray(im,np.float32).max(2)/160,0,1)
+def contorno(im,m,larg=9,cor=(255,246,224),sombra=.55):
+    """contorno claro de adesivo em volta de quem importa, com sombra atras: separa do fundo no tamanho do celular"""
+    k=pecas.W/1080;d=cv2.distanceTransform((m<.5).astype(np.uint8),cv2.DIST_L2,5);n=np.clip(larg*k-d+.5,0,1)*(1-m);s=cv2.GaussianBlur(np.maximum(n,m),(0,0),26*k)*(1-np.maximum(n,m))*sombra;a=np.asarray(im,np.float32)*(1-s[...,None]);n=n[...,None];return (a*(1-n)+np.array(cor,float)*n).clip(0,255).astype(np.uint8)
 def simula(arqs,saida):
     """arqs: {'shorts':png,'tiktok':png}. Mostra a imagem inteira com as linhas do corte, a imagem cortada e a miniatura do celular"""
     P=[]
