@@ -52,7 +52,8 @@ EX={'lixeira':.45,'portinha':.3,'quase-largou':.75,'quarenta-e-oito':1.9,'parado
  'a-chefe':.35,'fila':.25,'senta-ai':.6,'danca':1.15,'proximo':.55,'riscos':.45,'entrevista':.2,'presente':.45,'antes':.7,'duas-maos':.6,'quase':.4,'voltou':.8,'chapeu-no-pote':1.05,
  'colar':.35,'larga-a-chave':.25,'porta-trancada':.35,'tentativas':.35,'quadro':.35,'nao-conta':.25,'portal':.35,'confissao':.55,'desaba':.95,'outra-frase':.3,'lembranca':.3,'roda':.4,'de-novo':1.0,
  'fio':.75,'cai-levanta':.35,'sekiro-tosse/tosse':.80,'sekiro-tosse/bolsa':1.05,'medica':.40,'espalha':.35,'placar':.30,'panico':.30,'rosto':.35,'fresta-cha':1.55,'sorte':.40,'pedido':.70,'sekiro-tosse/cura':1.45,'guarda':.75,'importar':.55,'cura-ou-guarda':1.25,
- 'zero-dragao':.40,'fazenda':.50,'moto':1.80,'envelope':.55,'horas-vagas':.35,'robo':.75,'outra-vez':.35,'primeiro-jogo':.60,'revistas':.60,'dobro':.45,'espada-da-lua':.35,'porta-aberta':.45,'ja-viviam':.55,'quem-matou':1.0};INI={'porco':.22,'fio':.22,'colar':.22,'pote':.22,'musica':.22,'lixeira':.22,'lenha':.22,'monstro':.22,'raposa':.22};starts=[0]   # INI: silencio antes da primeira palavra
+ 'zero-dragao':.40,'fazenda':.50,'moto':1.80,'envelope':.55,'horas-vagas':.35,'robo':.75,'outra-vez':.35,'primeiro-jogo':.60,'revistas':.60,'dobro':.45,'espada-da-lua':.35,'porta-aberta':.45,'ja-viviam':.55,'quem-matou':1.0,
+ 'sem-maos':.85,'touca':.45,'ondas':.55,'pedra':.80,'circo':.75,'treino':.50,'atrapalha':.70,'atraso':.60,'fake':.55,'cortina':.45,'zerou':.75,'gaveta':.50,'vitrine':.80,'primeira-vez':.60,'forca':1.25};INI={'sem-maos':.22,'porco':.22,'fio':.22,'colar':.22,'pote':.22,'musica':.22,'lixeira':.22,'lenha':.22,'monstro':.22,'raposa':.22};starts=[0]   # INI: silencio antes da primeira palavra
 for k in range(1,len(cs)): f=sc.index(k);starts.append(max((ws[f-1][2]+ws[f][1])/2,ws[f][1]-.16))
 ini=INI.get(cs[0],0);out=[np.zeros(int(ini*SR),np.float32)];sh=ini;scenes=[];tot=len(x)/SR
 for k,c in enumerate(cs):
