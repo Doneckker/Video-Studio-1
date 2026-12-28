@@ -58,6 +58,9 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
   o código novo, e, quando ele fizer o mesmo que um antigo e for mais eficiente (medir com `estudio.py compara`), trocar o antigo
   por ele. Abrir o pull request e só juntar com o sim do dono.
   Pedido ou correção do dono que valha para outros vídeos entra no README do 3D na mesma hora.
+- Thumbs ("faz as thumbs desse roteiro"): usar `scripts/3d/thumbs/gera.py` e seguir "Thumbs" em `scripts/3d/README.md`. Com o vídeo já
+  feito, reaproveitar os modelos dele. Mostrar primeiro a prévia dos quatro estilos (`--previa`) ao dono; só o escolhido vai para o
+  tamanho final, em Shorts e TikTok, com `confere` dando `ok`.
 - Novo vídeo 2D: `npm run studio -- new <slug>`, escrever `productions/<slug>/roteiro.md`,
   depois `npm run studio -- make <slug>` (ou etapa por etapa; ver `docs/PRODUCAO.md`).
 - Voz: o Donecker interpreta cada frase. Marcar emoções no roteiro com tags em inglês
