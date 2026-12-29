@@ -15,7 +15,8 @@ roteiro, nesta ordem:
 3. **Do zero:** só o que ainda não existe. No fim, tudo que for novo é guardado: ver "No fim de cada vídeo".
 
 Regra aprovada pelo dono (29/12/2026): gancho sempre novo, no máximo 20% de cenas prontas por vídeo e nenhuma cena repetida em
-dois vídeos seguidos. Passou do limite, a cena é montada de novo com as peças prontas. Motivo: "Conteúdo inautêntico", no `CLAUDE.md`.
+dois vídeos seguidos. Cena pronta que conta outra ação e muda em três pontos (lugar, clima, ator, objeto, câmera) conta como nova: anotar
+`<!-- VARIADA: nome: lugar, ator, camera -->`. Conferir com `npm run studio -- variedade <slug>`. Motivo: "Conteúdo inautêntico", no `CLAUDE.md`.
 Antes de produzir, dizer ao dono quais cenas serão reaproveitadas e quais serão novas.
 
 ## Pedidos do dono do canal para os próximos vídeos

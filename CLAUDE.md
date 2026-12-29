@@ -46,16 +46,21 @@ Plano aprovado pelo dono em 29/12/2026. O YouTube pode tirar a monetização do 
 série: modelo pronto, muito parecidos entre si, sem visão própria. Usar IA é permitido. O plano reduz o risco, não garante aprovação.
 Regra oficial: https://support.google.com/youtube/answer/1311392?hl=pt-BR (conferir se mudou quando houver dúvida).
 
-- **Opinião do dono em todo roteiro.** Antes de escrever, perguntar o que ele acha do assunto e pôr essa opinião na fala. Não inventar
-  opinião em nome dele.
-- **Final variado.** "E você? ... Escreve aqui embaixo", com o Donecker acenando, em no máximo 1 de cada 3 vídeos. Nos outros,
-  terminar de outro jeito: uma imagem, uma piada, uma virada, uma volta ao gancho.
-- **Começo variado.** Não abrir sempre com frase de impacto em tom `[dramatic]`: alternar com ação, piada, pergunta, diálogo ou silêncio.
-- **Estrutura alternada.** Não repetir a do vídeo anterior: história, investigação, debate, lista, Donecker errando.
-- **Cena reaproveitada:** no máximo 20% das cenas do vídeo, nunca no gancho nem em dois vídeos seguidos. Peças
-  (personagens, cenários, efeitos) podem ser reaproveitadas à vontade.
-- **Comparar antes de entregar o roteiro** com os 5 anteriores de `productions/`: gancho, estrutura, final, título e thumb. Se
-  parecer com algum, mudar. Dizer ao dono, em uma linha, o que ficou diferente.
+- **Quem cuida da variedade é o Claude, sem o dono pedir nem lembrar.** O dono pede "um roteiro"; o Claude escolhe tema, começo, final e
+  estrutura, olhando os vídeos anteriores e o que combina melhor com a história.
+  1. Antes de escrever: `npm run studio -- variedade` mostra o que está livre, do usado há mais tempo para o mais recente. Escolher o que
+     serve melhor ao tema, não o primeiro da lista. As opções e o que cada uma quer dizer ficam em `scripts/pipeline/variedade.mjs`.
+  2. No cabeçalho do roteiro: `data`, `comeco`, `final` e `estrutura`.
+  3. Depois de escrever: `npm run studio -- variedade <slug>` precisa dar ✔. Conferir na leitura a estrutura e, se houver, a thumb.
+     O campo declarado tem que ser verdade: não trocar o nome para o teste passar.
+- **Final:** "E você? Escreve aqui embaixo", com o Donecker acenando, em no máximo 1 de cada 3 vídeos. Nos outros, a pergunta vai para o
+  comentário fixado: escrever em `<!-- COMENTARIO FIXADO: ... -->` no roteiro e entregar o texto pronto junto com título, descrição e tags.
+- **Ponto de vista:** todo roteiro defende uma ideia, dita ao dono em uma linha na entrega. Ele pode responder com uma opinião ou
+  lembrança, e ela entra antes da narração. Não travar esperando resposta. Sem ela, a opinião é do Donecker, como personagem: nunca
+  inventar o que o dono viveu ou pensa.
+- **Cena pronta:** no máximo 20% das cenas do vídeo, nunca no gancho nem em dois vídeos seguidos. Conta como nova a que conta outra ação e
+  muda em pelo menos três pontos (lugar, clima, ator, objeto, câmera), anotados em `<!-- VARIADA: nome-da-cena3d: lugar, ator, camera -->`.
+  Trocar só texto, cor ou ângulo não basta. Peças (personagens, cenários, efeitos) podem ser reaproveitadas à vontade.
 - **Qualidade antes de volume.** Não fazer vídeos em lote com o mesmo molde nem publicar só para encher o canal.
 - **Guardar as provas do trabalho:** roteiro, fontes, `checagem.md` e código das cenas ficam no repositório, para uma contestação.
 - **"Sobre" do canal** explica como os vídeos são feitos (com IA, roteiro, personagem e cenas em 3D próprios). Os revisores leem
@@ -85,6 +90,7 @@ Regra oficial: https://support.google.com/youtube/answer/1311392?hl=pt-BR (confe
 - Thumbs ("faz as thumbs desse roteiro"): usar `scripts/3d/thumbs/gera.py` e seguir "Thumbs" em `scripts/3d/README.md`. Com o vídeo já
   feito, reaproveitar os modelos dele. Mostrar primeiro a prévia dos quatro estilos (`--previa`) ao dono; só o escolhido vai para o
   tamanho final, em Shorts e TikTok, com `confere` dando `ok`.
+- Todo roteiro, 2D ou 3D, passa por `npm run studio -- variedade <slug>` antes da entrega (ver "Conteúdo inautêntico").
 - Novo vídeo 2D: `npm run studio -- new <slug>`, escrever `productions/<slug>/roteiro.md`,
   depois `npm run studio -- make <slug>` (ou etapa por etapa; ver `docs/PRODUCAO.md`).
 - Voz: o Donecker interpreta cada frase. Marcar emoções no roteiro com tags em inglês
