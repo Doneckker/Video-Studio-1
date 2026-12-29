@@ -361,3 +361,25 @@ def come(t,k=1.,vel=8.5,**a):
     bx=a.pop('baixo',0.);f=a.pop('cara','neutro');p=a.pop('pose',None) or b_pe(t);s=math.sin(t*vel);p=dict(p);c=p.get('cab',(0,0,0));p['cab']=(c[0]+(2.5*s)*k+48*bx+4*bx*math.sin(t*5)*k,c[1]*(1-bx),c[2]+1.5*math.sin(t*vel*.5)*k);p['boca']=(0,7*math.cos(t*vel)*k,0)
     if bx: p['peito']=(16*bx,0,0);p['corpo']=(5*bx,0,0)
     e=eb('carinho' if bx>.45 and f=='neutro' else f);e['inc']=-.10 if e['pal']<.5 else e['inc'];e['pal']=e['pal'] if bx>.45 else min(e['pal'],.10);e['ab']=max(0,.20+.24*s)*k+.10*(1-k);return {**p,**a},e
+# ---- o grilo de cartola (nasceu no video da jogadora que venceu com a mente)
+@unico
+def _grilo():
+    m=M();v=srgb('#7da83c');e=v*.62;b=srgb('#dfe39a');K={}
+    elipsoide(m,(0,2.2,-.5),(1.0,1.05,1.9),'x',v,6,10,rot('x',-18),cor=lambda x,y,z:b if y<-.35 else v*(1.12 if int(z*6)%2 else .92));box(m,(0,3.1,-1.3),(1.5,.16,2.9),'x',v*.8,rot('x',-16));K['corpo']=static(m)
+    m=M();elipsoide(m,(0,0,.2),(1.15,1.05,1.0),'x',v*1.08,6,11)
+    for s in(-1,1): elipsoide(m,(s*.60,.22,.88),(.42,.50,.30),'x',srgb('#fbf6e8'),5,9);elipsoide(m,(s*.56,.20,1.14),(.20,.27,.12),'x',srgb('#1c1512'),4,7);box(m,(s*.60,.86,.92),(.62,.13,.16),'x',e,rot('z',s*-10))
+    m.quad(V(-.42,-.42,1.16),V(.42,-.42,1.16),V(.26,-.66,1.10),V(-.26,-.66,1.10),srgb('#5a2320'),'x');[box(m,(s*.10,-.46,1.19),(.17,.12,.05),'x',srgb('#fff6e2')) for s in(-1,1)]
+    p=srgb('#26222e');lathe(m,[(0,1.35),(.12,1.30),(.13,.86),(1.6,.95),(1.68,.80)],'x',p,(0,.86,.0),rot('x',-8)@rot('z',7),seg=13);lathe(m,[(.14,.89),(.46,.91)],'x',srgb('#b3322c'),(0,.86,0),rot('x',-8)@rot('z',7),seg=13,cap=(0,0));K['cab']=static(m)
+    m=M();c=srgb('#e8a888')   # a orelha, que nao devia existir
+    for z0,z1,k,w in((-.12,.0,v,1.),(.0,.05,c,.68)): P=[V(0,0,0),V(.46,.55,0),V(.62,1.35,0),V(.40,2.1,0),V(.0,2.5,0),V(-.34,2.0,0),V(-.40,1.2,0),V(-.28,.5,0)];q=V(.08,1.2,0);R=[q+(p-q)*w for p in P];[(m.tri(q+V(0,0,z1),R[i]+V(0,0,z1),R[(i+1)%8]+V(0,0,z1),k,'x'),m.tri(q+V(0,0,z0),R[(i+1)%8]+V(0,0,z0),R[i]+V(0,0,z0),k*.8,'x'),m.quad(R[i]+V(0,0,z0),R[(i+1)%8]+V(0,0,z0),R[(i+1)%8]+V(0,0,z1),R[i]+V(0,0,z1),k*.7,'x')) for i in range(8)]
+    K['orelha']=static(m);m=M();lathe(m,[(0,.42),(1.4,.34),(2.8,.16)],'x',v*.92,seg=7);K['coxa']=static(m);m=M();lathe(m,[(0,.15),(3.0,.10)],'x',e,seg=5);box(m,(0,3.0,.32),(.34,.16,.9),'x',e);K['canela']=static(m);m=M();lathe(m,[(0,.13),(1.5,.09)],'x',e,seg=5);K['mao']=static(m)
+    m=M();[m.tri(V(0,0,0),V(s*.75,.42,0),V(s*.75,-.42,0),srgb('#c23a2e'),'x') or m.tri(V(0,0,0),V(s*.75,-.42,0),V(s*.75,.42,0),srgb('#c23a2e'),'x') for s in(-1,1)];K['gravata']=static(m);return K
+def grilo(t=0,o=(0,0,0),yaw=0,s=1.,pulo=0.,orelha=0.,cab=(0,0,0),R=None):
+    """grilo de cartola e gravata, com orelhas enormes. 6 de altura, frente +z. pulo 0..1: pernas encolhidas (0) a esticadas (1); orelha: graus que elas abanam"""
+    K=_grilo();y=.9*pulo;L=[put(K['corpo'],(0,y,0))];Rh=eul(*cab);pc=V(0,3.75+y,.95);L.append((K['cab'][0]@Rh.T+pc,K['cab'][1],K['cab'][2]));L.append(put(K['gravata'],pc+V(0,-1.12,.86),0,.8))
+    for l in(-1,1):
+        q=K['orelha'];T=q[0]*[l,1,1];T=T if l>0 else T[:,::-1];L.append(((T@(rot('z',-l*(38+orelha))@rot('y',l*12)).T+V(l*.95,.35,.05))@Rh.T+pc,q[1],q[2]))
+        jo=V(l*1.25,3.9-1.9*pulo+y,-1.9-.4*pulo);q0=V(l*.75,2.0+y,-.4);d=jo-q0;n=np.linalg.norm(d);c=K['coxa'];L.append(((c[0]*[1,n/2.8,1])@align(V(0,1,0),d).T+q0,c[1],c[2]));pe=V(l*1.5,.1,-.9-1.6*pulo);d=pe-jo;n=np.linalg.norm(d);c=K['canela'];L.append(((c[0]*[1,n/3.0,1])@align(V(0,1,0),d).T+jo,c[1],c[2]))
+        for z,f in((.55,0),(.1,2)): q0=V(l*.7,1.75+y,z);pe=V(l*(1.35+.2*math.sin(t*9+f+l)*(z>.3)),(.9 if z>.3 else .05)+y*(z>.3),z+.65+.25*math.sin(t*9+f));d=pe-q0;c=K['mao'];L.append(((c[0]*[1,np.linalg.norm(d)/1.5,1])@align(V(0,1,0),d).T+q0,c[1],c[2]))
+        a=pc+Rh@V(l*.35,.72,.75);P=[a+V(l*(.35*k+.5*k*k),1.6*k-.5*k*k,.9*k+.12*math.sin(t*7+l)*k) for k in(0,.33,.66,1)];m=M();[box(m,(p+q)/2,(.07,np.linalg.norm(q-p)+.03,.07),'x',srgb('#4c6a24'),align(V(0,1,0),q-p)) for p,q in zip(P,P[1:])];L.append(static(m))
+    q=join(*L);return put(q,o,yaw,s) if R is None else put(q,o,0,s,R)

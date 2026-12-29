@@ -1,0 +1,218 @@
+{
+  "slug": "elden-ring-mente",
+  "title": "Ela venceu Elden Ring com a mente",
+  "tema": "Elden Ring",
+  "pesquisa": "Perrikaryal Elden Ring EEG",
+  "createdAt": "2026-12-28T02:14:27.081Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Você apanhou de Elden Ring com as duas mãos no controle. Ela venceu atacando com a mente.",
+      "script": "[dramatic] Você apanhou de Elden Ring com as duas mãos no controle. [amused] Ela venceu atacando com a mente.",
+      "title": "Sem apertar o botão",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Elden Ring"
+      ],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "E não é jeito de falar. Na internet, ela se chama Perrikaryal, e tem mestrado em psicologia. No lugar do dedo no botão, ela usa uma touca cheia de sensores na cabeça.",
+      "script": "[serious] E não é jeito de falar. Na internet, ela se chama Perrikaryal, e tem mestrado em psicologia. No lugar do dedo no botão, ela usa uma touca cheia de sensores na cabeça.",
+      "title": "A touca",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Perrikaryal"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "Calma, a touca não lê pensamento. Ela mede os sinais elétricos do cérebro. Quando aparece o desenho certo, o computador aperta o botão.",
+      "script": "[curious] Calma, a touca não lê pensamento. Ela mede os sinais elétricos do cérebro. Quando aparece o desenho certo, o computador aperta o botão.",
+      "title": "Não lê pensamento",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "Então ela precisa imaginar sempre a mesma coisa. Pra atacar, ela pensava em empurrar um negócio muito pesado, bem devagar. E lá na tela, o golpe saía!",
+      "script": "[serious] Então ela precisa imaginar sempre a mesma coisa. Pra atacar, ela pensava em empurrar um negócio muito pesado, bem devagar. [dramatic] E lá na tela, o golpe saía!",
+      "title": "Empurra",
+      "pose": "avanco-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pra"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "E fica mais estranho. Ela já usou um prato girando em cima de uma vara, no ritmo de uma música dos anos oitenta. Já usou até um grilo pulando, mexendo as orelhas.",
+      "script": "[amused] E fica mais estranho. Ela já usou um prato girando em cima de uma vara, no ritmo de uma música dos anos oitenta. Já usou até um grilo pulando, mexendo as orelhas.",
+      "title": "O circo",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "Parece fácil, né? Só pra ensinar um golpe, foram umas onze horas de treino! Cada gravação dura oito segundos. Teve imagem que ela repetiu mais de seiscentas vezes, e ainda assim falhava.",
+      "script": "[sarcastic] Parece fácil, né? [excited] Só pra ensinar um golpe, foram umas onze horas de treino! Cada gravação dura oito segundos. Teve imagem que ela repetiu mais de seiscentas vezes, e ainda assim falhava.",
+      "title": "Um golpe só",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Parece",
+        "Teve"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "E na hora da luta, tudo atrapalha. Suor atrapalha. Cansaço atrapalha. Se ela bate o pé no chão sem perceber, o sinal já vem errado.",
+      "script": "[serious] E na hora da luta, tudo atrapalha. Suor atrapalha. Cansaço atrapalha. Se ela bate o pé no chão sem perceber, o sinal já vem errado.",
+      "title": "Tudo atrapalha",
+      "pose": "irritado",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Suor",
+        "Cansaço"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "E ainda tem o atraso. Da cabeça dela até o jogo, leva mais ou menos um segundo. E você sabe o que acontece com quem demora um segundo em Elden Ring. Por isso o jeito era atacar de longe, com magia forte, quando dava tempo.",
+      "script": "[dramatic] E ainda tem o atraso. Da cabeça dela até o jogo, leva mais ou menos um segundo. [sarcastic] E você sabe o que acontece com quem demora um segundo em Elden Ring. [serious] Por isso o jeito era atacar de longe, com magia forte, quando dava tempo.",
+      "title": "Um segundo",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Elden Ring"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "Aí o vídeo viralizou, e teve gente dizendo que era tudo mentira. Ela não brigou. Disse que a dúvida só mostrava como pouca gente conhece isso. E explicou tudinho.",
+      "script": "[sad] Aí o vídeo viralizou, e teve gente dizendo que era tudo mentira. [confident] Ela não brigou. Disse que a dúvida só mostrava como pouca gente conhece isso. E explicou tudinho.",
+      "title": "É mentira?",
+      "pose": "bracos-cruzados",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Disse"
+      ],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "E pra ser justo com você: nessa primeira vez, ela ainda andava usando o controle. O ataque é que saía da cabeça.",
+      "script": "[serious] E pra ser justo com você: nessa primeira vez, ela ainda andava usando o controle. O ataque é que saía da cabeça.",
+      "title": "Sendo justo",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "Mesmo assim, em 2023, ela derrubou a Malenia, a chefe que mais mata jogadores. E logo depois, zerou o jogo inteiro!",
+      "script": "[excited] Mesmo assim, em 2023, ela derrubou a Malenia, a chefe que mais mata jogadores. E logo depois, zerou o jogo inteiro!",
+      "title": "Zerou",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "2023",
+        "Malenia",
+        "2023,"
+      ],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "E ela foi além. Largou o controle de vez, e juntou a mente com a voz, os olhos e o movimento da cabeça. Nenhuma mão.",
+      "script": "[confident] E ela foi além. Largou o controle de vez, e juntou a mente com a voz, os olhos e o movimento da cabeça. Nenhuma mão.",
+      "title": "Soltou o controle",
+      "pose": "espada-sobre-ombro",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Largou",
+        "Nenhuma"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "E pra que serve isso tudo? Tem gente que ama videogame, e não consegue segurar um controle. É pra essas pessoas que ela espera que isso ajude um dia.",
+      "script": "[curious] E pra que serve isso tudo? [serious] Tem gente que ama videogame, e não consegue segurar um controle. É pra essas pessoas que ela espera que isso ajude um dia.",
+      "title": "Pra quem serve",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Tem"
+      ],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "Pra você, é um desafio maluco. Pra alguém, pode ser a primeira vez entrando no jogo.",
+      "script": "[sad] Pra você, é um desafio maluco. [happy] Pra alguém, pode ser a primeira vez entrando no jogo.",
+      "title": "A primeira vez",
+      "pose": "joinha",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pra"
+      ],
+      "media": []
+    },
+    {
+      "id": "c15",
+      "layout": "outro",
+      "text": "E você? Se desse pra lutar só com a mente, qual chefe ia enfrentar primeiro? Escreve aqui embaixo. E tenta dar o like só com a força do pensamento.",
+      "script": "[curious] E você? Se desse pra lutar só com a mente, qual chefe ia enfrentar primeiro? Escreve aqui embaixo. [amused] E tenta dar o like só com a força do pensamento.",
+      "title": "Qual chefe primeiro?",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Escreve"
+      ],
+      "media": []
+    }
+  ]
+}

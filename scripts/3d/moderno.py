@@ -203,3 +203,252 @@ G.update(quarto90=dict(sun=(-.4,.7,.5),sunc=(.30,.34,.55,.6),amb=((.06,.05,.07),
  loja90=dict(sun=(.2,.9,.45),sunc=(.62,.62,.60,.55),amb=((.16,.15,.15),(.30,.31,.33)),fog=((.42,.42,.40),.004,(.30,.31,.32),.8),expo=1.12,bloom=.35),
  aurora=dict(sun=(-.75,.34,-.35),sunc=(1.10,.66,.34,.95),amb=((.13,.10,.10),(.26,.23,.30)),fog=((.62,.36,.24),.0062,(.16,.20,.36),.95),expo=1.12,bloom=.5),
  estrada90=dict(sun=(.4,.7,-.4),sunc=(.24,.30,.52,.75),amb=((.03,.03,.05),(.07,.08,.14)),fog=((.050,.062,.115),.0125,(.012,.016,.040),.9),expo=1.4,bloom=.8))
+# ---------- casa de hoje, touca de sensores e palco da mente (nasceram no video da jogadora que venceu com a mente)
+TVC=V(0,13.,-8.2);TVW,TVH=13.6,7.65   # centro e tamanho da tela da televisao de quarto()
+@unico
+def quarto():
+    """quarto de quem joga hoje, a noite: televisao fina na parede (TVC, TVW x TVH), estante baixa com videogame, prateleiras de jogos, janela e tapete. Livre de z=-5 para a frente"""
+    m=M();r=don.rng
+    for i in range(-10,11):
+        for k in range(8): box(m,(i*2.0,-.2,-7+k*4.6+(2.3 if i%2 else 0)),(1.94,.4,4.54),'x',srgb('#6a4836')*r.uniform(.78,1.10))
+    for i in range(-4,5):
+        for k in range(5): box(m,(i*1.9,.05,-1+k*2.6),(1.88,.12,2.58),'x',srgb('#7a3a3c' if (i+k)%2 else '#8a4a42'))
+    box(m,(0,13,-9.4),(46,28,.6),'x',srgb('#565078'));box(m,(0,.7,-9.0),(46,1.4,.3),'x',srgb('#463f58'));[box(m,(s*20,13,4),(.6,28,28),'x',srgb('#5c5570')) for s in(-1,1)]
+    _t=M();_chapa(_t,TVW/2+.22,TVH/2+.22,-.30,-.02,srgb('#15141b'),.2);q=static(_t);L=[(q[0]+TVC,q[1],q[2])]
+    box(m,(0,1.7,-7.4),(17,.35,3.0),'x',srgb('#8a5a3c'));box(m,(0,3.2,-7.4),(17,.35,3.0),'x',srgb('#8a5a3c'));[box(m,(x_,1.8,-7.4),(.35,3.2,3.0),'x',srgb('#6d442c')) for x_ in(-8.4,-2.8,2.8,8.4)]
+    for s in(-1,1):   # prateleiras dos lados, com caixas de jogo de pe
+        for y in(9.6,13.6): box(m,(s*13.2,y-.15,-8.2),(8.6,.3,2.0),'x',srgb('#8a5a3c'));L.append(put(fileira(3,int(y)+s,2.5),(s*13.2,y+CH,-7.9)))
+    L+=[put(videogame('#34353f'),(-5.4,3.4,-7.1),6,.95),put(videogame('#8d8d96'),(5.6,3.4,-7.2),-8,.8)]
+    return join(static(m),*L)
+@unico
+def sofa_baixo(cor='#4f6a72'):
+    """sofa de hoje, de encosto baixo, para ver quem senta de costas para a camera. Virado para +z, assento em y=2.9"""
+    m=M();c=srgb(cor);box(m,(0,1.35,0),(8.4,1.7,5.0),'x',c*.85);box(m,(0,2.5,.3),(6.6,.9,4.4),'x',c*1.15);box(m,(0,3.2,-2.3),(8.4,3.4,1.2),'x',c,rot('x',-6));[box(m,(s*3.8,2.7,0),(1.1,2.6,5.0),'x',c*.95) for s in(-1,1)];[box(m,(s*3.6,.25,z),(.5,.5,.5),'x',srgb('#3a2a22')) for s in(-1,1) for z in(-2,2)];return static(m)
+def na_tv(f,nx=170,ny=96,onde=TVC):
+    """a imagem de f() (que devolve tela(...)) acesa na televisao do quarto"""
+    q=quadro_tv(f,TVW,TVH,nx,ny);return put((q[0],q[1]*1.4,q[2]),V(*onde)+V(0,0,.03))
+def tela_apagada(k=0.,cor='#ffcf8a'): return put(slab((0,0,0),(TVW,TVH,.02),cor if k>.02 else '#0b0a10',max(.03,k)),TVC)
+_RT=V(1.41,1.345,1.277)
+@unico
+def _touca(f=1.,topo=True,elev=20):
+    P=lambda a,e:_RT*f*V(math.cos(math.radians(e))*math.sin(math.radians(a)),math.sin(math.radians(e)),math.cos(math.radians(e))*math.cos(math.radians(a)));m=M();c=srgb('#d4d6e0')
+    def fita(Q): [box(m,(p+q)/2,(.10,np.linalg.norm(q-p)+.05,.17),'x',c,align(V(0,1,0),q-p)) for p,q in zip(Q,Q[1:])]
+    fita([P(12*i,elev) for i in range(31)]);B=[P(a,elev) for a in(0,-40,40,-80,80,-120,120,-160,160)]
+    if topo: E_=np.linspace(elev,180-elev,13);fita([P(90,e) for e in E_]);fita([P(0,e) for e in E_]);B+=[P(s*90,e) for e in(46,68) for s in(-1,1)]+[P(0,46),P(0,68),P(180,46),P(180,68),P(0,90)]
+    return static(m),np.array(B)
+@unico
+def _bolinha(r): m=M();elipsoide(m,(0,0,0),(r,r,r),'x',V(1,1,1),4,7,v=0);return static(m)
+def touca(k=0.,t=0,f=1.,topo=True,elev=20,r=.19,cor='#ffcb5e'):
+    """touca de sensores: arco fino com bolinhas de luz, centro da cabeca na origem, frente +z. k: brilho (um numero, ou um por bolinha: 18 com topo, 9 sem). f: tamanho; topo: hastes por cima (sem elas cabe debaixo do chapeu)"""
+    a,B=_touca(f,topo,elev);K=np.clip(np.broadcast_to(np.asarray(k,float),(len(B),)),0,1.6);b=_bolinha(r);L=[a]
+    for i,p in enumerate(B): v=K[i]*(.92+.08*math.sin(t*8+i*1.7));w=min(1,v);L.append((b[0]+p,np.tile(srgb('#4d4f5c')*(1-w)+srgb(cor)*w,(len(b[2]),1)),np.full(len(b[2]),2.5*v if v>.04 else 0.)))
+    return join(*L)
+NB=18   # bolinhas da touca inteira
+def acende(x,n=NB,dur=1.): return np.clip((x/dur)*(n+1)-np.arange(n),0,1)   # brilho de cada bolinha: uma por uma, em dur segundos
+CABECA=V(0,8.147,.05)
+def touca_em(W,k=0.,t=0,g=None,f=1.12,topo=True,elev=20,sobe=0.,**a):
+    """a touca na cabeca de quem tem as juntas W; g: para morador(), passar I_['g']. sobe: altura acima do lugar"""
+    q=touca(k,t,f,topo,elev,**a);A,b=W['head'];T=(q[0]+CABECA+V(0,sobe,0))@A.T+b;return (T if g is None else g(T)),q[1],q[2]
+def touca_don(W,k=0.,t=0,sobe=0.): return touca_em(W,k,t,None,1.20,False,14,sobe,r=.17)   # por baixo do chapeu de palha
+def luz_na(W,k,p=(0,8.6,3.),g=None,r=5.,cor=(1.5,.95,.36)): A,b=W['head'];q=A@V(*p)+b;q=q if g is None else g(q);return (*q,*(np.array(cor)*k),r)
+def sombra_dela(t,pose=None,o=(0,0,0),yaw=0,k=0.,s=1.,cor='#1b1826',tipo='balconista',**a):
+    """alguem de verdade, so em sombra e sem rosto, com a touca. k: brilho da touca (None: sem ela). Devolve malha e I_ de morador()"""
+    q,I_=morador(tipo,pose,'neutro',o,yaw,t,s,**a);q=(q[0],np.tile(srgb(cor),(len(q[2]),1)),np.zeros(len(q[2])));return (q if k is None else join(q,touca_em(I_['W'],k,t,I_['g'],1.16))),I_
+@unico
+def punho_gigante(cor='#4b4756',cor2='#8a6a3a'):
+    """punho de chefe com braco de ferro: nos dos dedos para +z, 4.6 de largura, o braco vai ate z=-26"""
+    m=M();c,d=srgb(cor),srgb(cor2);box(m,(0,0,-1.5),(4.5,3.9,3.4),'x',c)
+    for i in range(4):
+        x_=-1.68+1.12*i;y=.12*(1-abs(i-1.5));box(m,(x_,.75+y,.55),(1.04,1.9,1.7),'x',c*1.25,rot('x',-6),(.92,.9));box(m,(x_,-.95+y,.75),(1.0,1.6,1.5),'x',c*1.08,rot('x',8));spike(m,(x_,1.05+y,1.25),(x_,1.35+y,2.25),.46,'x',d,5,.5)
+    box(m,(-.35,-1.75,1.05),(3.3,1.15,1.25),'x',c*1.18,rot('z',7));box(m,(0,2.05,-1.4),(4.0,.5,2.8),'x',d*.9)
+    for z0,z1,r0,r1,k in((-4.6,-3.0,2.75,2.55,d),(-9.5,-4.4,2.5,2.2,c),(-10.4,-9.3,2.9,2.8,d),(-18,-10.2,3.2,2.6,c*.9),(-26,-17.8,3.8,3.1,c*.8)): lathe(m,[(0,r1),(z1-z0,r0)],'x',k,(0,.1,z1),rot('x',-90),seg=9)
+    [spike(m,(s*2.5,.1,-6-2.2*i),(s*3.9,.7,-7-2.2*i),.7,'x',d,5,.4) for i in range(2) for s in(-1,1)];return join(static(m),slab((0,-.1,.05),(4.2,3.5,.5),'#ff5a1c',1.9))
+RP=26.   # raio do palco
+@unico
+def palco_mente():
+    """dentro da cabeca: palco redondo no meio do nada, tampo em y=0, raio RP, com friso dourado na borda"""
+    m=M();r=don.rng;c=srgb('#6b5670');A=np.linspace(0,2*math.pi,41);R_=np.linspace(0,RP,11)
+    for i in range(10):
+        for j in range(40): P=lambda q,a:V(q*math.sin(a),0,q*math.cos(a));k=c*r.uniform(.80,1.12)*(.86 if (i+j//2)%2 else 1);m.quad(P(R_[i],A[j]),P(R_[i+1],A[j]),P(R_[i+1],A[j+1]),P(R_[i],A[j+1]),k,'x',v=.03)
+    lathe(m,[(-1.8,RP+.2),(-.4,RP+.6),(.35,RP+.6),(.35,RP-.1)],'x',srgb('#b98a3e'),seg=40,cap=(0,0));lathe(m,[(-9,RP*.55),(-1.8,RP)],'x',c*.5,seg=40,cap=(1,0));return static(m)
+G['mente']=dict(sun=(-.35,.8,.45),sunc=(.26,.24,.40,.5),amb=((.035,.028,.05),(.085,.075,.13)),fog=((.030,.022,.045),.0075,(.010,.008,.020),.9),expo=1.36,bloom=.65)
+G['quarto_h']=dict(sun=(-.35,.7,.6),sunc=(.17,.19,.36,.5),amb=((.038,.034,.058),(.080,.078,.145)),fog=((.035,.032,.060),.008,(.014,.013,.028),.9),expo=1.34,bloom=.6)
+def holofote(o=(0,0,0),k=1.,r=7.,cor=(1.,.84,.58)):
+    """(luzes, luz=) do holofote do palco, caindo em o"""
+    x,y,z=o;return [(x,y+15,z+5,2.0*k*cor[0],2.0*k*cor[1],2.0*k*cor[2],15),(x,y+6,z+9,.60*k*cor[0],.58*k*cor[1],.58*k*cor[2],11)],[(FEIXE(x,z,1.2,r,34),cor,.13*k,34)]
+@unico
+def pedra_mente(r=11.):
+    """pedregulho do tamanho de uma casa, apoiado em y=0"""
+    m=M();rocha(m,(0,r*.93,0),V(1,1,.96)*r,'x','#8d8296',n=8,ns=13,am=.07,q=.86,musgo=2);return static(m)
+@unico
+def meio_controle(s=1,cor='#c04a3c'):
+    """metade de um controle() partido no meio: s=-1 a esquerda, 1 a direita. A quebra tem dentes e dois fios"""
+    m=M();c=srgb(cor);box(m,(s*.62,0,0),(1.02,.5,1.25),'x',c,tap=(.92,.9));[m.tri(V(s*.12,y*.24,-.55+.28*i),V(s*.12,y*.24,-.27+.28*i),V(s*-.10,y*.24,-.41+.28*i),c*.9,'x') for i in range(4) for y in(-1,1)];[m.tri(V(s*.12,y*.24,-.27+.28*i),V(s*.12,y*.24,-.55+.28*i),V(s*-.10,y*.24,-.41+.28*i),c*.9,'x') for i in range(4) for y in(-1,1)]
+    lathe(m,[(-.9,.30),(-.2,.46),(.45,.44),(.6,.2)],'x',c*1.05,(s*1.18,-.04,.42),eul(76,0,0)@rot('z',-s*14),seg=8);lathe(m,[(.2,.24),(.42,.18),(.5,.26),(.56,.2)],'x',srgb('#17151c'),(s*.52,0,.36),seg=8)
+    if s>0: [lathe(m,[(.2,.11),(.34,.09)],'x',srgb(k),(.86+x*.8,0,-.14+z*.8),seg=6) for x,z,k in((0,-.24,'#f0c04a'),(.24,0,'#d9a13c'),(0,.24,'#5f8f7a'),(-.24,0,'#6f86a8'))]
+    else: [box(m,(-.86,.27,-.14),(.52,.12,.17),'x',srgb('#17151c'),rot('y',a)) for a in(0,90)]
+    [lathe(m,[(0,.035),(.55,.03)],'x',srgb(k),(s*.1,0,z),rot('z',s*(60+20*j)),seg=5) for j,(z,k) in enumerate(((-.2,'#e0b43a'),(.15,'#4a7ab0')))];return static(m)
+def fita_luz(P,w=.10,cor='#ffcf72',e=2.2):
+    """linha de luz pelos pontos P, virada para +z"""
+    P=np.asarray(P,float);d=np.gradient(P,axis=0);n=np.stack([-d[:,1],d[:,0],0*d[:,0]],1);n/=np.maximum(1e-6,np.linalg.norm(n,axis=1,keepdims=True));a,b=P+n*w/2,P-n*w/2;T=np.concatenate([np.stack([b[:-1],b[1:],a[1:]],1),np.stack([b[:-1],a[1:],a[:-1]],1)]);T=np.concatenate([T,T[:,::-1]]);return T,np.tile(srgb(cor),(len(T),1)),np.full(len(T),float(e))
+def onda_certa(x):
+    """altura da onda que o computador reconhece. x de 0 a 1"""
+    g=lambda c,s:np.exp(-((x-c)/s)**2);return .10*np.sin(x*38)*(1-g(.5,.24))+1.0*g(.40,.045)-.85*g(.50,.042)+.62*g(.60,.045)-.25*g(.68,.04)
+def onda_torta(x,t,s=0):
+    """onda baguncada do cerebro, que nunca se repete"""
+    return .42*np.sin(x*23+t*7+s)+.34*np.sin(x*41-t*11+s*2.3)+.26*np.sin(x*67+t*17+s*4.1)*np.sin(x*9+t*3+s)
+@unico
+def celular_(w=9.,h=16.):
+    """moldura de um celular em pe, com o vao da tela livre (w x h) no plano z=0 e a base em y=0. O que aparece nele fica atras, em z negativo"""
+    m=M();c=srgb('#1a1922');[box(m,(s*(w/2+.25),h/2,0),(.5,h+1.,.7),'x',c) for s in(-1,1)];[box(m,(0,y,0),(w,.55,.7),'x',c) for y in(-.25,h+.25)];b=srgb('#4a4a5a');[box(m,(s*(w/2+.52),h/2,0),(.08,h+.6,.5),'x',b) for s in(-1,1)];box(m,(0,h-.42,.1),(2.2,.42,.3),'x',c);box(m,(w/2+.6,h*.66,0),(.1,2.2,.3),'x',b);return static(m)
+@unico
+def coracao(cor='#e0323c'):
+    """coracao cheio, com volume, 2 de largura, centro na origem, frente +z"""
+    m=M();c=srgb(cor);n=30;P=[V(.0625*16*math.sin(a)**3,.0625*(13*math.cos(a)-5*math.cos(2*a)-2*math.cos(3*a)-math.cos(4*a))+.12,0) for a in(2*math.pi*i/n for i in range(n))]
+    for (k0,z0),(k1,z1) in zip(((1,0),(.86,.30),(.52,.46)),((.86,.30),(.52,.46),(0,.52))):
+        for i in range(n):
+            a,b=P[i],P[(i+1)%n]
+            for s in(1,-1):
+                q=[a*k0+V(0,0,s*z0),b*k0+V(0,0,s*z0),b*k1+V(0,0,s*z1),a*k1+V(0,0,s*z1)];q=q[::-1] if s>0 else q
+                if k1>0: m.quad(*q,c,'x',v=.04)
+                else: m.tri(*(q[2],q[3],q[0]) if s>0 else (q[0],q[1],q[2]),c*1.1,'x')
+    return static(m)
+def noite_mao(o,t,pose='apontar',s=2.,R=I,ancora='pinca',comp=11.,lado=-1,cor='#1b1826'):
+    """mao e braco so em sombra, para gente de verdade"""
+    q=mao_terno(o,t,pose,s,R,ancora,comp,lado,cor);return q[0],np.tile(srgb(cor),(len(q[2]),1))*(.85+.3*(np.arange(len(q[2]))%3)/2)[:,None],q[2]
+@unico
+def lona(r=40.,h=26.):
+    """tenda de circo listrada em volta do palco, com o teto em bico"""
+    m=M();n=36
+    for i in range(n):
+        a,b=2*math.pi*i/n,2*math.pi*(i+1)/n;c=srgb('#a8302a' if i%2 else '#dcc9a0');P=lambda q,y,g:V(q*math.sin(g),y,q*math.cos(g))
+        for y0,y1 in((-4,8),(8,h)): m.quad(P(r,y0,b),P(r,y0,a),P(r,y1,a),P(r,y1,b),c*.8,'x')
+        m.quad(P(r+1,h,b),P(r+1,h,a),P(r*.45,h+9,a),P(r*.45,h+9,b),c,'x');m.tri(P(r*.45,h+9,b),P(r*.45,h+9,a),V(0,h+16,0),c,'x');m.quad(P(r-.3,h-2.6,b),P(r-.3,h-2.6,a),P(r-.3,h+.2,a),P(r-.3,h+.2,b),srgb('#e0a83a')*(1 if i%2 else .8),'x')
+    return static(m)
+def lampadas(t,k=1.,r=26.4,n=44,y=.9,bat=0):
+    """fileira de lampadas em volta do palco, piscando uma sim, uma nao"""
+    b=_bolinha(.42);L=[]
+    for i in range(n): a=2*math.pi*i/n;v=k*(1. if (i+bat)%2 else .25);c=srgb(('#ffd06a','#ff7a5a','#ffe9b0')[i%3]);L.append((b[0]+V(r*math.sin(a),y,r*math.cos(a)),np.tile(c*(.3+.7*v),(len(b[2]),1)),np.full(len(b[2]),2.2*v)))
+    return join(*L)
+JAN=V(-5.2,12.2,-9.)   # centro da janela de quarto_fundo(): 7 x 8
+@unico
+def _quarto_fundo():
+    m=M();r=don.rng;p=srgb('#565078')
+    for i in range(-10,11):
+        for k in range(8): box(m,(i*2.0,-.2,-7+k*4.6+(2.3 if i%2 else 0)),(1.94,.4,4.54),'x',srgb('#6a4836')*r.uniform(.78,1.10))
+    x,y=JAN[0],JAN[1];box(m,((-23+x-3.5)/2,13,-9.4),(x-3.5+23,28,.6),'x',p);box(m,((x+3.5+23)/2,13,-9.4),(23-x-3.5,28,.6),'x',p);box(m,(x,(y-4-1)/2,-9.4),(7,y-4+1,.6),'x',p);box(m,(x,(y+4+27)/2,-9.4),(7,27-y-4,.6),'x',p);box(m,(0,.7,-9.0),(46,1.4,.3),'x',srgb('#463f58'))
+    b=srgb('#d9cbb4');[box(m,(x+s*3.6,y,-9.0),(.5,8.6,.5),'x',b) for s in(-1,1)];[box(m,(x,y+s*4.1,-9.0),(7.6,.5,.5),'x',b) for s in(-1,1)];box(m,(x,y,-9.05),(.28,8,.3),'x',b);box(m,(x,y+.6,-9.05),(7,.28,.3),'x',b);box(m,(x,y-4.45,-8.6),(8.6,.35,1.3),'x',b*.9)
+    for s in(-1,1):
+        for i in range(5): x0=x+s*(3.3+.55*i);m.quad(*[V(*q) for q in((x0,y+5,-8.6+.22*(i%2)),(x0,y-6.2,-8.5+.22*(i%2)),(x0+s*.55,y-6.2,-8.5+.22*((i+1)%2)),(x0+s*.55,y+5,-8.6+.22*((i+1)%2)))][::s],srgb('#9a3a3a')*(1 if i%2 else .8),'x')
+    box(m,(6.6,7.6,-8.2),(8.6,.3,2.0),'x',srgb('#8a5a3c'));return join(static(m),put(fileira(3,5,2.5),(6.6,7.75+CH,-7.9)))
+def ceu_dia(h):
+    """cor do ceu e forca do dia (0 noite, 1 dia) na hora h"""
+    d=float(np.clip((math.cos((h-13)/24*2*math.pi)+.25)/.6,0,1));c=srgb('#141a3c')*(1-d)+srgb('#8cc6ec')*d;p=max(0,1-abs(d-.45)/.45);return c*(1-.7*p)+srgb('#f08a48')*.7*p,d
+def quarto_fundo(h=22.,mi=None):
+    """a outra parede do quarto, a de quem esta de frente para a televisao: janela com o ceu da hora h, relogio e jogos"""
+    c,d=ceu_dia(h);L=[_quarto_fundo()];m=M();x,y=JAN[0],JAN[1];m.quad(V(x-3.5,y-4,-10.2),V(x+3.5,y-4,-10.2),V(x+3.5,y+4,-10.2),V(x-3.5,y+4,-10.2),c,'x',v=0);q=static(m);q[2][:]=.55+.5*d;L.append(q)
+    for f,r,k,e in((13,1.15,'#ffe39a',2.2),(1,.85,'#e6ecff',1.6)):   # o sol e a lua passam pela janela
+        a=((h-f+12)%24-12)/7
+        if abs(a)<1.1: m=M();lathe(m,[(0,r),(.05,.01)],'x',srgb(k),(x+4.2*a,y+2.4-3.6*a*a,-10.1),rot('x',90),seg=16);q=static(m);q[2][:]=e;L.append(q)
+    L.append(put(join(relogio(1.9),ponteiros(h*30,(h*360 if mi is None else mi),1.9)),(6.4,15.2,-8.9)));return join(*L)
+def luz_janela(h,k=1.): c,d=ceu_dia(h);w=.35+1.25*d;return (JAN[0]+1,JAN[1]+1,JAN[2]+5.5,*(k*w*(np.array(c)*.8+.25)),17)
+@unico
+def _radio():
+    m=M();c=srgb('#3a3844');box(m,(0,1.7,0),(6.4,3.4,1.5),'x',c);box(m,(0,3.0,.78),(6.0,.6,.1),'x',srgb('#c8c2b8'));[box(m,(-2.4+.6*i,3.0,.86),(.4,.3,.1),'x',srgb(k)) for i,k in enumerate(('#d8402c','#e8a83a','#e8a83a','#5f8f7a'))];box(m,(0,1.45,.78),(1.9,1.5,.1),'x',srgb('#15141b'));[lathe(m,[(0,.34),(.08,.30)],'x',srgb('#d8d0c0'),(s*.45,1.45,.84),rot('x',90),seg=8) for s in(-1,1)]
+    [box(m,(s*2.6,4.0,0),(.25,1.4,.3),'x',c*1.4) for s in(-1,1)];box(m,(0,4.7,0),(5.4,.3,.35),'x',c*1.4);lathe(m,[(0,.05),(3.4,.03)],'x',srgb('#c8c2b8'),(2.9,3.4,-.5),rot('z',-24),seg=5);return static(m)
+def radio_fita(b=0.):
+    """toca-fitas portatil dos anos 80, 6.4 x 5, pe em y=0. b 0..1: batida nas caixas"""
+    m=M();[(lathe(m,[(0,1.15),(.14,1.05),(.02+.22*b,.55),(.10+.3*b,.01)],'x',srgb('#6a6674'),(s*2.05,1.55,.76),rot('x',90),seg=14,cols=[srgb('#c8c2b8'),srgb('#4a4654'),srgb('#8a8694')])) for s in(-1,1)];return join(_radio(),static(m))
+@unico
+def _globo():
+    m=M();elipsoide(m,(0,0,0),(1.9,1.9,1.9),'x',srgb('#c9c6d8'),9,16);return static(m)
+def globo_festa(t,k=1.):
+    """globo de espelhos girando: cada espelho pisca sozinho"""
+    q=_globo();n=len(q[2]);f=np.sin(np.arange(n)*2.399+t*3)**8;c=srgb('#ff9a4a')*f[:,None]*1.4+q[1]*(1-.4*f[:,None]);return put((q[0],c,2.6*f*k),(0,0,0),t*50)
+@unico
+def prato_vara(r=2.7):
+    """prato de equilibrista, com gomos coloridos para se ver que gira"""
+    m=M();n=16
+    for i in range(n):
+        a,b=2*math.pi*i/n,2*math.pi*(i+1)/n;P=lambda q,y,g:V(q*math.sin(g),y,q*math.cos(g));c=srgb('#c8322c' if i%2 else '#f2e6cc')
+        for r0,y0,r1,y1 in((.0,0,.45,0),(.45,0,.74,.10),(.74,.10,1.,.42)): A=[P(r*r0,y0,a),P(r*r1,y1,a),P(r*r1,y1,b),P(r*r0,y0,b)];m.quad(*A,c,'x');m.quad(*A[::-1],c*.85,'x')
+    return static(m)
+def vareta(a,b,w=.16,cor='#b98a4a'): a,b=V(*a),V(*b);m=M();box(m,(a+b)/2,(w,np.linalg.norm(b-a),w),'x',srgb(cor),align(V(0,1,0),b-a));return static(m)
+@unico
+def _gota_suor():
+    m=M();lathe(m,[(-.62,.05),(-.50,.34),(-.18,.52),(.16,.42),(.50,.20),(.95,.015)],'x',srgb('#8fd0ff'),seg=10,cols=[srgb(c) for c in('#5fb0ea','#7cc4f4','#98d4fa','#b8e4ff','#dcf4ff')]);return static(m)
+def gota_suor(s=1.,e=.35): q=_gota_suor();return q[0]*s,q[1],np.full(len(q[2]),e)
+def poca(o,r,cor='#6fb8ea',e=.25,seed=3):
+    """poca rasa no chao"""
+    if r<.05: return None
+    g=np.random.default_rng(seed);R_=r*g.uniform(.72,1.12,14);m=M();o=V(*o);A=[o+V(R_[i]*math.sin(2*math.pi*i/14),.07,R_[i]*math.cos(2*math.pi*i/14)) for i in range(14)];[m.tri(o+V(0,.07,0),A[i],A[(i+1)%14],srgb(cor)*g.uniform(.85,1.15),'x') for i in range(14)];q=static(m);q[2][:]=e;return q
+@unico
+def nota_musical(i=0,cor='#ffcf6a'):
+    """nota de musica acesa, 2 de altura. i par: simples, impar: dupla"""
+    m=M();c=srgb(cor);X=(0,) if i%2==0 else(-.5,.6);[(elipsoide(m,(x,.25,0),(.40,.28,.2),'x',c,4,8,rot('z',20),v=0),box(m,(x+.33,1.1,0),(.11,1.7,.11),'x',c)) for x in X]
+    if i%2: box(m,(.38,1.9,0),(1.2,.24,.12),'x',c,rot('z',4))
+    else: box(m,(.60,1.65,0),(.60,.16,.1),'x',c,rot('z',-38))
+    q=static(m);q[2][:]=1.5;return q
+@unico
+def _bolso(r=8.):
+    m=M();d=srgb('#c9963c');lathe(m,[(-.5,r*1.02),(0,r*1.16),(.45,r*1.12),(.55,r*.99)],'x',d,(0,0,0),rot('x',90),seg=30,cap=(1,0));f=M();lathe(f,[(.2,r),(.22,.01)],'x',srgb('#efe2c0'),(0,0,0),rot('x',90),seg=30);f=static(f);f[2][:]=.75
+    for i in range(12): a=i*math.pi/6;box(m,(.82*r*math.sin(a),.82*r*math.cos(a),.35),(.10*r if i%3==0 else .05*r,.22*r if i%3==0 else .13*r,.12),'x',srgb('#2b2124'),rot('z',-math.degrees(a)))
+    lathe(m,[(r*1.12,r*.13),(r*1.34,r*.16),(r*1.38,r*.10)],'x',d,seg=10)
+    for i in range(12): a=2*math.pi*i/12;b=2*math.pi*(i+1)/12;p,q=[V(r*.24*math.sin(g),r*1.55+r*.24*math.cos(g),0) for g in(a,b)];box(m,(p+q)/2,(.055*r,np.linalg.norm(q-p)*1.1,.055*r),'x',d,align(V(0,1,0),q-p))
+    return join(static(m),f)
+def relogio_bolso(g=0.,r=8.):
+    """relogio de bolso, no plano z=0, de frente para +z. g: angulo do ponteiro de segundos"""
+    m=M();[box(m,R@V(0,l*r/2,z),(w*r,l*r,.12),'x',srgb(c),R,(.4,1)) for R,l,w,z,c in((rot('z',-305),.45,.09,.45,'#2b2124'),(rot('z',-52),.62,.07,.55,'#2b2124'))];R=rot('z',-g);box(m,R@V(0,.33*r,.7),(.035*r,.92*r,.12),'x',srgb('#c8281e'),R);lathe(m,[(0,.07*r),(.8,.06*r)],'x',srgb('#c8281e'),(0,0,.1),rot('x',90),seg=10);return join(_bolso(r),static(m))
+@unico
+def papel_fake(w=4.4,h=2.7):
+    """folha de papel com FAKE carimbado, frente +z, centro na origem"""
+    p=slab((0,0,0),(w,h,.05),'#efe4c8',.12);q=letras('FAKE',h*.52,.05,'#c4231c',e=.35);return join(p,put(q,(0,-h*.26,.05)))
+@unico
+def lousa(w=9.4,h=6.8,y=8.2):
+    """quadro-negro de rodinhas, frente +z, centro do quadro em (0,y,0)"""
+    m=M();c=srgb('#8a5a38');box(m,(0,y,-.12),(w,h,.2),'x',srgb('#24443a'));[box(m,(0,y+s*(h/2+.2),0),(w+.8,.42,.5),'x',c) for s in(-1,1)];[box(m,(s*(w/2+.2),y,0),(.42,h+.4,.5),'x',c) for s in(-1,1)];[box(m,(s*(w/2+.2),(y-h/2)/2,0),(.36,y-h/2,.4),'x',c*.75) for s in(-1,1)];[box(m,(s*(w/2+.2),.5,0),(.4,.4,4.2),'x',c*.75) for s in(-1,1)];box(m,(0,y-h/2-.05,.5),(w*.6,.18,.7),'x',c*1.1)
+    [lathe(m,[(-.16,.34),(.16,.34)],'x',srgb('#1c1a20'),(s*(w/2+.2),.34,z),rot('z',90),seg=10) for s in(-1,1) for z in(-1.9,1.9)];[box(m,(-.8+.7*i,y-h/2+.12,.55),(.5,.14,.14),'x',srgb(k)) for i,k in enumerate(('#f4efe0','#f0c860','#f4efe0'))];return static(m)
+def giz(P,k=1.,o=(0,8.2,0),w=.13,cor='#f4efe0'):
+    """risco de giz pelos pontos (x,y) da lousa; k: quanto ja foi desenhado. Devolve a malha e onde esta a ponta"""
+    P=np.array([(x,y,0) for x,y in P],float);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];s=np.linspace(0,d[-1]*min(1,max(0,k)),max(3,int(d[-1]*5*max(.02,k))));Q=np.stack([np.interp(s,d,P[:,j]) for j in range(3)],1)+V(*o)+V(0,0,.03);return (fita_luz(Q,w,cor,.62) if k>.01 else None),Q[-1]
+CABECA_GIZ=[(-2.3,-2.7),(-2.4,-1.5),(-3.0,-.7),(-3.4,.3),(-3.2,1.4),(-2.5,2.2),(-1.4,2.5),(-.5,2.2),(.05,1.5),(.10,.8),(.55,.05),(.15,-.10),(.28,-.50),(.08,-.72),(.12,-1.25),(-.45,-1.55),(-.95,-1.55),(-1.0,-2.7)]
+@unico
+def espada_jogo(cor='#b8b6c4'):
+    """espada de heroi, punho na origem, lamina para +y"""
+    m=M();c=srgb(cor);lathe(m,[(-.75,.13),(.55,.13)],'x','wood',seg=6);box(m,(0,.62,0),(1.7,.24,.34),'x',srgb('#b98a3e'))
+    for z in(-1,1): m.quad(*[V(*q) for q in((-.36,.7,z*.02),(.36,.7,z*.02),(.30,4.9,z*.02),(-.30,4.9,z*.02))][::z],c*(1 if z>0 else .8),'x');m.tri(*[V(*q) for q in((-.30,4.9,z*.02),(.30,4.9,z*.02),(0,5.7,0))][::z],c*1.1,'x')
+    return static(m)
+def anel_chao(o,r,w=.5,cor='#ffcf8a',e=1.6):
+    """anel de luz rente ao chao"""
+    m=M();o=V(*o);[m.quad(*[o+V(q*math.sin(a),.12,q*math.cos(a)) for q,a in((r,g),(r+w,g),(r+w,g+.18),(r,g+.18))],srgb(cor),'x') for g in np.arange(0,6.28,.1745)];return lum(static(m),e)
+@unico
+def gaveteiro():
+    """comoda com o vao da gaveta de cima aberto (a gaveta e gaveta_()): 9 x 8 x 5.4, frente em z=0"""
+    m=M();c=srgb('#8a5a3c');[box(m,(s*4.4,4,-2.7),(.35,8,5.4),'x',c) for s in(-1,1)];[box(m,(0,y,-2.7),(9.1,.35,5.4),'x',c*k) for y,k in((.2,.8),(4.35,.9),(7.95,1.2))];box(m,(0,4,-5.3),(9,8,.2),'x',c*.5);box(m,(0,2.3,-.05),(8.3,3.5,.35),'x',c*1.12);lathe(m,[(0,.30),(.35,.36),(.45,.2)],'x',srgb('#d0a24a'),(0,2.5,.12),rot('x',90),seg=9);return static(m)
+@unico
+def gaveta_():
+    """a gaveta de cima do gaveteiro(), fechada: somar o quanto abriu em z"""
+    m=M();c=srgb('#9c6a46');box(m,(0,6.15,-.05),(8.3,3.2,.35),'x',c*1.1);box(m,(0,4.75,-2.5),(8.1,.2,4.7),'x',c*.7);[box(m,(s*4.0,5.7,-2.5),(.2,1.9,4.7),'x',c*.8) for s in(-1,1)];box(m,(0,5.7,-4.8),(8.1,1.9,.2),'x',c*.7);lathe(m,[(0,.32),(.35,.38),(.45,.2)],'x',srgb('#d0a24a'),(0,6.3,.12),rot('x',90),seg=9);return static(m)
+@unico
+def cadeira_rodas(cor='#2f4a63'):
+    """cadeira de rodas de hoje, virada para +z; o assento casa com senta() de quem usa cadeira()"""
+    m=M();c=srgb(cor);f=srgb('#8f929e');k=srgb('#22222a');box(m,(0,2.55,0),(2.7,.32,2.5),'x',k*1.6);box(m,(0,4.35,-1.2),(2.7,3.3,.26),'x',k*1.6,rot('x',-6))
+    def tubo(a,b,r=.09,cc=c): a,b=V(*a),V(*b);d=b-a;lathe(m,[(0,r),(np.linalg.norm(d),r)],'x',cc,a,align(V(0,1,0),d),seg=6)
+    def aro(o,r,w,h,cc,n=22):
+        for i in range(n): a,b=[2*math.pi*(i+j)/n for j in(0,1)];p,q=[V(*o)+V(0,r*math.cos(g),r*math.sin(g)) for g in(a,b)];box(m,(p+q)/2,(w,np.linalg.norm(q-p)*1.12,h),'x',cc,align(V(0,1,0),q-p))
+    for s in(-1,1):
+        x=s*1.78;aro((x,2.25,-.55),2.12,.24,.26,k);aro((x+s*.24,2.25,-.55),1.86,.08,.08,f);lathe(m,[(-.2,.26),(.2,.26)],'x',f,(x,2.25,-.55),rot('z',90),seg=8);[tubo((x,2.25,-.55),(x,2.25+2.0*math.cos(a),-.55+2.0*math.sin(a)),.025,f) for a in np.arange(0,6.28,.524)]
+        aro((s*1.35,.55,2.2),.46,.22,.18,k,10);tubo((s*1.35,.6,2.2),(s*1.35,2.4,1.5));tubo((s*1.35,2.4,-1.2),(s*1.35,2.4,1.5));tubo((s*1.35,2.4,-1.2),(s*1.35,6.3,-1.62));tubo((s*1.35,6.3,-1.62),(s*1.35,6.35,-2.4),.13,k);tubo((s*1.35,2.4,1.5),(s*.95,.75,2.9));box(m,(s*.62,.62,2.95),(1.0,.14,1.0),'x',k*1.4,rot('x',-10));tubo((s*1.42,3.75,-1.2),(s*1.42,3.75,.9),.16,k*1.4);tubo((s*1.42,2.4,.9),(s*1.42,3.75,.9))
+    return static(m)
+@unico
+def fachada_jogos():
+    """loja de jogos de hoje, vista da calcada: vitrine aberta em z=0 (x de -7 a 7, y de 2.4 a 12.4), com jogos dentro, letreiro JOGOS e calcada. O fundo da loja fica em z=-9"""
+    r=don.rng;m=M();p=srgb('#3c3a52');[box(m,(s*13,9,-.3),(12,26,.8),'x',p) for s in(-1,1)];box(m,(0,18.6,-.3),(14,12.4,.8),'x',p);box(m,(0,1.1,-.2),(14,2.6,1.0),'x',srgb('#6a3a30'));q=srgb('#c08a44');box(m,(0,2.5,-.6),(14.6,.3,2.2),'x',q);box(m,(0,12.5,0),(14.6,.35,1.),'x',q);[box(m,(s*7.05,7.5,0),(.35,10,1.),'x',q) for s in(-1,1)]
+    for i in range(-10,11): [box(m,(i*2.4,-.2,1.4+2.4*k),(2.34,.4,2.34),'x',srgb('#5a5766')*r.uniform(.82,1.1)) for k in range(6)]
+    [box(m,(x_,20.6,.2),(3.0,3.4,.3),'x',srgb('#e0a050') if x_==-10 else srgb('#20202e')) for x_ in(-10,-3.4,3.4,10)]
+    box(m,(0,7,-9.2),(26,18,.4),'x',srgb('#a88a62'));box(m,(0,1.9,-5),(26,.3,9),'x',srgb('#7a5a44'));[box(m,(s*7.4,7,-4.8),(.4,14,9),'x',srgb('#8a7050')) for s in(-1,1)];[box(m,(0,y-.15,-8.2),(14,.25,1.7),'x',srgb('#6a4630')) for y in(3.6,7.2,10.8)];box(m,(0,13.1,-4.8),(15,.3,9),'x',srgb('#c9b48a'))
+    L=[static(m),slab((0,14.6,.35),(9.6,2.7,.3),'#8a2a26',.15),put(letras('JOGOS',1.7,.25,'#ffe2a0',e=1.7),(0,13.75,.6))]
+    for y in(3.6,7.2): L+=[put(caixa_jogo(vulto=(i+int(y))%2==0,**CAPAS[(i*2+int(y))%5]),(-5.6+2.8*i,y+CH,-8.1)) for i in range(5)]
+    l=M();[box(l,(x_,12.8,-4),(3.4,.2,.6),'x',srgb('#ffe9c4')) for x_ in(-4,4)];return join(*L,lum(static(l),1.8))
+@unico
+def pedestal(): m=M();lathe(m,[(0,1.15),(.2,1.1),(.3,.4),(1.5,.34),(1.65,.9),(1.8,.9)],'x',srgb('#d8d2c4'),seg=12);lathe(m,[(1.8,.75),(2.3,1.0),(2.9,.95),(3.3,.4)],'x',srgb('#c9c2b2'),seg=10);return static(m)

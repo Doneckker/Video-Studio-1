@@ -370,10 +370,22 @@ def capacete_rola():# casco oco rolando no asfalto ate parar
     d=1.7;L=[];a=0.;s=.075
     while a<1.45: t=T(.16);k=rng.uniform(.93,1.07);L.append((a,(np.sin(2*np.pi*235*k*t)+.7*np.sin(2*np.pi*412*k*t)+.4*np.sin(2*np.pi*760*k*t))*np.exp(-t*34)*np.interp(a,(0,1.45),(1,.35))+fil(ru(.16),500,3500)*np.exp(-t*110)*.5));a+=s;s*=1.13
     return eco(soma(d,*L)+.16*fil(ru(d),150,900)*env(d,(0,1),(1.2,.4),(1.5,0),(d,0)),.6,.18,3500)
+def tchibum():   # gota enorme batendo no chao
+    d=1.0;t=T(d);x=fil(ru(d),300,5200)*env(d,(0,0),(.008,1.2),(.10,.45),(.45,.10),(d,0));g=np.sin(2*np.pi*(120*t-55*t*t))*np.exp(-t*13)*1.2;L=[(a,np.sin(2*np.pi*(rng.uniform(700,1500)*T(.09)+3800*T(.09)**2))*np.exp(-T(.09)*42)*rng.uniform(.15,.4)) for a in np.sort(rng.uniform(.12,.80,13))];return eco(soma(d,(0,np.tanh(x+g)),*L),.7,.18,4200)
+def anos80():    # musica de baile dos anos 80, original: 16 batidas a 118 por minuto, com baixo em oitavas, caixa com eco cortado e sintetizador
+    b=60/118;L=[];sa=lambda f,d,c:fil((f*T(d)%1)*2-1+((f*1.006*T(d)+.3)%1)*2-1,None,c)*np.minimum(1,T(d)/.004)*np.minimum(1,(d-T(d))/.02);hz=lambda m:440*2**((m-69)/12)
+    for i in range(16):
+        L.append((i*b,np.tanh(2.2*np.sin(2*np.pi*(48*T(.26)+5.2*(1-np.exp(-T(.26)*34))))*np.exp(-T(.26)*13))*.95))
+        if i%2: L.append((i*b,(fil(ru(.20),700,6500)*1.1+np.sin(2*np.pi*190*T(.20))*.5*np.exp(-T(.20)*16))*env(.20,(0,1),(.16,.55),(.20,0))*.62))
+        L+=[(i*b+b/2*k,fil(ru(.05),7000,None)*np.exp(-T(.05)*(70 if k else 110))*.20) for k in(0,1)]
+        ba=(45,41,48,43)[i//4];L+=[(i*b+b/2*k,sa(hz(ba+12*k),b/2*.86,900)*.30) for k in(0,1)]
+    for c,ac in enumerate(((69,72,76),(69,72,77),(67,72,76),(67,71,74))): L+=[(c*4*b+q*b,sum(sa(hz(m),w*b,2600) for m in ac)*.085) for q,w in((0,.4),(.75,.4),(1.5,.9),(3,.45))]
+    for q,m,w in((0,76,.7),(1,74,.4),(1.5,72,.9),(3,74,.7),(4,77,1.4),(6,76,.7),(7,72,.7),(8,79,.7),(9,76,.4),(9.5,72,.9),(11,76,.7),(12,74,1.4),(14,71,.7),(15,74,.7)): L.append((q*b,np.sign(np.sin(2*np.pi*hz(m)*T(w*b)+.25*np.sin(2*np.pi*5.5*T(w*b))))*np.minimum(1,T(w*b)/.006)*np.exp(-T(w*b)*1.8)*.085))
+    return eco(soma(16*b+.05,*L),.5,.12,4000)
 def grava(nome,x,pico=.7):
     x=x/np.abs(x).max()*pico;n=int(.008*R);x[-n:]*=np.linspace(1,0,n);os.makedirs(os.path.dirname(nome),exist_ok=True);w=wave.open(nome,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
 if __name__=='__main__':
-    novos=(arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira,lata,lata_treme,carimbo,moedas,moeda_cai,batida,blocos,sopro,tique,grilos,sineta,pilha,lamento,lamento_curto,lamento_alegre,fanfarra,galope,casco_manco,relincho,bufada,colosso_geme,passo_gigante,tomba,baleia,flecha,golpe_luz,confete_,fumaca_,chave,cadeados,luz_desce,pedra_cai,barro,corte_luz,corte_luz2,petalas_,pe_descalco,risca,risca_muitos,riscos_volta,ricochete,tema_pote,tema_terno,plim,carrega,confete_murcho,assobio,corvo,pagina,papelada,cofre,tema_colar,tosse,tosse_abafada,fio_puxa,taiko,koto,koto_curto,koto_triste,koto_cha,ronco,ronquinho,mastiga,racao_cai,bip,bip_erro,teclado,moto_anda,moto_passa,tombo_longe,capacete_rola,sininho,bota_pisa);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
+    novos=(tchibum,anos80,arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira,lata,lata_treme,carimbo,moedas,moeda_cai,batida,blocos,sopro,tique,grilos,sineta,pilha,lamento,lamento_curto,lamento_alegre,fanfarra,galope,casco_manco,relincho,bufada,colosso_geme,passo_gigante,tomba,baleia,flecha,golpe_luz,confete_,fumaca_,chave,cadeados,luz_desce,pedra_cai,barro,corte_luz,corte_luz2,petalas_,pe_descalco,risca,risca_muitos,riscos_volta,ricochete,tema_pote,tema_terno,plim,carrega,confete_murcho,assobio,corvo,pagina,papelada,cofre,tema_colar,tosse,tosse_abafada,fio_puxa,taiko,koto,koto_curto,koto_triste,koto_cha,ronco,ronquinho,mastiga,racao_cai,bip,bip_erro,teclado,moto_anda,moto_passa,tombo_longe,capacete_rola,sininho,bota_pisa);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
     so=sys.argv[1:]   # nomes: refaz so esses efeitos
     for f in todos:
         if not so or f.__name__ in so: rng=np.random.default_rng(7 if not so else 11);grava(f'{AUD}sfx/3d/{f.__name__}.wav',f())
