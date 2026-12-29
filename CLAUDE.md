@@ -40,6 +40,29 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
   documenta o fato recebe o selo "Imagem ilustrativa".
 - Não reutilizar o robô, componentes ou estruturas do Video Studio anterior.
 
+## Conteúdo inautêntico (regra do YouTube)
+
+Plano aprovado pelo dono em 29/12/2026. O YouTube pode tirar a monetização do canal inteiro quando os vídeos parecem feitos em
+série: modelo pronto, muito parecidos entre si, sem visão própria. Usar IA é permitido. O plano reduz o risco, não garante aprovação.
+Regra oficial: https://support.google.com/youtube/answer/1311392?hl=pt-BR (conferir se mudou quando houver dúvida).
+
+- **Opinião do dono em todo roteiro.** Antes de escrever, perguntar o que ele acha do assunto e pôr essa opinião na fala. Não inventar
+  opinião em nome dele.
+- **Final variado.** "E você? ... Escreve aqui embaixo", com o Donecker acenando, em no máximo 1 de cada 3 vídeos. Nos outros,
+  terminar de outro jeito: uma imagem, uma piada, uma virada, uma volta ao gancho.
+- **Começo variado.** Não abrir sempre com frase de impacto em tom `[dramatic]`: alternar com ação, piada, pergunta, diálogo ou silêncio.
+- **Estrutura alternada.** Não repetir a do vídeo anterior: história, investigação, debate, lista, Donecker errando.
+- **Cena reaproveitada:** no máximo 20% das cenas do vídeo, nunca no gancho nem em dois vídeos seguidos. Peças
+  (personagens, cenários, efeitos) podem ser reaproveitadas à vontade.
+- **Comparar antes de entregar o roteiro** com os 5 anteriores de `productions/`: gancho, estrutura, final, título e thumb. Se
+  parecer com algum, mudar. Dizer ao dono, em uma linha, o que ficou diferente.
+- **Qualidade antes de volume.** Não fazer vídeos em lote com o mesmo molde nem publicar só para encher o canal.
+- **Guardar as provas do trabalho:** roteiro, fontes, `checagem.md` e código das cenas ficam no repositório, para uma contestação.
+- **"Sobre" do canal** explica como os vídeos são feitos (com IA, roteiro, personagem e cenas em 3D próprios). Os revisores leem
+  também títulos, miniaturas e descrições: nada genérico nem copiado de um vídeo para outro.
+- **Aviso de conteúdo alterado ou sintético:** animação claramente irreal, como o nosso low poly, em princípio não precisa. Cena realista
+  feita com IA precisa. Regra: https://support.google.com/youtube/answer/14328491?hl=pt-BR
+
 ## Onde ficam as coisas
 
 - Cores, tipografia, movimento: `src/config/theme.ts`. Posições e áreas medidas nos cenários:
@@ -53,6 +76,7 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
   cada vídeo ficam em `scripts/3d/cenas/<slug>.py`; peças prontas em `pecas.py`, com fotos em `catalogo.png`.
   **Reaproveitar antes de criar:** olhar `scripts/3d/planos/README.md` e usar as cenas prontas com `usa()`; criar do zero só
   o gancho e o que ainda não existe.
+  Limite de cenas prontas: 20% do vídeo (ver "Conteúdo inautêntico").
   **Sem aprovação no meio:** a prévia é para a nossa revisão; entregar direto o `final`. Só o pull request espera o sim do dono.
   **No fim de cada vídeo, sempre, sem o dono pedir:** seguir "No fim de cada vídeo" em `scripts/3d/README.md`. Guardar
   o código novo, e, quando ele fizer o mesmo que um antigo e for mais eficiente (medir com `estudio.py compara`), trocar o antigo
