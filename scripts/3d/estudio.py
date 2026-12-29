@@ -1,6 +1,8 @@
 """Atalhos do video 3D. uso, na raiz do projeto:
   python3 scripts/3d/estudio.py nova <slug>                   cria cenas/<slug>.py com uma cena inicial para cada cena3d do roteiro;
                                                               "<!-- 3D: usa escolha: ... -->" aproveita uma cena pronta (ver planos/README.md)
+  python3 scripts/3d/estudio.py cenas <slug> [cena ...]       imagens de cada cena, com a fala, para o dono aprovar antes do video;
+                                                              funciona sem narracao; com nomes de cena, mostra so elas
   python3 scripts/3d/estudio.py previa <slug> [cena ...]      video inteiro em baixa, com som, e folhas de quadros (1 a 3 min);
                                                               no fim, avisa se alguma acao caiu na palavra errada
   python3 scripts/3d/estudio.py final <slug> [cena ...]       video em 1080x1920; com nomes de cena, refaz so elas
@@ -141,6 +143,32 @@ def folhas(slug,v,fps=2,col=12,lin=4):
     def um(i): roda('ffmpeg','-y','-loglevel','error','-ss',i*k,'-t',k,'-i',v,'-vf',f'fps={fps},scale=200:-2,tile={col}x{lin}','-frames:v',1,f'{b}-folha{i+1}.png')
     with ThreadPoolExecutor(NP) as ex: list(ex.map(um,range(m)))
     print(f'{m} folhas: {os.path.relpath(b,ROOT)}-folha1.png a {m} ({k:.0f}s em cada)')
+def cenas(slug,so=(),em=(.12,.4,.7,.95),lin=4):
+    """paginas para o dono aprovar: uma linha por cena, com numero, nome, fala e quatro momentos na ordem. Nao precisa de narracao nem de render"""
+    import film,cv2;P=film.pecas;P.W,P.H,P.SS=270,480,1.5;film.carrega(slug);cs,sc,ws=film.timeline(slug);PG=film.pages(ws,sc);ruim=[c for c in so if c not in cs]
+    if ruim: sys.exit(f"cena desconhecida: {', '.join(ruim)}. Cenas: {', '.join(cs)}")
+    falta=[c for c in cs if c not in film.SC]
+    if falta: sys.exit(f"cenas sem funcao em cenas/: {', '.join(falta)}")
+    FT=film.pecas.ImageFont.truetype;fonte=lambda n,t:FT(f'{ROOT}/public/fonts/{n}',t);f1,f2=fonte('AlegreyaSans-Black.ttf',34),fonte('AlegreyaSans-Black.ttf',25);L=[]
+    for i,(c,(a,d)) in enumerate(zip(cs,sc)):
+        if so and c not in so: continue
+        q=[]
+        for x in em:
+            film.descansa()
+            for k in range(9,-1,-1): film.voz(max(a,a+x*d-k/30),sc,cs,ws,film.MOUTH)   # o rosto chega suavizado, como no video
+            film.pecas.semente(7);q.append(film.overlay(film.SC[c](x*d,d,a+x*d),c,x*d,d,a+x*d,PG))
+        T=[''];fala=' '.join(w[0] for w in ws if a-1e-3<=w[1]<a+d)
+        for w in fala.split():
+            if T[-1] and f2.getlength(T[-1]+' '+w)>1040: T.append('')
+            T[-1]=(T[-1]+' '+w).strip()
+        cab=film.Image.new('RGB',(1080,62+31*len(T)),(24,18,15));D=film.ImageDraw.Draw(cab);D.text((18,10),f'{i+1}. {c}',font=f1,fill=(255,154,61))
+        for j,t in enumerate(T): D.text((18,52+31*j),t,font=f2,fill=(251,243,230))
+        L.append(np.vstack([np.array(cab),np.hstack(q)]))
+    O=f'{ROOT}/out/{slug}/cenas';os.makedirs(O,exist_ok=True)
+    for f in glob.glob(glob.escape(O)+'/pagina-*.jpg'): os.remove(f)   # nada de uma rodada anterior misturado
+    n=-(-len(L)//lin)
+    for p in range(n): cv2.imwrite(f'{O}/pagina-{p+1:02d}.jpg',np.vstack(L[p*lin:p*lin+lin])[:,:,::-1],[cv2.IMWRITE_JPEG_QUALITY,90])
+    print(f'{len(L)} cenas em {n} paginas: out/{slug}/cenas/');return n
 def confere(slug,v,fala=False):
     import mix;cs,sc,n=tempos(slug);ok=True
     def diz(certo,s): nonlocal ok;ok&=bool(certo);print(('ok    ' if certo else 'VER   ')+s)
@@ -248,6 +276,7 @@ if __name__=='__main__':
     if len(sys.argv)<3: sys.exit(__doc__)
     cmd,slug,*r=sys.argv[1:];fim=f'{ROOT}/out/{slug}/{slug}.mp4';vid=next((a for a in r if a.endswith('.mp4')),fim)
     if cmd=='nova': nova(slug)
+    elif cmd=='cenas': cenas(slug,r)
     elif cmd=='previa': v=monta(slug,'270x480','1','partes-previa',f'{ROOT}/out/{slug}/previa.mp4',r);folhas(slug,v);palavras(slug)
     elif cmd=='final': confere(slug,monta(slug,'1080x1920','1.5','partes',fim,r))
     elif cmd=='folhas': folhas(slug,vid)

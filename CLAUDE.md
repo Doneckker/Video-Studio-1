@@ -77,12 +77,14 @@ Regra oficial: https://support.google.com/youtube/answer/1311392?hl=pt-BR (confe
 
 ## Fluxo de trabalho
 
-- Vídeo 3D: seguir os comandos de `scripts/3d/README.md` (`estudio.py nova`, `previa`, `final`, `confere`). As cenas de
+- Vídeo 3D: seguir os comandos de `scripts/3d/README.md` (`estudio.py nova`, `cenas`, `previa`, `final`, `confere`). As cenas de
   cada vídeo ficam em `scripts/3d/cenas/<slug>.py`; peças prontas em `pecas.py`, com fotos em `catalogo.png`.
   **Reaproveitar antes de criar:** olhar `scripts/3d/planos/README.md` e usar as cenas prontas com `usa()`; criar do zero só
   o gancho e o que ainda não existe.
   Limite de cenas prontas: 20% do vídeo (ver "Conteúdo inautêntico").
-  **Sem aprovação no meio:** a prévia é para a nossa revisão; entregar direto o `final`. Só o pull request espera o sim do dono.
+  **Imagens antes do vídeo** (pedido do dono, 29/12/2026): mandar a ele as páginas de `estudio.py cenas <slug>`, já revisadas por nós, e
+  esperar o sim. Ele responde pelo número da cena; corrigir e mandar de novo só as que mudaram. Aprovado, a prévia é para a nossa revisão
+  e o `final` roda uma vez, sem outra aprovação. O pull request também espera o sim dele.
   **No fim de cada vídeo, sempre, sem o dono pedir:** seguir "No fim de cada vídeo" em `scripts/3d/README.md`. Guardar
   o código novo, e, quando ele fizer o mesmo que um antigo e for mais eficiente (medir com `estudio.py compara`), trocar o antigo
   por ele. Abrir o pull request e só juntar com o sim do dono.
