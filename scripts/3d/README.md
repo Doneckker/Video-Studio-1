@@ -55,6 +55,7 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
     npm run studio -- plan <slug>                                  # do roteiro.md para as cenas
     python3 scripts/3d/align.py <slug> narracao.mp3                # tempos das palavras e da boca
     python3 scripts/3d/estudio.py nova <slug>                      # cria cenas/<slug>.py com todas as cenas
+    python3 scripts/3d/estudio.py cenas <slug>                     # imagens das cenas para o dono aprovar (segundos)
     python3 scripts/3d/estudio.py previa <slug>                    # vídeo em baixa, com som, e folhas de quadros
     python3 scripts/3d/estudio.py final <slug>                     # 1080x1920, já conferido
     python3 scripts/3d/estudio.py confere <slug> --fala            # transcreve o vídeo e compara com o roteiro
@@ -69,8 +70,12 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
    refaz só ela. As outras são reaproveitadas se os tempos, as falas e o tamanho forem os mesmos (`marcas.json`, na pasta das
    partes); se não forem, são refeitas sozinhas. Quando o motor ou uma peça mudou depois, aparece um AVISO com as cenas antigas.
 6. Escrever `checagem.md`, com a fonte de cada afirmação e o que é interpretação nossa.
-7. **Entregar direto o final, sem esperar aprovação.** Pedido do dono (26/12/2026), vale para todo vídeo. A prévia é para a nossa revisão: corrigir o
-   que aparecer nela e só então rodar o `final`, sozinho, sem build, download ou outro render junto. Mandar a prévia só se ele pedir.
+7. **Mostrar as imagens ao dono antes de renderizar.** Pedido dele (29/12/2026), no lugar do "entregar direto o final" de 26/12. Rodar
+   `estudio.py cenas <slug>`: sai uma página a cada 4 cenas, com número, nome, fala e quatro momentos. Primeiro nós olhamos e consertamos
+   os defeitos; só então mandar todas as páginas a ele e esperar o sim. Ele responde pelo número ("a 5 está escura"). Corrigir e mandar só as
+   que mudaram: `estudio.py cenas <slug> cena`. Funciona sem narração: aprovar as imagens antes de gastar créditos da ElevenLabs.
+   Imagem não mostra movimento nem som: depois do sim, conferir isso na prévia, que é nossa, e rodar o `final` uma vez, sozinho, sem build,
+   download ou outro render junto. Se a prévia obrigar a mudar o visual de uma cena aprovada, mostrar a imagem nova antes do `final`.
 8. Na entrega, dizer quais cenas são novas e quais são reaproveitadas, e citar os fatos que o roteiro simplifica. Defeito que nós vimos se conserta
    antes de entregar, em vez de virar pergunta para ele.
 9. Vídeo entregue: seguir "No fim de cada vídeo", logo abaixo.
@@ -109,7 +114,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 
 | Arquivo | Função |
 | --- | --- |
-| `estudio.py` | Atalhos: rascunho das cenas, prévia, final, folhas de quadros, conferência, catálogo e comparação com o GitHub |
+| `estudio.py` | Atalhos: rascunho das cenas, imagens para aprovar, prévia, final, folhas de quadros, conferência, catálogo e comparação com o GitHub |
 | `cenas/<slug>.py` | Tudo que é de um vídeo só: cenas (`SC`), emoções (`EMO`), textos (`titulos`) e som (`EV`, `curvas`, `CORTE`) |
 | `planos/` | Catálogo das cenas prontas de cada vídeo, com fotos, momentos e som (gerado por `estudio.py planos`) |
 | `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão, corpo virando fera e 8 trajes de aventureiro (`TRAJES`). NPCs com nome: `malenia`, `escultor` e `emma`. Gente do Japão antigo: `vendedor` e `velhinha`. Gente de hoje: `HOJE` (programadores, alunos, balconista, jogador). `cavaleiro` sombrio de coroa, criação nossa, com espada, e `esqueleto` que assusta e dá de ombros |

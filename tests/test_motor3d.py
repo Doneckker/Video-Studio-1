@@ -85,6 +85,16 @@ class Filme(unittest.TestCase):
             with self.assertRaises(SystemExit): estudio.reserva(d)
             t.close();estudio.reserva(d).close()
 
+class Imagens(unittest.TestCase):
+    def test_paginas_de_cenas(self):
+        antes=estudio.ROOT;P=film.pecas;tam=P.W,P.H,P.SS
+        with tempfile.TemporaryDirectory() as d:
+            os.symlink(antes+'/public',d+'/public');estudio.ROOT=d
+            try:
+                self.assertEqual(estudio.cenas('dark-souls-patches',['chute','aranha']),1);f=glob.glob(d+'/out/dark-souls-patches/cenas/*.jpg');self.assertEqual(len(f),1)
+                im=estudio.np.array(film.Image.open(f[0]));self.assertEqual(im.shape[1],1080);self.assertGreater(im.std(),10)
+                with self.assertRaises(SystemExit): estudio.cenas('dark-souls-patches',['nao-existe'])
+            finally: estudio.ROOT=antes;P.W,P.H,P.SS=tam
 class Som(unittest.TestCase):
     def test_efeitos_existem(self):
         """todo efeito pedido por uma cena existe em public/audio/sfx"""
