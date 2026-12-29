@@ -53,7 +53,8 @@ const ANTIGOS = {
   "dark-souls-colar": ["2026-12-27T07", "frase-impacto", "pergunta", "investigacao"],
   "sekiro-tosse": ["2026-12-27T15", "frase-impacto", "pergunta", "historia"],
   "fromsoftware-porco": ["2026-12-27T18", "frase-impacto", "pergunta", "bastidores"],
-  "dark-souls-patches": ["2026-12-28", "frase-impacto", "pergunta", "perfil"],
+  "elden-ring-mente": ["2026-12-28T03", "frase-impacto", "pergunta", "perfil"],
+  "dark-souls-patches": ["2026-12-28T17", "frase-impacto", "pergunta", "perfil"],
 };
 
 const PEDE_COMENTARIO = /\b(escrev\w+|coment\w+|conta|me diz|responde)\b[^.!?]*\b(aqui|embaixo|ai|comentarios?)\b/;

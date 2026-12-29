@@ -41,7 +41,7 @@ Nenhum pedido em aberto.
   camponeses. Falou de comprar jogo, internet, save, console ou jogador: mostrar a coisa moderna. O medieval fica para o que é do universo do jogo.
   **Já existe:** mídia do jogo (`caixa_jogo`, `disco_jogo` e `fileira`, em `moderno.py`), controle (`objetos.py`), televisão (`sala_tv` em `pecas.py`, `quadro_tv` em `gigantes.py`) e
   escritório (`lugares.py`). **Do vídeo da FromSoftware:** gente de roupa atual e aluno de uniforme (`HOJE`, em `povo.py`), loja de jogos, revista, videogame genérico, computador de tubo, disquete, moto,
-  capacete e pátio de escola (`moderno.py`). **Falta criar, quando um roteiro pedir:** celular.
+  capacete e pátio de escola (`moderno.py`). **Do vídeo da jogadora que usa a mente:** celular, quarto de quem joga, sofá, televisão que mostra uma cena (`na_tv`), cadeira de rodas e loja vista da calçada (`moderno.py`).
   **Não usar mais como mídia de jogo:** a `caixa` preta com brasa (`objetos.py`), que parece livro, nem o trecho da loja na cena `panico`. A `caixa` continua valendo como símbolo no vídeo do Demon's Souls.
   **Conferir:** quem vê a cena sem som reconhece o objeto?
 
@@ -78,7 +78,7 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
    download ou outro render junto. Se a prévia obrigar a mudar o visual de uma cena aprovada, mostrar a imagem nova antes do `final`.
 8. Na entrega, dizer quais cenas são novas e quais são reaproveitadas, e citar os fatos que o roteiro simplifica. Defeito que nós vimos se conserta
    antes de entregar, em vez de virar pergunta para ele.
-9. Vídeo entregue: seguir "No fim de cada vídeo", logo abaixo.
+9. Entregar só o `final` em 1080x1920, sem cópia menor para o celular (pedido do dono: ele trabalha pelo PC). Depois, seguir "No fim de cada vídeo", logo abaixo.
 
 Tempos do vídeo de Sekiro (2min22) num PC de 8 núcleos e 16 processos ao mesmo tempo, medidos em 27/12/2026: a prévia levou 1min14 e o final, 6min36, com uns 6 GB de
 memória. Numa máquina de 4 núcleos, o vídeo do Patches (também 2min22) levou 1min10 na prévia e 7min30 no final. O que está
@@ -118,7 +118,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `cenas/<slug>.py` | Tudo que é de um vídeo só: cenas (`SC`), emoções (`EMO`), textos (`titulos`) e som (`EV`, `curvas`, `CORTE`) |
 | `planos/` | Catálogo das cenas prontas de cada vídeo, com fotos, momentos e som (gerado por `estudio.py planos`) |
 | `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão, corpo virando fera e 8 trajes de aventureiro (`TRAJES`). NPCs com nome: `malenia`, `escultor` e `emma`. Gente do Japão antigo: `vendedor` e `velhinha`. Gente de hoje: `HOJE` (programadores, alunos, balconista, jogador). `cavaleiro` sombrio de coroa, criação nossa, com espada, e `esqueleto` que assusta e dá de ombros |
-| `bichos.py` | A raposinha do Donecker, cachorro e gato: poses, caras, rabo e cachecol. Também a praga (`doente`, `praga`) e quem cai em ossinhos (`cai`, `ergue`), e o cavalo, com passo, galope, empinada e o Donecker montado. O porquinho (`bicho('porco')`), com `come` (mastiga), `prato` e `racao` |
+| `bichos.py` | A raposinha do Donecker, cachorro e gato: poses, caras, rabo e cachecol. Também a praga (`doente`, `praga`) e quem cai em ossinhos (`cai`, `ergue`), e o cavalo, com passo, galope, empinada e o Donecker montado. O porquinho (`bicho('porco')`), com `come` (mastiga), `prato` e `racao`. O `grilo` de cartola, que pula e abana as orelhas |
 | `gigantes.py` | Gigante de pedra que anda, senta, cai e vira morro; baleia do céu; garota do véu; Donecker de sombra, com chifres; fumaça, feixe de luz, poeira, confete, arco, chave e cadeado; vale, deserto, ponte longa, penhasco, salão das estátuas e saleta. `robo` gigante de videogame antigo |
 | `duelo.py` | O homem do pote (só o personagem do jogo, nunca o rosto), rastro de golpe (`talho`), pétalas, texto em 3D que racha, campo de flores, porta de névoa, parede de riscos, barra de vida, corpo no ar e de bruços, chapéu solto, microfone e caixa de presente |
 | `pistas.py` | Peças de mistério: colar que brilha (na mão, no pescoço ou solto), sombra de quem não é retratado, microfone de haste, balcão com presentes, chave, bomba, anel, luneta, etiqueta, porta com grade, tesouro, chefão, quadro de detetive com fio vermelho, pergaminho, monte de papéis, cofre, calendário que vira, golem de cristal, portal, lago, portão de encaixe e letras soltas |
@@ -129,14 +129,14 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `cabelo.py` | Cabelo e barba em mechas, do Donecker e da gente de `povo.py`. Cortes: curto, bagunçado, longo, coque, tranças, juba, rabo e careca. A peça básica é `mecha(m, curva, largura, Tons(cor), sorteio)` |
 | `confere_cabelo.py` | Procura pele aparecendo onde devia ter cabelo, de todos os lados, no Donecker e em cada personagem. Rodar sempre que mexer em cabelo ou criar personagem |
 | `objetos.py` | Caixa de jogo com brasa, lixeira, mão de terno, gravata, contrato, relógio, controle, gaiola, teias, castelo de blocos, o escritório cheio de gente, texto preso a um ponto da cena (`nome_no`) e imagem com defeito (`rasga`) |
-| `moderno.py` | Mundo real: caixa de jogo de plástico com capa impressa, que abre com encarte e disco (`caixa_jogo('TÍTULO', ab=150)`), disco solto (`disco_jogo`) e fileira de caixas para prateleira de loja (`fileira`). Anos 80 e 90: `computador` de tubo com texto ou cena na tela, `disquete`, `videogame` genérico, `revista` com nota carimbada, `loja_jogos` com `pilha_jogos` que some caixa por caixa, `patio_escola`, `porta_firma`, `moto` com `piloto`, `capacete` e `balao_fala`. Nada tem marca |
+| `moderno.py` | Mundo real: caixa de jogo de plástico com capa impressa, que abre com encarte e disco (`caixa_jogo('TÍTULO', ab=150)`), disco solto (`disco_jogo`) e fileira de caixas para prateleira de loja (`fileira`). Anos 80 e 90: `computador` de tubo com texto ou cena na tela, `disquete`, `videogame` genérico, `revista` com nota carimbada, `loja_jogos` com `pilha_jogos` que some caixa por caixa, `patio_escola`, `porta_firma`, `moto` com `piloto`, `capacete` e `balao_fala`. Quarto de quem joga: `quarto` (parede da televisão), `quarto_fundo(hora)` (janela e relógio de parede), `sofa_baixo`, `gaveteiro` e `na_tv(cena)`. `celular_`, `cadeira_rodas`, `fachada_jogos`, `lousa` com `giz` que desenha, `papel_fake`, `relogio_bolso`, `coracao`. A touca de sensores (`touca`, `touca_don`, `acende`), a sombra de alguém (`sombra_dela`, `noite_mao`) e o palco dentro da cabeça (`palco_mente`, `holofote`, `pedra_mente`, `lona` de circo). Nada tem marca |
 | `pecas.py` | Peças que servem para qualquer vídeo: fogo, luz, cenários, personagens, poses e textos grandes. Personagem pronto: `trapaceiro(pose, cara, ...)`, o malandro de capuz remendado, sorriso torto, sacola nas costas e botas grandes, com 10 caras (`CARAS_TRAP`); `cabeca_trap` e `saco_trap` são as partes soltas. E `patches(pose, cara, ...)`, o Patches dos jogos, com os mesmos argumentos, `CARAS_PATCHES`, `cabeca_patches` e `bota_patches` |
 | `don.py` | O boneco: corpo, juntas, dedos (`MAOS`), olhos acesos, capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
 | `film.py` | Motor: fala, piscar, gestos, legendas e render. No render, o `estudio.py` abre um processo por núcleo e reparte as cenas em trechos |
 | `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso e sempre que muda. Duas peças no mesmo plano: aparece a que entrou por último na cena, então o detalhe vem depois da base |
 | `align.py` | Alinha o áudio da narração ao roteiro e mede a abertura da boca |
 | `mix.py` | Junta vídeo, narração, trilha e efeitos, e acerta o volume final |
-| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha, o lamento (triste, curto e alegre), o tema do homem do pote (`tema_pote`, engraçado, e `tema_terno`), o tema de detetive (`tema_colar`), a tosse, o tambor `taiko`, o `koto` (alegre, triste, curto e do chá), o fio de luz e o piano original. Do porquinho: `ronco`, `ronquinho`, `mastiga` e `racao_cai`. Do computador: `teclado`, `bip` e `bip_erro`. Da moto: `moto_anda`, `moto_passa`, `tombo_longe` e `capacete_rola`. Da pegadinha: `sininho` (a isca) e `bota_pisa`. `sons.py toc vidro` refaz só esses |
+| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha, o lamento (triste, curto e alegre), o tema do homem do pote (`tema_pote`, engraçado, e `tema_terno`), o tema de detetive (`tema_colar`), a tosse, o tambor `taiko`, o `koto` (alegre, triste, curto e do chá), o fio de luz e o piano original. Do porquinho: `ronco`, `ronquinho`, `mastiga` e `racao_cai`. Do computador: `teclado`, `bip` e `bip_erro`. Da moto: `moto_anda`, `moto_passa`, `tombo_longe` e `capacete_rola`. `anos80` (música de baile original, 8 segundos) e `tchibum` (gota gigante). Da pegadinha: `sininho` (a isca) e `bota_pisa`. `sons.py toc vidro` refaz só esses |
 | `modelo.py`, `catalogo.py` | Geram `modelo.png` e `catalogo.png` |
 
 Também dá para usar uma peça que ficou no arquivo de outro vídeo: `from cenas.dark_souls_lenha import templo`.
@@ -407,7 +407,13 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Cena pronta com outro ritmo:** `usa('nome')` leva 8 segundos para a cor voltar. Chamada de dentro de outra função (`CENA.liga('nome')`), dá para trocar o clima na palavra certa e cortar para uma câmera própria.
 - **`compara` contra cópia velha:** ele acusou 96 cenas diferentes porque o `origin/main` da pasta estava atrasado. Agora ele baixa o do GitHub antes. Se muita cena mudar sem motivo,
   desconfiar da base antes de mexer no código.
-
+- **Televisão desligada atrás do rosto vira um buraco preto.** Em plano fechado, deixar o jogo passando nela, mesmo que seja só o campo vazio com brasas (`tv_campo`, em `cenas/elden_ring_mente.py`).
+- **A cena `contador` fica parada nos últimos 20%.** São quase 2 segundos numa cena de 9. Cortar para um plano novo antes de acabar, como em `s_atraso`: ele caído em cima do relógio.
+- **Pensamento é um lugar, não um balão.** O que a pessoa imagina acontece num palco escuro com holofote (`palco_mente`), e o resultado aparece na televisão. O mesmo palco volta em várias cenas, e ninguém precisa explicar.
+- **Luz que conta o estado:** a touca apagada, piscando ou cheia diz sozinha se o comando saiu. `acende(x,n,dur)` acende uma bolinha por vez, e o som `bip` acompanha.
+- **Pessoa com deficiência:** sem pena e sem heroísmo. A cadeira é só a cadeira, a pessoa olha os jogos como qualquer cliente, e o rosto é curioso, não triste.
+- **Nome na tela fica na frente de tudo.** No celular, os corações passavam por cima das últimas letras do apelido. O enfeite vai atrás da placa do nome.
+- **Perseguir a borda:** quem empurra algo grande fica no canto do quadro e é cortado. Enquadrar primeiro a pessoa e deixar a pedra sair do quadro.
 ## Regras
 
 - Não mude rosto, roupa, cores ou proporção do boneco sem o dono do canal pedir.
@@ -427,7 +433,7 @@ Sai um PNG por estilo e formato e uma `comparacao.png`, já com o corte de cada 
 |---|---|
 | `luz.c`, `luz.py` | Render só das thumbs: sombra macia, luz rebatida, reflexo no metal e nos olhos, foco de lente. Pega as MESMAS malhas do vídeo, arredonda as quinas das caixas (dedos, botas) e alisa as curvas (chapéu, rosto). O motor do vídeo (`r.c`, `eng.py`) não muda |
 | `cine.py` | Direção: `donecker_t` (o boneco pronto para o close, com cabelo preto), `esquema` de luz (`fogueira`, `misterio`, `epico`, `humor`, `terror`, `limpo`), `plano` de câmera (`close`, `medio`, `baixo`, `detalhe`), `feixes`, `revela`, `palavra`, `etiqueta` e `confere` |
-| `colar.py`, `porco.py` | Exemplos. `ESTILOS` liga cada estilo a uma função que recebe o formato e devolve peças, câmera, luz e textos |
+| `colar.py`, `porco.py`, `mente.py` | Exemplos. `ESTILOS` liga cada estilo a uma função que recebe o formato e devolve peças, câmera, luz e textos |
 | `gera.py` | Gera, confere e monta a folha de comparação |
 
 - **Vídeo novo:** copiar `colar.py`, trocar a cena e escolher o momento mais interessante do roteiro. Cada estilo tem pose, câmera, luz e palavra próprias.
@@ -435,6 +441,9 @@ Sai um PNG por estilo e formato e uma `comparacao.png`, já com o corte de cada 
 - **`confere` avisa** texto fora da área livre, texto em cima de rosto ou objeto, e rosto pequeno ou cortado. Só publicar com `ok`.
 - **Cenário fica facetado** (`peca(q,0)`), personagem fica liso (`peca(q)`): o contraste ajuda a separar os dois. `grupo` 0 a 3 dá a máscara de quem fica na frente dos raios.
 - **Mão à mostra:** palma virada para a câmera (`pulso`) e longe do chapéu. Mão na frente de cabelo preto some.
+- **Pessoa real na thumb:** só a sombra, preta contra parede acesa, com um gesto que se lê de longe (dedos na têmpora). As duas mãos na cabeça parecem desespero. Exemplo: `drama`, em `mente.py`.
+- **Chefe atrás dele:** corpo inteiro com os olhos acesos entre o nome do jogo e o chapéu. Só o punho virou uma parede de blocos no tamanho do celular.
+- **Olho lavado de branco** em câmera baixa é reflexo da luz principal: levar essa luz mais para o lado.
 - **Luz perto de ouro estoura:** luz extra no objeto de até 1,5. Fundo frio separa melhor quando a cena é toda laranja.
 - Os arquivos antigos (`base.py`, `sekiro.py`, `fromsoftware_porco.py`) continuam funcionando do mesmo jeito.
 
