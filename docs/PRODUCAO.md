@@ -17,6 +17,8 @@ npm run studio -- voice meu-video [--voice=pt-BR-FranciscaNeural] [--rate=+6%] [
 npm run studio -- build meu-video [--safe-zones]
 npm run studio -- render meu-video
 npm run studio -- status meu-video
+npm run studio -- variedade              # o que usar no próximo vídeo
+npm run studio -- variedade meu-video    # compara o roteiro com os 5 anteriores
 ```
 
 Revisão no navegador: `npm run dev` → pasta **Producoes** → `prod-<slug>`.

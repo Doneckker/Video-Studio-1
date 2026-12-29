@@ -12,6 +12,7 @@
 //   npm run studio -- render <slug> [opções do remotion render]
 //   npm run studio -- make <slug> [--ai]      todas as etapas em sequência
 //   npm run studio -- status <slug>
+//   npm run studio -- variedade [slug]       compara o roteiro com os 5 anteriores; sem slug, sugere o próximo
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -22,6 +23,7 @@ import { importVoice } from "./pipeline/import-voice.mjs";
 import { planProduction } from "./pipeline/plan.mjs";
 import { renderProduction } from "./pipeline/render.mjs";
 import { researchProduction } from "./pipeline/research.mjs";
+import { mostrarVariedade } from "./pipeline/variedade.mjs";
 import { interpretProduction, staleScenes, voiceProduction } from "./pipeline/voice.mjs";
 
 // Credenciais locais (ELEVENLABS_API_KEY...) ficam no .env, ignorado pelo git.
@@ -50,7 +52,13 @@ titulo: Título do vídeo
 tema: assunto principal
 pesquisa: termos para buscar notícias
 voz: pt-BR-AntonioNeural
+data: AAAA-MM-DD
+comeco:
+final:
+estrutura:
 ---
+
+<!-- Começo, final e estrutura: npm run studio -- variedade -->
 
 [gancho: Frase de impacto]
 [excited] Primeira frase forte, que prende a atenção em até três segundos.
@@ -69,7 +77,7 @@ Um número importante, dito na narração.
 mudam a interpretação da voz e não são faladas; sem tag, a emoção é escolhida pelo texto.
 
 [pergunta: E você, o que acha?]
-Encerramento com uma pergunta para os comentários.
+Encerramento. Só pedir comentário quando o final escolhido for "pergunta".
 `;
 
 const voiceOptions = () => ({ provider: flags.provider, voice: flags.voice, rate: flags.rate, flat: Boolean(flags["sem-emocao"]) });
@@ -80,6 +88,10 @@ const WRITES = new Set(["plan", "research", "interpret", "voice", "import-voice"
 async function main() {
   if (!cmd || cmd === "help") {
     console.log(readHelp());
+    return;
+  }
+  if (cmd === "variedade") {
+    if (!mostrarVariedade(join(ROOT, "productions"), slugArg && assertSlug(slugArg))) process.exitCode = 1;
     return;
   }
   const slug = assertSlug(slugArg);
@@ -103,7 +115,7 @@ async function run(slug) {
     case "new":
       if (existsSync(P.roteiro)) throw new Error(`Já existe: ${P.roteiro}`);
       mkdirSync(P.dir, { recursive: true });
-      writeFileSync(P.roteiro, TEMPLATE);
+      writeFileSync(P.roteiro, TEMPLATE.replace("AAAA-MM-DD", new Date().toISOString().slice(0, 16)));
       console.log(`Roteiro criado: ${P.roteiro}`);
       break;
     case "plan":
@@ -153,7 +165,7 @@ async function run(slug) {
 }
 
 function readHelp() {
-  return `Uso: npm run studio -- <comando> <slug>\nComandos: new, plan, research, interpret, voice, import-voice, build, render, make, status (veja docs/PRODUCAO.md)`;
+  return `Uso: npm run studio -- <comando> <slug>\nComandos: new, plan, research, interpret, voice, import-voice, build, render, make, status, variedade (veja docs/PRODUCAO.md)`;
 }
 
 if (!process.exitCode) main().catch((e) => {

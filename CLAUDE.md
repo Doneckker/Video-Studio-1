@@ -40,6 +40,34 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
   documenta o fato recebe o selo "Imagem ilustrativa".
 - Não reutilizar o robô, componentes ou estruturas do Video Studio anterior.
 
+## Conteúdo inautêntico (regra do YouTube)
+
+Plano aprovado pelo dono em 29/12/2026. O YouTube pode tirar a monetização do canal inteiro quando os vídeos parecem feitos em
+série: modelo pronto, muito parecidos entre si, sem visão própria. Usar IA é permitido. O plano reduz o risco, não garante aprovação.
+Regra oficial: https://support.google.com/youtube/answer/1311392?hl=pt-BR (conferir se mudou quando houver dúvida).
+
+- **Quem cuida da variedade é o Claude, sem o dono pedir nem lembrar.** O dono pede "um roteiro"; o Claude escolhe tema, começo, final e
+  estrutura, olhando os vídeos anteriores e o que combina melhor com a história.
+  1. Antes de escrever: `npm run studio -- variedade` mostra o que está livre, do usado há mais tempo para o mais recente. Escolher o que
+     serve melhor ao tema, não o primeiro da lista. As opções e o que cada uma quer dizer ficam em `scripts/pipeline/variedade.mjs`.
+  2. No cabeçalho do roteiro: `data`, `comeco`, `final` e `estrutura`.
+  3. Depois de escrever: `npm run studio -- variedade <slug>` precisa dar ✔. Conferir na leitura a estrutura e, se houver, a thumb.
+     O campo declarado tem que ser verdade: não trocar o nome para o teste passar.
+- **Final:** "E você? Escreve aqui embaixo", com o Donecker acenando, em no máximo 1 de cada 3 vídeos. Nos outros, a pergunta vai para o
+  comentário fixado: escrever em `<!-- COMENTARIO FIXADO: ... -->` no roteiro e entregar o texto pronto junto com título, descrição e tags.
+- **Ponto de vista:** todo roteiro defende uma ideia, dita ao dono em uma linha na entrega. Ele pode responder com uma opinião ou
+  lembrança, e ela entra antes da narração. Não travar esperando resposta. Sem ela, a opinião é do Donecker, como personagem: nunca
+  inventar o que o dono viveu ou pensa.
+- **Cena pronta:** no máximo 20% das cenas do vídeo, nunca no gancho nem em dois vídeos seguidos. Conta como nova a que conta outra ação e
+  muda em pelo menos três pontos (lugar, clima, ator, objeto, câmera), anotados em `<!-- VARIADA: nome-da-cena3d: lugar, ator, camera -->`.
+  Trocar só texto, cor ou ângulo não basta. Peças (personagens, cenários, efeitos) podem ser reaproveitadas à vontade.
+- **Qualidade antes de volume.** Não fazer vídeos em lote com o mesmo molde nem publicar só para encher o canal.
+- **Guardar as provas do trabalho:** roteiro, fontes, `checagem.md` e código das cenas ficam no repositório, para uma contestação.
+- **"Sobre" do canal** explica como os vídeos são feitos (com IA, roteiro, personagem e cenas em 3D próprios). Os revisores leem
+  também títulos, miniaturas e descrições: nada genérico nem copiado de um vídeo para outro.
+- **Aviso de conteúdo alterado ou sintético:** animação claramente irreal, como o nosso low poly, em princípio não precisa. Cena realista
+  feita com IA precisa. Regra: https://support.google.com/youtube/answer/14328491?hl=pt-BR
+
 ## Onde ficam as coisas
 
 - Cores, tipografia, movimento: `src/config/theme.ts`. Posições e áreas medidas nos cenários:
@@ -53,6 +81,7 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
   cada vídeo ficam em `scripts/3d/cenas/<slug>.py`; peças prontas em `pecas.py`, com fotos em `catalogo.png`.
   **Reaproveitar antes de criar:** olhar `scripts/3d/planos/README.md` e usar as cenas prontas com `usa()`; criar do zero só
   o gancho e o que ainda não existe.
+  Limite de cenas prontas: 20% do vídeo (ver "Conteúdo inautêntico").
   **Sem aprovação no meio:** a prévia é para a nossa revisão; entregar direto o `final`. Só o pull request espera o sim do dono.
   **No fim de cada vídeo, sempre, sem o dono pedir:** seguir "No fim de cada vídeo" em `scripts/3d/README.md`. Guardar
   o código novo, e, quando ele fizer o mesmo que um antigo e for mais eficiente (medir com `estudio.py compara`), trocar o antigo
@@ -61,6 +90,7 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
 - Thumbs ("faz as thumbs desse roteiro"): usar `scripts/3d/thumbs/gera.py` e seguir "Thumbs" em `scripts/3d/README.md`. Com o vídeo já
   feito, reaproveitar os modelos dele. Mostrar primeiro a prévia dos quatro estilos (`--previa`) ao dono; só o escolhido vai para o
   tamanho final, em Shorts e TikTok, com `confere` dando `ok`.
+- Todo roteiro, 2D ou 3D, passa por `npm run studio -- variedade <slug>` antes da entrega (ver "Conteúdo inautêntico").
 - Novo vídeo 2D: `npm run studio -- new <slug>`, escrever `productions/<slug>/roteiro.md`,
   depois `npm run studio -- make <slug>` (ou etapa por etapa; ver `docs/PRODUCAO.md`).
 - Voz: o Donecker interpreta cada frase. Marcar emoções no roteiro com tags em inglês
