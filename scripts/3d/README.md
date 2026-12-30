@@ -85,7 +85,7 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
 Tempos do vídeo de Sekiro (2min22) num PC de 8 núcleos e 16 processos ao mesmo tempo, medidos em 27/12/2026: a prévia levou 1min14 e o final, 6min36, com uns 6 GB de
 memória. Numa máquina de 4 núcleos, o vídeo do Patches (também 2min22) levou 1min10 na prévia e 7min30 no final. O que está
 guardado não pesa: abrir as cenas de todos os vídeos soma uns 2 segundos no render inteiro.
-Com o motor na placa (`MOTOR3D=gpu`, RTX 3070 e o mesmo PC de 8 núcleos), o vídeo do Gundyr (2min25) levou 49 s na prévia e 4min09 no final, em 30/12/2026.
+Com o motor na placa (RTX 3070 e o mesmo PC de 8 núcleos), o vídeo do Gundyr (2min25) levou 49 s na prévia e 4min09 no final, em 30/12/2026.
 Sem áudio, pule o `align.py`: o vídeo sai com tempos estimados e a boca parada.
 O `align.py` funciona sem internet nem créditos. Ele grava `productions/<slug>/video3d.json`, separado do `video.json`
 que o Studio 2D lê.
@@ -137,7 +137,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `don.py` | O boneco: corpo, botas de bico redondo (`bota_don`, pedido do dono em 30/12/2026), juntas, dedos (`MAOS`), olhos acesos, capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
 | `film.py` | Motor: fala, piscar, gestos, legendas e render. No render, o `estudio.py` abre um processo por núcleo e reparte as cenas em trechos |
 | `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso e sempre que muda. Duas peças no mesmo plano: aparece a que entrou por último na cena, então o detalhe vem depois da base |
-| `gpu.py`, `r.cu` | O mesmo desenho na placa de vídeo NVIDIA, no Linux: `MOTOR3D=gpu` antes do comando (`MOTOR3D=gpu python3 scripts/3d/estudio.py final <slug>`). Sem isso, vale o `r.c`, no processador, que continua sendo o padrão. Precisa de `pip install nvidia-cuda-nvrtc` para compilar o `r.cu`, o que ele faz sozinho no primeiro uso. Um processo cuida da placa e fecha depois de 30 s parado. Mexeu no `r.c`? Repetir no `r.cu` e comparar as imagens |
+| `gpu.py`, `r.cu` | **Motor principal** (decisão do dono, 30/12/2026): o mesmo desenho na placa de vídeo NVIDIA, no Linux. O `r.c`, no processador, é a reserva: entra sozinho, com aviso na tela, se não houver placa ou se ela falhar. `MOTOR3D=cpu` força a reserva; `MOTOR3D=gpu` força a placa e dá erro se ela falhar. Precisa de `pip install nvidia-cuda-nvrtc` para compilar o `r.cu`, o que ele faz sozinho no primeiro uso. Um processo cuida da placa e fecha depois de 30 s parado. Mexeu no `r.c`? Repetir no `r.cu` e comparar as imagens |
 | `align.py` | Alinha o áudio da narração ao roteiro e mede a abertura da boca |
 | `mix.py` | Junta vídeo, narração, trilha e efeitos, e acerta o volume final |
 | `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha, o lamento (triste, curto e alegre), o tema do homem do pote (`tema_pote`, engraçado, e `tema_terno`), o tema de detetive (`tema_colar`), a tosse, o tambor `taiko`, o `koto` (alegre, triste, curto e do chá), o fio de luz e o piano original. Do porquinho: `ronco`, `ronquinho`, `mastiga` e `racao_cai`. Do computador: `teclado`, `bip` e `bip_erro`. Da moto: `moto_anda`, `moto_passa`, `tombo_longe` e `capacete_rola`. `anos80` (música de baile original, 8 segundos) e `tchibum` (gota gigante). Da pegadinha: `sininho` (a isca) e `bota_pisa`. Do moinho: `rangido`, `elevador`, `elevador_meio` (já no meio da subida, para emendar o laço) e `lava_ronca`. `sons.py toc vidro` refaz só esses |

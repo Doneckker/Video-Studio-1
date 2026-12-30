@@ -1,4 +1,4 @@
-"""Desenho na placa NVIDIA. Ligar com MOTOR3D=gpu; sem isso o motor usa o r.c, no processador.
+"""Desenho na placa NVIDIA. E o motor principal; quem escolhe e o eng.py (MOTOR3D=cpu usa so o r.c, no processador).
 Um so processo conversa com a placa (varios ao mesmo tempo disputam e ficam lentos). Os outros mandam a cena por memoria
 compartilhada e recebem a imagem pronta. Ele abre sozinho no primeiro quadro e fecha apos 30 s sem ninguem ligado."""
 import ctypes as C,numpy as np,os,sys,socket,struct,mmap,threading,time,math,hashlib,glob,tempfile
@@ -6,11 +6,19 @@ D=os.path.dirname(os.path.abspath(__file__));FONTE=D+'/r.cu'
 CAB=struct.Struct('8i2f');PAR=39   # n,w,h,W,H,nf,ss>1,tamanho do nome; bloom,expo.  cam13 sol7 cor4 ceu6 nevoa9
 class Cena(C.Structure):
     _fields_=[(n,C.c_float*k) for n,k in(('e',3),('r',3),('u',3),('f',3),('fl',1),('sun',7),('suncol',4),('amb',6),('fog',9),('t',3),('v',3))]+[(n,C.c_int) for n in('W','H','n','nf')]
+def compilador(): return [f for p in sys.path for f in glob.glob(p+'/nvidia/cu13/lib/libnvrtc.so.*')+glob.glob(p+'/nvidia/cuda_nvrtc/lib/libnvrtc.so.*') if 'builtins' not in f]
+def pronto(): return f"{D}/.r-{hashlib.sha1(open(FONTE,'rb').read()).hexdigest()[:12]}.ptx"
+def falta():
+    """o que impede de usar a placa aqui, ou '' se da. Nao abre a placa: so olha se o driver e o compilador existem"""
+    if not sys.platform.startswith('linux'): return 'a placa so funciona no Linux'
+    try: C.CDLL('libcuda.so.1')
+    except OSError: return 'sem placa NVIDIA ou sem driver'
+    return '' if os.path.exists(pronto()) or compilador() else 'falta o compilador da placa: pip install nvidia-cuda-nvrtc'
 def ptx():
     """compila r.cu com o NVRTC e guarda o resultado"""
-    fonte=open(FONTE,'rb').read();s=f"{D}/.r-{hashlib.sha1(fonte).hexdigest()[:12]}.ptx"
+    fonte=open(FONTE,'rb').read();s=pronto()
     if os.path.exists(s): return open(s,'rb').read()
-    L=[f for p in sys.path for f in glob.glob(p+'/nvidia/cu13/lib/libnvrtc.so.*')+glob.glob(p+'/nvidia/cuda_nvrtc/lib/libnvrtc.so.*') if 'builtins' not in f]
+    L=compilador()
     if not L: raise RuntimeError('falta o compilador da placa: pip install nvidia-cuda-nvrtc')
     n=C.CDLL(L[0]);p=C.c_void_p();n.nvrtcCreateProgram(C.byref(p),fonte,b'r.cu',0,None,None);o=(C.c_char_p*1)(b'--gpu-architecture=compute_75');e=n.nvrtcCompileProgram(p,1,o);k=C.c_size_t()
     if e: n.nvrtcGetProgramLogSize(p,C.byref(k));b=C.create_string_buffer(k.value);n.nvrtcGetProgramLog(p,b);raise RuntimeError('r.cu nao compilou:\n'+b.value.decode())

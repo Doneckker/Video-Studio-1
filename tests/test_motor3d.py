@@ -36,7 +36,7 @@ class Desenhista(unittest.TestCase):
         """varios processos abrindo o motor pela primeira vez: todos funcionam e nao sobra provisorio"""
         with tempfile.TemporaryDirectory(prefix='motor é ') as d:
             for f in('eng.py','r.c'): shutil.copy(f'{A3}/{f}',d)
-            P=[subprocess.Popen([sys.executable,'-c','import eng;eng.lib.render;eng.lib.acaba;print("ok")'],cwd=d,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True) for _ in range(4)];self.assertEqual([p.communicate()[0].strip() for p in P],['ok']*4);self.assertEqual([f for f in os.listdir(d) if '.so.' in f],[])
+            P=[subprocess.Popen([sys.executable,'-c','import eng;eng.lib.render;eng.lib.acaba;print("ok")'],cwd=d,env={**os.environ,'MOTOR3D':'cpu'},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True) for _ in range(4)];self.assertEqual([p.communicate()[0].strip() for p in P],['ok']*4);self.assertEqual([f for f in os.listdir(d) if '.so.' in f],[])
 
 class Filme(unittest.TestCase):
     def test_quadros_de_cada_cena(self):
