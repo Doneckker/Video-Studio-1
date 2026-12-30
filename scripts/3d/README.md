@@ -136,7 +136,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso e sempre que muda. Duas peças no mesmo plano: aparece a que entrou por último na cena, então o detalhe vem depois da base |
 | `align.py` | Alinha o áudio da narração ao roteiro e mede a abertura da boca |
 | `mix.py` | Junta vídeo, narração, trilha e efeitos, e acerta o volume final |
-| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha, o lamento (triste, curto e alegre), o tema do homem do pote (`tema_pote`, engraçado, e `tema_terno`), o tema de detetive (`tema_colar`), a tosse, o tambor `taiko`, o `koto` (alegre, triste, curto e do chá), o fio de luz e o piano original. Do porquinho: `ronco`, `ronquinho`, `mastiga` e `racao_cai`. Do computador: `teclado`, `bip` e `bip_erro`. Da moto: `moto_anda`, `moto_passa`, `tombo_longe` e `capacete_rola`. `anos80` (música de baile original, 8 segundos) e `tchibum` (gota gigante). Da pegadinha: `sininho` (a isca) e `bota_pisa`. `sons.py toc vidro` refaz só esses |
+| `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha, o lamento (triste, curto e alegre), o tema do homem do pote (`tema_pote`, engraçado, e `tema_terno`), o tema de detetive (`tema_colar`), a tosse, o tambor `taiko`, o `koto` (alegre, triste, curto e do chá), o fio de luz e o piano original. Do porquinho: `ronco`, `ronquinho`, `mastiga` e `racao_cai`. Do computador: `teclado`, `bip` e `bip_erro`. Da moto: `moto_anda`, `moto_passa`, `tombo_longe` e `capacete_rola`. `anos80` (música de baile original, 8 segundos) e `tchibum` (gota gigante). Da pegadinha: `sininho` (a isca) e `bota_pisa`. Do moinho: `rangido`, `elevador`, `elevador_meio` (já no meio da subida, para emendar o laço) e `lava_ronca`. `sons.py toc vidro` refaz só esses |
 | `modelo.py`, `catalogo.py` | Geram `modelo.png` e `catalogo.png` |
 
 Também dá para usar uma peça que ficou no arquivo de outro vídeo: `from cenas.dark_souls_lenha import templo`.
@@ -414,6 +414,13 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Pessoa com deficiência:** sem pena e sem heroísmo. A cadeira é só a cadeira, a pessoa olha os jogos como qualquer cliente, e o rosto é curioso, não triste.
 - **Nome na tela fica na frente de tudo.** No celular, os corações passavam por cima das últimas letras do apelido. O enfeite vai atrás da placa do nome.
 - **Perseguir a borda:** quem empurra algo grande fica no canto do quadro e é cortado. Enquadrar primeiro a pessoa e deixar a pedra sair do quadro.
+- **Braço que não alcança o papel:** o braço vai só até 2,4 do ombro. Para riscar um desenho grande, pôr uma vareta com carvão na mão: ela liga a mão ao ponto do traço (`s_mural`, em `cenas/dark_souls_2_elevador.py`).
+- **Escolher a posição medindo:** com o braço dentro da corrente, 20 combinações de lugar e giro foram testadas em paralelo com `confere_bracos.py`, em menos de um minuto. Bastava meio passo para o centro.
+- **Mão ao lado do corpo entra na mesa:** perto de um tampo, apoiar a mão nele com a palma para baixo (`na_mesa`, no mesmo arquivo). Fica natural e resolve o cruzamento.
+- **Partícula perto da câmera vira triângulo gigante:** tirar da malha tudo que estiver a menos de 9 passos do olho (`neve_cinza(...,olho=...)`).
+- **Objeto parceiro de cena:** o elevador sai sempre da mesma função (`elev`), até na miniatura e no cartaz, e toca sempre o mesmo `sininho`. A trilha cai a zero em cada toque.
+- **Memória que se apaga:** cada coisa do fundo some em pedaços que o vento leva (`some`), e a cor vai embora junto. Quando não sobra nada, juntar só as malhas que ainda têm triângulos: `join` de lista vazia dá erro.
+
 ## Regras
 
 - Não mude rosto, roupa, cores ou proporção do boneco sem o dono do canal pedir.

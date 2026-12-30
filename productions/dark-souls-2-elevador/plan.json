@@ -1,0 +1,203 @@
+{
+  "slug": "dark-souls-2-elevador",
+  "title": "\"Dark Souls 2: o elevador impossível\"",
+  "tema": "Dark Souls 2",
+  "pesquisa": "Dark Souls 2 Earthen Peak Iron Keep",
+  "createdAt": "2026-12-29T03:13:40.625Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Você pega um elevador no topo de um moinho. Por que ele sobe pra dentro de um vulcão?",
+      "script": "[dramatic] Você pega um elevador no topo de um moinho. [curious] Por que ele sobe pra dentro de um vulcão?",
+      "title": "Lava?!",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Lava. Em cima de um moinho. Aí você desce, olha pra fora, e não tem vulcão nenhum. Não tem nem montanha. Só tem céu.",
+      "script": "[amused] Lava. Em cima de um moinho. [serious] Aí você desce, olha pra fora, e não tem vulcão nenhum. Não tem nem montanha. Só tem céu.",
+      "title": "Só céu",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Lava"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "Isso é Dark Souls dois. Você cruza um vale de veneno, sobe o moinho andar por andar, e derrota a chefe lá no alto. Acabou, é o ponto mais alto. Aí aparece um elevador. Subindo.",
+      "script": "[serious] Isso é Dark Souls dois. Você cruza um vale de veneno, sobe o moinho andar por andar, e derrota a chefe lá no alto. [dramatic] Acabou, é o ponto mais alto. Aí aparece um elevador. Subindo.",
+      "title": "Até o topo",
+      "pose": "espada-sobre-ombro",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dark Souls",
+        "Acabou",
+        "Subindo"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "E lá em cima tem um castelo inteiro, todo de ferro, afundado na lava. O rei construiu tão pesado, que o chão não aguentou.",
+      "script": "[curious] E lá em cima tem um castelo inteiro, todo de ferro, afundado na lava. O rei construiu tão pesado, que o chão não aguentou.",
+      "title": "Pesado demais",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Ah, tá. O chão não aguentou, mas o moinho aguenta!",
+      "script": "[sarcastic] Ah, tá. O chão não aguentou, mas o moinho aguenta!",
+      "title": "Em cima disso?",
+      "pose": "irritado",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "Os fãs piraram, e esse elevador virou uma das maiores piadas da série. Um dizia que era um portal. Outro só respondeu: magia.",
+      "script": "[happy] Os fãs piraram, e esse elevador virou uma das maiores piadas da série. Um dizia que era um portal. [amused] Outro só respondeu: magia.",
+      "title": "Portal ou magia?",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Outro"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "Só que um dia perguntaram pra quem fez. E o diretor, Yui Tanimura, explicou. A lava era pra ficar num planalto lá no alto, igual lago na cratera de um vulcão. E olha só, fazia sentido!",
+      "script": "[curious] Só que um dia perguntaram pra quem fez. E o diretor, Yui Tanimura, explicou. A lava era pra ficar num planalto lá no alto, igual lago na cratera de um vulcão. [confident] E olha só, fazia sentido!",
+      "title": "A ideia",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Yui Tanimura"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "Mas ele mesmo admitiu: o lago ficou largo demais. E faltou mostrar direito o caminho de um lugar pro outro. Pra quem joga, sobrou só o elevador.",
+      "script": "[sad] Mas ele mesmo admitiu: o lago ficou largo demais. E faltou mostrar direito o caminho de um lugar pro outro. Pra quem joga, sobrou só o elevador.",
+      "title": "O erro",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pra"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "E tem mais. No meio da produção, eles tiveram que repensar o jogo inteiro. Com o tempo apertado, pegaram os mapas que já existiam, e foram encaixando.",
+      "script": "[dramatic] E tem mais. No meio da produção, eles tiveram que repensar o jogo inteiro. Com o tempo apertado, pegaram os mapas que já existiam, e foram encaixando.",
+      "title": "Tudo de novo",
+      "pose": "avanco-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "Sabe Majula, aquela vila do começo? Era tão grande que não funcionava. Então eles encolheram a vila, e arrastaram o buraco do meio pra mais perto.",
+      "script": "[curious] Sabe Majula, aquela vila do começo? Era tão grande que não funcionava. [amused] Então eles encolheram a vila, e arrastaram o buraco do meio pra mais perto.",
+      "title": "Até a vila",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Sabe Majula"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "Até a lava veio de outro lugar! Era o desenho de uma barragem, de um projeto que nunca usou. O artista mostrava ele pros chefes a cada jogo novo. Imagina ele: e agora, serve? Dessa vez serviu. E ele gostava justamente disso: você vê lava no alto, e se pergunta o que ela tá fazendo ali.",
+      "script": "[amused] Até a lava veio de outro lugar! Era o desenho de uma barragem, de um projeto que nunca usou. O artista mostrava ele pros chefes a cada jogo novo. Imagina ele: e agora, serve? [happy] Dessa vez serviu. E ele gostava justamente disso: você vê lava no alto, e se pergunta o que ela tá fazendo ali.",
+      "title": "E agora, serve?",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Até",
+        "Imagina",
+        "Dessa"
+      ],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "Mas teve fã que achou uma resposta mais triste. Nesse jogo, a maldição vai apagando a sua memória. O mundo não faz sentido porque é você que tá falhando. Então talvez a montanha exista. Talvez você tenha andado dias até lá. E esqueceu o caminho. É só teoria de fã. Mas dói.",
+      "script": "[serious] Mas teve fã que achou uma resposta mais triste. Nesse jogo, a maldição vai apagando a sua memória. O mundo não faz sentido porque é você que tá falhando. [sad] Então talvez a montanha exista. Talvez você tenha andado dias até lá. E esqueceu o caminho. [serious] É só teoria de fã. Mas dói.",
+      "title": "E se você esqueceu?",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Nesse",
+        "Talvez"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "E em Dark Souls três, lá no fim do mundo, os reinos antigos aparecem todos amontoados. No meio das ruínas, tá ele. O moinho! Quebrado, tombado, mas ainda lá.",
+      "script": "[curious] E em Dark Souls três, lá no fim do mundo, os reinos antigos aparecem todos amontoados. No meio das ruínas, tá ele. [happy] O moinho! [sad] Quebrado, tombado, mas ainda lá.",
+      "title": "O velho moinho",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dark Souls",
+        "Quebrado"
+      ],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "outro",
+      "text": "E pra você: foi erro do jogo, ou memória apagada? Comenta: erro, ou memória. Ué. Como é que eu vim parar nesse elevador?",
+      "script": "[curious] E pra você: foi erro do jogo, ou memória apagada? [amused] Comenta: erro, ou memória. [fearful] Ué. Como é que eu vim parar nesse elevador?",
+      "title": "Erro ou memória?",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Comenta"
+      ],
+      "media": []
+    }
+  ]
+}
