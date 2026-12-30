@@ -45,6 +45,31 @@ def decal(m,pts,c,eps,j='head',e=0):
     m.t+=list(q[:,[[0,4,5],[4,1,3],[4,3,5],[5,3,2]]].reshape(-1,3,3));m.c+=[k]*(4*n);m.j+=[j]*(4*n);m.e+=[e]*(4*n)
 def ell(cx,cy,rx,ry,n=10,r=0):
     return [(cx+rx*math.cos(a)*math.cos(r)-ry*math.sin(a)*math.sin(r),cy+rx*math.cos(a)*math.sin(r)+ry*math.sin(a)*math.cos(r)) for a in np.linspace(0,2*math.pi,n,endpoint=False)]
+_BOTA=[(.17,1.17,.36,1.18,.20),(.17,1.12,.50,1.08,.34),(.17,.95,.60,.90,.435),(.17,.72,.67,.70,.475),(.17,.55,.72,.585,.475),(.17,.20,.81,.49,.455),(.17,-.22,.90,.43,.445),(.17,-.56,.95,.41,.455),(.55,-.58,.97,.41,.46),(.93,-.54,.98,.40,.45)]   # cortes da ponta ao tornozelo: (y,z) embaixo, (y,z) em cima, meia largura
+_SOLA=[(0,1.27),(.21,1.23),(.38,1.09),(.49,.86),(.525,.62),(.505,.36),(.475,.12),(.475,-.12),(.47,-.38),(.36,-.58),(.18,-.66),(0,-.68)]   # contorno da sola (x,z), do bico ao calcanhar
+def bota_don(m,k,f):
+    """a bota do Donecker: bico redondo, peito que sobe em curva ate o tornozelo, tira e punho de bronze, sola com salto. k: centro em x; f: junta; sola em y=0"""
+    global rng
+    v,rng=rng,np.random.default_rng(11);n=12
+    def corte(q,g=0.):
+        yb,zb,yt,zt,w=q;b,t=np.array([k,yb,zb]),np.array([k,yt,zt]);h=(t-b)/2;u=h/np.linalg.norm(h);r=[];f1,f2=(.5,.35) if zb>-.3 else (.8,.8)   # embaixo mais reto, para assentar na sola; calcanhar redondo
+        for i in range(n):
+            a=2*math.pi*(i+.5)/n;c,s=math.cos(a),math.sin(a);r.append((b+t)/2+(h+u*g)*math.copysign(abs(c)**(.8 if c>0 else f1),c)+np.array([(w+g)*math.copysign(abs(s)**(.8 if c>0 else f2),s),0,0]))
+        return r
+    def liga(a,b,c,vv=.05):
+        for i in range(n): m.quad(a[i],a[(i+1)%n],b[(i+1)%n],b[i],c,f,v=vv)
+    R=[corte(q) for q in _BOTA]
+    for i in range(len(R)-1): liga(R[i],R[i+1],'arm2' if i<6 else 'arm')
+    ce=sum(R[0])/n
+    for i in range(n): m.tri(ce,R[0][(i+1)%n],R[0][i],col('arm2'),f)
+    a,b=np.array(_BOTA[3]),np.array(_BOTA[4]);A_,B_=corte(a,.035),corte(b,.035);liga(R[3],A_,'brz');liga(A_,B_,'brz');liga(B_,R[4],'brz')   # tira
+    lathe(m,[(.74,.485),(.79,.515),(.97,.525),(1.02,.44)],f,'brz',(k,0,-.06),seg=12,cap=(0,1))   # punho
+    # sola: o meio sobe um pouco entre a frente e o salto
+    P=_SOLA+[(-x,z) for x,z in _SOLA[-2:0:-1]];arco=lambda z:.085 if -.2<z<.2 else 0.
+    lo=[np.array([k+x*.96,arco(z),z*.97]) for x,z in P];mi=[np.array([k+x,.10,z]) for x,z in P];hi=[np.array([k+x*.98,.20,z*.985]) for x,z in P];N=len(P)
+    for i in range(N): q=(i+1)%N;m.quad(lo[i],lo[q],mi[q],mi[i],'blk',f);m.quad(mi[i],mi[q],hi[q],hi[i],'blk',f)
+    for i in range(N//2): m.quad(lo[i],lo[i+1],lo[-i-1],lo[-i],'blk',f);m.quad(hi[i],hi[i+1],hi[-i-1],hi[-i],'blk',f)
+    rng=v;rng.bit_generator.advance(84)   # os sorteios da bota antiga: o resto do boneco sai igual ao de antes
 def donecker(face='neutro'):
     m=M()
     # ---------- head (superellipsoid)
@@ -99,9 +124,7 @@ def donecker(face='neutro'):
         # pointed knee
         for q in(-1,1): m.tri(np.array([k,3.05,.55]),np.array([k+q*.42,2.62,.42]),np.array([k,2.35,.62]),col('brz'),'shin'+n_);m.tri(np.array([k,2.93,.60]),np.array([k+q*.28,2.62,.52]),np.array([k,2.45,.67]),col('arm2'),'shin'+n_)
         f='foot'+n_
-        lathe(m,[(.25,.50),(.7,.46),(.95,.50)],f,'arm',(k,0,-.05),seg=8,cols=['arm','brz'])
-        box(m,(k,.1,.28),(.92,.2,1.75),f,'blk')
-        box(m,(k,.42,.42),(.88,.5,1.42),f,'arm2',tap=(.78,.62),shift=(0,-.18));box(m,(k,.36,.82),(.92,.40,.14),f,'brz',rot('x',-18),(.84,1))
+        bota_don(m,k,f)
     # ---------- arms
     for s,n_ in((-1,'R'),(1,'L')):
         Rz=rot('z',s*13);S=np.array([s*1.12,6.3,0]);at=lambda t:S+Rz@np.array([0,-t,0])
