@@ -42,6 +42,19 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
   documenta o fato recebe o selo "Imagem ilustrativa".
 - Não reutilizar o robô, componentes ou estruturas do Video Studio anterior.
 
+## Começo do roteiro (3 a 30 segundos)
+
+Pedido do dono em 30/12/2026, depois de comparar a retenção dos Shorts: a maior perda de público acontece nos primeiros 30 segundos.
+Vale para todo roteiro novo, 2D ou 3D. Os 3 primeiros segundos continuam como estão.
+
+- **Uma pergunta aberta:** logo depois do gancho, deixar no ar uma pergunta que só se responde no fim do vídeo. Pode ser uma frase que
+  cria curiosidade, sem ponto de interrogação ("ele passa a história inteira tentando te avisar de uma coisa").
+- **Uma surpresa antes dos 30 segundos:** um fato ou acontecimento novo, que não repete o gancho. São mais ou menos as primeiras 90 palavras.
+- **Não parar para explicar:** nome do estúdio, ano e funcionamento do jogo só entram quando a história precisa deles, em poucas palavras.
+- **Quem nunca jogou entende o começo:** nada de "lembra do primeiro chefe?" ou "se você jogou". O nome do jogo pode aparecer, mas a
+  frase tem que funcionar sem conhecer o jogo.
+- **Conferir antes de entregar:** ler só as primeiras 90 palavras e apontar a pergunta e a surpresa. Se faltar uma, reescrever.
+
 ## Conteúdo inautêntico (regra do YouTube)
 
 Plano aprovado pelo dono em 29/12/2026. O YouTube pode tirar a monetização do canal inteiro quando os vídeos parecem feitos em
