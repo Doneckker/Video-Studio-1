@@ -43,12 +43,14 @@ def instala():
         return g
     def render(T,C,E,W,H,eye,at,fov,**k): P0['q']=(T,C,E);P0['cam']=(np.array(eye,float),np.array(at,float),fov);return np.zeros((H,W,3),np.uint8) if not P0.get('foto') else rend0(T,C,E,W,H,eye,at,fov,**k)
     for v,f in((posed0,posed),(mor0,morador),(reach0,reach),(luva0,solto(luva0,'luva')),(nu0,solto(nu0,'braco nu')),(rend0,render)): troca(v,f)
-    def pronto(nome):
-        """os bonecos de pecas.py que tem corpo proprio: devolvem a junta de cada triangulo em I_['juntas']"""
-        f0=getattr(pecas,nome)
+    def pronto(nome,mod=pecas):
+        """os bonecos de pecas.py (ou de mod) que tem corpo proprio: devolvem a junta de cada triangulo em I_['juntas']"""
+        f0=getattr(mod,nome)
         def f(*a,**k): limpa();q,I_=f0(*a,**k);b=novo(nome);p=np.array([PART.get('spine' if j=='manto' else j,CAPA) for j in I_['juntas']]);dobra(I_['W'],nome);return (q[0],q[1],np.array(q[2],float)+(b+p)*U),I_
         troca(f0,f)
     for nome in('trapaceiro','patches'): pronto(nome)
+    for m in list(sys.modules.values()):   # personagem com corpo proprio feito dentro das cenas de um video
+        if '/3d/cenas/' in (getattr(m,'__file__',None) or '') and getattr(vars(m).get('guerreiro'),'__module__','')==m.__name__: pronto('guerreiro',m)
 def cruza(P,Q,tri):
     """quais segmentos PQ furam os triangulos: devolve (segmento, triangulo, ponto)"""
     A,B,C=tri[:,0],tri[:,1],tri[:,2];e1,e2=B-A,C-A;S,R=[],[];D=Q-P

@@ -10,6 +10,7 @@ def compila(c=_d+'/r.c',so=_d+'/r.so'):
     os.replace(tmp,so);return so
 lib=ctypes.CDLL(compila());lib.acaba.restype=None
 if os.environ.get('OMP_NUM_THREADS','').isdigit(): cv2.setNumThreads(int(os.environ['OMP_NUM_THREADS']))   # no render, um nucleo por processo tambem no OpenCV
+GPU=os.environ.get('MOTOR3D')=='gpu'   # desenho na placa de video (gpu.py e r.cu); sem isso, no processador (r.c)
 def fp(a): return a.ctypes.data_as(ctypes.POINTER(ctypes.c_float))
 A=lambda x:np.ascontiguousarray(x,dtype=np.float32)
 def srgb(h):
@@ -18,9 +19,12 @@ def render(T,C,E,W,H,eye,at,fov,sun=(.45,.75,.5),sunc=(.9,.85,.8,.25),amb=((.10,
     eye=np.array(eye,float);f=np.array(at,float)-eye;f/=np.linalg.norm(f);r=np.cross(f,[0,1,0]);r/=np.linalg.norm(r);u=np.cross(r,f)
     w,h=int(W*ss),int(H*ss);fl=h/2/math.tan(math.radians(fov)/2)
     cam=A(np.concatenate([eye,r,u,f,[fl]]));L=np.array(sun,float);L/=np.linalg.norm(L)
-    out=np.empty((h,w,3),np.float32);fr=A(np.array(fires).reshape(-1,7) if len(fires) else np.zeros((1,7)))
+    fr=A(np.array(fires).reshape(-1,7) if len(fires) else np.zeros((1,7)))
     T,C,E=A(T),A(C),A(E)
     a=[A(np.concatenate([L,[ext],cen])),A(sunc),A(np.array(amb).ravel()),A([*fog[0],fog[1],*fog[2],0,fog[3]])]
+    if GPU and ss>=1 and W>=4 and H>=4 and len(E):
+        import gpu;return gpu.render(T,C,E,np.concatenate([cam,*a]),fr[:len(fires)],w,h,W,H,bloom,expo)
+    out=np.empty((h,w,3),np.float32)
     if lib.render(fp(T),fp(C),fp(E),len(E),w,h,fp(cam),fp(a[0]),fp(a[1]),fp(a[2]),fp(fr),len(fires),fp(a[3]),fp(out)): raise MemoryError(f'faltou memoria para desenhar {w}x{h}')
     o=b=cv2.resize(out,(W,H),interpolation=cv2.INTER_AREA) if ss>1 else out
     if bloom:

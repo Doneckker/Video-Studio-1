@@ -1,0 +1,196 @@
+{
+  "slug": "dark-souls-3-gundyr",
+  "title": "\"Dark Souls 3: você matou o cara errado\"",
+  "tema": "Dark Souls 3",
+  "pesquisa": "Dark Souls 3 Champion Gundyr Untended Graves",
+  "createdAt": "2026-12-30T20:25:01.290Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Eu matei o cara errado. E se você jogou Dark Souls três, você também.",
+      "script": "[serious] Eu matei o cara errado. [dramatic] E se você jogou Dark Souls três, você também.",
+      "title": "O cara errado",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dark Souls"
+      ],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Lembra do primeiro chefe? Você acorda num cemitério, e acha um guerreiro enorme, ajoelhado, com uma espada enfiada no peito. Você puxa a espada, e ele levanta. Aí um dos dois morre. Geralmente, você.",
+      "script": "[curious] Lembra do primeiro chefe? Você acorda num cemitério, e acha um guerreiro enorme, ajoelhado, com uma espada enfiada no peito. Você puxa a espada, e ele levanta. [amused] Aí um dos dois morre. Geralmente, você.",
+      "title": "O primeiro chefe",
+      "pose": "posicao-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Lembra",
+        "Geralmente"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "Uma hora você vence. Pega aquela espada, acende a fogueira com ela, e segue a vida. Eu também segui. Nem perguntei quem ele era, ou o que ele tava fazendo ali.",
+      "script": "[confident] Uma hora você vence. Pega aquela espada, acende a fogueira com ela, e segue a vida. [serious] Eu também segui. Nem perguntei quem ele era, ou o que ele tava fazendo ali.",
+      "title": "Nem perguntei",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pega",
+        "Nem"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "Só que lá no meio do jogo, tem uma sala com um baú. E a parede atrás do baú é falsa. Você passa, cai num buraco... e reconhece o chão.",
+      "script": "[curious] Só que lá no meio do jogo, tem uma sala com um baú. E a parede atrás do baú é falsa. Você passa, cai num buraco... e reconhece o chão.",
+      "title": "A parede falsa",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "É o cemitério do começo. As mesmas covas, o mesmo caminho. Só que não tem sol, e não tem fogo nenhum.",
+      "script": "[fearful] É o cemitério do começo. As mesmas covas, o mesmo caminho. Só que não tem sol, e não tem fogo nenhum.",
+      "title": "O mesmo lugar",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "E no mesmo lugar, tá ele. O mesmo guerreiro. Mas sem espada no peito, sem ninguém pra acordar ele. E muito mais forte.",
+      "script": "[dramatic] E no mesmo lugar, tá ele. O mesmo guerreiro. Mas sem espada no peito, sem ninguém pra acordar ele. E muito mais forte.",
+      "title": "Ele de novo",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "Quando ele cai, a alma dele conta o resto. Um dia, um campeão chegou atrasado. O santuário tava sem fogo, e o sino não tocava.",
+      "script": "[sad] Quando ele cai, a alma dele conta o resto. Um dia, um campeão chegou atrasado. O santuário tava sem fogo, e o sino não tocava.",
+      "title": "Atrasado",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "Pensa nisso. Ele fez o mesmo caminho que você, com a mesma missão: acender aquele fogo. Só que acordou tarde demais. Ninguém fez estátua dele. Ninguém nem lembra que ele tentou.",
+      "script": "[curious] Pensa nisso. Ele fez o mesmo caminho que você, com a mesma missão: acender aquele fogo. [sad] Só que acordou tarde demais. Ninguém fez estátua dele. Ninguém nem lembra que ele tentou.",
+      "title": "Igualzinho a você",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pensa",
+        "Ninguém"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "O nome dele é Gundyr. E a armadura conta o final. Um guerreiro desconhecido venceu ele. E ele virou bainha: ficou guardando aquela espada no próprio peito, na esperança de que alguém, um dia, acendesse a chama.",
+      "script": "[serious] O nome dele é Gundyr. E a armadura conta o final. Um guerreiro desconhecido venceu ele. E ele virou bainha: ficou guardando aquela espada no próprio peito, na esperança de que alguém, um dia, acendesse a chama.",
+      "title": "A bainha",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Gundyr"
+      ],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "Pra mim, ele nem era vilão. Era o teste. Ele perdeu a vez dele, e ficou ali pra ver se você merecia a sua.",
+      "script": "[confident] Pra mim, ele nem era vilão. Era o teste. [sad] Ele perdeu a vez dele, e ficou ali pra ver se você merecia a sua.",
+      "title": "O teste",
+      "pose": "bracos-cruzados",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pra"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "Mas quem é esse guerreiro desconhecido? O jogo não diz quem foi. Só que tem uma pista: a velhinha que cuida do santuário.",
+      "script": "[curious] Mas quem é esse guerreiro desconhecido? O jogo não diz quem foi. Só que tem uma pista: a velhinha que cuida do santuário.",
+      "title": "Quem foi?",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "Se você conhece ela primeiro lá no escuro, depois, no santuário normal, ela age como se já tivesse te visto. Por isso, muita gente acha que aquele cemitério é o passado. Outros acham que é um mundo onde o fogo nunca foi aceso. Mas fica comigo no passado.",
+      "script": "[serious] Se você conhece ela primeiro lá no escuro, depois, no santuário normal, ela age como se já tivesse te visto. [dramatic] Por isso, muita gente acha que aquele cemitério é o passado. [serious] Outros acham que é um mundo onde o fogo nunca foi aceso. Mas fica comigo no passado.",
+      "title": "Ela já te conhece",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Outros"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "E quem foi até lá, e derrotou ele? Você. Se for verdade, foi você que deixou ele de joelhos. A luta lá no escuro é o motivo de ele tá ali no começo. E ele passou esse tempo todo esperando... você.",
+      "script": "[dramatic] E quem foi até lá, e derrotou ele? Você. [sad] Se for verdade, foi você que deixou ele de joelhos. A luta lá no escuro é o motivo de ele tá ali no começo. E ele passou esse tempo todo esperando... você.",
+      "title": "Foi você",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "É teoria, o jogo nunca confirmou. Mas eu comecei tudo de novo. E ele tava lá, ajoelhado, do mesmo jeito. Dessa vez, antes de puxar a espada, eu pedi desculpa.",
+      "script": "[serious] É teoria, o jogo nunca confirmou. Mas eu comecei tudo de novo. E ele tava lá, ajoelhado, do mesmo jeito. [sad] Dessa vez, antes de puxar a espada, eu pedi desculpa.",
+      "title": "Desculpa",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dessa"
+      ],
+      "media": []
+    }
+  ]
+}
