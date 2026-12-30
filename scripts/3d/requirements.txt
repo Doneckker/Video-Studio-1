@@ -4,3 +4,5 @@ opencv-python-headless
 pillow
 # opcional, para "estudio.py confere <slug> --fala":
 # sherpa-onnx
+# motor principal, na placa NVIDIA (sem ele, o desenho vai para o processador):
+nvidia-cuda-nvrtc; sys_platform == 'linux'

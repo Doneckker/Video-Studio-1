@@ -25,6 +25,8 @@ cenário oficial, imagens pesquisadas, legendas, trilha e edição) para o canal
 - **Medieval é o padrão, não obrigação** (pedido do dono do canal). Quando a fala trata do mundo real, mostrar a coisa moderna
   como ela é: mídia de jogo é caixa de plástico com capa e disco, internet é celular ou tela, jogador é gente de roupa atual em
   casa ou na loja, com televisão e controle. Trocar por livro, pergaminho ou camponês só confunde.
+- **Personagem de jogo é o mais próximo possível do original** (pedido repetido do dono). Vale para vídeo e thumb, e para os objetos marcantes
+  dele. Ver imagens antes de modelar; modelar por código, sem arquivo do jogo. Vale mais que "desenho nosso" escrito em roteiro.
 - **Cenário (2D):** usar somente `public/assets/scenes/background-with-frame.png` e
   `background-without-frame.png`. Não recriar, substituir, editar ou gerar cenários com IA.
   Efeitos (luz, brasas, zoom) são camadas por cima, nunca alterações no arquivo.

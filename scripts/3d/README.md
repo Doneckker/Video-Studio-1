@@ -23,11 +23,13 @@ Antes de produzir, dizer ao dono quais cenas serão reaproveitadas e quais serã
 
 Aplicar já no próximo vídeo 3D e riscar daqui quando estiver feito.
 
-Nenhum pedido em aberto.
+- **Em aberto: Donecker sentado perto da fogueira com as pernas dentro da terra.** Visto pelo dono na cena `motivo` do vídeo do Gundyr (30/12/2026), que saiu assim com o sim dele.
+  Corrigir **antes de usar a pose de novo**: a `sitp` (`pecas.py`) desce o corpo com `bob` fixo de −3,05 e as canelas furam o chão. O pé tem que encostar no chão, não entrar nele: subir o
+  corpo, sentar num tronco ou pedra, ou dobrar mais o joelho. Vale para toda cena sentada (`motivo` e as que usam `sitp` ou `SIT`). **Conferir** com `mats`: o ponto mais baixo da sola fica em y ≥ 0.
 
 - **Vale sempre: NPC importante parecido com o original.** Pedido no vídeo do Bloodborne (Padre Gascoigne genérico) e repetido no do homem do pote, em que a
-  Malenia saiu como uma silhueta qualquer. Quem conhece o jogo precisa reconhecer o personagem na hora. **Se o roteiro disser o contrário** ("silhueta", "sem copiar o
-  desenho"), perguntar ao dono antes de modelar. Ver "NPCs importantes".
+  Malenia saiu como uma silhueta qualquer. Quem conhece o jogo precisa reconhecer o personagem na hora. **O mais próximo possível do original, sempre**, também nos objetos marcantes dele.
+  **Se o roteiro disser o contrário** ("desenho nosso", "sem copiar o desenho"), esta regra vale mais: fazer parecido e avisar o dono (ele repetiu o pedido em 30/12/2026, no vídeo do Gundyr). Ver "NPCs importantes".
 
 - **Vale sempre: todo braço preso a um corpo que aparece na tela.** Pedido no vídeo do Patches, que saiu com mãos soltas entrando pela lateral, uma manga cortada na janela e braços
   atravessando cabeça, poço e caixa. Nenhum braço atravessa parede, chão, objeto ou personagem, nem fica esticado, torcido ou dobrado ao contrário. Se só um braço aparece, algo na cena
@@ -83,6 +85,7 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
 Tempos do vídeo de Sekiro (2min22) num PC de 8 núcleos e 16 processos ao mesmo tempo, medidos em 27/12/2026: a prévia levou 1min14 e o final, 6min36, com uns 6 GB de
 memória. Numa máquina de 4 núcleos, o vídeo do Patches (também 2min22) levou 1min10 na prévia e 7min30 no final. O que está
 guardado não pesa: abrir as cenas de todos os vídeos soma uns 2 segundos no render inteiro.
+Com o motor na placa (RTX 3070 e o mesmo PC de 8 núcleos), o vídeo do Gundyr (2min25) levou 49 s na prévia e 4min09 no final, em 30/12/2026.
 Sem áudio, pule o `align.py`: o vídeo sai com tempos estimados e a boca parada.
 O `align.py` funciona sem internet nem créditos. Ele grava `productions/<slug>/video3d.json`, separado do `video.json`
 que o Studio 2D lê.
@@ -134,6 +137,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `don.py` | O boneco: corpo, botas de bico redondo (`bota_don`, pedido do dono em 30/12/2026), juntas, dedos (`MAOS`), olhos acesos, capa, espada (nas costas ou nas duas mãos) e 15 expressões (`EX`) |
 | `film.py` | Motor: fala, piscar, gestos, legendas e render. No render, o `estudio.py` abre um processo por núcleo e reparte as cenas em trechos |
 | `r.c`, `eng.py` | Renderizador próprio. O `r.c` é compilado sozinho no primeiro uso e sempre que muda. Duas peças no mesmo plano: aparece a que entrou por último na cena, então o detalhe vem depois da base |
+| `gpu.py`, `r.cu` | **Motor principal** (decisão do dono, 30/12/2026): o mesmo desenho na placa de vídeo NVIDIA, no Linux. O `r.c`, no processador, é a reserva: entra sozinho, com aviso na tela, se não houver placa ou se ela falhar. `MOTOR3D=cpu` força a reserva; `MOTOR3D=gpu` força a placa e dá erro se ela falhar. Precisa de `pip install nvidia-cuda-nvrtc` para compilar o `r.cu`, o que ele faz sozinho no primeiro uso. Um processo cuida da placa e fecha depois de 30 s parado. Mexeu no `r.c`? Repetir no `r.cu` e comparar as imagens |
 | `align.py` | Alinha o áudio da narração ao roteiro e mede a abertura da boca |
 | `mix.py` | Junta vídeo, narração, trilha e efeitos, e acerta o volume final |
 | `sons.py` | Sintetiza os efeitos de `public/audio/sfx/3d/`, a melodia da caixinha, o lamento (triste, curto e alegre), o tema do homem do pote (`tema_pote`, engraçado, e `tema_terno`), o tema de detetive (`tema_colar`), a tosse, o tambor `taiko`, o `koto` (alegre, triste, curto e do chá), o fio de luz e o piano original. Do porquinho: `ronco`, `ronquinho`, `mastiga` e `racao_cai`. Do computador: `teclado`, `bip` e `bip_erro`. Da moto: `moto_anda`, `moto_passa`, `tombo_longe` e `capacete_rola`. `anos80` (música de baile original, 8 segundos) e `tchibum` (gota gigante). Da pegadinha: `sininho` (a isca) e `bota_pisa`. Do moinho: `rangido`, `elevador`, `elevador_meio` (já no meio da subida, para emendar o laço) e `lava_ronca`. `sons.py toc vidro` refaz só esses |
@@ -377,6 +381,7 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
   some, e tufo largo demais vira um bloco redondo. Todo corte começa pelo `casco`, o fundo escuro que vai até a linha do cabelo. Chapéu, elmo e tiara apertam o cabelo com `dentro`. Conferir com `python3 scripts/3d/confere_cabelo.py`.
   A franja do Donecker é em pontas compridas, com uma mecha descendo entre os olhos (`FRANJA`, em `cabelo.py`): foi a escolha do dono entre três opções.
   As pontas dos lados dele ficam perto da cabeça, menos espetadas que nos outros personagens (pedido do dono).
+- **Reflexo só do que está na frente do metal:** no gancho do Gundyr, o Donecker estava atrás do elmo e o "reflexo" dele saiu na frente, como um bonequinho. O dono estranhou, e com razão. Conferir de que lado o personagem está e, na dúvida, não usar reflexo.
 - **Texto deitado no chão:** deixar longe dos pés. A bota tapou metade de um R e VOCÊ MORREU virou outra palavra; só apareceu na conferência do vídeo final.
 - **Ele olhando para uma porta:** a câmera fica ao lado da porta e o corpo gira só até 130 graus. Com 160, só se vê a nuca.
 - **Cena `preco` com alguém no fim da fila:** a função de `com` anda com a malha inteira no lugar da câmera (`com_tres`, em `cenas/sekiro_tosse.py`).

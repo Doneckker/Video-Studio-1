@@ -16,3 +16,6 @@ public/productions/*/voice/narracao.wav
 scripts/3d/.modelos
 # cache das ferramentas Python em .claude/skills
 __pycache__/
+
+# desenho na placa compilado por scripts/3d/gpu.py
+scripts/3d/.r-*.ptx
