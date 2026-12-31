@@ -31,13 +31,17 @@ def pen(w,d):   # custo de uma pausa d depois da palavra w
 skip=lambda i,j:sum(1.4 if re.search(r'[.!?…]$',w) else .35 if re.search(r'[,:;]$',w) else 0 for w in W[i:j-1])
 K=len(G);best=np.full((K,N+1),1e9);bk=np.zeros((K,N+1,2),int);best[0,0]=0
 # trecho de fala entre as pausas g0 e g = palavras i ate j (22 no maximo). Coluna: j; linha: i=j-22 ... j-1. As contas que nao dependem das pausas sao feitas uma vez so
+# AMARRA: quando o ouvido (ou o desenho do som) mostra que a cena termina em outra pausa: {'slug':{'cena':segundo no audio original em que a ultima palavra dela acaba}}
+AMARRA={'elden-ring-roupa':{'etiqueta':112.32}};PRESA={min(range(1,K),key=lambda g:abs(G[g][0]-v)):max(j for j in range(N) if sc[j]==cs.index(c))+1 for c,v in AMARRA.get(slug,{}).items()}
 J=np.arange(N+1);Is=J-np.arange(22,0,-1)[:,None];fora=Is<0;Is=np.maximum(Is,0);est=(cum[J]-cum[Is])/rate;pula=np.array([[0 if f else skip(i,j) for j,(i,f) in enumerate(zip(*l))] for l in zip(Is,fora)],float)
 for g in range(1,K):
     fim=np.array([0]+[0 if j==N else pen(W[j-1],G[g][1]-G[g][0]) for j in range(1,N+1)],float)
     for g0 in range(max(0,g-5),g):
+        if any(m in PRESA for m in range(g0+1,g)): continue
         ign=sum(.5+6*max(0,G[m][1]-G[m][0]-.12) for m in range(g0+1,g));dur=G[g][0]-G[g0][1]
         c=np.where(fora|(best[g0][Is]>1e8),np.inf,best[g0][Is]+ign+((dur-est)/(.09+.11*est))**2*.5+pula+fim);k=c.argmin(0);c=c[k,J];m=c<best[g]
         if g==K-1: m[:N]=False   # a ultima pausa fecha o texto todo
+        if g in PRESA: m[np.arange(N+1)!=PRESA[g]]=False
         best[g,m]=c[m];bk[g,m,0]=g0;bk[g,m,1]=Is[k,J][m]
 g,j=K-1,N;seg=[]
 while g>0: g0,i=bk[g,j];seg.append((i,j,G[g0][1],G[g][0]));g,j=g0,i
@@ -47,7 +51,7 @@ for i,j,a,b in seg:
 print('custo',round(best[K-1,N],1),'pausas',K,'segs',len(seg))
 for i,j,a,b in seg: print(f"{a:7.2f}-{b:7.2f} x{(b-a)/((cum[j]-cum[i])/rate):.2f} {' '.join(W[i:j])}")
 # respiros extras (cena: segundos) para a acao respirar. Nome de cena que se repete em outro video: 'slug/cena'
-EX={**{'dark-souls-3-gundyr/'+k:v for k,v in {'espada-no-peito':.55,'cemiterio-claro':1.1,'motivo':.35,'parede-falsa':.50,'cemiterio-escuro':.45,'inteiro':.95,'sino-parado':.55,'lado-a-lado':.40,'bainha':.60,'teste':.60,'quem-foi':.35,'velhinha':.45,'foi-voce':.90,'desculpa':2.3}.items()},
+EX={**{'elden-ring-roupa/'+k:v for k,v in {'aviso':.45,'cantinho':.55,'ajuda':.35,'vendedor':.45,'golpe-velho':.50,'volta-sempre':1.10,'balcao':.60,'nao-existe':1.25,'gaveta-esquecida':.45,'revista':.60,'etiqueta':.65,'desconfiado':1.00,'pode-pegar':3.20}.items()},**{'dark-souls-3-gundyr/'+k:v for k,v in {'espada-no-peito':.55,'cemiterio-claro':1.1,'motivo':.35,'parede-falsa':.50,'cemiterio-escuro':.45,'inteiro':.95,'sino-parado':.55,'lado-a-lado':.40,'bainha':.60,'teste':.60,'quem-foi':.35,'velhinha':.45,'foi-voce':.90,'desculpa':2.3}.items()},
  'lixeira':.45,'portinha':.3,'quase-largou':.75,'quarenta-e-oito':1.9,'parado':.7,'final':1.3,'fogo-ou-escuro':.5,'frasco':.4,'lembrou':.3,'broche':.35,'vazia':.7,'verdade-ou-mentira':.75,'raposa':.35,'bolsa':.35,'colo':.8,
  'musica':.5,'escalada':.55,'ponte':.7,'redea':.5,'virou-gigante':1.0,'acorda':.5,'cavalo-volta':.9,'sim-ou-nao':.8,
  'a-chefe':.35,'fila':.25,'senta-ai':.6,'danca':1.15,'proximo':.55,'riscos':.45,'entrevista':.2,'presente':.45,'antes':.7,'duas-maos':.6,'quase':.4,'voltou':.8,'chapeu-no-pote':1.05,
@@ -55,7 +59,7 @@ EX={**{'dark-souls-3-gundyr/'+k:v for k,v in {'espada-no-peito':.55,'cemiterio-c
  'fio':.75,'cai-levanta':.35,'sekiro-tosse/tosse':.80,'sekiro-tosse/bolsa':1.05,'medica':.40,'espalha':.35,'placar':.30,'panico':.30,'rosto':.35,'fresta-cha':1.55,'sorte':.40,'pedido':.70,'sekiro-tosse/cura':1.45,'guarda':.75,'importar':.55,'cura-ou-guarda':1.25,
  'zero-dragao':.40,'fazenda':.50,'moto':1.80,'envelope':.55,'horas-vagas':.35,'robo':.75,'outra-vez':.35,'primeiro-jogo':.60,'revistas':.60,'dobro':.45,'espada-da-lua':.35,'porta-aberta':.45,'ja-viviam':.55,'quem-matou':1.0,
  'chute':.35,'receita':.55,'nome-dele':.45,'robo-medroso':.45,'duas-setas':.50,'confiavel':.45,'carimbo':.60,'aranha':.80,'armadura-roubada':.55,'bandeira':.90,'sem-carimbo':.60,'sombra-de-capuz':.75,'sem-memoria':.40,'ultimo-chute':1.5,'na-beira':.90,'perdoou':1.35,
- 'sem-maos':.85,'touca':.45,'ondas':.55,'pedra':.80,'circo':.75,'treino':.50,'atrapalha':.70,'atraso':.60,'fake':.55,'cortina':.45,'zerou':.75,'gaveta':.50,'vitrine':.80,'primeira-vez':.60,'forca':1.25};INI={'espada-no-peito':.22,'sem-maos':.22,'bota':.22,'porco':.22,'fio':.22,'colar':.22,'pote':.22,'musica':.22,'lixeira':.22,'lenha':.22,'monstro':.22,'raposa':.22};starts=[0]   # INI: silencio antes da primeira palavra
+ 'sem-maos':.85,'touca':.45,'ondas':.55,'pedra':.80,'circo':.75,'treino':.50,'atrapalha':.70,'atraso':.60,'fake':.55,'cortina':.45,'zerou':.75,'gaveta':.50,'vitrine':.80,'primeira-vez':.60,'forca':1.25};INI={'jaula':.12,'espada-no-peito':.22,'sem-maos':.22,'bota':.22,'porco':.22,'fio':.22,'colar':.22,'pote':.22,'musica':.22,'lixeira':.22,'lenha':.22,'monstro':.22,'raposa':.22};starts=[0]   # INI: silencio antes da primeira palavra
 for k in range(1,len(cs)): f=sc.index(k);starts.append(max((ws[f-1][2]+ws[f][1])/2,ws[f][1]-.16))
 ini=INI.get(cs[0],0);out=[np.zeros(int(ini*SR),np.float32)];sh=ini;scenes=[];tot=len(x)/SR
 for k,c in enumerate(cs):
