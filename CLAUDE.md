@@ -115,6 +115,7 @@ Regra oficial: https://support.google.com/youtube/answer/1311392?hl=pt-BR (confe
   (`[excited]`, `[curious]`, `[serious]`, `[surprised+]`...) quando o contexto pedir, e revisar
   `productions/<slug>/interpretacao.md`. Tags nunca são enviadas ao TTS como texto; a conversão
   para cada serviço fica em `scripts/pipeline/emotion.mjs`.
+- **Não usar a ElevenLabs** (pedido do dono, 31/12/2026): não gerar nada nela, nem para teste, até ele liberar. Precisou de voz? Perguntar a ele antes.
 - Narração padrão: ElevenLabs, voz oficial `o1OFbwdvCgUIEgO4HfqF`, modelo
   `eleven_v4` (`scripts/pipeline/elevenlabs.mjs`). A chave fica só em `ELEVENLABS_API_KEY`
   (`.env`, ignorado pelo git, ou segredo do ambiente): nunca no código, em commits ou no chat.
@@ -136,6 +137,32 @@ Regra oficial: https://support.google.com/youtube/answer/1311392?hl=pt-BR (confe
 - **A nota de gancho pega clichê e frase vaga, não pega frase chata.** "Dark Souls é um jogo de 2011 feito pela FromSoftware..."
   tira 44, na faixa dos nossos ganchos (39 a 50). Usar para descartar gancho ruim, nunca para escolher o melhor sozinha:
   quem decide é a leitura em voz alta e a cena dos 3 primeiros segundos. Não foi comparada com visualizações.
+
+## Humanizer (`.claude/skills/humanizer`)
+
+- Tira cara de IA de texto em português, sem mudar fatos nem a voz do autor. Escolhido pelo dono. Origem:
+  `github.com/vinicq/humanizer`, commit `4dec3fb`, versão 7.0.0, MIT, textos sem alterações. O catálogo em português é `references/pt-br/padroes.md`.
+- Usar na revisão de todo roteiro e, quando o dono pedir, em descrição, título e resposta a comentário. O agente
+  `humanizer-revisor` (`.claude/agents/`) só aponta problemas, não edita: chamar quando o dono pedir uma segunda opinião.
+- **No roteiro, manter o que é estilo do canal:** frase curta de impacto, virada ("Não venceu. Você virou lenha."), pergunta ao
+  espectador e o final escolhido em "Conteúdo inautêntico". Os padrões PT14, PT78, PT81 e PT83 apontam essas formas; aqui só
+  saem quando estiverem vazias ou repetidas. O Donecker é personagem: a vivência dele na história não é o PT77.
+- Nunca mexer em fatos, números, citações, tags de emoção (`[serious]`), linhas `[gancho: ...]` e comentários `<!-- -->`.
+- Serve para o texto ficar melhor, não para esconder o uso de IA de quem perguntar ou do aviso que uma plataforma exigir.
+
+## Animação no Blender (`.claude/skills/procedural-blender-animation` e `three-d-*`)
+
+- Treze skills que funcionam juntas. Origem: `github.com/remi-kailli/blender-procedural-animation-skill`, commit `66dc2e9`, MIT, sem
+  alterações. Os personagens e filmes daquele repositório não são livres e não foram copiados.
+- **O 3D dos vídeos continua em `scripts/3d/`, que não usa Blender.** Não trocar de motor nem refazer o Donecker sem o dono pedir.
+  O Blender só entra nas capas (`scripts/3d/capas/`): ali podem ajudar `three-d-lookdev` (luz e material) e `three-d-modeling`,
+  sempre abaixo das regras do README das capas.
+- **Consultar como guia de movimento** ao animar no nosso motor: `three-d-motion-principles` (uma ficha por problema: peso, impacto,
+  queda, caminhada, riso), `three-d-body-animation`, `three-d-hands-contacts` e `three-d-mise-en-scene`. Os scripts que importam
+  `bpy` não servem para o nosso motor.
+- As etapas de aprovação e os vários agentes que elas pedem não valem aqui: o dono aprova as imagens das cenas e o pull request.
+- Vídeo inteiro no Blender não compensa na nuvem, sem placa de vídeo. Medido em 31/12/2026: 17 s por quadro numa cena mínima em
+  1080x1920 (Cycles, 16 amostras), cerca de 20 horas para um vídeo de 2min25.
 
 ## Verificação
 
