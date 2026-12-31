@@ -2,7 +2,7 @@
 
 - Pasta e branch: `productions/dark-souls-cebola` · `claude/dark-souls-cebola` (sai da main `bef2a7e`)
 - Etapa: 1 roteiro · terminada em 31/12/2026
-- Salvo no GitHub: não (falta o sim do dono)
+- Salvo no GitHub: sim, na branch acima, com pull request aberto para a main (ainda não juntado)
 
 ## Pronto (não refazer)
 
