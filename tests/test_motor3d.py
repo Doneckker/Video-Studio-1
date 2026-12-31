@@ -95,6 +95,29 @@ class Imagens(unittest.TestCase):
                 im=estudio.np.array(film.Image.open(f[0]));self.assertEqual(im.shape[1],1080);self.assertGreater(im.std(),10)
                 with self.assertRaises(SystemExit): estudio.cenas('dark-souls-patches',['nao-existe'])
             finally: estudio.ROOT=antes;P.W,P.H,P.SS=tam
+class Revisao(unittest.TestCase):
+    SALTOS='jaula                 0.10s   7 blocos  salto   51   OLHAR\njaula                 2.00s   2 blocos  salto   20\naviso                 7.56s  121 blocos  salto  121   OLHAR\n3 saltos: out/x/saltos.png\n'
+    BRACOS='== jaula (5.8s)\n   longe     ?                                            de  0.10s a  1.41s,  55 quadros, maior 0.99\n   atravessa Donecker R    cena (cor #4e7883)             de  9.59s a 11.41s,  10 quadros, maior 558\n== aviso (4.0s)\n   semcorpo  golpista                                     de  1.90s a  1.90s,   1 quadros, maior 200\n'
+    CONF='ok    ate 3 minutos\nVER   quadros parados: 40\nVER   aviso: enquanto ele fala, trilha e efeitos ficam so 5.0 dB abaixo da voz\nha pontos para ver acima\n'
+    def test_lista_unica(self):
+        """todo defeito que uma conferencia acusa aparece na cena certa; corte de camera e contato so entram no resumo"""
+        A=estudio.junta(['jaula','aviso'],self.SALTOS,self.BRACOS,self.CONF,["aviso: 'e',1 nao existe"])
+        self.assertEqual(A[''],['quadros parados: 40'])
+        self.assertEqual([l.split()[0] for l in A['jaula']],['salto','braco','contato','imagem']);self.assertIn('longe 0.10 a 1.41s (maior 0.99)',A['jaula'][1])
+        self.assertEqual([l.split()[0] for l in A['aviso']],['som','palavra','braco','imagem']);self.assertIn('semcorpo golpista',A['aviso'][2]);self.assertIn('1 trocas da tela inteira',A['aviso'][3])
+    def test_conferencia_que_quebra_aparece(self):
+        """uma conferencia que para no meio nao pode passar por "sem defeito" """
+        import contextlib,io;from unittest import mock
+        def corre(quebra):
+            with tempfile.TemporaryDirectory(prefix='revisa é ') as d:
+                os.makedirs(d+'/out/x')
+                for f,t in(('confere_saltos',self.SALTOS),('confere_bracos',self.BRACOS),('estudio',self.CONF)):
+                    with open(f'{d}/{f}.py','w') as g: g.write('import sys\n'+('raise ValueError("quebrou de proposito")' if f==quebra else f'print({t!r});sys.exit({int(f=="estudio")} if "confere" in sys.argv else 0)'))
+                s=io.StringIO()
+                with mock.patch.multiple(estudio,AQUI=d,ROOT=d,monta=lambda *a:'v.mp4',tempos=lambda _:(['jaula','aviso'],0,0),folhas=lambda *a:None,palavras=lambda _:[]),contextlib.redirect_stdout(s): ok=estudio.revisa('x')
+                return ok,s.getvalue(),open(d+'/out/x/revisao.txt').read()
+        ok,s,arq=corre(None);self.assertTrue(ok);self.assertIn('5 pontos para olhar',s);self.assertNotIn('NAO RODOU',s);self.assertIn('atravessa Donecker R',arq)
+        ok,s,_=corre('confere_bracos');self.assertFalse(ok);self.assertIn('NAO RODOU: bracos',s);self.assertIn('quebrou de proposito',s)
 class Som(unittest.TestCase):
     def test_efeitos_existem(self):
         """todo efeito pedido por uma cena existe em public/audio/sfx"""
