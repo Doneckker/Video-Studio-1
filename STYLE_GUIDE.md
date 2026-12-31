@@ -50,6 +50,7 @@ maior parte do tempo (o apresentador fica à esquerda dela).
 - Títulos, placas e números: **Cinzel** (serifada de inscrição romana/medieval), peso 800–900.
 - Título longo diminui até caber (`src/lib/text.ts`); nunca é cortado nem sai da tela. O tamanho do tema é o máximo.
 - Legendas e textos: **Alegreya Sans** Black/ExtraBold — humanista, forte e legível.
+- Thumbs: Cinzel 900 em três linhas (creme, dourado sobre tinta vermelha, creme) e a chama do canal embaixo. Regras da frase em `scripts/3d/README.md`.
 - Legendas em caixa alta, 3–4 palavras por vez, contorno escuro; a palavra falada fica em laranja
   brasa, nomes e números do roteiro em dourado.
 - Fontes em `public/fonts/` (licença OFL).

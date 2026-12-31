@@ -6,8 +6,8 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from cine import *
 def faz(mod,estilo,formato,saida,esc=1.,spp=36):
     t0=time.time();tela_(1,esc);D=mod.ESTILOS[estilo](formato);c=D['cam'];E=D['luz'];foco=float(np.dot(D['foco']-c['eye'],(c['at']-c['eye'])/np.linalg.norm(c['at']-c['eye'])))
-    R=render_luz(D['pecas'],pecas.W,pecas.H,c['eye'],c['at'],c['fov'],E['luzes'],E.get('sol'),E['ceu'],D['fundo'],spp,2,D.get('abertura',0),foco,c.get('gira',0));im,tx=D['textos'](D['revela'](R),R)
-    os.makedirs(saida,exist_ok=True);a=f'{saida}/{estilo}-{formato}.png';im.save(a);confere(estilo,formato,tx,R,D.get('rostos',()),D.get('objetos',{}));print(f'  {a}  {time.time()-t0:.0f}s');return a
+    R=render_luz(D['pecas'],pecas.W,pecas.H,c['eye'],c['at'],c['fov'],E['luzes'],E.get('sol'),E['ceu'],D['fundo'],spp,2,D.get('abertura',0),foco,c.get('gira',0));R['lente']=(D.get('abertura',0),foco);im,tx=D['textos'](D['revela'](R),R)
+    os.makedirs(saida,exist_ok=True);a=f'{saida}/{estilo}-{formato}.png';im.save(a);mais=(confere_frase(D['frase'],D['assunto'],getattr(mod,'TITULO',None)) if 'frase' in D else [])+(confere_corpo(R,D['W'],D.get('maos',('R','L'))) if 'W' in D else []);confere(estilo,formato,tx,R,D.get('rostos',()),D.get('objetos',{}),mais);print(f'  {a}  {time.time()-t0:.0f}s');return a
 def folha(arqs,saida,alt=900):
     """todas lado a lado, ja com o corte da rede, e embaixo no tamanho da grade do celular"""
     I=[(a,f,Image.open(a).convert('RGB')) for a,f in arqs];C=[im.crop((0,int(CORTE[f][0]*im.height/1920),im.width,int(CORTE[f][1]*im.height/1920))) for _,f,im in I];g=[c.resize((int(c.width*alt/c.height),alt),Image.LANCZOS) for c in C];m=[c.resize((120,int(120*c.height/c.width)),Image.LANCZOS) for c in C]

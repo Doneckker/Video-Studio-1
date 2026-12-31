@@ -1,0 +1,123 @@
+[
+ {
+  "id": "meio-consertado",
+  "familia": "antes-e-depois-no-mesmo-corpo",
+  "ideia": "Donecker metade em blocos, metade nitido, com a linha de luz no meio.",
+  "protagonista_visual": "metade em blocos",
+  "secundarios": [
+   "linha de luz",
+   "castelo"
+  ],
+  "composicao": "rosto partido pela linha, fundo partido junto",
+  "camera": "altura do peito",
+  "escala": "ele ocupa o quadro",
+  "iluminacao": "quente no lado nitido, frio no quebrado",
+  "paleta": "azul de pedra, vermelho, dourado",
+  "profundidade": "cubos soltos, ele, castelo",
+  "atmosfera": "magia no meio do estrago",
+  "ponto_focal": "o rosto partido",
+  "texto": "UM FA CONSERTOU EM / 23 MINUTOS",
+  "relacao_texto_imagem": "a imagem mostra o conserto, o texto diz quem e em quanto tempo",
+  "expressao": "espanto",
+  "lugar_do_texto": "topo",
+  "notas": {
+   "impacto": 9.5,
+   "curiosidade": 9,
+   "clareza": 9,
+   "fidelidade": 10,
+   "legibilidade": 9,
+   "originalidade": 9,
+   "viabilidade": 8
+  }
+ },
+ {
+  "id": "preso-no-monitor",
+  "familia": "retrato-dentro-da-tela",
+  "ideia": "Sombra do estudante de costas; no monitor, o Donecker em blocos no vidro.",
+  "protagonista_visual": "monitor",
+  "secundarios": [
+   "sombra do estudante"
+  ],
+  "composicao": "figura de costas e tela",
+  "camera": "por cima do ombro",
+  "escala": "monitor grande",
+  "iluminacao": "luz da tela",
+  "paleta": "azul e laranja",
+  "profundidade": "sombra, tela, quarto",
+  "atmosfera": "madrugada",
+  "ponto_focal": "rosto na tela",
+  "texto": "23 MINUTOS",
+  "relacao_texto_imagem": "diz o tempo, nao o conserto",
+  "expressao": "curioso",
+  "lugar_do_texto": "topo",
+  "notas": {
+   "impacto": 7,
+   "curiosidade": 8,
+   "clareza": 7,
+   "fidelidade": 9,
+   "legibilidade": 7,
+   "originalidade": 7,
+   "viabilidade": 8
+  }
+ },
+ {
+  "id": "relogio-parado",
+  "familia": "objeto-gigante",
+  "ideia": "Relogio de bolso enorme parado em 23:00, com ele pendurado no ponteiro.",
+  "protagonista_visual": "relogio",
+  "secundarios": [
+   "Donecker pendurado"
+  ],
+  "composicao": "objeto central e figura pequena",
+  "camera": "baixa",
+  "escala": "relogio cinco vezes maior",
+  "iluminacao": "facho",
+  "paleta": "dourado e preto",
+  "profundidade": "relogio e escuro",
+  "atmosfera": "urgencia",
+  "ponto_focal": "plaquinha 23:00",
+  "texto": "SO ISSO?",
+  "relacao_texto_imagem": "nao diz do que se trata",
+  "expressao": "esforco",
+  "lugar_do_texto": "baixo",
+  "notas": {
+   "impacto": 8,
+   "curiosidade": 7,
+   "clareza": 5,
+   "fidelidade": 8,
+   "legibilidade": 8,
+   "originalidade": 6,
+   "viabilidade": 8
+  }
+ },
+ {
+  "id": "cadeado-1024",
+  "familia": "estouro",
+  "ideia": "Um grao de luz estoura um cadeado gigante 1024 x 720.",
+  "protagonista_visual": "cadeado",
+  "secundarios": [
+   "Donecker em blocos"
+  ],
+  "composicao": "explosao central",
+  "camera": "frontal",
+  "escala": "cadeado enorme",
+  "iluminacao": "clarao",
+  "paleta": "dourado e azul",
+  "profundidade": "estilhacos, cadeado, fundo",
+  "atmosfera": "triunfo",
+  "ponto_focal": "fechadura",
+  "texto": "DESTRAVADO",
+  "relacao_texto_imagem": "pede saber o que e 1024 x 720",
+  "expressao": "alegre",
+  "lugar_do_texto": "baixo",
+  "notas": {
+   "impacto": 8,
+   "curiosidade": 7,
+   "clareza": 5,
+   "fidelidade": 9,
+   "legibilidade": 7,
+   "originalidade": 7,
+   "viabilidade": 7
+  }
+ }
+]

@@ -77,34 +77,45 @@ def curva(T,N,K,E,niv=3,minimo=.02):
     R=[np.concatenate([np.stack([G[a][c] for a in t],1) for t in S]) for c in range(3)];r=~dif
     return np.concatenate([T[r],R[0]]),np.concatenate([N[r],R[1]]),np.concatenate([K[r],R[2]]),np.concatenate([E[r],np.tile(E[dif],len(S))])
 # materiais pela cor da paleta do boneco: (aspereza, reflexo, metal, pele). Cor fora da paleta usa o padrao
-MAT=dict(padrao=(.62,.04,0,0),skin=(.50,.035,0,1.),straw=(.58,.04,0,0),straw2=(.62,.04,0,0),band=(.55,.045,0,0),red=(.70,.03,0,0),red2=(.70,.03,0,0),arm=(.40,.06,.12,0),arm2=(.38,.06,.15,0),brz=(.30,.10,.75,0),steel=(.26,.12,.7,0),steel2=(.24,.14,.75,0),gold=(.24,.12,.7,0),gold2=(.28,.12,.7,0),buck=(.24,.12,.6,0),white=(.16,.05,0,0),iris=(.12,.05,0,0),blk=(.30,.05,0,0),hair=(.42,.05,0,0),hairh=(.42,.05,0,0),dark=(.58,.04,0,0),belt=(.46,.05,0,0))
+MAT=dict(padrao=(.62,.04,0,0),skin=(.50,.035,0,1.),straw=(.58,.04,0,0),straw2=(.62,.04,0,0),band=(.55,.045,0,0),red=(.70,.03,0,0),red2=(.70,.03,0,0),arm=(.40,.06,.12,0),arm2=(.38,.06,.15,0),brz=(.30,.10,.75,0),steel=(.26,.12,.7,0),steel2=(.24,.14,.75,0),gold=(.24,.12,.7,0),gold2=(.28,.12,.7,0),buck=(.24,.12,.6,0),white=(.40,.012,0,0),iris=(.55,.006,0,0),blk=(.55,.005,0,0),hair=(.42,.05,0,0),hairh=(.42,.05,0,0),dark=(.58,.04,0,0),belt=(.46,.05,0,0))
+# textura de cada cor da paleta: relevo e variacao calculados no render (tex, em luz.c). Nao ha imagem para baixar
+TEX=dict(nada=0,palha=1,tecido=2,couro=3,metal=4,cabelo=5,pele=6,pedra=7,tijolo=8,ouro=9,barro=10)
+TEXCOR=dict(skin='pele',straw='palha',straw2='palha',band='tecido',red='tecido',red2='tecido',arm='metal',arm2='metal',brz='metal',steel='metal',steel2='metal',gold='ouro',gold2='ouro',buck='metal',dark='couro',belt='couro',wood='couro',hair='nada',hairh='nada')
+def texturas(C):
+    """a textura de cada triangulo do boneco, pela cor da paleta"""
+    nm=[k for k in TEXCOR if k in COR];Pq=np.stack([COR[k] for k in nm])+1e-4;d=np.abs(np.log(C+1e-4)[:,None]-np.log(Pq)[None]).max(2);j=d.argmin(1);return np.where(d.min(1)<.24,np.array([TEX[TEXCOR[k]] for k in nm])[j],0).astype(np.int8)
 def materiais(C,mat=None):
     r=np.tile(np.array(MAT['padrao'],np.float32),(len(C),1))
     if mat is not None: r[:]=mat;return r
     nm=[k for k in MAT if k in COR];Pq=np.stack([COR[k] for k in nm])+1e-4;c=C+1e-4;d=np.abs(np.log(c)[:,None]-np.log(Pq)[None]).max(2);j=d.argmin(1);ok=d.min(1)<.24;r[ok]=np.array([MAT[k] for k in nm],np.float32)[j[ok]];return r
-def peca(q,liso=48.,grupo=-1,raio=.30,mat=None,niv=3,redondo=True):
-    """prepara uma malha para o render: liso=0 deixa facetado (pedra, chao); grupo 0..3 pede mascara; mat troca o material"""
+def peca(q,liso=48.,grupo=-1,raio=.30,mat=None,niv=3,redondo=True,tex=None,local=None):
+    """prepara uma malha para o render: liso=0 deixa facetado (pedra, chao); grupo 0..3 pede mascara; mat troca o material.
+    tex: nome em TEX, 'paleta' (pela cor do boneco) ou nada; local: funcao que leva os pontos ao espaco em que a textura fica parada"""
     if q is None or not len(q[2]): return None
     T,C,E=[np.asarray(a,float) for a in q[:3]]
     if redondo and liso: T,C,E=arredonda((T,C,E),raio)
     N,K=normais(T,C,liso)
     if liso and niv>1: T,N,K,E=curva(T,N,K,E,niv)
-    return T.astype(np.float32),N.astype(np.float32),K.astype(np.float32),E.astype(np.float32),materiais(K.mean(1),mat),np.full(len(E),grupo,np.int8)
+    return pronta(T,N,K,E,materiais(K.mean(1),mat),grupo,texturas(K.mean(1)) if tex=='paleta' else TEX[tex or 'nada'],T if local is None else local(T))
+def pronta(T,N,K,E,mat,grupo=-1,tex=0,local=None):
+    """junta as listas de uma peca que ja tem normais: T, N, K sao (n,3,3)"""
+    n=len(T);f=lambda x,s:np.broadcast_to(np.asarray(x,np.float32),s).astype(np.float32);return f(T,(n,3,3)),f(N,(n,3,3)),f(K,(n,3,3)),f(E,(n,)),f(mat,(n,4)),np.full(n,grupo,np.int8),f(T if local is None else local,(n,3,3)),np.broadcast_to(np.asarray(tex,np.int8),(n,)).astype(np.int8)
+def junta(*P): P=[p for p in P if p is not None and len(p[3])];return tuple(np.concatenate([p[i] for p in P]) for i in range(8))
 def render_luz(pecas,W,H,eye,at,fov,luzes=(),sol=None,ceu=((.05,.045,.06),(.12,.12,.18)),fundo=((.03,.02,.03),(.02,.02,.05),.9),spp=48,rebate=2,abertura=0.,foco=None,gira=0.,desloca=(0,0),limpar=4,seed=7):
     """camadas em luz linear: cor, albedo, normal, fundura e as mascaras dos grupos.
     luzes: (x,y,z,r,g,b,alcance,tamanho); tamanho grande = sombra macia. sol: (dir, cor, abertura). abertura>0 desfoca o que esta fora de foco (distancia do olho). gira: inclina a camera, em graus"""
-    G=[g for g in pecas if g is not None];c=[np.concatenate([g[i] for g in G]) for i in range(6)];eye=np.array(eye,float);at=np.array(at,float)
+    G=[g for g in pecas if g is not None];c=[np.concatenate([g[i] for g in G]) for i in range(8)];eye=np.array(eye,float);at=np.array(at,float)
     f=at-eye;dist=np.linalg.norm(f);f/=dist;r=np.cross(f,[0,1,0]);r/=np.linalg.norm(r);u=np.cross(r,f)
     if gira: a=math.radians(gira);r,u=r*math.cos(a)+u*math.sin(a),u*math.cos(a)-r*math.sin(a)
     fl=H/2/math.tan(math.radians(fov)/2);cm=A(np.concatenate([eye,r,u,f,[fl,abertura,foco or dist,desloca[0]*W,desloca[1]*H]]));L=A(np.array(luzes).reshape(-1,8) if len(luzes) else np.zeros((1,8)))
     if sol: d=np.array(sol[0],float);S=np.r_[d/np.linalg.norm(d),sol[1],[sol[2] if len(sol)>2 else .05]]
     else: S=np.r_[0,1,0,0,0,0,0]
-    out=np.empty((H,W,14),np.float32);b=[A(x) for x in(c[0],c[1],c[2],c[3],c[4])];gr=np.ascontiguousarray(c[5])
-    if _l.traca(*[fp(x) for x in b],gr.ctypes.data_as(ctypes.POINTER(ctypes.c_byte)),len(c[3]),W,H,int(spp),int(rebate),fp(cm),fp(L),len(luzes),fp(A(S)),fp(A(np.array(ceu).ravel())),fp(A(np.r_[fundo[0],fundo[1],fundo[2]])),ctypes.c_uint(seed),fp(out)): raise MemoryError('faltou memoria no render da thumb')
+    out=np.empty((H,W,15),np.float32);b=[A(x) for x in(c[0],c[1],c[2],c[3],c[4])];gr=np.ascontiguousarray(c[5]);lo=A(c[6]);tx=np.ascontiguousarray(c[7]);pb=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_byte))
+    if _l.traca(*[fp(x) for x in b],pb(gr),fp(lo),pb(tx),len(c[3]),W,H,int(spp),int(rebate),fp(cm),fp(L),len(luzes),fp(A(S)),fp(A(np.array(ceu).ravel())),fp(A(np.r_[fundo[0],fundo[1],fundo[2]])),ctypes.c_uint(seed),fp(out)): raise MemoryError('faltou memoria no render da thumb')
     cor=out[...,:3].copy()
     if limpar: q=np.empty((H,W,3),np.float32);_l.limpa(fp(out),W,H,int(limpar),ctypes.c_float(.9),fp(q));cor=q
     P=dict(eye=eye,r=r,u=u,f=f,fl=fl,W=W,H=H,desl=desloca)
-    return dict(cor=cor,alb=out[...,3:6],nor=out[...,6:9],z=out[...,9],mask=out[...,10:14],cam=P)
+    return dict(cor=cor,alb=out[...,3:6],nor=out[...,6:9],z=out[...,9],mask=out[...,10:14],vazio=out[...,14],cam=P)
 def na_tela(cam,p):
     """ponto do mundo -> pixel (x, y, fundura)"""
     d=np.array(p,float)-cam['eye'];z=d@cam['f'];return cam['W']/2-cam['desl'][0]*cam['W']+cam['fl']*(d@cam['r'])/z,cam['H']/2-cam['desl'][1]*cam['H']-cam['fl']*(d@cam['u'])/z,z

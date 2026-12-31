@@ -1,0 +1,58 @@
+{
+ "youtube": {
+  "sha256": "1df834779f8feb4af4b227fb3a5e002d2a958205b396eb10d5c5d709464174fd",
+  "quem": "Claude, olhando a imagem final em tamanho cheio e as miniaturas",
+  "notas": {
+   "impacto": 9,
+   "curiosidade": 9,
+   "clareza": 9,
+   "hierarquia": 9,
+   "composicao": 9,
+   "iluminacao": 8,
+   "profundidade": 8,
+   "materiais": 8,
+   "tipografia": 8,
+   "miniatura": 9,
+   "identidade": 9,
+   "correspondencia": 10,
+   "originalidade": 9
+  },
+  "inspecao": {
+   "maos": "ok: palma aberta",
+   "dedos": "ok: cinco dedos na mao nitida; a outra e feita de blocos de proposito",
+   "anatomia": "ok",
+   "objetos_atravessados": "ok",
+   "recortes": "ok: corpo cortado nas coxas",
+   "texto_combina_com_a_imagem": "ok: o texto diz quem e em quanto tempo, a imagem mostra o que"
+  },
+  "observacao": "A linha de luz passa por cima de metade da boca. Uma janela do fundo aparece cortada no alto."
+ },
+ "tiktok": {
+  "sha256": "3517f0f22703a5767d6c0ab55796ab09eab887d9bcdd9f163aa66a673f899730",
+  "quem": "Claude, olhando a imagem final em tamanho cheio e as miniaturas",
+  "notas": {
+   "impacto": 8,
+   "curiosidade": 9,
+   "clareza": 9,
+   "hierarquia": 9,
+   "composicao": 8,
+   "iluminacao": 8,
+   "profundidade": 8,
+   "materiais": 8,
+   "tipografia": 8,
+   "miniatura": 8,
+   "identidade": 9,
+   "correspondencia": 10,
+   "originalidade": 9
+  },
+  "inspecao": {
+   "maos": "ok: palma aberta",
+   "dedos": "ok: cinco dedos na mao nitida; a outra e feita de blocos de proposito",
+   "anatomia": "ok",
+   "objetos_atravessados": "ok",
+   "recortes": "ok: corpo inteiro",
+   "texto_combina_com_a_imagem": "ok: o texto diz quem e em quanto tempo, a imagem mostra o que"
+  },
+  "observacao": "As pernas em blocos viram uma massa unica em 80 px; rosto e linha seguram a leitura."
+ }
+}
