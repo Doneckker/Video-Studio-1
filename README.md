@@ -42,6 +42,7 @@ Exemplo completo: `productions/gta6-pc-rumor-steam/` (primeiro vídeo do canal).
 ## Documentação
 
 - [`CLAUDE.md`](CLAUDE.md) — regras de desenvolvimento.
+- [`MAPA.md`](MAPA.md) — onde está cada coisa.
 - [`STYLE_GUIDE.md`](STYLE_GUIDE.md) — identidade visual, layouts, apresentador, áudio.
 - [`docs/PRODUCAO.md`](docs/PRODUCAO.md) — processo de produção, formato do roteiro, fontes de pesquisa.
 - [`docs/ESTRUTURA.md`](docs/ESTRUTURA.md) — pastas e origem dos assets.
