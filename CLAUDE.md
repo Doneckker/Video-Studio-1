@@ -137,13 +137,15 @@ Regra oficial: https://support.google.com/youtube/answer/1311392?hl=pt-BR (confe
   tira 44, na faixa dos nossos ganchos (39 a 50). Usar para descartar gancho ruim, nunca para escolher o melhor sozinha:
   quem decide é a leitura em voz alta e a cena dos 3 primeiros segundos. Não foi comparada com visualizações.
 
-## Humanizer em português (`.claude/skills/brazilian-humanizer`)
+## Humanizer (`.claude/skills/humanizer`)
 
-- Tira cara de IA de texto em português. Origem: `github.com/freitasbtw/brazilian-humanizer`, commit `3621c28`, MIT, sem alterações.
-  Usar na revisão de todo roteiro e, quando o dono pedir, em descrição, título e resposta a comentário.
-  O verificador dela (`scripts/check.mjs`) não foi testado com os nossos textos: a revisão é pela leitura das regras.
+- Tira cara de IA de texto em português, sem mudar fatos nem a voz do autor. Escolhido pelo dono. Origem:
+  `github.com/vinicq/humanizer`, commit `4dec3fb`, versão 7.0.0, MIT, textos sem alterações. O catálogo em português é `references/pt-br/padroes.md`.
+- Usar na revisão de todo roteiro e, quando o dono pedir, em descrição, título e resposta a comentário. O agente
+  `humanizer-revisor` (`.claude/agents/`) só aponta problemas, não edita: chamar quando o dono pedir uma segunda opinião.
 - **No roteiro, manter o que é estilo do canal:** frase curta de impacto, virada ("Não venceu. Você virou lenha."), pergunta ao
-  espectador e o final escolhido em "Conteúdo inautêntico". As regras 1, 2 e 8 da skill mandariam cortar isso; aqui só saem quando estiverem vazias ou repetidas.
+  espectador e o final escolhido em "Conteúdo inautêntico". Os padrões PT14, PT78, PT81 e PT83 apontam essas formas; aqui só
+  saem quando estiverem vazias ou repetidas. O Donecker é personagem: a vivência dele na história não é o PT77.
 - Nunca mexer em fatos, números, citações, tags de emoção (`[serious]`), linhas `[gancho: ...]` e comentários `<!-- -->`.
 - Serve para o texto ficar melhor, não para esconder o uso de IA de quem perguntar ou do aviso que uma plataforma exigir.
 
