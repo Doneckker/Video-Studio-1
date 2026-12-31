@@ -1,0 +1,240 @@
+{
+  "slug": "demons-souls-porta",
+  "title": "\"Demon's Souls: a porta que não existia\"",
+  "tema": "Demon's Souls",
+  "pesquisa": "Demon's Souls remake secret door",
+  "createdAt": "2026-12-29T00:53:18.919Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Você conhece cada pedra desse castelo há onze anos. Então por que essa porta nunca esteve aqui?",
+      "script": "[dramatic] Você conhece cada pedra desse castelo há onze anos. [curious] Então por que essa porta nunca esteve aqui?",
+      "title": "Nunca esteve aqui",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Novembro de dois mil e vinte. Demon's Souls volta no PlayStation cinco, com um visual todo novo. Mas o castelo era o mesmo. Quem jogou o antigo sabia cada cantinho.",
+      "script": "[serious] Novembro de dois mil e vinte. Demon's Souls volta no PlayStation cinco, com um visual todo novo. Mas o castelo era o mesmo. Quem jogou o antigo sabia cada cantinho.",
+      "title": "Refeito do zero",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Novembro",
+        "Demon's Souls",
+        "PlayStation"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "Até que alguém bate numa parede, no fundo de um beco sem saída. A parede some. E atrás dela tem uma porta que não existia no original.",
+      "script": "[curious] Até que alguém bate numa parede, no fundo de um beco sem saída. A parede some. E atrás dela tem uma porta que não existia no original.",
+      "title": "O beco",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Até"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "Trancada, claro. Só que o jogo tinha um modo foto. E dava pra espiar com a câmera do outro lado. Tinha alguma coisa brilhando lá dentro!",
+      "script": "[amused] Trancada, claro. Só que o jogo tinha um modo foto. E dava pra espiar com a câmera do outro lado. [excited] Tinha alguma coisa brilhando lá dentro!",
+      "title": "O outro lado",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Trancada",
+        "Tinha"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Pronto, acabou a paz. Um vestiu várias armaduras na frente da porta. Bateram nela com todas as armas do jogo. Teve gente que matou todos os inimigos da fase, pra ver se ela abria de gratidão.",
+      "script": "[happy] Pronto, acabou a paz. Um vestiu várias armaduras na frente da porta. Bateram nela com todas as armas do jogo. [amused] Teve gente que matou todos os inimigos da fase, pra ver se ela abria de gratidão.",
+      "title": "Vale tudo",
+      "pose": "posicao-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pronto",
+        "Bateram",
+        "Teve"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "E ela? Nem um rangido.",
+      "script": "[sad] E ela? Nem um rangido.",
+      "title": "Nada",
+      "pose": "irritado",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Nem"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "Aí um jogador, o Distortion, apelou. Achou uma falha no jogo, escalou as paredes e foi por fora. Chegou do ladinho do brilho. E deu de cara numa parede invisível.",
+      "script": "[excited] Aí um jogador, o Distortion, apelou. Achou uma falha no jogo, escalou as paredes e foi por fora. Chegou do ladinho do brilho. [sad] E deu de cara numa parede invisível.",
+      "title": "Por fora",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Distortion",
+        "Achou",
+        "Chegou"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "E o estúdio que refez o jogo? Postou uma foto do tesouro, com a frase: queria que você estivesse aqui. Que maldade!",
+      "script": "[sarcastic] E o estúdio que refez o jogo? Postou uma foto do tesouro, com a frase: queria que você estivesse aqui. [angry] Que maldade!",
+      "title": "O postal",
+      "pose": "irritado",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Postou"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "Dias depois, alguém quebra uma coisa qualquer e acha uma moedinha de barro. Não valia quase nada. Só que ela também não existia no jogo antigo. Igualzinho à porta.",
+      "script": "[curious] Dias depois, alguém quebra uma coisa qualquer e acha uma moedinha de barro. Não valia quase nada. Só que ela também não existia no jogo antigo. [dramatic] Igualzinho à porta.",
+      "title": "Uma moedinha",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dias",
+        "Igualzinho"
+      ],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "E aquele estúdio já tinha aprontado uma dessas. Quando refez Shadow of the Colossus, escondeu setenta e nove moedas pelo mapa. E quem achava todas abria uma porta secreta.",
+      "script": "[confident] E aquele estúdio já tinha aprontado uma dessas. Quando refez Shadow of the Colossus, escondeu setenta e nove moedas pelo mapa. E quem achava todas abria uma porta secreta.",
+      "title": "Já fizeram isso",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Shadow",
+        "Colossus"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "Só que a moeda de barro só aparecia num mundo espelhado, com tudo ao contrário. Escondida em caixas e potes, e só quando aquele mundo tava totalmente puro, ou totalmente sombrio.",
+      "script": "[serious] Só que a moeda de barro só aparecia num mundo espelhado, com tudo ao contrário. Escondida em caixas e potes, e só quando aquele mundo tava totalmente puro, ou totalmente sombrio.",
+      "title": "Ao contrário",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Escondida"
+      ],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "Aí virou mutirão. Um achava uma moeda e avisava os outros. E o Distortion foi catando, ao vivo, por horas.",
+      "script": "[excited] Aí virou mutirão. Um achava uma moeda e avisava os outros. E o Distortion foi catando, ao vivo, por horas.",
+      "title": "Mutirão",
+      "pose": "avanco-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Distortion"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "Mas entregar pra quem? Pra um corvo, que mora num ninho e troca objetos. Com poucas moedas, nada. Com trinta, ele devolve uma chave enferrujada! Depois descobriram que bastavam vinte e seis.",
+      "script": "[curious] Mas entregar pra quem? Pra um corvo, que mora num ninho e troca objetos. [dramatic] Com poucas moedas, nada. Com trinta, ele devolve uma chave enferrujada! [amused] Depois descobriram que bastavam vinte e seis.",
+      "title": "O corvo",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pra"
+      ],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "A porta abre. E lá dentro tava a armadura de um dos chefes do jogo, que os fãs queriam desde o original.",
+      "script": "[confident] A porta abre. E lá dentro tava a armadura de um dos chefes do jogo, que os fãs queriam desde o original.",
+      "title": "Abriu",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c15",
+      "layout": "host",
+      "text": "Era só uma armadura. Mas eu acho que o tesouro nem era esse. Naqueles dias, não adiantava procurar a resposta na internet. Ninguém no mundo sabia. O único jeito era descobrir junto.",
+      "script": "[serious] Era só uma armadura. Mas eu acho que o tesouro nem era esse. Naqueles dias, não adiantava procurar a resposta na internet. Ninguém no mundo sabia. [happy] O único jeito era descobrir junto.",
+      "title": "O tesouro",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Naqueles",
+        "Ninguém"
+      ],
+      "media": []
+    },
+    {
+      "id": "c16",
+      "layout": "outro",
+      "text": "Agora imagina que você achou essa porta primeiro, sozinho. Conta pra todo mundo, ou guarda só pra você? Comenta: conto, ou guardo. Pera aí. Essa parede sempre foi assim?",
+      "script": "[curious] Agora imagina que você achou essa porta primeiro, sozinho. Conta pra todo mundo, ou guarda só pra você? [amused] Comenta: conto, ou guardo. [fearful] Pera aí. Essa parede sempre foi assim?",
+      "title": "Você conta ou guarda?",
+      "pose": "joinha",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Comenta",
+        "Pera"
+      ],
+      "media": []
+    }
+  ]
+}

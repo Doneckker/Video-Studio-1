@@ -30,6 +30,8 @@ Aplicar já no próximo vídeo 3D e riscar daqui quando estiver feito.
 - **Vale sempre: NPC importante parecido com o original.** Pedido no vídeo do Bloodborne (Padre Gascoigne genérico) e repetido no do homem do pote, em que a
   Malenia saiu como uma silhueta qualquer. Quem conhece o jogo precisa reconhecer o personagem na hora. **O mais próximo possível do original, sempre**, também nos objetos marcantes dele.
   **Se o roteiro disser o contrário** ("desenho nosso", "sem copiar o desenho"), esta regra vale mais: fazer parecido e avisar o dono (ele repetiu o pedido em 30/12/2026, no vídeo do Gundyr). Ver "NPCs importantes".
+  **Regra do dono (28/12/2026): visual inventado ou escondido é só para pessoa de verdade** (jogador, streamer, criador), para não usar a imagem dela: silhueta, sem rosto.
+  Do personagem de jogo só não se copia o arquivo (modelo, textura, imagem, música).
 
 - **Vale sempre: todo braço preso a um corpo que aparece na tela.** Pedido no vídeo do Patches, que saiu com mãos soltas entrando pela lateral, uma manga cortada na janela e braços
   atravessando cabeça, poço e caixa. Nenhum braço atravessa parede, chão, objeto ou personagem, nem fica esticado, torcido ou dobrado ao contrário. Se só um braço aparece, algo na cena
@@ -142,7 +144,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `estudio.py` | Atalhos: rascunho das cenas, imagens para aprovar, prévia, revisão única (`revisa`), final, folhas de quadros, conferência, catálogo e comparação com o GitHub |
 | `cenas/<slug>.py` | Tudo que é de um vídeo só: cenas (`SC`), emoções (`EMO`), textos (`titulos`) e som (`EV`, `curvas`, `CORTE`) |
 | `planos/` | Catálogo das cenas prontas de cada vídeo, com fotos, momentos e som (gerado por `estudio.py planos`) |
-| `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão, corpo virando fera e 8 trajes de aventureiro (`TRAJES`). NPCs com nome: `malenia`, `escultor` e `emma`. Gente do Japão antigo: `vendedor` e `velhinha`. Gente de hoje: `HOJE` (programadores, alunos, balconista, jogador). `cavaleiro` sombrio de coroa, criação nossa, com espada, e `esqueleto` que assusta e dá de ombros |
+| `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão, corpo virando fera e 8 trajes de aventureiro (`TRAJES`). NPCs com nome: `malenia`, `escultor`, `emma` e a armadura do `penetrator`. Gente do Japão antigo: `vendedor` e `velhinha`. Gente de hoje: `HOJE` (programadores, alunos, balconista, jogador). `cavaleiro` sombrio de coroa, criação nossa, com espada, e `esqueleto` que assusta e dá de ombros |
 | `bichos.py` | A raposinha do Donecker, cachorro e gato: poses, caras, rabo e cachecol. Também a praga (`doente`, `praga`) e quem cai em ossinhos (`cai`, `ergue`), e o cavalo, com passo, galope, empinada e o Donecker montado. O porquinho (`bicho('porco')`), com `come` (mastiga), `prato` e `racao`. O `grilo` de cartola, que pula e abana as orelhas |
 | `gigantes.py` | Gigante de pedra que anda, senta, cai e vira morro; baleia do céu; garota do véu; Donecker de sombra, com chifres; fumaça, feixe de luz, poeira, confete, arco, chave e cadeado; vale, deserto, ponte longa, penhasco, salão das estátuas e saleta. `robo` gigante de videogame antigo |
 | `duelo.py` | O homem do pote (só o personagem do jogo, nunca o rosto), rastro de golpe (`talho`), pétalas, texto em 3D que racha, campo de flores, porta de névoa, parede de riscos, barra de vida, corpo no ar e de bruços, chapéu solto, microfone e caixa de presente |
@@ -168,6 +170,9 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `modelo.py`, `catalogo.py` | Geram `modelo.png` e `catalogo.png` |
 
 Também dá para usar uma peça que ficou no arquivo de outro vídeo: `from cenas.dark_souls_lenha import templo`.
+Em `cenas/demons_souls_porta.py` ficaram: a porta (`porta_(ab,k)`, com `luz_p` e `ri`), o muro com o vão (`muralha`), o beco (`beco`), o castelo que troca de pele (`castelo(k)`), a varanda no céu (`varanda_`),
+o corvo de asas e bico que mexem (`corvo`), o ninho, o baú com portinha (`bau`), a chuva de moedas (`chuva_m`), o pote que quebra, a máquina fotográfica no bastão (`camera_b`), o cartão-postal gigante (`postal_`),
+a planta do castelo (`planta_`, `mural_`), a parede invisível que ondula (`onda_v`), a lista de conferir (`lista`) e a chave enferrujada (`chave_v`). Fotos em `catalogo.png`.
 
 ## Escrever uma cena
 
@@ -316,6 +321,9 @@ O visual não muda sem o dono pedir. Em outro corpo, usar `cabeca_patches()`: a 
 Exemplos prontos: `malenia`, com os sete traços em `productions/elden-ring-pote/checagem.md`; `escultor` e `emma`, em `productions/sekiro-tosse/checagem.md`. Nos dois últimos, barba, cabelo e
 cores são de memória: conferir em imagem oficial se eles voltarem. A imagem da Wikipédia abre daqui; as wikis de fãs, não.
 
+**`penetrator`** (em `povo.py`): a armadura do chefe de Demon's Souls, de joelho e apoiada na espada fincada, com os traços em `productions/demons-souls-porta/checagem.md`. É uma peça parada, sem ninguém dentro: para ele andar
+ou lutar, falta criar o corpo com juntas.
+
 Padre Gascoigne, para quando ele voltar: homem grande, de chapéu, com faixas cobrindo os olhos, machado de caçador em uma mão
 e arma de fogo na outra; com metade da vida, vira fera. Barba, cabelo e lenço ainda precisam ser conferidos em imagem
 oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixinha`, `cemiterio` e `lembrou` em outro vídeo de Bloodborne.
@@ -434,6 +442,17 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Piso comprido perto da câmera some:** tábua que passa por trás da câmera é cortada inteira. Dividir em pedaços de umas 5 unidades.
 - **Texto em placa:** palavra comprida sai pela lateral no quadro vertical. `placa_m` aceita duas linhas (`'NÃO\nPERDOEI'`), com a altura maior.
 - **Cena pronta com outro ritmo:** `usa('nome')` leva 8 segundos para a cor voltar. Chamada de dentro de outra função (`CENA.liga('nome')`), dá para trocar o clima na palavra certa e cortar para uma câmera própria.
+- **Objeto como personagem teimoso (vídeo da porta):** a porta não tem rosto nem fala. Ela responde sempre do mesmo jeito: a luz de baixo pisca (`ri`, em `cenas/demons_souls_porta.py`) junto com o
+  mesmo risinho (`3d/porta_ri`). Mostrar no gancho e repetir a cada falha: na terceira vez, o público ri antes dela.
+- **Silhueta sem rosto de verdade:** pintar o boneco de preto ainda deixa um traço de olho e de boca visível de perto. Usar uma cor só na malha inteira (`sombra`, em `cenas/demons_souls_porta.py`).
+- **Câmera que segue algo que sobe:** a câmera precisa subir no mesmo ritmo do objeto. Com a câmera na cena inteira e o objeto em 1 segundo, ele saía pelo alto do quadro no meio do movimento.
+- **Cambalhota e agachamento:** a pose dobra as pernas, mas não sabe onde está o chão. `pisa(pose,o,yaw)`, no mesmo arquivo, devolve o lugar em que a sola encosta; no giro, subir a malha pelo ponto mais baixo dela.
+- **Piso até a câmera:** cenário feito para ser visto de longe tem chão curto. Num plano mais perto, a ponta da espada aparecia embaixo do piso e o Donecker parecia flutuar. Prolongar o chão para trás da câmera, em pedaços.
+- **Mundo espelhado:** `esp` vira a malha e `vira_pagina` troca uma imagem pela outra como folha de livro. A placa escrita ao contrário é o que conta a piada: sem texto na cena, ninguém percebe que virou.
+- **Imagem dentro da imagem (`quadro_tv`) quadricula em tela cheia:** a prévia é pequena e não mostra. Se a foto ou a tela ocupa o quadro todo, usar perto de 360 pontos de largura (`quadro_tv(...,360,520)`); o padrão, 120, é
+  para televisão ao fundo. Olhar um quadro do vídeo final em tamanho real antes de entregar.
+- **Piano na entrada da cena:** o começo dele é forte e a voz ficou só 7,9 dB acima. `curvas` aceita uma lista de volumes no lugar do número: começar em .33 e subir para .44 quando a fala folga.
+- **Letreiro que mostra número inventado:** os 5 e 12 do corvo só querem dizer "poucas". Anotar no `checagem.md` que são nossos.
 - **`compara` contra cópia velha:** ele acusou 96 cenas diferentes porque o `origin/main` da pasta estava atrasado. Agora ele baixa o do GitHub antes. Se muita cena mudar sem motivo,
   desconfiar da base antes de mexer no código.
 - **Televisão desligada atrás do rosto vira um buraco preto.** Em plano fechado, deixar o jogo passando nela, mesmo que seja só o campo vazio com brasas (`tv_campo`, em `cenas/elden_ring_mente.py`).
