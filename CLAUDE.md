@@ -137,6 +137,30 @@ Regra oficial: https://support.google.com/youtube/answer/1311392?hl=pt-BR (confe
   tira 44, na faixa dos nossos ganchos (39 a 50). Usar para descartar gancho ruim, nunca para escolher o melhor sozinha:
   quem decide é a leitura em voz alta e a cena dos 3 primeiros segundos. Não foi comparada com visualizações.
 
+## Humanizer em português (`.claude/skills/brazilian-humanizer`)
+
+- Tira cara de IA de texto em português. Origem: `github.com/freitasbtw/brazilian-humanizer`, commit `3621c28`, MIT, sem alterações.
+  Usar na revisão de todo roteiro e, quando o dono pedir, em descrição, título e resposta a comentário.
+  O verificador dela (`scripts/check.mjs`) não foi testado com os nossos textos: a revisão é pela leitura das regras.
+- **No roteiro, manter o que é estilo do canal:** frase curta de impacto, virada ("Não venceu. Você virou lenha."), pergunta ao
+  espectador e o final escolhido em "Conteúdo inautêntico". As regras 1, 2 e 8 da skill mandariam cortar isso; aqui só saem quando estiverem vazias ou repetidas.
+- Nunca mexer em fatos, números, citações, tags de emoção (`[serious]`), linhas `[gancho: ...]` e comentários `<!-- -->`.
+- Serve para o texto ficar melhor, não para esconder o uso de IA de quem perguntar ou do aviso que uma plataforma exigir.
+
+## Animação no Blender (`.claude/skills/procedural-blender-animation` e `three-d-*`)
+
+- Treze skills que funcionam juntas. Origem: `github.com/remi-kailli/blender-procedural-animation-skill`, commit `66dc2e9`, MIT, sem
+  alterações. Os personagens e filmes daquele repositório não são livres e não foram copiados.
+- **O 3D dos vídeos continua em `scripts/3d/`, que não usa Blender.** Não trocar de motor nem refazer o Donecker sem o dono pedir.
+  O Blender só entra nas capas (`scripts/3d/capas/`): ali podem ajudar `three-d-lookdev` (luz e material) e `three-d-modeling`,
+  sempre abaixo das regras do README das capas.
+- **Consultar como guia de movimento** ao animar no nosso motor: `three-d-motion-principles` (uma ficha por problema: peso, impacto,
+  queda, caminhada, riso), `three-d-body-animation`, `three-d-hands-contacts` e `three-d-mise-en-scene`. Os scripts que importam
+  `bpy` não servem para o nosso motor.
+- As etapas de aprovação e os vários agentes que elas pedem não valem aqui: o dono aprova as imagens das cenas e o pull request.
+- Vídeo inteiro no Blender não compensa na nuvem, sem placa de vídeo. Medido em 31/12/2026: 17 s por quadro numa cena mínima em
+  1080x1920 (Cycles, 16 amostras), cerca de 20 horas para um vídeo de 2min25.
+
 ## Verificação
 
 - `npm run lint`, `npm test` e `npm run build` precisam passar. Mexeu no motor 3D: também `npm run test:3d`. Os testes não usam internet nem créditos.

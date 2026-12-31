@@ -76,6 +76,8 @@ tests/                          Testes automáticos: `npm test` (pipeline e 2D) 
 
 .claude/skills/yt-*/            Skills de YouTube de terceiros (MIT), com gancho e título adaptados
                                 ao português (yt-script/pt_br.py); uso e limites no CLAUDE.md
+.claude/skills/brazilian-humanizer/  Revisão de texto em português (MIT)
+.claude/skills/procedural-blender-animation/ e three-d-*/  Guias de animação 3D (MIT); o motor dos vídeos continua em scripts/3d
 
 out/<slug>/<slug>_<data>.mp4    vídeos renderizados (ignorado pelo Git)
 ```
