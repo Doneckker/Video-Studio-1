@@ -4,9 +4,8 @@ Ler inteiro antes de montar as cenas (etapa 2). Pedido novo entra aqui na mesma 
 
 Aplicar já no próximo vídeo 3D e riscar daqui quando estiver feito.
 
-- **Em aberto: Donecker sentado perto da fogueira com as pernas dentro da terra.** Visto pelo dono na cena `motivo` do vídeo do Gundyr (30/12/2026), que saiu assim com o sim dele.
-  Corrigir **antes de usar a pose de novo**: a `sitp` (`pecas.py`) desce o corpo com `bob` fixo de −3,05 e as canelas furam o chão. O pé tem que encostar no chão, não entrar nele: subir o
-  corpo, sentar num tronco ou pedra, ou dobrar mais o joelho. Vale para toda cena sentada (`motivo` e as que usam `sitp` ou `SIT`). **Conferir** com `mats`: o ponto mais baixo da sola fica em y ≥ 0.
+- **Sentado, o pé encosta no chão, não entra nele.** Visto pelo dono na `motivo` do Gundyr (30/12/2026). Resolvido no vídeo do cavaleiro-cebola: usar `no_banco(t,altura,o,yaw)` (tronco ou degrau)
+  ou `no_piso(t,o,yaw)` (no chão), em `cenas/dark_souls_cebola.py`, que dobram o joelho até a sola tocar em y = 0. A `sitp` e a `SIT`, de `pecas.py`, continuam furando o chão: não usar em cena nova.
 
 - **Vale sempre: NPC importante parecido com o original.** Pedido no vídeo do Bloodborne (Padre Gascoigne genérico) e repetido no do homem do pote, em que a
   Malenia saiu como uma silhueta qualquer. Quem conhece o jogo precisa reconhecer o personagem na hora. **O mais próximo possível do original, sempre**, também nos objetos marcantes dele.

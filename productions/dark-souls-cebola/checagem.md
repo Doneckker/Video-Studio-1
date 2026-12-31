@@ -36,3 +36,11 @@ As páginas do Fandom e do TV Tropes foram lidas pelo trecho que a busca mostra,
 - O papelzinho do plano e a carta são nossos: no jogo o plano é só falado e o recado é dado de boca.
 - O segundo Donecker, que volta para impedir o primeiro, é brincadeira nossa.
 - Siegmeyer e Sieglinde são personagens de jogo: modelar o mais próximo possível do original.
+- **O que veio das imagens do original** ([Siegmeyer](https://darksouls.wikidot.com/siegmeyer-of-catarina) · [Sieglinde](https://darksouls.wikidot.com/sieglinde-of-catarina) · [armadura](https://darksouls.wikidot.com/catarina-set) · [escudo](https://darksouls.wikidot.com/pierce-shield)):
+  elmo largo de cebola com gomos e ponta curta, fenda escura, aro com rebites, furinhos em flor dos lados, corpo em três anéis, ombreiras em camadas, pernas finas, sapatos pontudos,
+  escudo redondo com espinho, espada de duas mãos. No jogo ele senta com as mãos nos joelhos, ao lado de um portão esverdeado. Tudo modelado por código, sem arquivo do jogo.
+- O musgo roxo do pântano é o antídoto do jogo. Os monstros do buraco lembram os do jogo (boca redonda com dentes), mas são nossos.
+- Também são nossos: o chapéu que cai no elmo, a teia de aranha, as três portas, a casa que apaga a luz, os riscos na parede e a segunda metade do desenho, com ele e o
+  Donecker juntos. Nada disso é dito como fato na narração.
+- O encontro da filha com o pai na fogueira e a despedida são encenação nossa. No jogo isso não aparece: é a filha que conta ao jogador, em Firelink, que achou o pai, passou as últimas
+  palavras da mãe e que ele partiu para a última aventura. [Wikidot, Sieglinde](https://darksouls.wikidot.com/sieglinde-of-catarina)

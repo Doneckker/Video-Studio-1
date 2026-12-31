@@ -180,3 +180,8 @@ Lição nova entra na parte certa, em até três linhas.
 - **Palavra curta e pausa no `align.py`:** ele punha a pausa logo depois de "o", "um", "de". Agora evita: quem lê não para depois de palavra de uma ou duas letras.
 - **`compara` contra cópia velha:** ele acusou 96 cenas diferentes porque o `origin/main` da pasta estava atrasado. Agora ele baixa o do GitHub antes. Se muita cena mudar sem motivo,
   desconfiar da base antes de mexer no código.
+- **Ver pelos olhos de alguém:** desenhar o boneco e ficar só com os triângulos na frente do peito (`ci[:,2]>...`, em `s_o_pedido`). Sem o corte, a câmera fica dentro da cabeça.
+- **Câmera dentro da parede redonda:** sala ou buraco em círculo precisa de um lado aberto para a câmera. Se o quadro sair de uma cor só, é isso.
+- **Armadura clara perto de fogo estoura.** Com o personagem claro a 1 ou 2 metros da chama, baixar a cor da luz até os gomos e rebites voltarem a aparecer.
+- **Quem cai visto de baixo:** inclinar o corpo todo uns 60 graus para a câmera (`root`), quase sem mexer na cabeça. Virando só a cabeça para trás, aparece a nuca.
+- **Quem para de andar:** passar de `walk` para a pose parada com `pm` em 0,4 s. Trocar de uma vez dá um tranco que o `revisa` acusa como salto.

@@ -26,7 +26,7 @@ pesquisa: Dark Souls Siegmeyer of Catarina Sieglinde Ash Lake
 <!-- COMENTARIO FIXADO: Você ajudou o cavaleiro-cebola até o fim? Qual dos três finais apareceu pra você na primeira vez? -->
 <!-- GANCHO 0-3s: 0.0s o Donecker de antes já está agachado na frente do cavaleiro-cebola sentado num portão fechado, os dois ocupando mais de metade da tela, com a mão estendida | 0.2s primeira palavra | 1.4s o Donecker de agora entra correndo de fora do quadro | 1.8s em "Não!", ele tapa a boca do outro com as duas mãos e os dois caem de lado, e "NÃO AJUDA!" bate enorme | 3.0s o cavaleiro nem percebe: a cabeça tomba, e ele ronca -->
 
-<!-- 3D: NOVA. Portão de pedra gigante, fechado. O cavaleiro sentado num degrau, de braços cruzados. O Donecker de antes, todo simpático, estende a mão. O Donecker de agora chega correndo, tapa a boca dele, e os dois rolam. O cavaleiro cochila no meio da confusão. -->
+<!-- 3D: NOVA. Portão de pedra gigante, fechado. O cavaleiro sentado num degrau, com as mãos nos joelhos, como no jogo. O Donecker de antes, todo simpático, estende a mão. O Donecker de agora chega correndo, tapa a boca dele, e os dois rolam. O cavaleiro cochila no meio da confusão. -->
 [gancho: Não ajuda! | cena3d: portao-dois | pose: surpreso]
 [happy] Precisa de ajuda aí, grandão? [dramatic] Não! Não oferece ajuda pra ele!
 
