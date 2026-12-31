@@ -115,6 +115,7 @@ Regra oficial: https://support.google.com/youtube/answer/1311392?hl=pt-BR (confe
   (`[excited]`, `[curious]`, `[serious]`, `[surprised+]`...) quando o contexto pedir, e revisar
   `productions/<slug>/interpretacao.md`. Tags nunca são enviadas ao TTS como texto; a conversão
   para cada serviço fica em `scripts/pipeline/emotion.mjs`.
+- **Não usar a ElevenLabs** (pedido do dono, 31/12/2026): não gerar nada nela, nem para teste, até ele liberar. Precisou de voz? Perguntar a ele antes.
 - Narração padrão: ElevenLabs, voz oficial `o1OFbwdvCgUIEgO4HfqF`, modelo
   `eleven_v4` (`scripts/pipeline/elevenlabs.mjs`). A chave fica só em `ELEVENLABS_API_KEY`
   (`.env`, ignorado pelo git, ou segredo do ambiente): nunca no código, em commits ou no chat.
