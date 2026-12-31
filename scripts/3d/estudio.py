@@ -177,7 +177,7 @@ def confere(slug,v,fala=False):
     r=subprocess.run(['ffmpeg','-v','error','-i',v,'-vf','scale=108:192','-an','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout;q=np.frombuffer(r,np.uint8).reshape(-1,192,108,3).astype(np.int16);d=np.abs(np.diff(q,axis=0)).mean((1,2,3))
     diz(len(q)==sum(n),f'{len(q)} quadros, esperados {sum(n)} ({len(q)/30:.1f}s)');diz(len(q)<=180*30,'ate 3 minutos')
     esc=np.where(q.mean((1,2,3))<8)[0];diz(not len(esc),f'quadros quase pretos: {len(esc)}'+(f', o primeiro em {esc[0]/30:.1f}s' if len(esc) else ''));par=int((d<.02).sum());diz(par<15,f'quadros parados: {par}')
-    ini=np.cumsum(n)[:-1];corte=float(np.median(d[ini-1])) if len(ini) else 0;la=float(np.abs(q[-1]-q[0]).mean());print(f'      laco: do ultimo quadro para o primeiro muda {la:.1f}; numa troca de cena deste video, {corte:.1f}. Menor = emenda melhor')
+    ini=np.cumsum(n)[:-1];corte=float(np.median(d[ini-1])) if len(ini) else 0;la=float(np.abs(q[-1]-q[0]).mean());diz(not corte or la<=.65*corte,f'laco: do ultimo quadro para o primeiro muda {la:.1f}; numa troca de cena deste video, {corte:.1f}'+('' if la<=.65*corte else '. O fim nao emenda no comeco'))   # medido em 31/12/2026: com laco, ate 0.55 de um corte (elevador, em que so o fundo anda); sem laco, de 0.81 para cima
     C={};x,tot=mix.mistura(slug,C);L=mix.lufs(mix.le(v));diz(-16<L<-13,f'volume geral {L:.1f} LUFS (alvo -14.5)')
     if np.abs(C['voz']).max()<1e-3: diz(False,'sem narracao')
     else:

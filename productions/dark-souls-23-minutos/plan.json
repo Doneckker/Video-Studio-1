@@ -1,0 +1,198 @@
+{
+  "slug": "dark-souls-23-minutos",
+  "title": "\"Dark Souls: consertado em 23 minutos\"",
+  "tema": "Dark Souls",
+  "pesquisa": "Dark Souls DSfix Durante 23 minutes",
+  "createdAt": "2026-12-31T15:49:39.371Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Você pagou por um jogo quebrado. E quem consertou foi um estudante, em vinte e três minutos!",
+      "script": "[serious] Você pagou por um jogo quebrado. [excited] E quem consertou foi um estudante, em vinte e três minutos!",
+      "title": "23 minutos",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Ele não trabalhava lá, e nunca tinha feito nada parecido. Então como é que alguém conserta, em vinte e três minutos, um jogo que acabou de sair?",
+      "script": "[curious] Ele não trabalhava lá, e nunca tinha feito nada parecido. Então como é que alguém conserta, em vinte e três minutos, um jogo que acabou de sair?",
+      "title": "Como?",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "E o mais doido: a própria empresa já tinha avisado, meses antes, que ele ia sair com problema.",
+      "script": "[amused] E o mais doido: a própria empresa já tinha avisado, meses antes, que ele ia sair com problema.",
+      "title": "Vai sair assim",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "O jogo era Dark Souls. Ele nem ia sair pra computador. Aí mais de noventa mil pessoas assinaram um pedido, implorando. E a empresa topou!",
+      "script": "[serious] O jogo era Dark Souls. Ele nem ia sair pra computador. Aí mais de noventa mil pessoas assinaram um pedido, implorando. [happy] E a empresa topou!",
+      "title": "90 mil pedidos",
+      "pose": "avanco-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dark Souls"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Só que ela quase não tinha experiência com computador, e tinha pressa. Eles mesmos contaram que tavam sofrendo pra fazer. Depois, até um diretor da série admitiu: ficou meio nas coxas.",
+      "script": "[serious] Só que ela quase não tinha experiência com computador, e tinha pressa. Eles mesmos contaram que tavam sofrendo pra fazer. [sarcastic] Depois, até um diretor da série admitiu: ficou meio nas coxas.",
+      "title": "Com pressa",
+      "pose": "irritado",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Eles"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "A imagem vinha travada, bem pequena, e era esticada pra caber na tela. Você podia ter o melhor computador do mundo. Ia ver tudo borrado.",
+      "script": "[sad] A imagem vinha travada, bem pequena, e era esticada pra caber na tela. Você podia ter o melhor computador do mundo. Ia ver tudo borrado.",
+      "title": "Tudo borrado",
+      "pose": "irritado",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "Aí entra o Peter Thoman, na internet, Durante. Fazia doutorado em computação, e só queria jogar com os amigos que não tinham videogame. Quando ouviu falar da imagem borrada, ele riu. Achou que era boato. Não era.",
+      "script": "[curious] Aí entra o Peter Thoman, na internet, Durante. Fazia doutorado em computação, e só queria jogar com os amigos que não tinham videogame. [amused] Quando ouviu falar da imagem borrada, ele riu. Achou que era boato. [sad] Não era.",
+      "title": "Só queria jogar",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Peter Thoman",
+        "Durante",
+        "Fazia",
+        "Achou"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "Dia do lançamento. O jogo sai, e o relógio começa a contar. Vinte e três minutos depois, ele destrava a imagem. Com um arquivo menor que uma foto de celular! Ele ainda testou por mais algumas horas, e botou na internet, pra todo mundo usar.",
+      "script": "[dramatic] Dia do lançamento. O jogo sai, e o relógio começa a contar. Vinte e três minutos depois, ele destrava a imagem. [excited] Com um arquivo menor que uma foto de celular! [happy] Ele ainda testou por mais algumas horas, e botou na internet, pra todo mundo usar.",
+      "title": "Valendo",
+      "pose": "avanco-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dia",
+        "Vinte"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "Em poucos dias, foram uns cento e cinquenta mil downloads. E sabe o melhor? O detalhe das armaduras, das pedras, dos castelos, já tava tudo lá dentro. Só não dava pra ver.",
+      "script": "[happy] Em poucos dias, foram uns cento e cinquenta mil downloads. E sabe o melhor? O detalhe das armaduras, das pedras, dos castelos, já tava tudo lá dentro. Só não dava pra ver.",
+      "title": "Tava tudo lá",
+      "pose": "posicao-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "Virou lenda. O gênio que fez, em vinte e três minutos, o que a empresa não fez. Só que quem desmentiu foi ele mesmo.",
+      "script": "[confident] Virou lenda. O gênio que fez, em vinte e três minutos, o que a empresa não fez. [serious] Só que quem desmentiu foi ele mesmo.",
+      "title": "A lenda",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Virou"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "Como é que se conserta tão rápido um jogo que acabou de sair? Não conserta. Ele tinha começado antes. Sem nem ter o jogo na mão. Não era mágica, e não era sorte.",
+      "script": "[curious] Como é que se conserta tão rápido um jogo que acabou de sair? [dramatic] Não conserta. Ele tinha começado antes. Sem nem ter o jogo na mão. Não era mágica, e não era sorte.",
+      "title": "A resposta",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Sem"
+      ],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "Foram de trinta a quarenta horas, de noite e no fim de semana, montando a ferramenta pra um problema que ele só conhecia de ouvir falar. Quando o jogo chegou, a ferramenta já tava pronta. Era quase só encaixar.",
+      "script": "[serious] Foram de trinta a quarenta horas, de noite e no fim de semana, montando a ferramenta pra um problema que ele só conhecia de ouvir falar. Quando o jogo chegou, a ferramenta já tava pronta. Era quase só encaixar.",
+      "title": "Sem ninguém ver",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "Depois disso, as empresas foram atrás dele. E anos mais tarde, ele abriu o próprio estúdio. Pra levar jogo de videogame pro computador. Do jeito certo!",
+      "script": "[confident] Depois disso, as empresas foram atrás dele. E anos mais tarde, ele abriu o próprio estúdio. [happy] Pra levar jogo de videogame pro computador. Do jeito certo!",
+      "title": "Virou trabalho",
+      "pose": "joinha",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pra"
+      ],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "Então, quando alguém fizer uma coisa difícil parecer fácil, lembra dele. Todo mundo conhece os vinte e três minutos. Quase ninguém viu as quarenta horas.",
+      "script": "[serious] Então, quando alguém fizer uma coisa difícil parecer fácil, lembra dele. [sad] Todo mundo conhece os vinte e três minutos. Quase ninguém viu as quarenta horas.",
+      "title": "As 40 horas",
+      "pose": "espada-sobre-ombro",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Todo",
+        "Quase"
+      ],
+      "media": []
+    }
+  ]
+}

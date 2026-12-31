@@ -69,7 +69,8 @@ Regra oficial: https://support.google.com/youtube/answer/1311392?hl=pt-BR (confe
   3. Depois de escrever: `npm run studio -- variedade <slug>` precisa dar ✔. Conferir na leitura a estrutura e, se houver, a thumb.
      O campo declarado tem que ser verdade: não trocar o nome para o teste passar.
 - **Final:** "E você? Escreve aqui embaixo", com o Donecker acenando, em no máximo 1 de cada 3 vídeos. Nos outros, a pergunta vai para o
-  comentário fixado: escrever em `<!-- COMENTARIO FIXADO: ... -->` no roteiro e entregar o texto pronto junto com título, descrição e tags.
+  comentário fixado: escrever em `<!-- COMENTARIO FIXADO: ... -->` no roteiro.
+  Título, descrição, tags e comentário fixado **não entram na entrega do vídeo**: o dono cuida da publicação em outro chat (pedido de 31/12/2026).
 - **Ponto de vista:** todo roteiro defende uma ideia, dita ao dono em uma linha na entrega. Ele pode responder com uma opinião ou
   lembrança, e ela entra antes da narração. Não travar esperando resposta. Sem ela, a opinião é do Donecker, como personagem: nunca
   inventar o que o dono viveu ou pensa.

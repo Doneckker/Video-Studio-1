@@ -46,6 +46,17 @@ Aplicar já no próximo vídeo 3D e riscar daqui quando estiver feito.
   No vídeo da roupa, achou sete defeitos que passaram na olhada das imagens (cadeado que nascia na gaveta, calçola que pulava do cabide para a mão, folha de calendário que sumia).
   **Como resolver:** o objeto vem de algum lugar. Sai da caixa que se abre, de dentro do casaco ou de fora do quadro, já na mão; quem chega ou vai embora do jogo usa `some`.
 
+- **Vale sempre: o fim do vídeo emenda no começo (laço).** Cobrado pelo dono no vídeo dos 23 minutos (31/12/2026), que terminava no relógio da última cena e recomeçava num corte seco. O da roupa do
+  Elden Ring saiu com o mesmo defeito. O Short recomeça sozinho: o último quadro tem que ter a mesma pose, câmera, luz e lugar do primeiro, para ninguém notar onde o vídeo recomeça.
+  **Como fazer:** planejar o laço ao montar a última cena, não depois. O último segundo volta para o plano do gancho, com um motivo dentro da história, usando a mesma função dele com o relógio
+  `tt=u-D`. Se o roteiro pede um final quieto, o final acontece primeiro e a volta ao gancho vem depois da última palavra. Ver "Laço", "Pulo para a câmera no laço" e "Laço com o gancho".
+  **Conferir:** `estudio.py confere` e `revisa` dão `VER` quando a emenda muda mais que 65% de um corte comum (os vídeos com laço ficam em até 55%; sem laço, de 81% para cima). **Nas imagens para aprovação, contar ao dono como o fim volta para o começo.**
+
+- **Vale sempre: quem está em pé pisa num chão que aparece na tela.** Pedido no vídeo dos 23 minutos (31/12/2026), em que a apresentadora flutuava na frente do palco: o pé estava na altura certa
+  (y = 0), mas o `_palco()` termina em z = 5 e ela estava em z = 6,4. Altura certa não basta, o chão tem que chegar até embaixo do pé. Nenhum conferidor pega isso.
+  **No teatro:** quem fica na frente da cortina precisa do `avental_palco()` (`cenas/dark_souls_23_minutos.py`), que estende o palco. `bob` positivo em quem está parado também tira o pé do chão.
+  **Conferir:** em cada plano, olhar os pés e a borda do piso (palco, tablado, calçada, degrau, telhado).
+
 - **Vale sempre: coisa moderna quando a cena pede.** Pedido no vídeo de Sekiro, em que a mídia do jogo parecia um livro numa estante de templo e os jogadores,
   camponeses. Falou de comprar jogo, internet, save, console ou jogador: mostrar a coisa moderna. O medieval fica para o que é do universo do jogo.
   **Já existe:** mídia do jogo (`caixa_jogo`, `disco_jogo` e `fileira`, em `moderno.py`), controle (`objetos.py`), televisão (`sala_tv` em `pecas.py`, `quadro_tv` em `gigantes.py`) e
@@ -438,6 +449,16 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Partícula perto da câmera vira triângulo gigante:** tirar da malha tudo que estiver a menos de 9 passos do olho (`neve_cinza(...,olho=...)`).
 - **Objeto parceiro de cena:** o elevador sai sempre da mesma função (`elev`), até na miniatura e no cartaz, e toca sempre o mesmo `sininho`. A trilha cai a zero em cada toque.
 - **Memória que se apaga:** cada coisa do fundo some em pedaços que o vento leva (`some`), e a cor vai embora junto. Quando não sobra nada, juntar só as malhas que ainda têm triângulos: `join` de lista vazia dá erro.
+- **Mundo embaçado e linha de luz** (vídeo dos 23 minutos, `cenas/dark_souls_23_minutos.py`): `emb` transforma o quadro em blocos e aceita áreas com blocos menores (`nit`), para rosto e texto continuarem
+  legíveis; `varre` passa a linha que deixa tudo nítido. São feitos em `titulos()`, por cima do quadro pronto, então servem também para uma cena reaproveitada com `usa()`.
+- **Relógio com hora escrita:** `crono` tem a plaquinha embaixo do ponteiro, e a legenda passa por cima dela em plano fechado. Com `py=.46` ela sobe para a metade de cima do mostrador.
+- **Montar algo peça por peça:** as peças da chave voavam sozinhas até o lugar. O que resolveu: uma caixa de peças na mesa, a peça presa à palma da mão no caminho e só então encaixada (`s_madrugadas`,
+  com `chave23(so=i)`). Quem monta fica em pé ao lado da peça, não atrás dela, senão o braço não alcança e a cabeça tapa.
+- **Tirar o chapéu:** ele gira preso à mão pela aba, para fora, e desce ao lado do corpo (`ele`, dentro de `s_janela`). Levar em linha reta até o peito atravessa a cabeça.
+- **Dois planos quase iguais seguidos parecem defeito.** Se a câmera e a pessoa mudam só um pouco no corte, a imagem dá um pulinho. Emendar: o segundo plano começa exatamente onde o primeiro termina
+  (câmera, pose, lugar e objeto na mão), ou então mudar bastante o enquadramento. O `confere_saltos.py` acusa.
+- **O piano tem 14,6 s e não se repete.** Pedir um trecho maior em `curvas()` deixa silêncio. Usar em dois trechos, com a trilha voltando baixinho no meio.
+- **Contagem que só diminui:** calendário, prazo e relógio atravessam vários planos. Cada plano começa no número em que o anterior parou.
 
 ## Regras
 
