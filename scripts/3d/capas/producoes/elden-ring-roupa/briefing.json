@@ -1,0 +1,15 @@
+{
+ "fonte": "Video-Studio-roupa/productions/elden-ring-roupa/roteiro.md",
+ "gancho": "Uma roupa largada no chão do jogo podia te banir.",
+ "acontecimento": "Trapaceiros soltavam uma peça cortada do jogo; quem pegava é que era punido.",
+ "elemento_visual": "Uma calçola branca enorme, velha, de bolinhas vermelhas e lacinho.",
+ "emocao": "Injustiça resignada: o ridículo tratado com seriedade total.",
+ "protagonista": "Donecker, no lugar dos jogadores prejudicados.",
+ "objeto_central": "A calçola, sozinha, sem ninguém dentro.",
+ "contexto": "Elden Ring, ruína à noite; em 2022 a falha foi corrigida.",
+ "proibidos": ["roupa vestida em alguém", "tom sensual", "pessoa real", "aparência inventada para a dona da roupa", "arquivo extraído do jogo"],
+ "spoilers": ["quem soltava a roupa e por quê", "de quem era a roupa", "como terminou"],
+ "deve_ficar_claro": "Pegar aquela roupa dava punição.",
+ "deve_ficar_misterioso": "Por que uma calçola faz alguém ser banido.",
+ "cuidado_com_fatos": "Houve quem levasse só aviso e quem relatasse suspensão de 180 dias. 'Banido' é o risco contado no vídeo; não escrever número de dias como se valesse para todos."
+}

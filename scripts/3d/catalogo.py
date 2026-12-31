@@ -178,4 +178,16 @@ foto('medidor(k) botao_apagar() sineta_()',no(CM,pr.medidor((-2.6,6.6,0),.8,'EXI
 foto('foguete(fogo_) pa() carrinho()',no(CM,pr.foguete((-4.6,1.4,2),t,1.),put(pr.pa(),(-1.6,6.2,1),0,1.,rot('z',10)),pr.carrinho((3.2,0,0),60)),(0,7,25),(0,3.8,0),42,'dia',LE);foto('guarda_roupa roupa_cabide lixeira',no(CM,pr.guarda_roupa(),*[no(pr.cabide((x,16.2,-2.4)),put(pr.roupa_cabide(c),(x,15.25,-2.4))) for x,c in((-3,'#4a5a78'),(2.6,'#7a4a5e'))],put(pr.pe_de_cabra(),(-7.6,3,3),0,1.5,rot('z',-20)),pr.lixeira((7.2,0,3))),(0,10,38),(0,8.6,0),42,'sala',LE)
 foto('guarda_pedra lanterna esteira',no(CM,pr.guarda_pedra(PT,(-3.4,0,-2),14,t)[0],pr.esteira(),pr.cordao(),put(pr.lanterna(),(3.4,4.2,0),0,1.4,rot('z',-50))),(0,8,27),(0,4.6,0),42,'sala',LE);foto('parede_luz(toques)',no(CM,pr.parede_luz((0,0,0),24,toques=((.15,1.,6.),))),(0,7,27),(0,6.2,0),44,'sala',LE)
 foto('noite_estrada() arvore_reino()',no(pr.noite_estrada(),put(pr.arvore_reino(),(0,0,-88),0,9.)),(0,11,38),(0,20,-40),56,'lua',LE)
+# ---- a porta que nao existia (video do Demon's Souls)
+import cenas.demons_souls_porta as pt
+from povo import penetrator
+VP=lambda *q:np.array(q,float);LB=[*pt.luz_beco(t),*pt.luz_p(1.3,t)]
+foto('penetrator()',no(CM,put(penetrator(),(0,0,0),18)),(2,9,34),(0,7.4,0),42,'tarde',[(6,12,14,1.6,1.3,1.0,18)])
+foto('pt.outro_lado(t,eye) varanda_()',*(lambda r:(r[0],(4,10,16),(.4,6.5,-9),46,'varanda',r[1]))(pt.outro_lado(t,VP(4,10,16))))
+foto('pt.beco() porta_(ab=0)',no(pt.beco(t),pt.porta_(0,1.3,t)),(3,8,30),(0,7.4,0),46,'viela',LB,luz=[pt.chao_luz(1.)])
+foto('pt.castelo(k=.55)',no(pt.terreno(),pt.castelo(.55,t)),(0,14,78),(0,16,-4),46,'tarde')
+foto('pt.corvo() ninho_()',no(pt.pedra_c(),pt.ninho_(),pt.corvo((0,1.0,0),t,-14,1.,cab=(0,12,8))[0]),(0,6,24),(0,3.4,0),42,'tarde',[(5,9,12,1.6,1.3,1.0,16)])
+foto('pt.bau(ab,porta) chuva_m()',no(CM,pt.bau((0,0,0),-14,100,80),pt.chuva_m(.9,40,VP(0,0,0),4.2,7.4,4,.01)),(-2,8,27),(0,3.6,0),42,'sala',LP)
+foto('pt.camera_b() postal_()',no(CM,put(pt.postal_(t),(2.4,0,-3),-8,.72),pt.camera_b(VP(-3.2,0,1),VP(-3.2,7.2,1),7.2)),(0,7,28),(0,5.6,0),42,'sala',LP)
+foto('pt.moeda_b() chave_v() lista(3)',no(CM,put(pt.moeda_b(),(-2.2,1.6,1),20,1.5),put(pt.chave_v(),(.4,2.2,1.5),14,1.3),put(pt.lista(3),(2.9,3.0,-.5),-12)),(0,4.4,16),(.2,2.6,0),42,'sala',LP)
 n=8;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalogo.png'),np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1],[cv2.IMWRITE_PNG_COMPRESSION,9])   # um terco menor, sem perda; demora uns 40 s a mais

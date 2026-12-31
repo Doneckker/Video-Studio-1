@@ -30,6 +30,8 @@ Aplicar já no próximo vídeo 3D e riscar daqui quando estiver feito.
 - **Vale sempre: NPC importante parecido com o original.** Pedido no vídeo do Bloodborne (Padre Gascoigne genérico) e repetido no do homem do pote, em que a
   Malenia saiu como uma silhueta qualquer. Quem conhece o jogo precisa reconhecer o personagem na hora. **O mais próximo possível do original, sempre**, também nos objetos marcantes dele.
   **Se o roteiro disser o contrário** ("desenho nosso", "sem copiar o desenho"), esta regra vale mais: fazer parecido e avisar o dono (ele repetiu o pedido em 30/12/2026, no vídeo do Gundyr). Ver "NPCs importantes".
+  **Regra do dono (28/12/2026): visual inventado ou escondido é só para pessoa de verdade** (jogador, streamer, criador), para não usar a imagem dela: silhueta, sem rosto.
+  Do personagem de jogo só não se copia o arquivo (modelo, textura, imagem, música).
 
 - **Vale sempre: todo braço preso a um corpo que aparece na tela.** Pedido no vídeo do Patches, que saiu com mãos soltas entrando pela lateral, uma manga cortada na janela e braços
   atravessando cabeça, poço e caixa. Nenhum braço atravessa parede, chão, objeto ou personagem, nem fica esticado, torcido ou dobrado ao contrário. Se só um braço aparece, algo na cena
@@ -45,6 +47,17 @@ Aplicar já no próximo vídeo 3D e riscar daqui quando estiver feito.
   `python3 scripts/3d/confere_saltos.py <slug>`: ele compara quadro com quadro e grava `out/<slug>/saltos.png` com o antes e o depois de tudo que surge, some ou pula.
   No vídeo da roupa, achou sete defeitos que passaram na olhada das imagens (cadeado que nascia na gaveta, calçola que pulava do cabide para a mão, folha de calendário que sumia).
   **Como resolver:** o objeto vem de algum lugar. Sai da caixa que se abre, de dentro do casaco ou de fora do quadro, já na mão; quem chega ou vai embora do jogo usa `some`.
+
+- **Vale sempre: o fim do vídeo emenda no começo (laço).** Cobrado pelo dono no vídeo dos 23 minutos (31/12/2026), que terminava no relógio da última cena e recomeçava num corte seco. O da roupa do
+  Elden Ring saiu com o mesmo defeito. O Short recomeça sozinho: o último quadro tem que ter a mesma pose, câmera, luz e lugar do primeiro, para ninguém notar onde o vídeo recomeça.
+  **Como fazer:** planejar o laço ao montar a última cena, não depois. O último segundo volta para o plano do gancho, com um motivo dentro da história, usando a mesma função dele com o relógio
+  `tt=u-D`. Se o roteiro pede um final quieto, o final acontece primeiro e a volta ao gancho vem depois da última palavra. Ver "Laço", "Pulo para a câmera no laço" e "Laço com o gancho".
+  **Conferir:** `estudio.py confere` e `revisa` dão `VER` quando a emenda muda mais que 65% de um corte comum (os vídeos com laço ficam em até 55%; sem laço, de 81% para cima). **Nas imagens para aprovação, contar ao dono como o fim volta para o começo.**
+
+- **Vale sempre: quem está em pé pisa num chão que aparece na tela.** Pedido no vídeo dos 23 minutos (31/12/2026), em que a apresentadora flutuava na frente do palco: o pé estava na altura certa
+  (y = 0), mas o `_palco()` termina em z = 5 e ela estava em z = 6,4. Altura certa não basta, o chão tem que chegar até embaixo do pé. Nenhum conferidor pega isso.
+  **No teatro:** quem fica na frente da cortina precisa do `avental_palco()` (`cenas/dark_souls_23_minutos.py`), que estende o palco. `bob` positivo em quem está parado também tira o pé do chão.
+  **Conferir:** em cada plano, olhar os pés e a borda do piso (palco, tablado, calçada, degrau, telhado).
 
 - **Vale sempre: coisa moderna quando a cena pede.** Pedido no vídeo de Sekiro, em que a mídia do jogo parecia um livro numa estante de templo e os jogadores,
   camponeses. Falou de comprar jogo, internet, save, console ou jogador: mostrar a coisa moderna. O medieval fica para o que é do universo do jogo.
@@ -131,7 +144,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `estudio.py` | Atalhos: rascunho das cenas, imagens para aprovar, prévia, revisão única (`revisa`), final, folhas de quadros, conferência, catálogo e comparação com o GitHub |
 | `cenas/<slug>.py` | Tudo que é de um vídeo só: cenas (`SC`), emoções (`EMO`), textos (`titulos`) e som (`EV`, `curvas`, `CORTE`) |
 | `planos/` | Catálogo das cenas prontas de cada vídeo, com fotos, momentos e som (gerado por `estudio.py planos`) |
-| `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão, corpo virando fera e 8 trajes de aventureiro (`TRAJES`). NPCs com nome: `malenia`, `escultor` e `emma`. Gente do Japão antigo: `vendedor` e `velhinha`. Gente de hoje: `HOJE` (programadores, alunos, balconista, jogador). `cavaleiro` sombrio de coroa, criação nossa, com espada, e `esqueleto` que assusta e dá de ombros |
+| `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão, corpo virando fera e 8 trajes de aventureiro (`TRAJES`). NPCs com nome: `malenia`, `escultor`, `emma` e a armadura do `penetrator`. Gente do Japão antigo: `vendedor` e `velhinha`. Gente de hoje: `HOJE` (programadores, alunos, balconista, jogador). `cavaleiro` sombrio de coroa, criação nossa, com espada, e `esqueleto` que assusta e dá de ombros |
 | `bichos.py` | A raposinha do Donecker, cachorro e gato: poses, caras, rabo e cachecol. Também a praga (`doente`, `praga`) e quem cai em ossinhos (`cai`, `ergue`), e o cavalo, com passo, galope, empinada e o Donecker montado. O porquinho (`bicho('porco')`), com `come` (mastiga), `prato` e `racao`. O `grilo` de cartola, que pula e abana as orelhas |
 | `gigantes.py` | Gigante de pedra que anda, senta, cai e vira morro; baleia do céu; garota do véu; Donecker de sombra, com chifres; fumaça, feixe de luz, poeira, confete, arco, chave e cadeado; vale, deserto, ponte longa, penhasco, salão das estátuas e saleta. `robo` gigante de videogame antigo |
 | `duelo.py` | O homem do pote (só o personagem do jogo, nunca o rosto), rastro de golpe (`talho`), pétalas, texto em 3D que racha, campo de flores, porta de névoa, parede de riscos, barra de vida, corpo no ar e de bruços, chapéu solto, microfone e caixa de presente |
@@ -157,6 +170,9 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `modelo.py`, `catalogo.py` | Geram `modelo.png` e `catalogo.png` |
 
 Também dá para usar uma peça que ficou no arquivo de outro vídeo: `from cenas.dark_souls_lenha import templo`.
+Em `cenas/demons_souls_porta.py` ficaram: a porta (`porta_(ab,k)`, com `luz_p` e `ri`), o muro com o vão (`muralha`), o beco (`beco`), o castelo que troca de pele (`castelo(k)`), a varanda no céu (`varanda_`),
+o corvo de asas e bico que mexem (`corvo`), o ninho, o baú com portinha (`bau`), a chuva de moedas (`chuva_m`), o pote que quebra, a máquina fotográfica no bastão (`camera_b`), o cartão-postal gigante (`postal_`),
+a planta do castelo (`planta_`, `mural_`), a parede invisível que ondula (`onda_v`), a lista de conferir (`lista`) e a chave enferrujada (`chave_v`). Fotos em `catalogo.png`.
 
 ## Escrever uma cena
 
@@ -305,6 +321,9 @@ O visual não muda sem o dono pedir. Em outro corpo, usar `cabeca_patches()`: a 
 Exemplos prontos: `malenia`, com os sete traços em `productions/elden-ring-pote/checagem.md`; `escultor` e `emma`, em `productions/sekiro-tosse/checagem.md`. Nos dois últimos, barba, cabelo e
 cores são de memória: conferir em imagem oficial se eles voltarem. A imagem da Wikipédia abre daqui; as wikis de fãs, não.
 
+**`penetrator`** (em `povo.py`): a armadura do chefe de Demon's Souls, de joelho e apoiada na espada fincada, com os traços em `productions/demons-souls-porta/checagem.md`. É uma peça parada, sem ninguém dentro: para ele andar
+ou lutar, falta criar o corpo com juntas.
+
 Padre Gascoigne, para quando ele voltar: homem grande, de chapéu, com faixas cobrindo os olhos, machado de caçador em uma mão
 e arma de fogo na outra; com metade da vida, vira fera. Barba, cabelo e lenço ainda precisam ser conferidos em imagem
 oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixinha`, `cemiterio` e `lembrou` em outro vídeo de Bloodborne.
@@ -423,6 +442,17 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Piso comprido perto da câmera some:** tábua que passa por trás da câmera é cortada inteira. Dividir em pedaços de umas 5 unidades.
 - **Texto em placa:** palavra comprida sai pela lateral no quadro vertical. `placa_m` aceita duas linhas (`'NÃO\nPERDOEI'`), com a altura maior.
 - **Cena pronta com outro ritmo:** `usa('nome')` leva 8 segundos para a cor voltar. Chamada de dentro de outra função (`CENA.liga('nome')`), dá para trocar o clima na palavra certa e cortar para uma câmera própria.
+- **Objeto como personagem teimoso (vídeo da porta):** a porta não tem rosto nem fala. Ela responde sempre do mesmo jeito: a luz de baixo pisca (`ri`, em `cenas/demons_souls_porta.py`) junto com o
+  mesmo risinho (`3d/porta_ri`). Mostrar no gancho e repetir a cada falha: na terceira vez, o público ri antes dela.
+- **Silhueta sem rosto de verdade:** pintar o boneco de preto ainda deixa um traço de olho e de boca visível de perto. Usar uma cor só na malha inteira (`sombra`, em `cenas/demons_souls_porta.py`).
+- **Câmera que segue algo que sobe:** a câmera precisa subir no mesmo ritmo do objeto. Com a câmera na cena inteira e o objeto em 1 segundo, ele saía pelo alto do quadro no meio do movimento.
+- **Cambalhota e agachamento:** a pose dobra as pernas, mas não sabe onde está o chão. `pisa(pose,o,yaw)`, no mesmo arquivo, devolve o lugar em que a sola encosta; no giro, subir a malha pelo ponto mais baixo dela.
+- **Piso até a câmera:** cenário feito para ser visto de longe tem chão curto. Num plano mais perto, a ponta da espada aparecia embaixo do piso e o Donecker parecia flutuar. Prolongar o chão para trás da câmera, em pedaços.
+- **Mundo espelhado:** `esp` vira a malha e `vira_pagina` troca uma imagem pela outra como folha de livro. A placa escrita ao contrário é o que conta a piada: sem texto na cena, ninguém percebe que virou.
+- **Imagem dentro da imagem (`quadro_tv`) quadricula em tela cheia:** a prévia é pequena e não mostra. Se a foto ou a tela ocupa o quadro todo, usar perto de 360 pontos de largura (`quadro_tv(...,360,520)`); o padrão, 120, é
+  para televisão ao fundo. Olhar um quadro do vídeo final em tamanho real antes de entregar.
+- **Piano na entrada da cena:** o começo dele é forte e a voz ficou só 7,9 dB acima. `curvas` aceita uma lista de volumes no lugar do número: começar em .33 e subir para .44 quando a fala folga.
+- **Letreiro que mostra número inventado:** os 5 e 12 do corvo só querem dizer "poucas". Anotar no `checagem.md` que são nossos.
 - **`compara` contra cópia velha:** ele acusou 96 cenas diferentes porque o `origin/main` da pasta estava atrasado. Agora ele baixa o do GitHub antes. Se muita cena mudar sem motivo,
   desconfiar da base antes de mexer no código.
 - **Televisão desligada atrás do rosto vira um buraco preto.** Em plano fechado, deixar o jogo passando nela, mesmo que seja só o campo vazio com brasas (`tv_campo`, em `cenas/elden_ring_mente.py`).
@@ -438,6 +468,16 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Partícula perto da câmera vira triângulo gigante:** tirar da malha tudo que estiver a menos de 9 passos do olho (`neve_cinza(...,olho=...)`).
 - **Objeto parceiro de cena:** o elevador sai sempre da mesma função (`elev`), até na miniatura e no cartaz, e toca sempre o mesmo `sininho`. A trilha cai a zero em cada toque.
 - **Memória que se apaga:** cada coisa do fundo some em pedaços que o vento leva (`some`), e a cor vai embora junto. Quando não sobra nada, juntar só as malhas que ainda têm triângulos: `join` de lista vazia dá erro.
+- **Mundo embaçado e linha de luz** (vídeo dos 23 minutos, `cenas/dark_souls_23_minutos.py`): `emb` transforma o quadro em blocos e aceita áreas com blocos menores (`nit`), para rosto e texto continuarem
+  legíveis; `varre` passa a linha que deixa tudo nítido. São feitos em `titulos()`, por cima do quadro pronto, então servem também para uma cena reaproveitada com `usa()`.
+- **Relógio com hora escrita:** `crono` tem a plaquinha embaixo do ponteiro, e a legenda passa por cima dela em plano fechado. Com `py=.46` ela sobe para a metade de cima do mostrador.
+- **Montar algo peça por peça:** as peças da chave voavam sozinhas até o lugar. O que resolveu: uma caixa de peças na mesa, a peça presa à palma da mão no caminho e só então encaixada (`s_madrugadas`,
+  com `chave23(so=i)`). Quem monta fica em pé ao lado da peça, não atrás dela, senão o braço não alcança e a cabeça tapa.
+- **Tirar o chapéu:** ele gira preso à mão pela aba, para fora, e desce ao lado do corpo (`ele`, dentro de `s_janela`). Levar em linha reta até o peito atravessa a cabeça.
+- **Dois planos quase iguais seguidos parecem defeito.** Se a câmera e a pessoa mudam só um pouco no corte, a imagem dá um pulinho. Emendar: o segundo plano começa exatamente onde o primeiro termina
+  (câmera, pose, lugar e objeto na mão), ou então mudar bastante o enquadramento. O `confere_saltos.py` acusa.
+- **O piano tem 14,6 s e não se repete.** Pedir um trecho maior em `curvas()` deixa silêncio. Usar em dois trechos, com a trilha voltando baixinho no meio.
+- **Contagem que só diminui:** calendário, prazo e relógio atravessam vários planos. Cada plano começa no número em que o anterior parou.
 
 ## Regras
 
@@ -457,22 +497,53 @@ Sai um PNG por estilo e formato e uma `comparacao.png`, já com o corte de cada 
 | Arquivo | O que faz |
 |---|---|
 | `luz.c`, `luz.py` | Render só das thumbs: sombra macia, luz rebatida, reflexo no metal e nos olhos, foco de lente. Pega as MESMAS malhas do vídeo, arredonda as quinas das caixas (dedos, botas) e alisa as curvas (chapéu, rosto). O motor do vídeo (`r.c`, `eng.py`) não muda |
-| `cine.py` | Direção: `donecker_t` (o boneco pronto para o close, com cabelo preto), `esquema` de luz (`fogueira`, `misterio`, `epico`, `humor`, `terror`, `limpo`), `plano` de câmera (`close`, `medio`, `baixo`, `detalhe`), `feixes`, `revela`, `palavra`, `etiqueta` e `confere` |
-| `colar.py`, `porco.py`, `mente.py` | Exemplos. `ESTILOS` liga cada estilo a uma função que recebe o formato e devolve peças, câmera, luz e textos |
+| `boneco.py` | O MESMO Donecker de `don.py`, com acabamento para o close: mechas de cabelo, barba curta com volume, chapéu de palha trançada, cachecol com dobras e mãos de cinco dedos em luva de couro. Só a thumb usa |
+| `cenario.py` | `ceu_noite` com lua, `castelo` em ruína, `pedra`, `labareda`, `fagulhas` e `bruma` |
+| `titulo.py` | A frase em três linhas, com volume, tinta vermelha e a chama; `confere_fontes` e `confere_frase` |
+| `cine.py` | Direção: `donecker_t` (o boneco pronto para o close), `esquema` de luz (`brasa`, `fogueira`, `misterio`, `epico`, `humor`, `terror`, `limpo`), `plano` de câmera (`close`, `medio`, `baixo`, `detalhe`), `feixes`, `revela`, `frase` e `confere` |
+| `colar.py`, `porco.py`, `mente.py`, `pote.py`, `gta6.py` | Exemplos. `ESTILOS` liga cada estilo a uma função que recebe o formato e devolve peças, câmera, luz e textos |
 | `gera.py` | Gera, confere e monta a folha de comparação |
 
-- **Vídeo novo:** copiar `colar.py`, trocar a cena e escolher o momento mais interessante do roteiro. Cada estilo tem pose, câmera, luz e palavra próprias.
+#### A frase (pedido do dono, vale sempre)
+
+Quem vê a capa precisa entender de que vídeo se trata. Três linhas, de 4 a 9 palavras no total: contexto, acontecimento, contexto. Só a do meio fica em dourado sobre a tinta vermelha.
+
+| Não | Sim |
+|---|---|
+| INÚTIL? | O MISTÉRIO DO / **COLAR INÚTIL** / DE DARK SOULS |
+| FAKE? | ELA ATACA COM / **A MENTE** / EM ELDEN RING |
+| CHEFÃO? | DIZEM: O ESTÚDIO / **DOS PORCOS** / FEZ DARK SOULS |
+
+- Usar um dado do roteiro (número, objeto, quem fez o quê) e o nome do jogo ou do personagem. Escrever uma frase para cada roteiro; não reaproveitar as da tabela.
+- Preencher `TITULO`, `ASSUNTO` e `frase`: `confere_frase` avisa frase vaga, sem o assunto, longa demais ou igual ao título. Ele não sabe se o fato está certo: conferir com `checagem.md`.
+- Não prometer o que o vídeo desmente: o roteiro do colar termina em "sem segredo", então a capa não diz "O SEGREDO DO COLAR".
+- Relato não confirmado leva "dizem". Em controvérsia, a frase não toma partido.
+- Letra só de `TEMAS`. `confere_fontes` para o trabalho se faltar arquivo, peso ou acento, em vez de sair com outra letra.
+
+#### Composição
+
+- **Vídeo novo:** copiar `colar.py`, trocar a cena e escolher o momento mais interessante do roteiro. Cada estilo tem pose, câmera, luz e frase próprias.
+- **De perto:** o rosto dele e um objeto ou personagem que explica a frase. O chapéu ocupa quase toda a largura. Um terceiro elemento, no máximo, atrás e fora de foco.
+- **O texto ocupa de y 1250 para baixo no Shorts e de y 1165 no TikTok.** Rosto, mãos e objeto ficam acima disso.
+- **Donecker:** cabelo preto, chapéu com faixa vermelha, cicatriz, barba curta visível, cachecol e cinco dedos em cada mão. Passar `W` e `maos` para o `confere` avisar barba escondida ou mão aberta com dedo sumido. Se avisar, mudar a pose ou o enquadramento.
+- **A cicatriz fica na bochecha esquerda dele** (direita da tela). Com o rosto virado para a direita ela some: preferir de frente ou virado para a esquerda, e não pôr objeto na frente dela.
+- **Mão fechada vista de lado** vira um bloco de dedos colados. Virar os dedos para a câmera (`SEGURA`, em `colar.py`) e conferir no tamanho final: a prévia é pequena demais para ver isso.
+- **Silhueta contra a lua** se lê melhor que personagem iluminado no fundo. Escura demais, a Malenia de elmo com asas virou um bode: deixar perto de metade da cor.
+- **Touca, faixa ou óculos** não podem passar por cima das sobrancelhas: apagam a expressão.
 - **Cada formato tem seu enquadramento:** `f` é `shorts` ou `tiktok`. No TikTok, chegar perto e mudar o ângulo, em vez de afastar a câmera.
 - **`confere` avisa** texto fora da área livre, texto em cima de rosto ou objeto, e rosto pequeno ou cortado. Só publicar com `ok`.
 - **Cenário fica facetado** (`peca(q,0)`), personagem fica liso (`peca(q)`): o contraste ajuda a separar os dois. `grupo` 0 a 3 dá a máscara de quem fica na frente dos raios.
 - **Mão à mostra:** palma virada para a câmera (`pulso`) e longe do chapéu. Mão na frente de cabelo preto some.
 - **Pessoa real na thumb:** só a sombra, preta contra parede acesa, com um gesto que se lê de longe (dedos na têmpora). As duas mãos na cabeça parecem desespero. Exemplo: `drama`, em `mente.py`.
-- **Chefe atrás dele:** corpo inteiro com os olhos acesos entre o nome do jogo e o chapéu. Só o punho virou uma parede de blocos no tamanho do celular.
+- **Chefe atrás dele:** a cabeça com os olhos acesos contra a lua, logo acima do chapéu. Só o punho virou uma parede de blocos no tamanho do celular.
 - **Olho lavado de branco** em câmera baixa é reflexo da luz principal: levar essa luz mais para o lado.
 - **Luz perto de ouro estoura:** luz extra no objeto de até 1,5. Fundo frio separa melhor quando a cena é toda laranja.
+- **Pontinhos no escuro** eram reflexo raro em material fosco. O render não espelha mais o que é fosco (`luz.c`).
 - Os arquivos antigos (`base.py`, `sekiro.py`, `fromsoftware_porco.py`) continuam funcionando do mesmo jeito.
 
 ### Sistema anterior
+
+A ordem dos textos (nome do jogo, uma palavra, faixa) vale só para as thumbs já feitas assim. Nas novas, seguir "A frase", acima.
 
 `python3 scripts/3d/thumbs/<video>.py <pasta de saida>` gera `thumb-shorts.png`, `thumb-tiktok.png` (1080x1920) e `simulacao-cortes.png`.
 `thumbs/base.py` tem os textos, a faixa e a simulação; cada vídeo tem um arquivo com a cena (exemplo: `thumbs/sekiro.py`).
@@ -493,6 +564,6 @@ Relato não confirmado leva "dizem" também na thumb. Importar `letreiro` e `fai
 `python3 .claude/skills/yt-package/title.py --title "..." --thumb "PALAVRA FAIXA"`; `raios()` no fundo; `contorno()` claro em volta de quem importa, com `silhueta()`; e alguém encarando a câmera.
 Frase que só descreve a cena ("JANTAR SERVIDO") dispensa o "dizem", porque não afirma o relato.
 
-Pedidos do dono: nome do jogo no topo, uma palavra bem grande que dê curiosidade, faixa vermelha com frase curta e um cenário que conte a história.
+Pedidos do dono na época: nome do jogo no topo, uma palavra bem grande que dê curiosidade, faixa vermelha com frase curta e um cenário que conte a história.
 O texto não repete o título. Sem borda desfocada e sem barra preta. No Shorts só aparece de y 150 a 1770; no TikTok, o que importa fica de y 240 a 1680.
 Sempre olhar a simulação antes de mandar. Fumaça sobre rosto e nas bordas não funcionou em tamanho de celular.
