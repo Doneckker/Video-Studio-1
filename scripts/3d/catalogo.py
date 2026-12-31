@@ -162,4 +162,16 @@ foto("patches(pose,'malandro')",no(CM,patches(PT,'malandro',(0,0,0),-24,t)[0]),(
 foto('patches(...,sacola=1.3)',no(CM,patches(PT,'assobio',(0,0,0),-140,t,sacola=1.3)[0]),(0,6.2,25),(0,4.95,0),27,'sala',LP)
 foto('CARAS_PATCHES: sorrisao medo pedinte',no(CM,*[put(cabeca_patches(n_,t=t),((i-1)*3.5,(4.6,1.2,4.6)[i],0),(12,0,-12)[i]) for i,n_ in enumerate(('sorrisao','medo','pedinte'))]),(0,5,17),(0,4.6,0),36,'sala',LP)
 foto('cabeca_patches(pano=0) bota_patches()',no(CM,cabeca_patches('malandro',(-1.9,2.0,0),20,t=t,pano=0),put(bota_patches(),(2.1,.6,0),50,1.1)),(0,4,15),(0,2.9,0),40,'sala',LP)
+# ---- a porta que nao existia (video do Demon's Souls)
+import cenas.demons_souls_porta as pt
+from povo import penetrator
+VP=lambda *q:np.array(q,float);LB=[*pt.luz_beco(t),*pt.luz_p(1.3,t)]
+foto('penetrator()',no(CM,put(penetrator(),(0,0,0),18)),(2,9,34),(0,7.4,0),42,'tarde',[(6,12,14,1.6,1.3,1.0,18)])
+foto('pt.outro_lado(t,eye) varanda_()',*(lambda r:(r[0],(4,10,16),(.4,6.5,-9),46,'varanda',r[1]))(pt.outro_lado(t,VP(4,10,16))))
+foto('pt.beco() porta_(ab=0)',no(pt.beco(t),pt.porta_(0,1.3,t)),(3,8,30),(0,7.4,0),46,'viela',LB,luz=[pt.chao_luz(1.)])
+foto('pt.castelo(k=.55)',no(pt.terreno(),pt.castelo(.55,t)),(0,14,78),(0,16,-4),46,'tarde')
+foto('pt.corvo() ninho_()',no(pt.pedra_c(),pt.ninho_(),pt.corvo((0,1.0,0),t,-14,1.,cab=(0,12,8))[0]),(0,6,24),(0,3.4,0),42,'tarde',[(5,9,12,1.6,1.3,1.0,16)])
+foto('pt.bau(ab,porta) chuva_m()',no(CM,pt.bau((0,0,0),-14,100,80),pt.chuva_m(.9,40,VP(0,0,0),4.2,7.4,4,.01)),(-2,8,27),(0,3.6,0),42,'sala',LP)
+foto('pt.camera_b() postal_()',no(CM,put(pt.postal_(t),(2.4,0,-3),-8,.72),pt.camera_b(VP(-3.2,0,1),VP(-3.2,7.2,1),7.2)),(0,7,28),(0,5.6,0),42,'sala',LP)
+foto('pt.moeda_b() chave_v() lista(3)',no(CM,put(pt.moeda_b(),(-2.2,1.6,1),20,1.5),put(pt.chave_v(),(.4,2.2,1.5),14,1.3),put(pt.lista(3),(2.9,3.0,-.5),-12)),(0,4.4,16),(.2,2.6,0),42,'sala',LP)
 n=8;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalogo.png'),np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1],[cv2.IMWRITE_PNG_COMPRESSION,9])   # um terco menor, sem perda; demora uns 40 s a mais

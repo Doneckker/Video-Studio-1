@@ -457,3 +457,46 @@ def esqueleto(pose,o=(0,0,0),yaw=0,t=0,s=1.,hand=None,maos='garra',pulso=None,qu
         i=Jn==j
         if i.any(): q=mao(1 if j=='handL' else -1,dedos((maos.get(j[-1]) if isinstance(maos,dict) else maos) or 'solta',t,.3,0))[0] if j[:4]=='hand' else T[i];o_[i]=q@W[j][0].T+W[j][1]
     Q=np.eye(3) if R is None else R;g=lambda p:np.asarray(p,float)@Q.T*s+np.array(o,float);return (g(o_),C,E),{'W':W,'g':g}
+# ---- o Penetrator, chefe de Demon's Souls: so a armadura, parada (nasceu no video da porta). Os nomes das duas funcoes definem o sorteio das cores: nao trocar
+def _tubo(m,a,b,r0,r1,c,seg=7,meio=None):
+    """tubo de a ate b"""
+    a,b=V(*a),V(*b);d=b-a;L=np.linalg.norm(d);lathe(m,[(0,r0),(L*.5,meio or (r0+r1)/2),(L,r1)],'x',c,a,align(V(0,1,0),d/L),seg=seg)
+@unico
+def espada_c():
+    """a espada fina, mais comprida que ele: a ponta na origem, o cabo para cima. 15 de comprimento, guarda em y=11.6"""
+    m=M();a,b=srgb('#8f97ad'),srgb('#4d4650');P_=[(.10,.4),(.30,1.6),(.34,11.4)]
+    for s in(-1,1):
+        m.tri(V(0,0,0),V(s*.30,1.6,0),V(0,1.6,.12),a*1.1,'x');m.tri(V(s*.30,1.6,0),V(0,0,0),V(0,1.6,-.12),a*.8,'x')
+        m.quad(V(0,1.6,.12),V(s*.30,1.6,0),V(s*.34,11.4,0),V(0,11.4,.12),a*(1.15 if s>0 else .92),'x');m.quad(V(s*.30,1.6,0),V(0,1.6,-.12),V(0,11.4,-.12),V(s*.34,11.4,0),a*.8,'x')
+        spike(m,(s*.2,11.6,0),(s*1.7,11.9,0),.26,'x',b*1.4,5,1);spike(m,(s*1.45,11.85,0),(s*1.95,10.7,0),.20,'x',b*1.4,5,1);spike(m,(s*.3,12.3,0),(s*1.0,13.2,0),.20,'x',b*1.4,5,1)
+    lathe(m,[(11.4,.42),(12.2,.46),(12.4,.20)],'x',b,seg=7);lathe(m,[(12.4,.17),(14.4,.17)],'x',srgb('#5a2a26'),seg=6);lathe(m,[(14.4,.14),(14.7,.36),(15.0,.10)],'x',b*1.4,seg=6);return static(m)
+@unico
+def cavaleiro_c():
+    """de joelho no chao, apoiado na espada fincada; virado para +z, perto de 13 de altura com o chifre"""
+    m=M();a,b,d,v=srgb('#6f7488'),srgb('#484b5a'),srgb('#a08a5c'),srgb('#7c2630')
+    _tubo(m,(-1.1,4.4,-.7),(-1.35,.75,1.0),.95,.62,a);_tubo(m,(-1.35,.75,.9),(-1.3,.55,-3.6),.66,.42,b);_tubo(m,(-1.3,.7,-3.5),(-1.3,.05,-4.3),.45,.30,a)   # perna no chao
+    _tubo(m,(1.1,4.5,-.5),(1.7,5.0,3.2),.95,.70,a);_tubo(m,(1.7,5.0,3.0),(1.75,.8,2.7),.72,.42,b);_tubo(m,(1.75,.45,2.3),(1.75,.25,4.6),.50,.16,a)
+    for p,q in(((1.7,5.0,3.3),(1.8,6.0,4.3)),((-1.35,.9,1.3),(-1.4,1.6,2.2))): spike(m,p,q,.55,'x',a*1.2,5,.8)   # joelheiras
+    lathe(m,[(0,1.35),(.9,1.05),(1.6,1.15),(3.2,1.95),(4.3,1.75),(4.9,.8)],'x',a,(0,4.3,-.7),rot('x',17),seg=9,sz=.78,cols=[b,d,a,a,a*1.12]);lathe(m,[(-.1,1.42),(.35,1.36)],'x',d,(0,4.5,-.64),rot('x',17),seg=9,sz=.80,cap=(0,0))
+    R=rot('x',17)
+    for i in range(3): box(m,V(0,4.3,-.7)+R@V(0,1.5+.7*i,1.35+.16*i),(1.5+.5*i,.18,.5),'x',a*1.25,R)   # nervuras do peito
+    for s in(-1,1):   # a saia aberta na frente
+        P_=[(s*.75,4.7,.75),(s*1.5,4.8,.2),(s*1.65,4.8,-1.0),(s*.8,4.8,-1.9),(0,4.8,-2.1)];Q_=[(s*2.1,1.9,1.9),(s*3.0,1.5,.5),(s*3.1,1.0,-1.9),(s*1.7,.6,-3.9),(0,.5,-4.4)]
+        for i in range(4): g=[V(*P_[i]),V(*P_[i+1]),V(*Q_[i+1]),V(*Q_[i])];g=g if s>0 else g[::-1];m.quad(*g,v*(1.1 if i%2 else .85),'x');m.quad(*g[::-1],v*.5,'x')
+        # ombreiras altas, viradas para cima
+        o=V(s*2.25,8.75,.75);lathe(m,[(-.9,.95),(-.1,1.12),(.6,.85)],'x',a,o,rot('z',s*-16),seg=8);f=lambda x,y,z:o+V(s*x,y,z)
+        for g in([f(-.5,.3,1.15),f(1.35,.0,1.0),f(2.3,1.9,1.1),f(.2,2.0,1.35)],[f(1.35,.0,1.0),f(1.45,.0,-1.0),f(2.4,1.9,-1.2),f(2.3,1.9,1.1)],[f(1.45,.0,-1.0),f(-.5,.3,-1.1),f(.2,2.0,-1.4),f(2.4,1.9,-1.2)]):
+            g=g if s>0 else g[::-1];m.quad(*g,a*1.15,'x');m.quad(*g[::-1],b,'x')
+        for p,q in((f(.2,2.0,1.35),f(2.3,1.9,1.1)),(f(2.3,1.9,1.1),f(2.4,1.9,-1.2)),(f(2.4,1.9,-1.2),f(.2,2.0,-1.4))): e=q-p;box(m,(p+q)/2,(np.linalg.norm(e)+.1,.22,.22),'x',d*1.2,align(V(1,0,0),e/np.linalg.norm(e)))
+        e_=V(s*3.1,7.0,2.7);_tubo(m,o+V(s*.2,-.4,.1),e_,.66,.50,b);_tubo(m,e_,(s*.42,9.55-.35*(s>0),4.62),.56,.42,a,meio=.62);spike(m,e_,e_+V(s*1.0,-.2,-.9),.42,'x',a*1.2,5,.8);box(m,(s*.30,9.55-.55*(s>0),4.75),(.62,.60,.70),'x',b*1.3)
+    # elmo fechado, queixo em ponta, frestas, asinhas e o chifre
+    h=V(0,10.75,1.75);H_=rot('x',26);g=lambda x,y,z:h+H_@V(x,y,z);_tubo(m,(0,9.0,.75),h+V(0,-.5,-.1),.62,.58,b)
+    lathe(m,[(-.75,.55),(-.2,.92),(.55,.98),(1.15,.72),(1.45,.15)],'x',a,h,H_,seg=9,sz=1.08)
+    for s in(-1,1):
+        q=[g(0,1.0,1.10),g(s*.72,.75,.72),g(s*.66,-.35,.72),g(0,-.05,1.34)];q=q if s<0 else q[::-1];m.quad(*q,a*1.25,'x');q=[g(0,-.05,1.34),g(s*.66,-.35,.72),g(s*.30,-.95,.80),g(0,-1.25,1.05)];q=q if s<0 else q[::-1];m.quad(*q,a*1.1,'x')
+        q=[g(s*.12,.30,1.33),g(s*.62,.46,.92),g(s*.62,.30,.90),g(s*.12,.16,1.36)];q=q if s<0 else q[::-1];m.quad(*q,srgb('#07070a'),'x',v=0)
+        spike(m,g(s*.85,.35,.0),g(s*1.55,1.75,-.75),.40,'x',d*1.1,4,.35);spike(m,g(s*.85,.1,-.1),g(s*1.5,.9,-1.05),.30,'x',d*.95,4,.35)
+    P_=[g(0,1.25,-.05),g(0,2.3,-.45),g(0,3.4,-.62),g(0,4.6,-.40),g(0,5.7,.10)];W_=[.34,.27,.19,.11,.02]
+    for i in range(4): _tubo(m,P_[i],P_[i+1],W_[i],W_[i+1],b*1.5,6)
+    return join(static(m),put(espada_c(),(0,-2.35,4.75)))
+penetrator=cavaleiro_c
