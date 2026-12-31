@@ -1,4 +1,4 @@
-// Variedade entre vídeos (plano de conteúdo inautêntico, no CLAUDE.md).
+// Variedade entre vídeos (plano de conteúdo inautêntico, em docs/ROTEIRO.md).
 //
 //   npm run studio -- variedade          mostra os últimos vídeos e o que usar no próximo
 //   npm run studio -- variedade <slug>   compara o roteiro com os 5 anteriores

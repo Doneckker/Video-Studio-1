@@ -23,10 +23,10 @@ O `estudio.py nova` monta a cena. Momento que não for dito fica na mesma propor
 - Trocar o som: preencher `EV['caminhos']`.
 - Nome repetido em dois vídeos (`cura`, `bolsa` e `festa`): escrever também o vídeo, como em `usa('bloodborne-monstro/cura', ...)`.
 - `ator`, `com`, `clima` e `alto` trocam os personagens, somam cenário e luz, mudam o clima e sobem a câmera: ver
-  "Figurantes" no [README do 3D](../README.md).
+  "Figurantes" em [`guia/cena.md`](../guia/cena.md).
 
 Depois de cada vídeo, `python3 scripts/3d/estudio.py planos <slug>` coloca as cenas novas aqui.
-Se uma cena nova fizer o mesmo que uma daqui, fica só a melhor: ver "No fim de cada vídeo" no [README do 3D](../README.md).
+Se uma cena nova fizer o mesmo que uma daqui, fica só a melhor: ver "No fim de cada vídeo" em [`guia/entrega.md`](../guia/entrega.md).
 
 ## dark-souls-lenha
 

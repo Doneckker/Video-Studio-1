@@ -75,7 +75,7 @@ tests/                          Testes automáticos: `npm test` (pipeline e 2D) 
                                 elevenlabs-falsa.mjs faz o papel da ElevenLabs, sem rede nem créditos
 
 .claude/skills/yt-*/            Skills de YouTube de terceiros (MIT), com gancho e título adaptados
-                                ao português (yt-script/pt_br.py); uso e limites no CLAUDE.md
+                                ao português (yt-script/pt_br.py); uso e limites em docs/ROTEIRO.md
 .claude/skills/humanizer/       Revisão de texto em português (MIT); o revisor fica em .claude/agents/
 .claude/skills/procedural-blender-animation/ e three-d-*/  Guias de animação 3D (MIT); o motor dos vídeos continua em scripts/3d
 
