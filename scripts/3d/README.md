@@ -110,6 +110,8 @@ Tempos do vídeo de Sekiro (2min22) num PC de 8 núcleos e 16 processos ao mesmo
 memória. Numa máquina de 4 núcleos, o vídeo do Patches (também 2min22) levou 1min10 na prévia e 7min30 no final. O que está
 guardado não pesa: abrir as cenas de todos os vídeos soma uns 2 segundos no render inteiro.
 Com o motor na placa (RTX 3070 e o mesmo PC de 8 núcleos), o vídeo do Gundyr (2min25) levou 49 s na prévia e 4min09 no final, em 30/12/2026.
+O do Journey (2min23) levou 40 s na prévia e 4min28 no final, em 31/12/2026.
+Se o `npm run test:3d` der erro dizendo que `don` ou `povo` veio de outra pasta, rodar cada arquivo de `tests/` separado: os testes das capas carregam o código de `Video-Studio-roupa`, e os dois não cabem no mesmo processo.
 Sem áudio, pule o `align.py`: o vídeo sai com tempos estimados e a boca parada.
 O `align.py` funciona sem internet nem créditos. Ele grava `productions/<slug>/video3d.json`, separado do `video.json`
 que o Studio 2D lê.
@@ -153,6 +155,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `japao.py` | Japão medieval na neve: vila com janelas que se apagam uma a uma, templo por fora e por dentro, portão vermelho, ponte, porta de papel, lanternas, budas, barraca e mesinha de chá. Também a tosse com fumacinha, quem senta sobre os joelhos, o braço de madeira, o fio de luz, a bolsa que tosse, a gota, o vidrinho, plaquinhas e balões de conversa |
 | `lugares.py` | Praça de feira, cidade vista de cima, templo na selva, estrada com cidade murada, rua e prédio de hoje, escritório, corredor, porão, palco, loja e mapa de mesa, e os climas deles |
 | `presentes.py` | Do vídeo da roupa de Elden Ring: a `calcola` de bolinha que apita, `embrulho` que abre sozinho, `jaula` que cai do céu, o `golpista` de sobretudo sem rosto (`sem_rosto` serve para qualquer morador), `cracha`, `mochila`, `camarao`, lupa, escudo, capacete, `medidor`, botão de apagar, `calendario_dias`, espantalho, foguete, carrinho, guarda-roupa, guarda de pedra, esteira de revista, `parede_luz`, `etiquetao`, estrada à noite e a `arvore_reino`. Também `toca`, que leva a mão até um ponto, e `assenta`, que põe a bota no chão |
+| `viajante.py` | Do vídeo do Journey: o `viajante` do deserto, de manto e capuz, com 9 caras (`OLHOS`), cajado com lampião que acende (`aceso`, `luz_v`), cachecol que voa e remendos; o `areal` com ou sem buraco, a duna (`alt_duna`), a montanha com o raio de luz (`monte`, `onde_monte`, `raio_monte`), a placa (`placa_ab`) e o pano que flutua (`pano_b`). Malha nossa, sem arquivo do jogo |
 | `confere_saltos.py` | Procura, na prévia pronta, coisa que surge, some ou pula de um quadro para o outro. Grava `saltos.png` com o antes e o depois. Corte de câmera e luz piscando também aparecem: olhar e decidir |
 | `confere_bracos.py` | Procura braço solto, sem corpo na tela, atravessando alguma coisa, dobrado ao contrário ou que não alcança o ponto. `--foto` marca cada um na imagem. Sombra chapada ele não mede: olhar |
 | `cabelo.py` | Cabelo e barba em mechas, do Donecker e da gente de `povo.py`. Cortes: curto, bagunçado, longo, coque, tranças, juba, rabo e careca. A peça básica é `mecha(m, curva, largura, Tons(cor), sorteio)` |
@@ -173,6 +176,12 @@ Também dá para usar uma peça que ficou no arquivo de outro vídeo: `from cena
 Em `cenas/demons_souls_porta.py` ficaram: a porta (`porta_(ab,k)`, com `luz_p` e `ri`), o muro com o vão (`muralha`), o beco (`beco`), o castelo que troca de pele (`castelo(k)`), a varanda no céu (`varanda_`),
 o corvo de asas e bico que mexem (`corvo`), o ninho, o baú com portinha (`bau`), a chuva de moedas (`chuva_m`), o pote que quebra, a máquina fotográfica no bastão (`camera_b`), o cartão-postal gigante (`postal_`),
 a planta do castelo (`planta_`, `mural_`), a parede invisível que ondula (`onda_v`), a lista de conferir (`lista`) e a chave enferrujada (`chave_v`). Fotos em `catalogo.png`.
+
+Em `cenas/journey_abismo.py` ficaram: a prancheta com desenho que se faz sozinho (`prancheta_`, `risco_`, `palito`), o mural de bilhetes (`mural_d`, `bilhete_`), a chuva e o morro de panos (`panos_`, `morro_panos`),
+o cadeirão com babador e colher (`cadeirao`, `babador`, `colher_m`), a creche (`creche_`), as notinhas de luz (`nota_`), a placa que vira areia (`tabu_`, `areia_cai`), a sala com lâmpadas que apagam (`sala_vazia`, `lampada_t`),
+o cofrinho (`porco_`), as taças (`taca_`), a neve com vento (`neve_`) e o pai com a filha em sombra (`pai_filha`).
+
+**Pessoa de verdade só em sombra (`sombra_dela`):** o `tipo` aparece no contorno. `prog1` mostra óculos e gravata, e `balconista` tem rabo de cavalo; para um homem sem detalhe nenhum, usar `vulto`.
 
 ## Escrever uma cena
 

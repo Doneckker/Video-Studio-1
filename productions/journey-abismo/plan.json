@@ -1,0 +1,211 @@
+{
+  "slug": "journey-abismo",
+  "title": "\"Journey: eles se empurravam no abismo\"",
+  "tema": "Journey",
+  "pesquisa": "Journey thatgamecompany Jenova Chen playtest",
+  "createdAt": "2026-12-31T20:24:19.809Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Você encontra um estranho no deserto. Ele podia te ajudar. E te empurra no abismo!",
+      "script": "[happy] Você encontra um estranho no deserto. Ele podia te ajudar. [dramatic] E te empurra no abismo!",
+      "title": "Empurrou?!",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Isso aconteceu de verdade, nos testes de um jogo feito pra aproximar as pessoas. O criador ficou tão mal, que se perguntou se a humanidade era ruim por natureza.",
+      "script": "[serious] Isso aconteceu de verdade, nos testes de um jogo feito pra aproximar as pessoas. [sad] O criador ficou tão mal, que se perguntou se a humanidade era ruim por natureza.",
+      "title": "O teste",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "Só que depois, nesse mesmo jogo, teve gente pedindo desculpa pra estranho, só porque se perdeu dele no caminho. O que foi que mudou?",
+      "script": "[curious] Só que depois, nesse mesmo jogo, teve gente pedindo desculpa pra estranho, só porque se perdeu dele no caminho. O que foi que mudou?",
+      "title": "Desculpa?",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "O jogo é Journey, de dois mil e doze. Você é um viajante num deserto, indo até uma montanha. Não tem espada, e ninguém te explica nada. E no caminho, pode aparecer outra pessoa de verdade, que você nunca viu.",
+      "script": "[serious] O jogo é Journey, de dois mil e doze. Você é um viajante num deserto, indo até uma montanha. Não tem espada, e ninguém te explica nada. [curious] E no caminho, pode aparecer outra pessoa de verdade, que você nunca viu.",
+      "title": "Journey",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Journey"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Primeiro, ele espalhou uns panos pelo mapa, pra todo mundo juntar. Resultado: um fugia do outro, com medo de ser roubado. Aí ele botou pano à vontade. A briga acabou, mas ninguém ligava pra ninguém.",
+      "script": "[curious] Primeiro, ele espalhou uns panos pelo mapa, pra todo mundo juntar. [amused] Resultado: um fugia do outro, com medo de ser roubado. [serious] Aí ele botou pano à vontade. A briga acabou, mas ninguém ligava pra ninguém.",
+      "title": "Primeira ideia",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Primeiro",
+        "Resultado"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "Depois, deixou um empurrar o outro, pra subirem as pedras juntos. E você já sabe no que deu. Teve quem falasse: eu prefiro jogar sozinho.",
+      "script": "[serious] Depois, deixou um empurrar o outro, pra subirem as pedras juntos. [sarcastic] E você já sabe no que deu. [sad] Teve quem falasse: eu prefiro jogar sozinho.",
+      "title": "Segunda ideia",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Teve"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "A resposta veio da psicologia infantil. Um bebê repete o que dá reação. Fez barulho? Faz de novo. Bom ou ruim, tanto faz. E num mundo novo, todo jogador é meio bebê.",
+      "script": "[curious] A resposta veio da psicologia infantil. Um bebê repete o que dá reação. Fez barulho? Faz de novo. Bom ou ruim, tanto faz. [amused] E num mundo novo, todo jogador é meio bebê.",
+      "title": "Todo mundo é bebê",
+      "pose": "joinha",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Fez",
+        "Faz",
+        "Bom"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "Ou seja: ninguém ali era monstro. Empurrar era só a coisa mais divertida que dava pra fazer com o outro.",
+      "script": "[confident] Ou seja: ninguém ali era monstro. Empurrar era só a coisa mais divertida que dava pra fazer com o outro.",
+      "title": "Ninguém era monstro",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Empurrar"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "Então ele tirou o empurrão. E botou o contrário no lugar. Quando você chega perto do outro, os dois brilham, e os dois ganham força pra voar!",
+      "script": "[dramatic] Então ele tirou o empurrão. E botou o contrário no lugar. [happy] Quando você chega perto do outro, os dois brilham, e os dois ganham força pra voar!",
+      "title": "O contrário",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "Tirou também os nomes, a conversa, os convites. Pra falar com o outro, só sobrou uma notinha. Tenta xingar alguém com uma notinha. Não dá!",
+      "script": "[serious] Tirou também os nomes, a conversa, os convites. Pra falar com o outro, só sobrou uma notinha. [amused] Tenta xingar alguém com uma notinha. Não dá!",
+      "title": "Uma notinha",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Tirou",
+        "Pra",
+        "Tenta"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "Isso custou caro. O jogo atrasou, o dinheiro acabou, e o estúdio quebrou pra conseguir terminar.",
+      "script": "[sad] Isso custou caro. O jogo atrasou, o dinheiro acabou, e o estúdio quebrou pra conseguir terminar.",
+      "title": "O preço",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "Aí ele saiu. E desconhecidos atravessavam o jogo inteiro juntos! Teve quem jurasse que o companheiro era um robô. Só depois dos créditos, aparecia o nome. Era gente. Ganhou vários prêmios de jogo do ano, e o estúdio se levantou.",
+      "script": "[excited] Aí ele saiu. E desconhecidos atravessavam o jogo inteiro juntos! [curious] Teve quem jurasse que o companheiro era um robô. Só depois dos créditos, aparecia o nome. [happy] Era gente. Ganhou vários prêmios de jogo do ano, e o estúdio se levantou.",
+      "title": "Era gente",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Teve",
+        "Ganhou"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "E no fórum do jogo, abriram uma conversa só pra isso: pedir desculpa pra quem ficou pra trás.",
+      "script": "[sad] E no fórum do jogo, abriram uma conversa só pra isso: pedir desculpa pra quem ficou pra trás.",
+      "title": "O mural",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "E chegou uma carta, que o criador disse que fez tudo valer a pena. Uma menina contou que jogou com o pai, que tava doente. E que foi o momento mais divertido dos dois, desde que descobriram a doença. Poucos meses depois, ele partiu.",
+      "script": "[serious] E chegou uma carta, que o criador disse que fez tudo valer a pena. Uma menina contou que jogou com o pai, que tava doente. E que foi o momento mais divertido dos dois, desde que descobriram a doença. [sad] Poucos meses depois, ele partiu.",
+      "title": "A carta",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Poucos"
+      ],
+      "media": []
+    },
+    {
+      "id": "c15",
+      "layout": "host",
+      "text": "As pessoas são as mesmas. Só mudou o que o mundo dava em troca.",
+      "script": "[serious] As pessoas são as mesmas. Só mudou o que o mundo dava em troca.",
+      "title": "As pessoas",
+      "pose": "espada-sobre-ombro",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    }
+  ]
+}

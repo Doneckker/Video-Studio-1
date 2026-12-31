@@ -50,7 +50,8 @@ def instala():
         troca(f0,f)
     for nome in('trapaceiro','patches'): pronto(nome)
     for m in list(sys.modules.values()):   # personagem com corpo proprio feito dentro das cenas de um video
-        if '/3d/cenas/' in (getattr(m,'__file__',None) or '') and getattr(vars(m).get('guerreiro'),'__module__','')==m.__name__: pronto('guerreiro',m)
+        for nome in('guerreiro','viajante'):
+            if ('/3d/cenas/' in (getattr(m,'__file__',None) or '') or m.__name__==nome) and getattr(vars(m).get(nome),'__module__','')==m.__name__: pronto(nome,m)
 def cruza(P,Q,tri):
     """quais segmentos PQ furam os triangulos: devolve (segmento, triangulo, ponto)"""
     A,B,C=tri[:,0],tri[:,1],tri[:,2];e1,e2=B-A,C-A;S,R=[],[];D=Q-P
