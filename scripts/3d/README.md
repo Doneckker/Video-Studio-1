@@ -457,22 +457,53 @@ Sai um PNG por estilo e formato e uma `comparacao.png`, já com o corte de cada 
 | Arquivo | O que faz |
 |---|---|
 | `luz.c`, `luz.py` | Render só das thumbs: sombra macia, luz rebatida, reflexo no metal e nos olhos, foco de lente. Pega as MESMAS malhas do vídeo, arredonda as quinas das caixas (dedos, botas) e alisa as curvas (chapéu, rosto). O motor do vídeo (`r.c`, `eng.py`) não muda |
-| `cine.py` | Direção: `donecker_t` (o boneco pronto para o close, com cabelo preto), `esquema` de luz (`fogueira`, `misterio`, `epico`, `humor`, `terror`, `limpo`), `plano` de câmera (`close`, `medio`, `baixo`, `detalhe`), `feixes`, `revela`, `palavra`, `etiqueta` e `confere` |
-| `colar.py`, `porco.py`, `mente.py` | Exemplos. `ESTILOS` liga cada estilo a uma função que recebe o formato e devolve peças, câmera, luz e textos |
+| `boneco.py` | O MESMO Donecker de `don.py`, com acabamento para o close: mechas de cabelo, barba curta com volume, chapéu de palha trançada, cachecol com dobras e mãos de cinco dedos em luva de couro. Só a thumb usa |
+| `cenario.py` | `ceu_noite` com lua, `castelo` em ruína, `pedra`, `labareda`, `fagulhas` e `bruma` |
+| `titulo.py` | A frase em três linhas, com volume, tinta vermelha e a chama; `confere_fontes` e `confere_frase` |
+| `cine.py` | Direção: `donecker_t` (o boneco pronto para o close), `esquema` de luz (`brasa`, `fogueira`, `misterio`, `epico`, `humor`, `terror`, `limpo`), `plano` de câmera (`close`, `medio`, `baixo`, `detalhe`), `feixes`, `revela`, `frase` e `confere` |
+| `colar.py`, `porco.py`, `mente.py`, `pote.py`, `gta6.py` | Exemplos. `ESTILOS` liga cada estilo a uma função que recebe o formato e devolve peças, câmera, luz e textos |
 | `gera.py` | Gera, confere e monta a folha de comparação |
 
-- **Vídeo novo:** copiar `colar.py`, trocar a cena e escolher o momento mais interessante do roteiro. Cada estilo tem pose, câmera, luz e palavra próprias.
+#### A frase (pedido do dono, vale sempre)
+
+Quem vê a capa precisa entender de que vídeo se trata. Três linhas, de 4 a 9 palavras no total: contexto, acontecimento, contexto. Só a do meio fica em dourado sobre a tinta vermelha.
+
+| Não | Sim |
+|---|---|
+| INÚTIL? | O MISTÉRIO DO / **COLAR INÚTIL** / DE DARK SOULS |
+| FAKE? | ELA ATACA COM / **A MENTE** / EM ELDEN RING |
+| CHEFÃO? | DIZEM: O ESTÚDIO / **DOS PORCOS** / FEZ DARK SOULS |
+
+- Usar um dado do roteiro (número, objeto, quem fez o quê) e o nome do jogo ou do personagem. Escrever uma frase para cada roteiro; não reaproveitar as da tabela.
+- Preencher `TITULO`, `ASSUNTO` e `frase`: `confere_frase` avisa frase vaga, sem o assunto, longa demais ou igual ao título. Ele não sabe se o fato está certo: conferir com `checagem.md`.
+- Não prometer o que o vídeo desmente: o roteiro do colar termina em "sem segredo", então a capa não diz "O SEGREDO DO COLAR".
+- Relato não confirmado leva "dizem". Em controvérsia, a frase não toma partido.
+- Letra só de `TEMAS`. `confere_fontes` para o trabalho se faltar arquivo, peso ou acento, em vez de sair com outra letra.
+
+#### Composição
+
+- **Vídeo novo:** copiar `colar.py`, trocar a cena e escolher o momento mais interessante do roteiro. Cada estilo tem pose, câmera, luz e frase próprias.
+- **De perto:** o rosto dele e um objeto ou personagem que explica a frase. O chapéu ocupa quase toda a largura. Um terceiro elemento, no máximo, atrás e fora de foco.
+- **O texto ocupa de y 1250 para baixo no Shorts e de y 1165 no TikTok.** Rosto, mãos e objeto ficam acima disso.
+- **Donecker:** cabelo preto, chapéu com faixa vermelha, cicatriz, barba curta visível, cachecol e cinco dedos em cada mão. Passar `W` e `maos` para o `confere` avisar barba escondida ou mão aberta com dedo sumido. Se avisar, mudar a pose ou o enquadramento.
+- **A cicatriz fica na bochecha esquerda dele** (direita da tela). Com o rosto virado para a direita ela some: preferir de frente ou virado para a esquerda, e não pôr objeto na frente dela.
+- **Mão fechada vista de lado** vira um bloco de dedos colados. Virar os dedos para a câmera (`SEGURA`, em `colar.py`) e conferir no tamanho final: a prévia é pequena demais para ver isso.
+- **Silhueta contra a lua** se lê melhor que personagem iluminado no fundo. Escura demais, a Malenia de elmo com asas virou um bode: deixar perto de metade da cor.
+- **Touca, faixa ou óculos** não podem passar por cima das sobrancelhas: apagam a expressão.
 - **Cada formato tem seu enquadramento:** `f` é `shorts` ou `tiktok`. No TikTok, chegar perto e mudar o ângulo, em vez de afastar a câmera.
 - **`confere` avisa** texto fora da área livre, texto em cima de rosto ou objeto, e rosto pequeno ou cortado. Só publicar com `ok`.
 - **Cenário fica facetado** (`peca(q,0)`), personagem fica liso (`peca(q)`): o contraste ajuda a separar os dois. `grupo` 0 a 3 dá a máscara de quem fica na frente dos raios.
 - **Mão à mostra:** palma virada para a câmera (`pulso`) e longe do chapéu. Mão na frente de cabelo preto some.
 - **Pessoa real na thumb:** só a sombra, preta contra parede acesa, com um gesto que se lê de longe (dedos na têmpora). As duas mãos na cabeça parecem desespero. Exemplo: `drama`, em `mente.py`.
-- **Chefe atrás dele:** corpo inteiro com os olhos acesos entre o nome do jogo e o chapéu. Só o punho virou uma parede de blocos no tamanho do celular.
+- **Chefe atrás dele:** a cabeça com os olhos acesos contra a lua, logo acima do chapéu. Só o punho virou uma parede de blocos no tamanho do celular.
 - **Olho lavado de branco** em câmera baixa é reflexo da luz principal: levar essa luz mais para o lado.
 - **Luz perto de ouro estoura:** luz extra no objeto de até 1,5. Fundo frio separa melhor quando a cena é toda laranja.
+- **Pontinhos no escuro** eram reflexo raro em material fosco. O render não espelha mais o que é fosco (`luz.c`).
 - Os arquivos antigos (`base.py`, `sekiro.py`, `fromsoftware_porco.py`) continuam funcionando do mesmo jeito.
 
 ### Sistema anterior
+
+A ordem dos textos (nome do jogo, uma palavra, faixa) vale só para as thumbs já feitas assim. Nas novas, seguir "A frase", acima.
 
 `python3 scripts/3d/thumbs/<video>.py <pasta de saida>` gera `thumb-shorts.png`, `thumb-tiktok.png` (1080x1920) e `simulacao-cortes.png`.
 `thumbs/base.py` tem os textos, a faixa e a simulação; cada vídeo tem um arquivo com a cena (exemplo: `thumbs/sekiro.py`).
@@ -493,6 +524,6 @@ Relato não confirmado leva "dizem" também na thumb. Importar `letreiro` e `fai
 `python3 .claude/skills/yt-package/title.py --title "..." --thumb "PALAVRA FAIXA"`; `raios()` no fundo; `contorno()` claro em volta de quem importa, com `silhueta()`; e alguém encarando a câmera.
 Frase que só descreve a cena ("JANTAR SERVIDO") dispensa o "dizem", porque não afirma o relato.
 
-Pedidos do dono: nome do jogo no topo, uma palavra bem grande que dê curiosidade, faixa vermelha com frase curta e um cenário que conte a história.
+Pedidos do dono na época: nome do jogo no topo, uma palavra bem grande que dê curiosidade, faixa vermelha com frase curta e um cenário que conte a história.
 O texto não repete o título. Sem borda desfocada e sem barra preta. No Shorts só aparece de y 150 a 1770; no TikTok, o que importa fica de y 240 a 1680.
 Sempre olhar a simulação antes de mandar. Fumaça sobre rosto e nas bordas não funcionou em tamanho de celular.

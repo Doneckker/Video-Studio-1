@@ -1,0 +1,222 @@
+[
+ {
+  "id": "preso-por-uma-calcola",
+  "familia": "crime-e-castigo",
+  "ideia": "A pena e o motivo no mesmo quadro: Donecker preso, resignado, e a calcola culpada na frente, enorme.",
+  "protagonista_visual": "calcola",
+  "secundarios": [
+   "Donecker na jaula",
+   "arco em ruina"
+  ],
+  "composicao": "objeto em primeiro plano, preso atras, texto na ponta livre",
+  "camera": "altura do peito no Shorts; de cima no TikTok",
+  "escala": "calcola quase da altura dele",
+  "iluminacao": "chave quente no rosto, lua azul atras, vermelho saindo da roupa",
+  "paleta": "azul da noite, vermelho, creme",
+  "profundidade": "roupa, grade, preso, arco, noite",
+  "atmosfera": "comedia com cara de tragedia",
+  "ponto_focal": "calcola e depois o rosto",
+  "texto": "BANIDO / POR PEGAR ISSO",
+  "relacao_texto_imagem": "a palavra da a pena, a imagem da o motivo absurdo",
+  "expressao": "resignado",
+  "lugar_do_texto": "topo",
+  "notas": {
+   "impacto": 9,
+   "curiosidade": 9,
+   "clareza": 10,
+   "fidelidade": 9,
+   "legibilidade": 9,
+   "originalidade": 8.5,
+   "viabilidade": 9
+  },
+  "esboco": "C"
+ },
+ {
+  "id": "desarme-de-bomba",
+  "familia": "suspense-de-toque",
+  "ideia": "Donecker quase encosta o dedo na roupa, que brilha como bomba.",
+  "protagonista_visual": "calcola",
+  "secundarios": [
+   "mao do Donecker"
+  ],
+  "composicao": "roupa em primeiro plano, rosto por cima",
+  "camera": "baixa",
+  "escala": "roupa maior que ele",
+  "iluminacao": "vermelho de dentro para fora",
+  "paleta": "azul e vermelho",
+  "profundidade": "roupa, mao, rosto",
+  "atmosfera": "suspense",
+  "ponto_focal": "ponta do dedo",
+  "texto": "NAO ENCOSTA",
+  "relacao_texto_imagem": "repete o titulo",
+  "expressao": "tenso",
+  "lugar_do_texto": "baixo",
+  "notas": {
+   "impacto": 8,
+   "curiosidade": 8,
+   "clareza": 6,
+   "fidelidade": 9,
+   "legibilidade": 7,
+   "originalidade": 7,
+   "viabilidade": 7
+  },
+  "esboco": "A",
+  "observacao": "No esboco a mao cobriu a boca e a roupa virou uma massa vermelha; a punicao nao aparece."
+ },
+ {
+  "id": "gigante-na-nevoa",
+  "familia": "silhueta-contra-colosso",
+  "ideia": "Donecker de costas diante de uma calcola do tamanho de um chefe.",
+  "protagonista_visual": "calcola",
+  "secundarios": [
+   "Donecker de costas"
+  ],
+  "composicao": "figura pequena contra objeto enorme",
+  "camera": "baixa",
+  "escala": "roupa cinco vezes maior",
+  "iluminacao": "contraluz",
+  "paleta": "azul e vermelho",
+  "profundidade": "figura, nevoa, colosso",
+  "atmosfera": "epico absurdo",
+  "ponto_focal": "calcola",
+  "texto": "CHEFE FINAL?",
+  "relacao_texto_imagem": "sugere um chefe, que o video nao tem",
+  "expressao": "de costas",
+  "lugar_do_texto": "topo",
+  "notas": {
+   "impacto": 9,
+   "curiosidade": 8,
+   "clareza": 5,
+   "fidelidade": 6,
+   "legibilidade": 8,
+   "originalidade": 9,
+   "viabilidade": 8
+  },
+  "esboco": "B",
+  "observacao": "Promete luta de chefe, que nao existe no video."
+ },
+ {
+  "id": "vista-da-jaula",
+  "familia": "plano-de-cima",
+  "ideia": "A sombra da jaula ja cerca a roupa e ele antes de cair.",
+  "protagonista_visual": "sombra da jaula",
+  "secundarios": [
+   "calcola",
+   "Donecker"
+  ],
+  "composicao": "plano de cima",
+  "camera": "alta",
+  "escala": "roupa e ele do mesmo tamanho",
+  "iluminacao": "foco duro de cima",
+  "paleta": "pedra e vermelho",
+  "profundidade": "duas alturas",
+  "atmosfera": "armadilha",
+  "ponto_focal": "circulo de sombra",
+  "texto": "PEGA...",
+  "relacao_texto_imagem": "isca",
+  "expressao": "desconfiado",
+  "lugar_do_texto": "topo",
+  "notas": {
+   "impacto": 7,
+   "curiosidade": 8,
+   "clareza": 6,
+   "fidelidade": 9,
+   "legibilidade": 6,
+   "originalidade": 8,
+   "viabilidade": 8
+  },
+  "esboco": "D",
+  "observacao": "A sombra some em miniatura e a roupa perde a silhueta."
+ },
+ {
+  "id": "reliquia-amaldicoada",
+  "familia": "objeto-sozinho",
+  "ideia": "So a calcola sob um facho de luz, como item lendario.",
+  "protagonista_visual": "calcola",
+  "secundarios": [
+   "altar"
+  ],
+  "composicao": "objeto central",
+  "camera": "frontal",
+  "escala": "roupa ocupa o quadro",
+  "iluminacao": "facho de luz",
+  "paleta": "dourado e azul",
+  "profundidade": "altar e escuro",
+  "atmosfera": "solene",
+  "ponto_focal": "calcola",
+  "texto": "ITEM PROIBIDO",
+  "relacao_texto_imagem": "diz que e proibido, nao o que acontece",
+  "expressao": "sem personagem",
+  "lugar_do_texto": "baixo",
+  "notas": {
+   "impacto": 8,
+   "curiosidade": 7,
+   "clareza": 6,
+   "fidelidade": 9,
+   "legibilidade": 9,
+   "originalidade": 6,
+   "viabilidade": 9
+  }
+ },
+ {
+  "id": "esquadrao-antibomba",
+  "familia": "uniforme-e-perigo",
+  "ideia": "Donecker atras de um escudo cutuca a roupa com uma vara.",
+  "protagonista_visual": "Donecker",
+  "secundarios": [
+   "escudo",
+   "calcola"
+  ],
+  "composicao": "lateral",
+  "camera": "media",
+  "escala": "roupa pequena",
+  "iluminacao": "quente",
+  "paleta": "laranja",
+  "profundidade": "dois planos",
+  "atmosfera": "farsa",
+  "ponto_focal": "vara",
+  "texto": "PERIGO",
+  "relacao_texto_imagem": "generico",
+  "expressao": "concentrado",
+  "lugar_do_texto": "baixo",
+  "notas": {
+   "impacto": 7,
+   "curiosidade": 7,
+   "clareza": 6,
+   "fidelidade": 7,
+   "legibilidade": 6,
+   "originalidade": 7,
+   "viabilidade": 6
+  }
+ },
+ {
+  "id": "mao-em-primeira-pessoa",
+  "familia": "primeira-pessoa",
+  "ideia": "A mao de quem joga se estica para pegar a roupa.",
+  "protagonista_visual": "mao",
+  "secundarios": [
+   "calcola"
+  ],
+  "composicao": "primeira pessoa",
+  "camera": "subjetiva",
+  "escala": "mao enorme",
+  "iluminacao": "vermelho",
+  "paleta": "azul e vermelho",
+  "profundidade": "mao, roupa, fundo",
+  "atmosfera": "tentacao",
+  "ponto_focal": "mao",
+  "texto": "PEGA OU NAO?",
+  "relacao_texto_imagem": "convite, sem a punicao",
+  "expressao": "sem personagem",
+  "lugar_do_texto": "topo",
+  "notas": {
+   "impacto": 8,
+   "curiosidade": 8,
+   "clareza": 6,
+   "fidelidade": 8,
+   "legibilidade": 8,
+   "originalidade": 7,
+   "viabilidade": 5
+  }
+ }
+]

@@ -1,0 +1,9 @@
+[
+ {"producao": "elden-ring-mente", "familia": "retrato-em-acao", "lugar_do_texto": "baixo", "expressao": "concentrado"},
+ {"producao": "dark-souls-patches", "familia": "acao-lateral", "lugar_do_texto": "baixo", "expressao": "medo"},
+ {"producao": "demons-souls-porta", "familia": "personagem-e-ameaca", "lugar_do_texto": "baixo", "expressao": "medo"},
+ {"producao": "dark-souls-2-elevador", "familia": "personagem-e-ameaca", "lugar_do_texto": "baixo", "expressao": "espanto"},
+ {"producao": "dark-souls-3-gundyr", "familia": "personagem-e-ameaca", "lugar_do_texto": "baixo", "expressao": "medo"},
+ {"producao": "elden-ring-roupa", "familia": "crime-e-castigo", "lugar_do_texto": "topo", "expressao": "resignado"},
+ {"producao": "dark-souls-23-minutos", "familia": "antes-e-depois-no-mesmo-corpo", "lugar_do_texto": "topo", "expressao": "espanto"}
+]

@@ -1,0 +1,58 @@
+{
+ "youtube": {
+  "sha256": "325fa87f61d235b53028ef48b1f10941cf6c9811d9bb728f132d3e8a5850d6bb",
+  "quem": "Claude, olhando a imagem final em tamanho cheio e as miniaturas",
+  "notas": {
+   "impacto": 9,
+   "curiosidade": 9,
+   "clareza": 9,
+   "hierarquia": 9,
+   "composicao": 8,
+   "iluminacao": 8,
+   "profundidade": 8,
+   "materiais": 8,
+   "tipografia": 8,
+   "miniatura": 9,
+   "identidade": 9,
+   "correspondencia": 9,
+   "originalidade": 8
+  },
+  "inspecao": {
+   "maos": "ok: as duas fechadas na barra",
+   "dedos": "ok: quatro dedos e o polegar visiveis em cada mao",
+   "anatomia": "ok",
+   "objetos_atravessados": "ok: chapeu e cabeca dentro da jaula",
+   "recortes": "ok: roupa inteira; a jaula sai um pouco do quadro",
+   "texto_combina_com_a_imagem": "ok: a pena e o motivo"
+  },
+  "observacao": "Laco com cara de cetim plastico. A linha de apoio some em 80 px."
+ },
+ "tiktok": {
+  "sha256": "17036bd02cc3b5f1cd9c8d04541a096e698f55178efafeb69ddcde2a2372931f",
+  "quem": "Claude, olhando a imagem final em tamanho cheio e as miniaturas",
+  "notas": {
+   "impacto": 8,
+   "curiosidade": 9,
+   "clareza": 9,
+   "hierarquia": 8,
+   "composicao": 8,
+   "iluminacao": 8,
+   "profundidade": 8,
+   "materiais": 8,
+   "tipografia": 8,
+   "miniatura": 8,
+   "identidade": 9,
+   "correspondencia": 9,
+   "originalidade": 8
+  },
+  "inspecao": {
+   "maos": "ok: as duas fechadas na barra",
+   "dedos": "ok: quatro dedos e o polegar visiveis em cada mao",
+   "anatomia": "ok",
+   "objetos_atravessados": "ok: chapeu e cabeca dentro da jaula",
+   "recortes": "ok: a barra do texto cobre so o babado de baixo; a jaula sai do quadro a direita",
+   "texto_combina_com_a_imagem": "ok: a pena e o motivo"
+  },
+  "observacao": "O polegar passa na frente do brasao. A linha de apoio some em 80 px."
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "_sobre": "Fontes locais, todas SIL Open Font License (texto de cada licenca em *-OFL.txt). Origem: github.com/google/fonts. tom: onde a fonte costuma funcionar.",
+ "anton": {"arquivo": "Anton-Regular.ttf", "licenca": "anton-OFL.txt", "tom": ["impacto", "noticia", "humor"]},
+ "bebas": {"arquivo": "BebasNeue-Regular.ttf", "licenca": "bebasneue-OFL.txt", "tom": ["impacto", "limpo"]},
+ "oswald": {"arquivo": "Oswald-wght.ttf", "licenca": "oswald-OFL.txt", "eixos": {"wght": [200, 700]}, "tom": ["noticia", "apoio"]},
+ "teko": {"arquivo": "Teko-wght.ttf", "licenca": "teko-OFL.txt", "eixos": {"wght": [300, 700]}, "tom": ["impacto", "numero"]},
+ "barlow": {"arquivo": "BarlowCondensed-Black.ttf", "licenca": "barlowcondensed-OFL.txt", "tom": ["apoio", "humor", "limpo"]},
+ "barlow-bold": {"arquivo": "BarlowCondensed-Bold.ttf", "licenca": "barlowcondensed-OFL.txt", "tom": ["apoio"]},
+ "big-shoulders": {"arquivo": "BigShoulders-opsz-wght.ttf", "licenca": "bigshoulders-OFL.txt", "eixos": {"opsz": [10, 72], "wght": [100, 900]}, "tom": ["impacto", "cartaz"]},
+ "archivo": {"arquivo": "Archivo-wdth-wght.ttf", "licenca": "archivo-OFL.txt", "eixos": {"wdth": [62, 125], "wght": [100, 900]}, "tom": ["limpo", "apoio", "aviso"]},
+ "league-gothic": {"arquivo": "LeagueGothic-wdth.ttf", "licenca": "leaguegothic-OFL.txt", "eixos": {"wdth": [75, 100]}, "tom": ["impacto", "cartaz"]},
+ "cinzel": {"arquivo": "Cinzel-wght.ttf", "licenca": "cinzel-OFL.txt", "eixos": {"wght": [400, 900]}, "tom": ["fantasia", "epico", "solene"]},
+ "cinzel-decorative": {"arquivo": "CinzelDecorative-Black.ttf", "licenca": "cinzeldecorative-OFL.txt", "tom": ["fantasia", "epico"]},
+ "grenze-gotisch": {"arquivo": "GrenzeGotisch-wght.ttf", "licenca": "grenzegotisch-OFL.txt", "eixos": {"wght": [100, 900]}, "tom": ["sombrio", "maldicao"]},
+ "pirata": {"arquivo": "PirataOne-Regular.ttf", "licenca": "pirataone-OFL.txt", "tom": ["sombrio", "maldicao"]},
+ "im-fell": {"arquivo": "IMFellEnglishSC-Regular.ttf", "licenca": "imfellenglishsc-OFL.txt", "tom": ["antigo", "documento"]},
+ "metamorphous": {"arquivo": "Metamorphous-Regular.ttf", "licenca": "metamorphous-OFL.txt", "tom": ["fantasia", "misterio"]}
+}
