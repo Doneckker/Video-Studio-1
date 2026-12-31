@@ -1,0 +1,216 @@
+{
+  "slug": "elden-ring-roupa",
+  "title": "\"Elden Ring: não pegue essa roupa do chão\"",
+  "tema": "Elden Ring",
+  "pesquisa": "Elden Ring Deathbed Smalls ban",
+  "createdAt": "2026-12-30T23:31:43.721Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Se um estranho te der essa roupa de baixo, não pega! Ela podia te banir do jogo por seis meses.",
+      "script": "[serious] Se um estranho te der essa roupa de baixo, não pega! [dramatic] Ela podia te banir do jogo por seis meses.",
+      "title": "6 meses",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Não é maldição, nem veneno, nem piada. Aconteceu de verdade, com gente que não fez nada de errado. E ninguém entendia o que uma roupa de baixo tinha de tão perigoso.",
+      "script": "[curious] Não é maldição, nem veneno, nem piada. Aconteceu de verdade, com gente que não fez nada de errado. E ninguém entendia o que uma roupa de baixo tinha de tão perigoso.",
+      "title": "O que ela tem?",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Aconteceu"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "Um jogador tinha duzentas e vinte horas de Elden Ring. Um dia, um estranho entrou na partida dele, e deixou um presente no chão. Ele pegou. Pouco depois, veio o aviso: trapaça detectada.",
+      "script": "[serious] Um jogador tinha duzentas e vinte horas de Elden Ring. Um dia, um estranho entrou na partida dele, e deixou um presente no chão. Ele pegou. [dramatic] Pouco depois, veio o aviso: trapaça detectada.",
+      "title": "220 horas",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Elden Ring",
+        "Pouco"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "O castigo era de cento e oitenta dias. Você jogava sozinho, ou só com quem também foi pego. O cantinho dos trapaceiros! E teve gente que disse que lá era tão vazio, que não aparecia ninguém.",
+      "script": "[serious] O castigo era de cento e oitenta dias. Você jogava sozinho, ou só com quem também foi pego. [amused] O cantinho dos trapaceiros! [sad] E teve gente que disse que lá era tão vazio, que não aparecia ninguém.",
+      "title": "O castigo",
+      "pose": "irritado",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Mas quem é que pega uma coisa dessas do chão? Todo mundo! Nesse jogo, um desconhecido entra no seu mundo, te ajuda, larga um presente e vai embora. É uma das coisas mais legais que ele tem.",
+      "script": "[curious] Mas quem é que pega uma coisa dessas do chão? Todo mundo! Nesse jogo, um desconhecido entra no seu mundo, te ajuda, larga um presente e vai embora. [happy] É uma das coisas mais legais que ele tem.",
+      "title": "Presente de estranho",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Todo",
+        "Nesse"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "E teve quem usou isso como armadilha. Um deles invadia a partida dos outros, só pra largar a roupa no chão. E o apelido dele era, eu juro, vendedor de calcinha. Super discreto.",
+      "script": "[angry] E teve quem usou isso como armadilha. Um deles invadia a partida dos outros, só pra largar a roupa no chão. [amused] E o apelido dele era, eu juro, vendedor de calcinha. [sarcastic] Super discreto.",
+      "title": "O vendedor",
+      "pose": "bracos-cruzados",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Super"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "E o truque era velho. Já existia relato disso desde Dark Souls dois. Um trapaceiro famoso dizia até que era um mal necessário, pra obrigar a empresa a consertar o jogo. Que herói, hein?",
+      "script": "[serious] E o truque era velho. Já existia relato disso desde Dark Souls dois. Um trapaceiro famoso dizia até que era um mal necessário, pra obrigar a empresa a consertar o jogo. [sarcastic] Que herói, hein?",
+      "title": "Mal necessário?",
+      "pose": "bracos-cruzados",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dark Souls"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "Dava pra jogar fora? Uns juravam que resolvia. Outro jogou, e continuou de castigo.",
+      "script": "[curious] Dava pra jogar fora? Uns juravam que resolvia. Outro jogou, e continuou de castigo.",
+      "title": "Ela volta",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Dava",
+        "Uns",
+        "Outro"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "O jogador das duzentas e vinte horas pediu socorro pra empresa. E contou que a resposta foi: apaga o jogo inteiro, e começa de novo. Por causa de uma roupa de baixo.",
+      "script": "[serious] O jogador das duzentas e vinte horas pediu socorro pra empresa. E contou que a resposta foi: apaga o jogo inteiro, e começa de novo. [sad] Por causa de uma roupa de baixo.",
+      "title": "Apaga tudo",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "Então, o que essa roupa tinha? Nada! O problema é que ela não devia existir.",
+      "script": "[curious] Então, o que essa roupa tinha? [dramatic] Nada! O problema é que ela não devia existir.",
+      "title": "Não devia existir",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Nada"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "Ela era de uma personagem, mas foi cortada antes do lançamento. Só que continuou escondida lá dentro, nos arquivos. Pra conseguir, só trapaceando.",
+      "script": "[serious] Ela era de uma personagem, mas foi cortada antes do lançamento. Só que continuou escondida lá dentro, nos arquivos. Pra conseguir, só trapaceando.",
+      "title": "No fundo da gaveta",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pra"
+      ],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "Pro sistema, era simples. Tá na sua mochila? Você trapaceou. Ele via a roupa. Não via quem tinha te dado.",
+      "script": "[confident] Pro sistema, era simples. Tá na sua mochila? Você trapaceou. [sad] Ele via a roupa. Não via quem tinha te dado.",
+      "title": "Quem te deu?",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pro"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "Em abril de dois mil e vinte e dois, uma atualização acabou com o golpe. Ninguém mais conseguia te passar item proibido. Meses depois, eles ganharam até uma etiqueta: erro.",
+      "script": "[happy] Em abril de dois mil e vinte e dois, uma atualização acabou com o golpe. Ninguém mais conseguia te passar item proibido. [amused] Meses depois, eles ganharam até uma etiqueta: erro.",
+      "title": "Acabou",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Ninguém",
+        "Meses"
+      ],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "Mas pensa: o golpe só funcionava porque as pessoas confiavam em quem elas nem conheciam. Depois disso, seria fácil nunca mais aceitar nada de ninguém.",
+      "script": "[serious] Mas pensa: o golpe só funcionava porque as pessoas confiavam em quem elas nem conheciam. [sad] Depois disso, seria fácil nunca mais aceitar nada de ninguém.",
+      "title": "E agora?",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c15",
+      "layout": "host",
+      "text": "Eu resolvi fazer o contrário. Agora, quando eu vejo alguém começando, eu paro, e deixo um presente. Pode pegar. É só camarão.",
+      "script": "[confident] Eu resolvi fazer o contrário. Agora, quando eu vejo alguém começando, eu paro, e deixo um presente. [happy] Pode pegar. É só camarão.",
+      "title": "Pode pegar",
+      "pose": "joinha",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pode"
+      ],
+      "media": []
+    }
+  ]
+}

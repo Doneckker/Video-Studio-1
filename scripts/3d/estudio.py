@@ -5,6 +5,8 @@
                                                               funciona sem narracao; com nomes de cena, mostra so elas
   python3 scripts/3d/estudio.py previa <slug> [cena ...]      video inteiro em baixa, com som, e folhas de quadros (1 a 3 min);
                                                               no fim, avisa se alguma acao caiu na palavra errada
+  python3 scripts/3d/estudio.py revisa <slug> [cena ...]      revisao unica, antes de mandar as imagens ao dono: previa, imagens e todas as
+                                                              conferencias (saltos, bracos, voz, quadros, palavras) numa lista so, por cena
   python3 scripts/3d/estudio.py final <slug> [cena ...]       video em 1080x1920; com nomes de cena, refaz so elas
   python3 scripts/3d/estudio.py folhas <slug> [video.mp4]     folhas de quadros de um video pronto
   python3 scripts/3d/estudio.py confere <slug> [--fala] [video.mp4]   confere quadros, laco e volume; --fala transcreve e compara com o roteiro
@@ -175,7 +177,7 @@ def confere(slug,v,fala=False):
     r=subprocess.run(['ffmpeg','-v','error','-i',v,'-vf','scale=108:192','-an','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout;q=np.frombuffer(r,np.uint8).reshape(-1,192,108,3).astype(np.int16);d=np.abs(np.diff(q,axis=0)).mean((1,2,3))
     diz(len(q)==sum(n),f'{len(q)} quadros, esperados {sum(n)} ({len(q)/30:.1f}s)');diz(len(q)<=180*30,'ate 3 minutos')
     esc=np.where(q.mean((1,2,3))<8)[0];diz(not len(esc),f'quadros quase pretos: {len(esc)}'+(f', o primeiro em {esc[0]/30:.1f}s' if len(esc) else ''));par=int((d<.02).sum());diz(par<15,f'quadros parados: {par}')
-    ini=np.cumsum(n)[:-1];corte=float(np.median(d[ini-1])) if len(ini) else 0;la=float(np.abs(q[-1]-q[0]).mean());print(f'      laco: do ultimo quadro para o primeiro muda {la:.1f}; numa troca de cena deste video, {corte:.1f}. Menor = emenda melhor')
+    ini=np.cumsum(n)[:-1];corte=float(np.median(d[ini-1])) if len(ini) else 0;la=float(np.abs(q[-1]-q[0]).mean());diz(not corte or la<=.65*corte,f'laco: do ultimo quadro para o primeiro muda {la:.1f}; numa troca de cena deste video, {corte:.1f}'+('' if la<=.65*corte else '. O fim nao emenda no comeco'))   # medido em 31/12/2026: com laco, ate 0.55 de um corte (elevador, em que so o fundo anda); sem laco, de 0.81 para cima
     C={};x,tot=mix.mistura(slug,C);L=mix.lufs(mix.le(v));diz(-16<L<-13,f'volume geral {L:.1f} LUFS (alvo -14.5)')
     if np.abs(C['voz']).max()<1e-3: diz(False,'sem narracao')
     else:
@@ -187,6 +189,43 @@ def confere(slug,v,fala=False):
         print('      voz acima do fundo, por cena (dB): '+', '.join(f'{c} {f:.0f}' for c,f in R_.items()))
     if fala: ok&=transcreve(slug,v)
     print('tudo certo' if ok else 'ha pontos para ver acima');return ok
+def junta(cs,saltos,bracos,conf,pal,tela=50):
+    """le o que cada conferencia escreveu e devolve {cena: [linhas]} e as linhas do video inteiro (''). Corte de camera e mao que segura objeto sao o normal: viram contagem e resumo"""
+    A={c:[] for c in ['',*cs]};menor,corte,toca={},{},{}
+    for l in conf.splitlines():
+        if l.startswith('VER'): s=l[3:].strip();c=s.split(':')[0];A[c if c in A else ''].append('som      '+s[len(c)+2:] if c in A else s)
+    for l in pal: c,s=l.split(': ',1);A[c].append('palavra  '+s)
+    for m in re.finditer(r'(?m)^(\S+)\s+([\d.]+)s\s+(\d+) blocos\s+salto\s+(\d+)(\s+OLHAR)?',saltos):
+        c,x,n=m[1],m[2],int(m[3])
+        if n>=tela: corte[c]=corte.get(c,0)+1
+        elif m[5]: A[c].append(f'salto    {x}s: algo surge, some ou pula ({n} blocos)')
+        else: menor[c]=menor.get(c,0)+1
+    c=''
+    for l in bracos.splitlines():
+        if m:=re.match(r'== (\S+) \(',l): c=m[1];continue
+        m=re.match(r'   (\w+)\s+(.*?)\s+de\s+([\d.]+)s a\s+([\d.]+)s,\s+(\d+) quadros, maior (\S+)',l)
+        if not m: continue
+        q=re.sub(r'\s+',' ',m[2]).replace('?','').strip()
+        if m[1]=='atravessa': toca.setdefault(c,[]).append((float(m[6]),f'{q} {m[3]} a {m[4]}s'))
+        else: A[c].append(f'braco    {m[1]}{" "+q if q else ""} {m[3]} a {m[4]}s (maior {m[6]})')
+    for c in cs:
+        if t:=sorted(toca.get(c,[]),reverse=True): A[c].append(f'contato  {len(t)} no total, os maiores: '+'; '.join(s for _,s in t[:3]))
+        if k:=[f'{d[c]} {n}' for d,n in((menor,'saltos pequenos'),(corte,'trocas da tela inteira')) if c in d]: A[c].append('imagem   '+' e '.join(k)+', em saltos.png')
+    return A
+def revisa(slug,so=()):
+    """previa e todas as conferencias de uma vez, com uma lista so, por cena. Consertar tudo e rodar de novo ANTES de mandar as imagens ao dono"""
+    v=monta(slug,'270x480','1','partes-previa',f'{ROOT}/out/{slug}/previa.mp4',so);t0=time.time();O=f'{ROOT}/out/{slug}';cs=[c for c in tempos(slug)[0] if not so or c in so]
+    py=lambda f,*a: subprocess.run([sys.executable,f'{AQUI}/{f}',*a],capture_output=True,text=True)
+    with ThreadPoolExecutor(4) as ex:   # nenhuma depende da outra
+        F={k:ex.submit(py,*a) for k,a in dict(saltos=('confere_saltos.py',slug,*so),bracos=('confere_bracos.py',slug,*so),confere=('estudio.py','confere',slug,v),imagens=('estudio.py','cenas',slug,*so)).items()};folhas(slug,v);pal=palavras(slug)
+    R={k:f.result() for k,f in F.items()};parou=[k for k,r in R.items() if r.returncode and not(k=='confere' and 'ha pontos para ver' in r.stdout)]   # conferencia que quebrou nao pode passar por "sem defeito"
+    A=junta(tempos(slug)[0],R['saltos'].stdout,R['bracos'].stdout,R['confere'].stdout,[l for l in pal if not so or l.split(':')[0] in so]);T=[]
+    for k in parou: T.append(f'NAO RODOU: {k}\n   '+'\n   '.join((R[k].stderr or R[k].stdout).strip().splitlines()[-4:]))
+    if A['']: T+=['video inteiro',*('   '+s for s in A[''])]
+    for i,c in enumerate(tempos(slug)[0]):
+        if c in cs: T+=[f'{i+1}. {c}'+('' if A[c] else ': nada a olhar'),*('   '+s for s in A[c])]
+    with open(O+'/revisao.txt','w') as f: f.write('\n'.join(T)+''.join(f'\n\n===== {k}\n{r.stdout}{r.stderr}' for k,r in R.items()))
+    n=sum(s.split()[0] in('braco','salto','palavra','som') for c in cs for s in A[c])+len(A['']);print('\n'.join(T)+f'\n{n} pontos para olhar. Conferencias: {time.time()-t0:.0f}s. Em out/{slug}/: revisao.txt (completo), saltos.png, previa-folha*.png e cenas/pagina-*.jpg');return not parou
 URL='https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2'
 def transcreve(slug,v):
     """ouve o video pronto (whisper local, sem servico pago) e compara cada cena com o roteiro"""
@@ -278,6 +317,7 @@ if __name__=='__main__':
     if cmd=='nova': nova(slug)
     elif cmd=='cenas': cenas(slug,r)
     elif cmd=='previa': v=monta(slug,'270x480','1','partes-previa',f'{ROOT}/out/{slug}/previa.mp4',r);folhas(slug,v);palavras(slug)
+    elif cmd=='revisa': sys.exit(0 if revisa(slug,r) else 1)
     elif cmd=='final': confere(slug,monta(slug,'1080x1920','1.5','partes',fim,r))
     elif cmd=='folhas': folhas(slug,vid)
     elif cmd=='planos': planos(slug)

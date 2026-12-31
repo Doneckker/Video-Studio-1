@@ -39,6 +39,24 @@ Aplicar já no próximo vídeo 3D e riscar daqui quando estiver feito.
   **Causas de sempre:** mão feita como peça separada (`luva`, em `truques.py`); `reach` para um ponto longe demais ou com o corpo no caminho; espada nas duas mãos (`grip`) e braços cruzados,
   que empurram o outro braço para dentro da cabeça ou do peito.
 
+- **Vale sempre: objeto não voa nem some.** Pedido no vídeo da roupa do Elden Ring, em que o graveto largado de susto caía na frente de tudo e parecia parado no ar. Tudo que alguém segura fica
+  na mão ou apoiado em alguma coisa, do começo ao fim da cena. Se for largado, a queda termina no chão, à vista, e o objeto continua lá. Trocou de plano sem corte: o objeto tem que estar nos dois.
+  **Conferir:** quadros a cada 0,1 s no momento em que alguém pega, larga ou se assusta, e não só o começo, o meio e o fim. Depois da prévia, rodar
+  `python3 scripts/3d/confere_saltos.py <slug>`: ele compara quadro com quadro e grava `out/<slug>/saltos.png` com o antes e o depois de tudo que surge, some ou pula.
+  No vídeo da roupa, achou sete defeitos que passaram na olhada das imagens (cadeado que nascia na gaveta, calçola que pulava do cabide para a mão, folha de calendário que sumia).
+  **Como resolver:** o objeto vem de algum lugar. Sai da caixa que se abre, de dentro do casaco ou de fora do quadro, já na mão; quem chega ou vai embora do jogo usa `some`.
+
+- **Vale sempre: o fim do vídeo emenda no começo (laço).** Cobrado pelo dono no vídeo dos 23 minutos (31/12/2026), que terminava no relógio da última cena e recomeçava num corte seco. O da roupa do
+  Elden Ring saiu com o mesmo defeito. O Short recomeça sozinho: o último quadro tem que ter a mesma pose, câmera, luz e lugar do primeiro, para ninguém notar onde o vídeo recomeça.
+  **Como fazer:** planejar o laço ao montar a última cena, não depois. O último segundo volta para o plano do gancho, com um motivo dentro da história, usando a mesma função dele com o relógio
+  `tt=u-D`. Se o roteiro pede um final quieto, o final acontece primeiro e a volta ao gancho vem depois da última palavra. Ver "Laço", "Pulo para a câmera no laço" e "Laço com o gancho".
+  **Conferir:** `estudio.py confere` e `revisa` dão `VER` quando a emenda muda mais que 65% de um corte comum (os vídeos com laço ficam em até 55%; sem laço, de 81% para cima). **Nas imagens para aprovação, contar ao dono como o fim volta para o começo.**
+
+- **Vale sempre: quem está em pé pisa num chão que aparece na tela.** Pedido no vídeo dos 23 minutos (31/12/2026), em que a apresentadora flutuava na frente do palco: o pé estava na altura certa
+  (y = 0), mas o `_palco()` termina em z = 5 e ela estava em z = 6,4. Altura certa não basta, o chão tem que chegar até embaixo do pé. Nenhum conferidor pega isso.
+  **No teatro:** quem fica na frente da cortina precisa do `avental_palco()` (`cenas/dark_souls_23_minutos.py`), que estende o palco. `bob` positivo em quem está parado também tira o pé do chão.
+  **Conferir:** em cada plano, olhar os pés e a borda do piso (palco, tablado, calçada, degrau, telhado).
+
 - **Vale sempre: coisa moderna quando a cena pede.** Pedido no vídeo de Sekiro, em que a mídia do jogo parecia um livro numa estante de templo e os jogadores,
   camponeses. Falou de comprar jogo, internet, save, console ou jogador: mostrar a coisa moderna. O medieval fica para o que é do universo do jogo.
   **Já existe:** mídia do jogo (`caixa_jogo`, `disco_jogo` e `fileira`, em `moderno.py`), controle (`objetos.py`), televisão (`sala_tv` em `pecas.py`, `quadro_tv` em `gigantes.py`) e
@@ -59,6 +77,7 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
     python3 scripts/3d/estudio.py nova <slug>                      # cria cenas/<slug>.py com todas as cenas
     python3 scripts/3d/estudio.py cenas <slug>                     # imagens das cenas para o dono aprovar (segundos)
     python3 scripts/3d/estudio.py previa <slug>                    # vídeo em baixa, com som, e folhas de quadros
+    python3 scripts/3d/estudio.py revisa <slug>                    # revisão única: prévia, imagens e todas as conferências, numa lista só
     python3 scripts/3d/estudio.py final <slug>                     # 1080x1920, já conferido
     python3 scripts/3d/estudio.py confere <slug> --fala            # transcreve o vídeo e compara com o roteiro
 
@@ -72,12 +91,15 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
    refaz só ela. As outras são reaproveitadas se os tempos, as falas e o tamanho forem os mesmos (`marcas.json`, na pasta das
    partes); se não forem, são refeitas sozinhas. Quando o motor ou uma peça mudou depois, aparece um AVISO com as cenas antigas.
 6. Escrever `checagem.md`, com a fonte de cada afirmação e o que é interpretação nossa.
-7. **Mostrar as imagens ao dono antes de renderizar.** Pedido dele (29/12/2026), no lugar do "entregar direto o final" de 26/12. Rodar
-   `estudio.py cenas <slug>`: sai uma página a cada 4 cenas, com número, nome, fala e quatro momentos. Primeiro nós olhamos e consertamos
-   os defeitos; só então mandar todas as páginas a ele e esperar o sim. Ele responde pelo número ("a 5 está escura"). Corrigir e mandar só as
+7. **Mostrar as imagens ao dono antes de renderizar.** Pedido dele (29/12/2026), no lugar do "entregar direto o final" de 26/12.
+   **Primeiro a revisão única**, porque ele reclamou da demora no vídeo da roupa, em que os defeitos foram achados e refeitos cena por cena depois do sim:
+   `estudio.py revisa <slug>` faz a prévia e as imagens e roda todas as conferências ao mesmo tempo (saltos, braços, voz, quadros e palavras), em 1min32 num vídeo de 2min17.
+   Ler a lista e olhar as imagens, consertar **tudo de uma vez** e rodar `revisa <slug> cena cena` só com as cenas mexidas. A lista aponta onde olhar, não diz que é
+   defeito: `contato` costuma ser mão segurando objeto. Só então mandar todas as páginas a ele e esperar o sim. Elas saem em `out/<slug>/cenas/`, uma a cada 4 cenas,
+   com número, nome, fala e quatro momentos. Se quase todas as cenas forem novas, avisar logo no começo que vai demorar mais. Ele responde pelo número ("a 5 está escura"). Corrigir e mandar só as
    que mudaram: `estudio.py cenas <slug> cena`. Funciona sem narração: aprovar as imagens antes de gastar créditos da ElevenLabs.
-   Imagem não mostra movimento nem som: depois do sim, conferir isso na prévia, que é nossa, e rodar o `final` uma vez, sozinho, sem build,
-   download ou outro render junto. Se a prévia obrigar a mudar o visual de uma cena aprovada, mostrar a imagem nova antes do `final`.
+   Imagem não mostra movimento nem som: isso já foi conferido na prévia, na revisão única. Depois do sim, rodar o `final` uma vez, sozinho, sem build,
+   download ou outro render junto. Se mesmo assim a prévia obrigar a mudar o visual de uma cena aprovada, mostrar a imagem nova antes do `final`.
 8. Na entrega, dizer quais cenas são novas e quais são reaproveitadas, e citar os fatos que o roteiro simplifica. Defeito que nós vimos se conserta
    antes de entregar, em vez de virar pergunta para ele.
 9. Entregar só o `final` em 1080x1920, sem cópia menor para o celular (pedido do dono: ele trabalha pelo PC). Depois, seguir "No fim de cada vídeo", logo abaixo.
@@ -117,7 +139,7 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 
 | Arquivo | Função |
 | --- | --- |
-| `estudio.py` | Atalhos: rascunho das cenas, imagens para aprovar, prévia, final, folhas de quadros, conferência, catálogo e comparação com o GitHub |
+| `estudio.py` | Atalhos: rascunho das cenas, imagens para aprovar, prévia, revisão única (`revisa`), final, folhas de quadros, conferência, catálogo e comparação com o GitHub |
 | `cenas/<slug>.py` | Tudo que é de um vídeo só: cenas (`SC`), emoções (`EMO`), textos (`titulos`) e som (`EV`, `curvas`, `CORTE`) |
 | `planos/` | Catálogo das cenas prontas de cada vídeo, com fotos, momentos e som (gerado por `estudio.py planos`) |
 | `povo.py` | Figurantes: 14 moradores com roupa, rosto, mãos e ritmo próprios, objetos na mão, corpo virando fera e 8 trajes de aventureiro (`TRAJES`). NPCs com nome: `malenia`, `escultor` e `emma`. Gente do Japão antigo: `vendedor` e `velhinha`. Gente de hoje: `HOJE` (programadores, alunos, balconista, jogador). `cavaleiro` sombrio de coroa, criação nossa, com espada, e `esqueleto` que assusta e dá de ombros |
@@ -128,6 +150,8 @@ esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens de
 | `truques.py` | Peças de pegadinha: a `bota` surrada com vida própria (olha com o cano, acena com a ponta, pula com `pulinho`), a luva solta (`luva`, `luva_em`) e o gesto de chamar (`vem`), a `isca` que brilha, o alçapão (`chao_furado`), `seta` e `placa_m` de madeira com texto, `selo_bota`, `bandeirinha`, `poco_pedra` com `balde`, `braco_nu`, a `armadura` redonda que anda sozinha, `notas` de assobio, `peca_qc` de quebra-cabeça, `machado_p`, `espinhos` e `pedrona` |
 | `japao.py` | Japão medieval na neve: vila com janelas que se apagam uma a uma, templo por fora e por dentro, portão vermelho, ponte, porta de papel, lanternas, budas, barraca e mesinha de chá. Também a tosse com fumacinha, quem senta sobre os joelhos, o braço de madeira, o fio de luz, a bolsa que tosse, a gota, o vidrinho, plaquinhas e balões de conversa |
 | `lugares.py` | Praça de feira, cidade vista de cima, templo na selva, estrada com cidade murada, rua e prédio de hoje, escritório, corredor, porão, palco, loja e mapa de mesa, e os climas deles |
+| `presentes.py` | Do vídeo da roupa de Elden Ring: a `calcola` de bolinha que apita, `embrulho` que abre sozinho, `jaula` que cai do céu, o `golpista` de sobretudo sem rosto (`sem_rosto` serve para qualquer morador), `cracha`, `mochila`, `camarao`, lupa, escudo, capacete, `medidor`, botão de apagar, `calendario_dias`, espantalho, foguete, carrinho, guarda-roupa, guarda de pedra, esteira de revista, `parede_luz`, `etiquetao`, estrada à noite e a `arvore_reino`. Também `toca`, que leva a mão até um ponto, e `assenta`, que põe a bota no chão |
+| `confere_saltos.py` | Procura, na prévia pronta, coisa que surge, some ou pula de um quadro para o outro. Grava `saltos.png` com o antes e o depois. Corte de câmera e luz piscando também aparecem: olhar e decidir |
 | `confere_bracos.py` | Procura braço solto, sem corpo na tela, atravessando alguma coisa, dobrado ao contrário ou que não alcança o ponto. `--foto` marca cada um na imagem. Sombra chapada ele não mede: olhar |
 | `cabelo.py` | Cabelo e barba em mechas, do Donecker e da gente de `povo.py`. Cortes: curto, bagunçado, longo, coque, tranças, juba, rabo e careca. A peça básica é `mecha(m, curva, largura, Tons(cor), sorteio)` |
 | `confere_cabelo.py` | Procura pele aparecendo onde devia ter cabelo, de todos os lados, no Donecker e em cada personagem. Rodar sempre que mexer em cabelo ou criar personagem |
@@ -425,6 +449,16 @@ oficial. O `pai` de `povo.py` é genérico: refazer antes de reaproveitar `caixi
 - **Partícula perto da câmera vira triângulo gigante:** tirar da malha tudo que estiver a menos de 9 passos do olho (`neve_cinza(...,olho=...)`).
 - **Objeto parceiro de cena:** o elevador sai sempre da mesma função (`elev`), até na miniatura e no cartaz, e toca sempre o mesmo `sininho`. A trilha cai a zero em cada toque.
 - **Memória que se apaga:** cada coisa do fundo some em pedaços que o vento leva (`some`), e a cor vai embora junto. Quando não sobra nada, juntar só as malhas que ainda têm triângulos: `join` de lista vazia dá erro.
+- **Mundo embaçado e linha de luz** (vídeo dos 23 minutos, `cenas/dark_souls_23_minutos.py`): `emb` transforma o quadro em blocos e aceita áreas com blocos menores (`nit`), para rosto e texto continuarem
+  legíveis; `varre` passa a linha que deixa tudo nítido. São feitos em `titulos()`, por cima do quadro pronto, então servem também para uma cena reaproveitada com `usa()`.
+- **Relógio com hora escrita:** `crono` tem a plaquinha embaixo do ponteiro, e a legenda passa por cima dela em plano fechado. Com `py=.46` ela sobe para a metade de cima do mostrador.
+- **Montar algo peça por peça:** as peças da chave voavam sozinhas até o lugar. O que resolveu: uma caixa de peças na mesa, a peça presa à palma da mão no caminho e só então encaixada (`s_madrugadas`,
+  com `chave23(so=i)`). Quem monta fica em pé ao lado da peça, não atrás dela, senão o braço não alcança e a cabeça tapa.
+- **Tirar o chapéu:** ele gira preso à mão pela aba, para fora, e desce ao lado do corpo (`ele`, dentro de `s_janela`). Levar em linha reta até o peito atravessa a cabeça.
+- **Dois planos quase iguais seguidos parecem defeito.** Se a câmera e a pessoa mudam só um pouco no corte, a imagem dá um pulinho. Emendar: o segundo plano começa exatamente onde o primeiro termina
+  (câmera, pose, lugar e objeto na mão), ou então mudar bastante o enquadramento. O `confere_saltos.py` acusa.
+- **O piano tem 14,6 s e não se repete.** Pedir um trecho maior em `curvas()` deixa silêncio. Usar em dois trechos, com a trilha voltando baixinho no meio.
+- **Contagem que só diminui:** calendário, prazo e relógio atravessam vários planos. Cada plano começa no número em que o anterior parou.
 
 ## Regras
 
