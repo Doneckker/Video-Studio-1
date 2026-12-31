@@ -1,0 +1,21 @@
+{
+  "slug": "teste-empurrao",
+  "title": "\"Teste: empurrao\"",
+  "tema": "Journey",
+  "pesquisa": "Journey thatgamecompany",
+  "createdAt": "2026-12-31T19:53:04.558Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Você encontra um estranho no deserto. Ele podia te ajudar. E te empurra no abismo!",
+      "script": "[happy] Você encontra um estranho no deserto. Ele podia te ajudar. [dramatic] E te empurra no abismo!",
+      "title": "Empurrou?!",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    }
+  ]
+}
