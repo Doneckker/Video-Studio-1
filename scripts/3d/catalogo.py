@@ -211,4 +211,15 @@ def _est(h,w):   # uma faixa de cada estacao, lado a lado, do tumulo
     return np.hstack(L)
 foto('ss.estacao_s(0..4)',sf.tumulo_a(1.),(0,7,20),(0,6,0),46,'clareira');_k=K[-1].copy();K[-1]=_est(*K[0].shape[:2]);K[-1][:30]=np.where(_k[:30].max(2,keepdims=True)>200,_k[:30],K[-1][:30])
 foto('ss.bifurca() placa()',no(ss.bifurca(),ss.placa(),ss.longe_e(t),ss.longe_d(t)),(.4,8.6,33),(-.2,4.6,-8),50,'clareira',[sf.FRENTE(3,10,16,1.15,20),ss.luz_d(t)],ext=44);foto('ss.sombra_h() redoma()',no(ss.gruta_a(),ss.redoma((0,0,-4),t),*[ss.sombra_h((x,0,2),t,i,9.,(0,7,30)) for i,x in enumerate((-5.5,5.5))]),(0,7,30),(0,5,0),46,'abismo',[(0,8,10,.6,.8,1.2,16)])
+# ---- o gigante que sumiu (video do Shadow of the Colossus): colossos.py. O clima mesa_n, da maquete, vem do arquivo do video
+import colossos as co
+import cenas.shadow_colossus_gigante_sumiu
+v_,_=co.valus(co.v_pe(t),(0,0,-16),-18,1.0,t);foto('co.valus(co.v_pe(t)) planicie(t)',no(co.planicie(t),v_),(3,9,36),(0,19,-16),58,'planicie_',ext=60,cen=(0,14,-16))
+a_,Ic=co.agro(c_pe(t),(0,0,0),50,t);foto('co.agro(c_pe(t))',no(chao(),a_),(0,7,26),(0,5.4,0),42,'dia',SOL)
+foto('co.arena(t)',co.arena(t),(2.5,19,co.RA+17),(0,6.5,-4),54,'arena_dia',ext=50,cen=(0,4,co.RA-8))
+foto('co.mapa(nx=8) (os X)',no(CM,put(co.mapa(1.,8,sx=1.25),(0,1.2,0),R=rot('x',-74))),(0,9,5.5),(0,1.0,0),40,'sala',LP)
+foto('co.cacador(i,acao) cacador_cavalo(i)',no(co.planicie(t),co.cacador(0,'procura',(-6,0,2),20,t),co.cacador(5,'risca',(0,0,4),0,t),co.cacador_cavalo(1,(7,0,-3),-34,t,2.)),(1,7,30),(0,5,0),44,'manha_',ext=36,cen=(0,4,0))
+e_=V(0,13,41);foto('co.aranha verme fenix (luz)',no(co.arena(t,gno=False),co.aranha(e_,(-11,0,2),25,.34,t,w=.2,k=1.),co.verme(e_,(1,0,-14),0,.36,t,w=.2,k=1.,sai=1.),co.fenix(e_,(11,7,0),-30,.30,t,w=.2,k=1.,asa=1.)),e_,(0,10,-6),60,'arena_noite',ext=60,cen=(0,8,0))
+foto('co.represa() mar_n(t)',no(co.mar_n(t),put(co.represa(),(-34,0,-250),8)),(2.6,9.9,0),(-9,30,-90),58,'mar_nevoa',ext=150,cen=(-34,50,-240))
+foto('co.maquete(f,t)',co.maquete(1.,t),(-250,300,640),(12,92,-60),43,'mesa_n',[(40,420,60,1.05,.78,.50,560)],ext=380,cen=(0,0,-40))
 n=8;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalogo.png'),np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1],[cv2.IMWRITE_PNG_COMPRESSION,9])   # um terco menor, sem perda; demora uns 40 s a mais

@@ -32,6 +32,7 @@ memória. Numa máquina de 4 núcleos, o vídeo do Patches (também 2min22) levo
 guardado não pesa: abrir as cenas de todos os vídeos soma uns 2 segundos no render inteiro.
 Com o motor na placa (RTX 3070 e o mesmo PC de 8 núcleos), o vídeo do Gundyr (2min25) levou 49 s na prévia e 4min09 no final, em 30/12/2026.
 O do Journey (2min23) levou 40 s na prévia e 4min28 no final, em 31/12/2026.
+O do Shadow of the Colossus (2min16) levou 5min53 no final, em 01/01/2027.
 Se o `npm run test:3d` der erro dizendo que `don` ou `povo` veio de outra pasta, rodar cada arquivo de `tests/` separado: os testes das capas carregam o código de `Video-Studio-roupa`, e os dois não cabem no mesmo processo.
 Sem áudio, pule o `align.py`: o vídeo sai com tempos estimados e a boca parada.
 O `align.py` funciona sem internet nem créditos. Ele grava `productions/<slug>/video3d.json`, separado do `video.json`
