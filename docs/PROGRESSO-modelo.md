@@ -1,7 +1,7 @@
 # Progresso: <slug>
 
 - Pasta e branch: <caminho completo da pasta> · <branch>
-- Etapa: <1 roteiro | 2 cenas | 3 final> · <terminada ou em que ponto parou>
+- Etapa: <1 roteiro | 2 cenas | 3 correções | 4 final> · <terminada ou em que ponto parou>
 - Salvo no GitHub: <sim ou não>
 
 ## Pronto (não refazer)
