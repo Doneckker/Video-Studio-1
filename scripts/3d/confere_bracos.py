@@ -49,6 +49,7 @@ def instala():
         def f(*a,**k): limpa();q,I_=f0(*a,**k);b=novo(nome);p=np.array([PART.get('spine' if j=='manto' else j,CAPA) for j in I_['juntas']]);dobra(I_['W'],nome);return (q[0],q[1],np.array(q[2],float)+(b+p)*U),I_
         troca(f0,f)
     for nome in('trapaceiro','patches'): pronto(nome)
+    if 'sif' in sys.modules: pronto('artorias',sys.modules['sif'])
     for m in list(sys.modules.values()):   # personagem com corpo proprio feito dentro das cenas de um video
         for nome in('guerreiro','viajante','catarina'):
             if ('/3d/cenas/' in (getattr(m,'__file__',None) or '') or m.__name__==nome) and getattr(vars(m).get(nome),'__module__','')==m.__name__: pronto(nome,m)

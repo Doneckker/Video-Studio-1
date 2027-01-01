@@ -1,0 +1,220 @@
+{
+  "slug": "dark-souls-sif",
+  "title": "\"Dark Souls: o lobo que te reconhece\"",
+  "tema": "Dark Souls",
+  "pesquisa": "Dark Souls Sif Artorias alternate cutscene",
+  "createdAt": "2027-01-01T05:02:49.173Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Ele não consegue mais nem ficar em pé! E mesmo assim, não me deixa passar.",
+      "script": "[dramatic] Ele não consegue mais nem ficar em pé! [sad] E mesmo assim, não me deixa passar.",
+      "title": "Não passa",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Esse lobo guarda um túmulo, e eu preciso do anel que tá com ele. Só que, antes da luta, aconteceu uma coisa que não sai da minha cabeça.",
+      "script": "[serious] Esse lobo guarda um túmulo, e eu preciso do anel que tá com ele. [curious] Só que, antes da luta, aconteceu uma coisa que não sai da minha cabeça.",
+      "title": "O túmulo",
+      "pose": "avanco-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "Ele me derrubou, chegou o focinho bem perto... e me cheirou. Aí a cara dele mudou. Ele me conhecia.",
+      "script": "[fearful] Ele me derrubou, chegou o focinho bem perto... e me cheirou. [sad] Aí a cara dele mudou. Ele me conhecia.",
+      "title": "O cheiro",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "Ele uivou pra lua, pegou a espada, e veio pra cima do mesmo jeito. Por que alguém que lembra de mim ia querer me matar?",
+      "script": "[serious] Ele uivou pra lua, pegou a espada, e veio pra cima do mesmo jeito. [curious] Por que alguém que lembra de mim ia querer me matar?",
+      "title": "Lembra de mim",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "O nome dele é Sif, do primeiro Dark Souls. E o túmulo é do dono dele, o Artorias. Um cavaleiro que virou lenda, porque entrou na escuridão e venceu!",
+      "script": "[confident] O nome dele é Sif, do primeiro Dark Souls. E o túmulo é do dono dele, o Artorias. [excited] Um cavaleiro que virou lenda, porque entrou na escuridão e venceu!",
+      "title": "A lenda",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Sif",
+        "Dark Souls",
+        "Artorias"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "Aí o jogo me puxou pro passado, centenas de anos antes. E eu encontrei o Artorias vivo. De braço quebrado, tomado pela escuridão, atacando quem chegasse perto. A lenda tava errada. Ele perdeu.",
+      "script": "[curious] Aí o jogo me puxou pro passado, centenas de anos antes. E eu encontrei o Artorias vivo. [fearful] De braço quebrado, tomado pela escuridão, atacando quem chegasse perto. [sad] A lenda tava errada. Ele perdeu.",
+      "title": "Centenas de anos antes",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Artorias"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "Não tinha mais como salvar ele. Eu lutei, e venci. Foi a vitória mais triste que eu já tive.",
+      "script": "[serious] Não tinha mais como salvar ele. Eu lutei, e venci. [sad] Foi a vitória mais triste que eu já tive.",
+      "title": "Eu venci",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "Continuei descendo, até achar uma parede que não era parede. Atrás dela, um monte de sombras cercando uma luz. E dentro da luz... um filhote!",
+      "script": "[curious] Continuei descendo, até achar uma parede que não era parede. Atrás dela, um monte de sombras cercando uma luz. E dentro da luz... [happy] um filhote!",
+      "title": "A parede falsa",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Continuei",
+        "Atrás"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "Aquela luz vinha de um escudo. O escudo do Artorias. Na pior hora da vida dele, ele largou a única proteção que tinha, e deixou com o filhote.",
+      "script": "[serious] Aquela luz vinha de um escudo. O escudo do Artorias. [sad] Na pior hora da vida dele, ele largou a única proteção que tinha, e deixou com o filhote.",
+      "title": "O escudo",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Artorias"
+      ],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "Eu acabei com as sombras, e o pequeno escapou! E quando eu encarei o monstro lá do fundo, adivinha quem voltou pra lutar do meu lado?",
+      "script": "[excited] Eu acabei com as sombras, e o pequeno escapou! [happy] E quando eu encarei o monstro lá do fundo, adivinha quem voltou pra lutar do meu lado?",
+      "title": "Do meu lado",
+      "pose": "posicao-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "A gente venceu. E quem levou a fama foi o Artorias. Por mim, tudo bem.",
+      "script": "[confident] A gente venceu. [amused] E quem levou a fama foi o Artorias. [serious] Por mim, tudo bem.",
+      "title": "Quem levou a fama",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Artorias"
+      ],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "Os séculos passaram. O filhote virou um gigante, e continuou ali, do lado daquele túmulo. Até que chegou alguém pra levar o anel. Era eu.",
+      "script": "[serious] Os séculos passaram. O filhote virou um gigante, e continuou ali, do lado daquele túmulo. [sad] Até que chegou alguém pra levar o anel. Era eu.",
+      "title": "Ele ficou",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Até"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "E sabe pra que serve esse anel? Pra entrar na escuridão. A mesma que acabou com o dono dele. O jogo nunca explica por que ele luta. Mas muita gente acha que ele tava tentando me proteger. Ele já tinha perdido um amigo lá dentro. Não ia perder outro.",
+      "script": "[curious] E sabe pra que serve esse anel? Pra entrar na escuridão. A mesma que acabou com o dono dele. [serious] O jogo nunca explica por que ele luta. Mas muita gente acha que ele tava tentando me proteger. [sad] Ele já tinha perdido um amigo lá dentro. Não ia perder outro.",
+      "title": "O anel",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Pra"
+      ],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "E não dá pra poupar ele. Sem o anel, o jogo não anda. Então ele manca, cai, levanta, e volta pra minha frente.",
+      "script": "[serious] E não dá pra poupar ele. Sem o anel, o jogo não anda. [sad] Então ele manca, cai, levanta, e volta pra minha frente.",
+      "title": "Não dá pra poupar",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Sem"
+      ],
+      "media": []
+    },
+    {
+      "id": "c15",
+      "layout": "host",
+      "text": "Agora, o detalhe. Ele só te reconhece se você salvar o filhote antes. Se não salvar, você é só um estranho, e a luta dói bem menos.",
+      "script": "[curious] Agora, o detalhe. Ele só te reconhece se você salvar o filhote antes. Se não salvar, você é só um estranho, e a luta dói bem menos.",
+      "title": "Dava pra doer menos",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c16",
+      "layout": "host",
+      "text": "Eu comecei o jogo de novo. E, antes de chegar no túmulo, fui buscar o filhote. Vai doer mais, eu sei. Mas ele não vai morrer achando que eu era só mais um ladrão.",
+      "script": "[confident] Eu comecei o jogo de novo. E, antes de chegar no túmulo, fui buscar o filhote. [sad] Vai doer mais, eu sei. Mas ele não vai morrer achando que eu era só mais um ladrão.",
+      "title": "Eu fui buscar ele",
+      "pose": "espada-sobre-ombro",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    }
+  ]
+}

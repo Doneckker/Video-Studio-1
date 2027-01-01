@@ -185,3 +185,8 @@ Lição nova entra na parte certa, em até três linhas.
 - **Armadura clara perto de fogo estoura.** Com o personagem claro a 1 ou 2 metros da chama, baixar a cor da luz até os gomos e rebites voltarem a aparecer.
 - **Quem cai visto de baixo:** inclinar o corpo todo uns 60 graus para a câmera (`root`), quase sem mexer na cabeça. Virando só a cabeça para trás, aparece a nuca.
 - **Quem para de andar:** passar de `walk` para a pose parada com `pm` em 0,4 s. Trocar de uma vez dá um tranco que o `revisa` acusa como salto.
+- **Capa furada na gola:** de costas e sem a espada nas costas, a `stance` comum deixa o corpo aparecer perto da gola do Donecker. Inclinar o tronco sem torcer, `spine=(14,0,0)`, e compensar na cabeça.
+- **Dois cortes seguidos com o mesmo enquadramento parecem pulo**, mesmo com a ação diferente. Trocar o lado da câmera, ou começar a cena no quadro exato em que a anterior acabou (`decisao` começa onde `tanto-faz` termina).
+- **Personagem que entra em plano parado** começa fora do quadro e anda até o lugar. Ligar o boneco já dentro do quadro faz ele surgir do nada.
+- **Espada na boca passando por cima de alguém:** medir a distância da lâmina quadro a quadro e erguer o pescoço, em vez de confiar na folha de imagens.
+- **Ver um lugar por dentro de um aro** (`buraco`): a câmera de dentro acompanha a distância da de fora; sem isso, quem está lá cresce demais e é cortado pela borda.
