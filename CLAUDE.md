@@ -9,25 +9,22 @@ Gastar menos sem baixar a qualidade: nenhuma conferência é pulada por economia
 
 - **O dono manda o roteiro e o áudio em uma mensagem, e o vídeo sai nessa mesma conversa.** Não pedir que ele abra outra nem parar para perguntar o que dá para
   decidir. A única parada é o sim nas imagens das cenas. O roteiro e a narração chegam prontos: não reescrever nem gerar voz.
-- **A conversa principal só coordena, para ficar curta,** porque cada passo relê tudo o que veio antes. O trabalho pesado vai para assistentes, um de cada vez
-  (eles mexem no mesmo arquivo), cada um começando do zero:
-  1. salvar roteiro e áudio, alinhar, gancho, personagens novos e primeira metade das cenas;
-  2. o resto das cenas, `revisa` e os consertos, até as páginas de imagens ficarem prontas (com até 8 cenas novas, 1 e 2 viram um só);
-  3. depois da resposta do dono: as correções pedidas e as imagens do que mudou;
-  4. com tudo aprovado: `final`, `confere` e arquivo do código. Este pode usar um modelo mais barato (`sonnet`).
-- **Passagem entre eles:** cada assistente lê o `CLAUDE.md` e `productions/<slug>/PROGRESSO.md` (modelo em `docs/PROGRESSO-modelo.md`, até 40 linhas), faz só a parte dele,
-  confere, atualiza esse arquivo e responde em até 15 linhas: o que fez, o que falta e o caminho dos arquivos. Nada de código na resposta.
-- **A principal não faz de novo:** não abre o código das cenas nem reolha todas as imagens. Confere se os arquivos existem e se o `revisa` não deixou defeito,
-  olha as páginas uma vez e manda ao dono. Sem assistentes disponíveis, seguir as mesmas partes na própria conversa.
+- **Sem assistentes para fazer cenas.** Testado em 01/01/2027: três assistentes gastaram cerca de 2,6 vezes o vídeo do cavaleiro-cebola, com 293 passos e 201 imagens
+  (contra 115 e 54). Cada um relê os guias e o código do anterior. A própria conversa faz tudo, do áudio ao final.
+- **Cada passo relê a conversa inteira: fazer mais em cada passo.** Escrever de três a cinco cenas de uma vez, desenhar todas e olhar juntas. Meta: até 120 passos por vídeo.
+- **Meta de imagens: até 60 por vídeo.** Juntar em uma folha os momentos de várias cenas; primeiro ler a lista do `revisa`, depois olhar só o que ela aponta e as páginas.
+  Abrir sozinha só a imagem com defeito que a folha não deixa entender. Passou da meta: terminar as conferências e contar ao dono, na entrega, o que causou.
+- **Até dois personagens ou criaturas feitos do zero por vídeo.** O roteiro pede mais? Antes de modelar, dizer ao dono quais e sugerir o que pode vir do catálogo
+  ou aparecer em silhueta. Ele decide.
+- **Anotar o andamento** em `productions/<slug>/PROGRESSO.md` (modelo em `docs/PROGRESSO-modelo.md`) depois das cenas e depois do final, para poder continuar se a conversa parar.
 - **Conversa que começa com "continue o vídeo":** ler o `PROGRESSO.md` primeiro e não refazer o que está marcado como pronto.
 - **Buscar antes de abrir:** `python3 scripts/3d/busca.py palavra` acha cenas prontas, funções e lições. Não abrir inteiros `planos/README.md`,
   `guia/pecas.md`, `pecas.py`, `video3d.json` nem as cenas de outros vídeos: usar `--codigo nome` ou ler só as linhas indicadas.
 - **Não reler** arquivo que já está na conversa e não mudou. Editar só o trecho que muda, sem reescrever o arquivo.
 - **Consertar em lote:** juntar todos os defeitos do `revisa`, corrigir de uma vez e rodar só as cenas mexidas.
-- **Imagens:** olhar as páginas de `cenas` e as folhas da prévia; abrir em tamanho grande o começo, o meio e o fim de cada cena uma vez e, depois do
-  conserto, só as cenas que mudaram.
+- **Depois do conserto,** olhar só as cenas que mudaram. Começo, meio e fim de cada cena continuam sendo conferidos uma vez em tamanho que dê para ver mãos e pés.
 - **Comandos longos:** mandar a saída para um arquivo e mostrar só os erros e as últimas 30 linhas.
-- **Outros assistentes:** só para checar fatos ou quando o dono pedir. Nunca dois fazendo cenas ao mesmo tempo.
+- **Assistentes (subagentes):** só para checar fatos ou quando o dono pedir.
 
 ## Formato: 3D ou 2D
 
