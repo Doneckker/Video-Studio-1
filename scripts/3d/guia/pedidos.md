@@ -4,6 +4,10 @@ Ler inteiro antes de montar as cenas (etapa 2). Pedido novo entra aqui na mesma 
 
 Aplicar já no próximo vídeo 3D e riscar daqui quando estiver feito.
 
+- **Palavra partida na troca de cena.** Ouvido pelo dono no vídeo do cavaleiro-cebola (31/12/2026): "pedir" saiu "pe", silêncio, e o "dir" na cena seguinte. O `align.py` agora avisa quando a divisa cai
+  em cima da voz (`AVISO: a voz ainda soa na divisa`). **Conferir:** rodar o `align.py` e não seguir com aviso sem ter olhado; o conserto é a `AMARRA`, no mesmo arquivo.
+- **Para aprovar as cenas, bastam as imagens.** O dono só quer a prévia em vídeo se ela não gastar muito (31/12/2026). Ela já sai pronta do `revisa`: pode ir junto, mas sem render nem leitura
+  a mais por causa dela.
 - **Sentado, o pé encosta no chão, não entra nele.** Visto pelo dono na `motivo` do Gundyr (30/12/2026). Resolvido no vídeo do cavaleiro-cebola: usar `no_banco(t,altura,o,yaw)` (tronco ou degrau)
   ou `no_piso(t,o,yaw)` (no chão), em `cenas/dark_souls_cebola.py`, que dobram o joelho até a sola tocar em y = 0. A `sitp` e a `SIT`, de `pecas.py`, continuam furando o chão: não usar em cena nova.
 

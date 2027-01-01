@@ -32,7 +32,7 @@ skip=lambda i,j:sum(1.4 if re.search(r'[.!?…]$',w) else .35 if re.search(r'[,:
 K=len(G);best=np.full((K,N+1),1e9);bk=np.zeros((K,N+1,2),int);best[0,0]=0
 # trecho de fala entre as pausas g0 e g = palavras i ate j (22 no maximo). Coluna: j; linha: i=j-22 ... j-1. As contas que nao dependem das pausas sao feitas uma vez so
 # AMARRA: quando o ouvido (ou o desenho do som) mostra que a cena termina em outra pausa: {'slug':{'cena':segundo no audio original em que a ultima palavra dela acaba}}
-AMARRA={'elden-ring-roupa':{'etiqueta':112.32}};PRESA={min(range(1,K),key=lambda g:abs(G[g][0]-v)):max(j for j in range(N) if sc[j]==cs.index(c))+1 for c,v in AMARRA.get(slug,{}).items()}
+AMARRA={'dark-souls-cebola':{'fogueira':61.04},'elden-ring-roupa':{'etiqueta':112.32}};PRESA={min(range(1,K),key=lambda g:abs(G[g][0]-v)):max(j for j in range(N) if sc[j]==cs.index(c))+1 for c,v in AMARRA.get(slug,{}).items()}
 J=np.arange(N+1);Is=J-np.arange(22,0,-1)[:,None];fora=Is<0;Is=np.maximum(Is,0);est=(cum[J]-cum[Is])/rate;pula=np.array([[0 if f else skip(i,j) for j,(i,f) in enumerate(zip(*l))] for l in zip(Is,fora)],float)
 for g in range(1,K):
     fim=np.array([0]+[0 if j==N else pen(W[j-1],G[g][1]-G[g][0]) for j in range(1,N+1)],float)
@@ -61,6 +61,9 @@ EX={**{'dark-souls-cebola/'+k:v for k,v in {'portao-dois':.55,'quatro-vezes':.50
  'chute':.35,'receita':.55,'nome-dele':.45,'robo-medroso':.45,'duas-setas':.50,'confiavel':.45,'carimbo':.60,'aranha':.80,'armadura-roubada':.55,'bandeira':.90,'sem-carimbo':.60,'sombra-de-capuz':.75,'sem-memoria':.40,'ultimo-chute':1.5,'na-beira':.90,'perdoou':1.35,
  'sem-maos':.85,'touca':.45,'ondas':.55,'pedra':.80,'circo':.75,'treino':.50,'atrapalha':.70,'atraso':.60,'fake':.55,'cortina':.45,'zerou':.75,'gaveta':.50,'vitrine':.80,'primeira-vez':.60,'forca':1.25};INI={'portao-dois':.22,'empurrao':.22,'linha-de-luz':.22,'jaula':.12,'espada-no-peito':.22,'sem-maos':.22,'bota':.22,'porco':.22,'fio':.22,'colar':.22,'pote':.22,'musica':.22,'lixeira':.22,'lenha':.22,'monstro':.22,'raposa':.22};starts=[0]   # INI: silencio antes da primeira palavra
 for k in range(1,len(cs)): f=sc.index(k);starts.append(max((ws[f-1][2]+ws[f][1])/2,ws[f][1]-.16))
+for k in range(1,len(cs)):   # a divisa das cenas tem que cair no silencio: com som, uma palavra foi partida no meio
+    i=int(starts[k]*SR);l=20*np.log10(np.sqrt((x[max(0,i-SR//50):i+SR//50]**2).mean())+1e-6)
+    if l>-65: print(f'AVISO: a voz ainda soa na divisa {cs[k-1]} -> {cs[k]} ({starts[k]:.2f}s do audio original, {l:.0f} dB). Ouvir; se a palavra "{ws[sc.index(k)-1][0]}" saiu partida, por em AMARRA o segundo em que ela acaba')
 ini=INI.get(cs[0],0);out=[np.zeros(int(ini*SR),np.float32)];sh=ini;scenes=[];tot=len(x)/SR
 for k,c in enumerate(cs):
     a=starts[k];b=starts[k+1] if k+1<len(cs) else tot;out.append(x[int(a*SR):int(b*SR)]);

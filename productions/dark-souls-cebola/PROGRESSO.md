@@ -1,7 +1,7 @@
 # Progresso: dark-souls-cebola
 
 - Pasta e branch: `productions/dark-souls-cebola` · `claude/compassionate-euler-sua24j` (contém tudo da `claude/dark-souls-cebola`, que tem pull request aberto e ainda não juntado)
-- Etapa: 2 cenas · montadas e revisadas em 31/12/2026, **esperando o dono aprovar as imagens**
+- Etapa: 2 cenas · terminada em 31/12/2026, **com as imagens das 16 cenas aprovadas pelo dono**
 - Salvo no GitHub: sim, na branch acima
 
 ## Pronto (não refazer)
@@ -11,12 +11,12 @@
 
 ## Falta
 
-1. Sim do dono nas imagens (ele responde pelo número). Imagens: `python3 scripts/3d/estudio.py cenas dark-souls-cebola`.
-2. Etapa 3: `final` e `confere`, seguindo `scripts/3d/guia/entrega.md`. Antes, `align.py` se o `narracao.wav` não existir (ele não vai para o GitHub).
-3. Guardar o código: `estudio.py planos dark-souls-cebola` e o resto de "No fim de cada vídeo".
+1. Etapa 3: `final` e `confere`, seguindo `scripts/3d/guia/entrega.md`. Antes, `align.py` se o `narracao.wav` não existir (ele não vai para o GitHub).
+2. Guardar o código: `estudio.py planos dark-souls-cebola` e o resto de "No fim de cada vídeo".
 
 ## Decisões e pedidos do dono neste vídeo
 
+- Aprovou as 16 cenas. Só apontou um corte na voz no fim da 8: "pedir" saía partido. Corrigido no `align.py` (`AMARRA`).
 - Mandou a voz pronta. Não gerar nada na ElevenLabs.
 - Liberou no ambiente três sites de Dark Souls, para ver as imagens do original.
 
