@@ -174,6 +174,13 @@ def sopro():     # ele sopra a poeira
     d=1.1;return fil(ru(d),500,3400)*env(d,(0,0),(.10,1),(.42,.75),(.62,.12),(1.1,0))*(1+.25*fil(ru(d),None,20)*14)+.35*fil(ru(d),3000,9000)*env(d,(0,0),(.08,1),(.5,.4),(1.1,0))
 def tique():     # relogio de parede
     L=[(i*.25,(np.sin(2*np.pi*(1500 if i%2 else 1900)*T(.05))*np.exp(-T(.05)*120)+fil(ru(.05),1800,7000)*np.exp(-T(.05)*260))*(1 if i%2 else .75)) for i in range(17)];return eco(soma(4.4,*L),.5,.14,6000)
+def uivo():      # o lobo gigante chama a lua: sobe, segura e desce
+    d=4.4;t=T(d);f=np.interp(t,(0,.30,.75,2.2,3.0,3.7),(196,300,408,417,372,250))*(1+.008*np.sin(2*np.pi*4.6*t)*np.clip(t-.8,0,1));p=2*np.pi*np.cumsum(f)/R;e_=env(d,(0,0),(.18,.55),(.75,1),(2.3,.85),(3.7,0),(4.4,0))
+    return fil(eco((np.sin(p)+.55*np.sin(2*p)+.24*np.sin(3*p)+.10*np.sin(4*p)+.10*fil(ru(d),350,2200))*e_,3.4,.62,2600),90,4800)
+def ganido():    # o filhote: dois chorinhos finos
+    L=[]
+    for a,f0,f1,f2,d in((0,760,1020,820,.20),(.27,820,1130,700,.30)): t=T(d);p=2*np.pi*np.cumsum(np.interp(t/d,(0,.35,1),(f0,f1,f2)))/R;L.append((a,(np.sin(p)+.35*np.sin(2*p)+.12*np.sin(3*p))*np.sin(np.pi*np.clip(t/d,0,1))**.7))
+    return eco(soma(.75,*L),.7,.22,5200)
 def grilos():    # silencio constrangedor
     d=2.;t=T(d);x=np.zeros(len(t))
     for a in(.05,.62,1.2): x+=np.sin(2*np.pi*4300*t)*np.clip(np.sin(2*np.pi*31*(t-a)),0,1)**2*((t>a)&(t<a+.34))
@@ -400,7 +407,7 @@ def porta_ri():  # a porta ri de quem falhou: tres rangidos graves de madeira ve
 def grava(nome,x,pico=.7):
     x=x/np.abs(x).max()*pico;n=int(.008*R);x[-n:]*=np.linspace(1,0,n);os.makedirs(os.path.dirname(nome),exist_ok=True);w=wave.open(nome,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
 if __name__=='__main__':
-    novos=(rangido,elevador,elevador_meio,lava_ronca,tchibum,anos80,arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira,lata,lata_treme,carimbo,moedas,moeda_cai,batida,blocos,sopro,tique,grilos,sineta,pilha,lamento,lamento_curto,lamento_alegre,fanfarra,galope,casco_manco,relincho,bufada,colosso_geme,passo_gigante,tomba,baleia,flecha,golpe_luz,confete_,fumaca_,chave,cadeados,luz_desce,pedra_cai,barro,corte_luz,corte_luz2,petalas_,pe_descalco,risca,risca_muitos,riscos_volta,ricochete,tema_pote,tema_terno,plim,carrega,confete_murcho,assobio,corvo,pagina,papelada,cofre,tema_colar,tosse,tosse_abafada,fio_puxa,taiko,koto,koto_curto,koto_triste,koto_cha,ronco,ronquinho,mastiga,racao_cai,bip,bip_erro,teclado,moto_anda,moto_passa,tombo_longe,capacete_rola,sininho,bota_pisa,porta_ri);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
+    novos=(uivo,ganido,rangido,elevador,elevador_meio,lava_ronca,tchibum,anos80,arromba,toc,turba,rosnado,arranha,vidro,catraca,arrasta,sino_longe,musica,musica_fim,ossos,chuva_ossos,monta,raposinha,duvida,onda,contagio,cura,sai_do_jogo,desliga,liga,corrida,feira,lata,lata_treme,carimbo,moedas,moeda_cai,batida,blocos,sopro,tique,grilos,sineta,pilha,lamento,lamento_curto,lamento_alegre,fanfarra,galope,casco_manco,relincho,bufada,colosso_geme,passo_gigante,tomba,baleia,flecha,golpe_luz,confete_,fumaca_,chave,cadeados,luz_desce,pedra_cai,barro,corte_luz,corte_luz2,petalas_,pe_descalco,risca,risca_muitos,riscos_volta,ricochete,tema_pote,tema_terno,plim,carrega,confete_murcho,assobio,corvo,pagina,papelada,cofre,tema_colar,tosse,tosse_abafada,fio_puxa,taiko,koto,koto_curto,koto_triste,koto_cha,ronco,ronquinho,mastiga,racao_cai,bip,bip_erro,teclado,moto_anda,moto_passa,tombo_longe,capacete_rola,sininho,bota_pisa,porta_ri);todos=(sobe,explode,apaga,ruir,corrente,racha,porta,coroa,queda,vento,olho,coracao)+novos
     so=sys.argv[1:]   # nomes: refaz so esses efeitos
     for f in todos:
         if not so or f.__name__ in so: rng=np.random.default_rng(7 if not so else 11);grava(f'{AUD}sfx/3d/{f.__name__}.wav',f())

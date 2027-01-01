@@ -197,4 +197,18 @@ foto('no_banco(t,h) no_piso(t)',no(CM,put(slab((-3,.95,-.5),(4,1.9,2.2),'#6a5138
 foto('ct.elmo_c() escudo_c() espadona()',no(CM,put(ct.elmo_c(),(-3.0,.3,0),20),put(ct.escudo_c(),(1.0,2.4,0),-14),put(ct.espadona(),(4.0,5.4,0),0,1.0,R=rot('x',180))),(0,6,26),(.3,3.4,0),42,'tarde',LP)
 foto('ct.papel_plano(1) carta()',no(CM,put(ct.papel_plano(1.,1.6),(-1.9,3.4,0)),put(ct.carta(1.8),(2.3,3.2,0))),(0,4.4,16),(.2,3.2,0),42,'tarde',LP)
 foto('ce.comedor() ce.prata()',no(CM,ce.comedor((-3.2,0,0),(.1,1,.5),t),ce.prata(idle(t),(3,0,-1),-12,t)[0]),(0,8,32),(0,5.0,0),42,'tarde',LP)
+# ---- o lobo que te reconhece (video do Dark Souls)
+import sif as sf
+from cenas import dark_souls_sif as ss
+LU=[sf.FRENTE(4,11,16,1.3,24)]
+foto('sif(espada=1)',no(sf.clareira(),sf.lua_c(),sf.sif(sf.l_guarda(t),(0,0,0),14,t,1.,espada=1.)[0]),(3,7,34),(0,8,0),46,'clareira',LU,ext=40);foto('filhote() reconhece(p,1)',no(CM,sf.filhote(sf.reconhece(sf.l_senta(t),1.),(-2.6,0,0),20,t,.45)[0],sf.filhote(sf.l_cheira(t),(2.6,0,0),-40,t,.45)[0]),(0,5,20),(0,2.8,0),42,'tarde',LP)
+foto('l_uiva l_deita l_cai',no(CM,sf.sif(sf.l_uiva(t),(-6.4,0,-2),60,t,.6)[0],sf.sif(sf.l_deita(t),(1.2,0,-1),-50,t,.6)[0],sf.sif(sf.l_cai(1.,t),(6.6,0,-3),-40,t,.6)[0]),(0,9,32),(0,4.0,0),42,'tarde',LP);foto('artorias() escuridao()',*(lambda a:(no(CM,a[0],sf.escuridao(a[1],t)),(3,8,34),(0,8,0),44,'oolacile',LP))(sf.artorias(sf.art_pe(t),(0,0,0),10,t)))
+foto('sf.espadona() escudo_a(luz) anel_a()',no(CM,put(sf.espadona(),(-3.6,7.4,0),0,.8,rot('x',180)),put(sf.escudo_a(1.),(.6,1.4,0),-10,.8),put(sf.anel_a(.5),(4.6,2.6,1),30,2.2)),(0,6,26),(0,4.4,0),42,'sala',LP);foto('sf.tumulo_a(musgo)',no(CM,sf.tumulo_a(1.)),(3,7,28),(0,5.6,0),44,'tarde',LP)
+foto('ss.vitral() bardo()',no(ss.vitral(1.,1.,1.,t),ss.bardo(t,(-4.5,ss.FL,7.5),40)),(.5,4.6,36),(0,6.9,0),47,'vidro',[(0,5,19,1.05,.78,.50,14)]);foto('ss.manus()',no(ss.gruta_m(),ss.manus((0,0,-16),t)),(0,9,36),(0,12.5,-16),50,'abismo',[(0,10,9,.62,.72,1.,18)])
+def _est(h,w):   # uma faixa de cada estacao, lado a lado, do tumulo
+    L=[];f=w//5
+    for i in range(5): q=cv2.resize(np.asarray(ss.estacao_s(i,.6,t))[:,:,:3],(w,h));x=int(w*(.24+.02*i));L.append(q[:,x:x+f])
+    return np.hstack(L)
+foto('ss.estacao_s(0..4)',sf.tumulo_a(1.),(0,7,20),(0,6,0),46,'clareira');_k=K[-1].copy();K[-1]=_est(*K[0].shape[:2]);K[-1][:30]=np.where(_k[:30].max(2,keepdims=True)>200,_k[:30],K[-1][:30])
+foto('ss.bifurca() placa()',no(ss.bifurca(),ss.placa(),ss.longe_e(t),ss.longe_d(t)),(.4,8.6,33),(-.2,4.6,-8),50,'clareira',[sf.FRENTE(3,10,16,1.15,20),ss.luz_d(t)],ext=44);foto('ss.sombra_h() redoma()',no(ss.gruta_a(),ss.redoma((0,0,-4),t),*[ss.sombra_h((x,0,2),t,i,9.,(0,7,30)) for i,x in enumerate((-5.5,5.5))]),(0,7,30),(0,5,0),46,'abismo',[(0,8,10,.6,.8,1.2,16)])
 n=8;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalogo.png'),np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1],[cv2.IMWRITE_PNG_COMPRESSION,9])   # um terco menor, sem perda; demora uns 40 s a mais
