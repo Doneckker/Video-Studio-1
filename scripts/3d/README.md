@@ -10,7 +10,7 @@ O modelo é código: não depende de Blender nem de arquivo externo. Veja `model
 | --- | --- | --- |
 | 1. Roteiro | `docs/ROTEIRO.md` | os guias do 3D |
 | 2. Cenas | este arquivo, os itens 1 a 7 de [`guia/entrega.md`](guia/entrega.md), [`guia/pedidos.md`](guia/pedidos.md), "O básico" e "Mãos" de [`guia/cena.md`](guia/cena.md) e as quatro primeiras partes de [`guia/aprendido.md`](guia/aprendido.md) | `planos/README.md` e `guia/pecas.md` inteiros: usar a busca |
-| 3. Final | o resto de `guia/entrega.md` | o código das cenas, a não ser para consertar |
+| 3. Correções, final e arquivo | o resto de `guia/entrega.md` | o código das cenas, a não ser para consertar |
 | Thumb | [`guia/thumbs.md`](guia/thumbs.md) | o resto |
 
 ## Busca

@@ -7,9 +7,19 @@ Aqui fica só o que vale em toda conversa. O resto está dividido por assunto: v
 
 Gastar menos sem baixar a qualidade: nenhuma conferência é pulada por economia.
 
-- **Uma conversa por etapa:** 1. roteiro; 2. cenas, até o dono aprovar as imagens; 3. final e arquivo do código. No fim de cada uma, escrever
-  `productions/<slug>/PROGRESSO.md` (modelo em `docs/PROGRESSO-modelo.md`, até 40 linhas) e dar ao dono a frase pronta para colar na conversa nova.
-  Conversa que começa com "continue o vídeo": ler esse arquivo primeiro e não refazer o que está marcado como pronto.
+- **O dono manda o roteiro e o áudio em uma mensagem, e o vídeo sai nessa mesma conversa.** Não pedir que ele abra outra nem parar para perguntar o que dá para
+  decidir. A única parada é o sim nas imagens das cenas. O roteiro e a narração chegam prontos: não reescrever nem gerar voz.
+- **A conversa principal só coordena, para ficar curta,** porque cada passo relê tudo o que veio antes. O trabalho pesado vai para assistentes, um de cada vez
+  (eles mexem no mesmo arquivo), cada um começando do zero:
+  1. salvar roteiro e áudio, alinhar, gancho, personagens novos e primeira metade das cenas;
+  2. o resto das cenas, `revisa` e os consertos, até as páginas de imagens ficarem prontas (com até 8 cenas novas, 1 e 2 viram um só);
+  3. depois da resposta do dono: as correções pedidas e as imagens do que mudou;
+  4. com tudo aprovado: `final`, `confere` e arquivo do código. Este pode usar um modelo mais barato (`sonnet`).
+- **Passagem entre eles:** cada assistente lê o `CLAUDE.md` e `productions/<slug>/PROGRESSO.md` (modelo em `docs/PROGRESSO-modelo.md`, até 40 linhas), faz só a parte dele,
+  confere, atualiza esse arquivo e responde em até 15 linhas: o que fez, o que falta e o caminho dos arquivos. Nada de código na resposta.
+- **A principal não faz de novo:** não abre o código das cenas nem reolha todas as imagens. Confere se os arquivos existem e se o `revisa` não deixou defeito,
+  olha as páginas uma vez e manda ao dono. Sem assistentes disponíveis, seguir as mesmas partes na própria conversa.
+- **Conversa que começa com "continue o vídeo":** ler o `PROGRESSO.md` primeiro e não refazer o que está marcado como pronto.
 - **Buscar antes de abrir:** `python3 scripts/3d/busca.py palavra` acha cenas prontas, funções e lições. Não abrir inteiros `planos/README.md`,
   `guia/pecas.md`, `pecas.py`, `video3d.json` nem as cenas de outros vídeos: usar `--codigo nome` ou ler só as linhas indicadas.
 - **Não reler** arquivo que já está na conversa e não mudou. Editar só o trecho que muda, sem reescrever o arquivo.
@@ -17,7 +27,7 @@ Gastar menos sem baixar a qualidade: nenhuma conferência é pulada por economia
 - **Imagens:** olhar as páginas de `cenas` e as folhas da prévia; abrir em tamanho grande o começo, o meio e o fim de cada cena uma vez e, depois do
   conserto, só as cenas que mudaram.
 - **Comandos longos:** mandar a saída para um arquivo e mostrar só os erros e as últimas 30 linhas.
-- **Assistentes (subagentes):** só para checar fatos ou quando o dono pedir.
+- **Outros assistentes:** só para checar fatos ou quando o dono pedir. Nunca dois fazendo cenas ao mesmo tempo.
 
 ## Formato: 3D ou 2D
 
@@ -52,7 +62,7 @@ Gastar menos sem baixar a qualidade: nenhuma conferência é pulada por economia
 1. **Roteiro:** ler `docs/ROTEIRO.md`. Ele vale para 2D e 3D e traz o começo de 3 a 30 segundos, a variedade entre vídeos e o plano de conteúdo inautêntico.
    Todo roteiro passa por `npm run studio -- variedade <slug>` antes da entrega.
 2. **Cenas:** seguir `scripts/3d/README.md`. Reaproveitar antes de criar; no máximo 20% de cenas prontas, nunca no gancho.
-3. **Final:** seguir `scripts/3d/guia/entrega.md`. **No fim de cada vídeo, sempre, sem o dono pedir**, guardar o código novo como está lá.
+3. **Correções e final:** seguir `scripts/3d/guia/entrega.md`. **No fim de cada vídeo, sempre, sem o dono pedir**, guardar o código novo como está lá.
 
 - Título, descrição, tags e comentário fixado não entram na entrega do vídeo: o dono cuida disso em outro chat.
 - Thumbs ("faz as thumbs desse roteiro"): seguir `scripts/3d/guia/thumbs.md`. Mostrar primeiro a prévia dos quatro estilos (`--previa`); só o escolhido vai para
