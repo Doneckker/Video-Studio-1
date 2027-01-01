@@ -2,7 +2,7 @@
 
 - Pasta e branch: `productions/dark-souls-cebola` · `claude/compassionate-euler-sua24j` (contém tudo da `claude/dark-souls-cebola`)
 - Etapa: 3 final · terminada em 31/12/2026
-- Salvo no GitHub: sim, na branch acima. Falta o sim do dono para juntar na main
+- Salvo no GitHub: sim, na main, com o sim do dono
 
 ## Pronto (não refazer)
 
@@ -12,8 +12,7 @@
 
 ## Falta
 
-1. Juntar na main, com o sim do dono. O pull request 31, da `claude/dark-souls-cebola`, só tem o roteiro.
-2. Thumbs, se ele pedir ("faz as thumbs desse roteiro"): `scripts/3d/guia/thumbs.md`.
+1. Thumbs, se ele pedir ("faz as thumbs desse roteiro"): `scripts/3d/guia/thumbs.md`.
 
 ## Decisões e pedidos do dono neste vídeo
 
