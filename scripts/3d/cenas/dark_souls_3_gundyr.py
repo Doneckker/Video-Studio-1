@@ -236,11 +236,6 @@ def caixao(o,ab=0.,yaw=0,s=1.,giro=0.,queda=0.):
 def ceu_c(t,c=(0,8,20),n=120,v=1.): return cinza(t,c,n,(40,24,44),-1.1*v,.075,'#d9d2c8',9)
 
 # ---- posar os pes e as maos
-def pisa(p,n,P,o=(0,0,0),yaw=0,dedo=0.):
-    """leva a sola do pe n ate o ponto P do mundo, dobrando o joelho para a frente. dedo: inclinacao do pe (negativo = ponta para cima)"""
-    sg=1 if n=='L' else -1;W=mats(p,(0,0,0),0);R,b=W['hips'];q=R.T@(rot('y',-yaw)@(V(*P)-V(*o))-b)-V(sg*.56,4.3,0);a,c=1.6,2.66;z=math.degrees(math.atan2(q[0],-q[1]))
-    L=min(math.hypot(math.hypot(q[0],q[1]),q[2]),a+c-.01);f=math.degrees(math.atan2(q[2],math.hypot(q[0],q[1])));al=math.degrees(math.acos(np.clip((a*a+L*L-c*c)/(2*a*L),-1,1)));be=180-math.degrees(math.acos(np.clip((a*a+c*c-L*L)/(2*a*c),-1,1)));th=-(f+al)
-    p['thigh'+n]=(th,0,z);p['shin'+n]=(be,0,0);p['foot'+n]=(dedo-th-be-p.get('root',(0,0,0))[0]-p.get('hips',(0,0,0))[0],0,0);return p
 def mistura_R(A,B,k): u,_,v=np.linalg.svd(A*(1-k)+B*k);return u@np.diag([1,1,np.linalg.det(u@v)])@v
 def de_chapeu(pose,face,o,yaw,t,k,peito=1.,**a):
     """o Donecker tirando o chapeu com a mao direita: k 0 na cabeca, 1 junto do peito. peito: onde ele fica no fim"""

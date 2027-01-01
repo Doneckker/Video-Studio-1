@@ -416,22 +416,24 @@ def _cavaleiro():
         lathe(m,[(-1.08,.56),(-.95,.44),(-.35,.56),(.05,.72),(.12,.45)],'fore'+N,b,at(1.16),Rz,seg=8,cols=[ou,a,b,a]);spike(m,at(1.2)+[s*.3,0,-.3],at(.85)+[s*.55,.1,-1.0],.30,'fore'+N,a,4,.6)
         for i in range(12): box(m,(0,0,0),(1,1,1),'hand'+N,b if i%2 else a)
     T,C,E_=static(m);j=np.array(m.j);k=j=='head';pv=np.array([0,6.95,0]);T[k]=(T[k]-pv)*.92+pv;return T,C,E_,j
-def cavaleiro(pose,face='bravo',o=(0,0,0),yaw=0,t=0,s=2.6,hand=None,maos='punho',pulso=None,espada=None,vento=.5,R=None,olhos=1.7,comp=1.25,capa_=.8):
+def cavaleiro(pose,face='bravo',o=(0,0,0),yaw=0,t=0,s=2.6,hand=None,maos='punho',pulso=None,espada=None,vento=.5,R=None,olhos=1.7,comp=1.25,capa_=.8,corpo=None,lamina=('#59617a','#8c96b2')):
     """o cavaleiro gigante, na origem dele, olhando para +z (10 de altura vezes s). face: expressao dos olhos, os unicos que aparecem (bravo, sereno, feliz, triste...)
-    espada=(mao, direcao[, giro]) no espaco dele; comp: tamanho dela. Devolve a malha e dict(W, g, ponta, mao): g leva um ponto dele para o mundo; mao[n]: centro da palma"""
-    T,C,E,Jn=_cavaleiro();W=mats(pose,(0,0,0),yaw);V=lambda *q:np.array(q,float)
+    espada=(mao, direcao[, giro]) no espaco dele; comp: tamanho dela; lamina: as cores. corpo: funcao com outra armadura no lugar da azul (ver _prata em cenas/dark_souls_cebola.py); vento=None tira a capa, olhos=0 apaga os olhos. Devolve a malha e dict(W, g, ponta, mao): g leva um ponto dele para o mundo; mao[n]: centro da palma"""
+    T,C,E,Jn=(corpo or _cavaleiro)();W=mats(pose,(0,0,0),yaw);V=lambda *q:np.array(q,float)
     for h in(() if not hand else (hand,) if isinstance(hand[0],str) else hand): reach(W,h[0],W['spine'][0]@V(*h[1])+W['spine'][1])
     for n,x in(pulso or {}).items(): vira(W,n,*x)
     mp={n:dedos((maos.get(n) if isinstance(maos,dict) else maos) or 'solta',t,.25,i*2) for i,n in enumerate('LR')};I_={'W':W};L=[]
     if espada:
-        n,d=espada[:2];empunha(W,n,d);mp[n]=dedos('punho');c,_=palma(W,n,.14);R_=align(V(0,1,0),W['root'][0]@(V(*d)/np.linalg.norm(d)))@rot('y',espada[2] if len(espada)>2 else 0);q=espadao('#59617a','#8c96b2');L.append(put(q,c,0,comp,R_));I_['ponta']=c+R_@V(0,8.2*comp,0)
+        n,d=espada[:2];empunha(W,n,d);mp[n]=dedos('punho');c,_=palma(W,n,.14);R_=align(V(0,1,0),W['root'][0]@(V(*d)/np.linalg.norm(d)))@rot('y',espada[2] if len(espada)>2 else 0);q=espadao(*lamina);L.append(put(q,c,0,comp,R_));I_['ponta']=c+R_@V(0,8.2*comp,0)
     o_=np.empty_like(T)
     for j in W:
         i=Jn==j
         if i.any(): q=mao(1 if j=='handL' else -1,mp[j[-1]])[0] if j[:4]=='hand' else T[i];q=(q-(cm:=q.mean((0,1))))*1.28+cm if j[:4]=='hand' else q;o_[i]=q@W[j][0].T+W[j][1]
     I_['dedo']={n:W['hand'+n][0]@mao(1 if n=='L' else -1,mp[n])[1][3][0]+W['hand'+n][1] for n in 'LR'}   # ponta do indicador
-    e=dict(expr(face) if isinstance(face,str) else face);c=(t+.7)%3.3;pk=max(0,1-abs(c-.3)/.09);e['pal']=e['pal'] if e['pal']>=.86 else min(.85,e['pal']+.6*pk);ot,oc,oe=don.olhos_acesos(W,e,'#ffb84a',olhos,'#ff5a1a',up=.10);Rh,b=W['head'];pv=V(0,6.95,0);ot=((((ot-b)@Rh)-pv)*(.94/1.14)+pv+[0,0,.10])@Rh.T+b
-    cp=cape(W,t,vento,capa_);cp=(cp[0]*1.0,cp[1].mean(1,keepdims=True)*srgb('#43181f')*9.,cp[2]);q=join((o_,C,E),(ot,oc,oe),cp,*L);R=np.eye(3) if R is None else R;g=lambda p:np.asarray(p,float)@R.T*s+V(*o);I_['g']=g
+    Q=[(o_,C,E)];e=dict(expr(face) if isinstance(face,str) else face);c=(t+.7)%3.3;pk=max(0,1-abs(c-.3)/.09);e['pal']=e['pal'] if e['pal']>=.86 else min(.85,e['pal']+.6*pk);ot,oc,oe=don.olhos_acesos(W,e,'#ffb84a',olhos or 1.,'#ff5a1a',up=.10);Rh,b=W['head'];pv=V(0,6.95,0);ot=((((ot-b)@Rh)-pv)*(.94/1.14)+pv+[0,0,.10])@Rh.T+b
+    if olhos: Q.append((ot,oc,oe))
+    if vento is not None: cp=cape(W,t,vento,capa_);Q.append((cp[0]*1.0,cp[1].mean(1,keepdims=True)*srgb('#43181f')*9.,cp[2]))
+    q=join(*Q,*L);R=np.eye(3) if R is None else R;g=lambda p:np.asarray(p,float)@R.T*s+V(*o);I_['g']=g
     if 'ponta' in I_: I_['ponta']=g(I_['ponta'])
     I_['mao']={n:g(palma(W,n,.1)[0]) for n in 'LR'};I_['dedo']={n:g(p) for n,p in I_['dedo'].items()};return (g(q[0]),q[1],q[2]),I_
 # ---------- esqueleto inteiro, simpatico, para masmorra (o susto do video da FromSoftware)
