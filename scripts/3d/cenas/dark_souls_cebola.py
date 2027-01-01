@@ -9,7 +9,7 @@ from lugares import chao
 from pistas import lago
 from catarina import *
 from catarina import _pisa,_gomos
-from cenas.dark_souls_3_gundyr import pisa,assenta,ajo,mistura_R,de_chapeu
+from cenas.dark_souls_3_gundyr import assenta,ajo,mistura_R,de_chapeu
 from cenas.dark_souls_patches import no_tronco,tranqueira
 from cenas.dark_souls_2_elevador import dk
 J_=lambda *a:join(*[q for q in a if q is not None])
@@ -31,15 +31,7 @@ def boca_d(W): return W['head'][0]@V(0,7.5,1.42)+W['head'][1]
 def nk(pose,P,o=(0,0,0),yaw=0,s=ST):
     """ponto do mundo -> ponto que hand= do cavaleiro espera"""
     A,b=mats(pose,(0,0,0),yaw)['spine'];return tuple(A.T@((V(*P)-V(*o))/s-b))
-def pe(p,o,yaw,x=.75,z=0.,zd=0.):
-    """os dois pes do Donecker retos no chao, dobrando o joelho o quanto precisar"""
-    R=rot('y',yaw);b=V(*o)*V(1,0,1);p=pisa(p,'L',b+R@V(x,0,z),o,yaw);return pisa(p,'R',b+R@V(-x,0,z+zd),o,yaw)
-def no_piso(t,o=(0,0,0),yaw=0,z=2.75,abre=.95,**k):
-    """o Donecker sentado no chao, joelhos dobrados e as solas em cima do chao"""
-    d={'bob':-3.42,'spine':(4+1.0*math.sin(t*2),0,0),'head':(0,0,0),'armL':(-10,0,18),'armR':(-10,0,-18),'foreL':(-20,0,0),'foreR':(-20,0,0)};d.update(k);return pe(d,o,yaw,abre,z)
-def no_banco(t,h,o=(0,0,0),yaw=0,z=1.65,abre=.85,**k):
-    """o Donecker sentado num tronco ou degrau de altura h, com os pes no chao"""
-    d={'bob':h+.52-4.3+.03*math.sin(t*2),'spine':(7+.8*math.sin(t*2),0,0),'head':(3+2*math.sin(t*.8),0,0),'armL':(-28,0,3),'armR':(-28,0,-3),'foreL':(-42,0,0),'foreR':(-42,0,0)};d.update(k);return pe(d,o,yaw,abre,z)
+pe=pes_no_chao
 def kav(p,o,yaw,t,**k): return catarina(p,tuple(o),yaw,t,**k)
 def k_sentado(t,o,yaw=0,cai_=0.,h=2.0,**k):
     """o cavaleiro sentado, com as maos nos joelhos"""
@@ -812,21 +804,21 @@ def curvas(S,tot):
     return sorted(T,key=lambda k:k[0]),[(0,0),(tot,0)],[(p,p+14.6,[(0,.34),(3.,.38),(12.,.36),(14.6,.0)]) for p in(f('pegadas')-.1,f('praia')+.3,f('praia')+15.2,f('o-pedido')+19.4)],.03
 MOMENTO={
  'portao-dois':dict(não='outro Donecker tapa a boca dele',não_2='o chapéu cai no elmo',ajuda_2='o cavaleiro cochila'),
- 'quatro-vezes':dict(amigo='brinde na fogueira',eu='corte: a parede',quatro='os quatro riscos, um por um',fiz='a mão treme e ele abaixa a cabeça'),
- 'tres-portas':dict(três='as portas abrem, uma por uma',nenhum='corte: a casa longe, de luz apagada'),
- 'cebola':dict(siegmeyer='pose de herói no pedestal',cavaleiro='corte: a cebola ao lado do elmo',olha='o giro da armadura',cochilar='corte: cochila no ombro',aventura='corte: os dois com a espada erguida'),
- 'espera':dict(portão='corte: o portão',senta='senta no degrau',dorme='a teia de aranha',fui='corte: o sino',abrir='corte: o portão sobe'),
+ 'quatro-vezes':dict(virou='corte: fogem da pedra',amigo='corte: brinde na fogueira',mundo='corte: cochilam encostados',eu='corte: a parede',quatro='os quatro riscos, um por um',demorei='a mão sobe com o giz',fiz='a mão treme e ele abaixa a cabeça',errado='a trilha some'),
+ 'tres-portas':dict(três='as portas abrem, uma por uma',nenhum='corte: a casa longe, de janela acesa',casa='a luz da janela se apaga'),
+ 'cebola':dict(siegmeyer='pose de herói no pedestal',dark='batida grave',todo='corte: o Donecker ao lado dele',cavaleiro='a cebola ao lado do elmo',olha='o giro da armadura',quase='corte: o corredor das lâminas',só='corte: os dois na fogueira',rir='ele ri',cochilar='corte: cochila no ombro',viver='corte: a aventura',aventura='corte: os dois com a espada erguida'),
+ 'espera':dict(primeiro='ele para de empurrar o portão',portão='corte: o portão',senta='senta no degrau',pensa='a cabeça balança, pensando',dorme='a teia de aranha',fui='corte: o sino',jeito='corte: o portão sobe',abrir='o rangido do portão'),
  'pedras':dict(gigantes='a pedra passa raspando',eu='corte: a alavanca',pedras_2='a pedra desvia'),
- 'plano':dict(porta='corte: ele na porta',plano='corte: o desenho dele',eu='os três caem, um por um',três_2='ele dobra o papel'),
- 'fogueira':dict(anel='o anel',milagre='o rolo',escudo='o escudo',preso='corte: o pântano',pedir='o musgo na mão'),
- 'pegadas':dict(filha='corte: a filha',redonda='corte: o pé na marca do pai',recado='corte: a carta',mãe='segue andando'),
- 'buraco':dict(monstros='as bocas sobem',ideia='corte: o dedo levantado',distraía='aponta o buraco',eu='empurra o Donecker para trás',pulou='corte: o salto',gritando='corte: caindo, visto de baixo',pela='corte: a mão que não alcança'),
- 'final-um':dict(vêm='a primeira porta abre',se='corte: a beira do buraco',acabo='o golpe',mas='corte: a espada cai, ele se senta',termina='a luz diminui'),
- 'final-dois':dict(pula='o golpe',machuca='cai de joelho',ele_2='corte: a espada e o elmo',últimas='uma luz sobe'),
- 'final-tres':dict(gente='primeiro bicho',junto='segundo',bem='terceiro',parece='corte: a fogueira',filha='ela chega correndo',entrega='a carta',parte='corte: ele acena e vai'),
- 'praia':dict(tinha='corte: a armadura no chão',filha='corte: a praia inteira',pai='ele abaixa a cabeça'),
- 'o-pedido':dict(jogo='o papel na areia',mas='corte: de pé, com o papel',ajuda='olha as próprias mãos',veio='corte: no portão',toda='corte: na rampa e no salão',resolvia='corte: no pântano',sabe='corte: o salão, depois da luta',próxima='corte: a mão no peito',chance='oferece o papel',plano='o Donecker sai andando',pediu_2='corte: o papel se abre inteiro',ouvi='corte: o rosto dele'),
- 'premio':dict(pior='um brilho desce',você='corte: cai na mão',raras='a pedra brilha',eu='corte: larga na areia',pra='corte: corre pela praia',naquele='corte: sobe a rampa',portão='corte: o pátio, e o quadro do começo')}
+ 'plano':dict(prata='os três erguem a espada',ele='corte: ele na porta',bolando='o papel abre',plano='corte: o desenho dele',terminou='corte: volta para a porta',eu='os três caem, um por um',três_2='ele dobra o papel'),
+ 'fogueira':dict(me='a câmera chega perto',anel='o anel',milagre='o rolo',escudo='o escudo',só='corte: o pântano',preso='começa o som do pântano',antídoto='ele abre os braços',ele_1='corte: mais perto dos dois',vergonha='ele vira o rosto e põe a mão no elmo',pedir='o musgo na mão'),
+ 'pegadas':dict(filha='corte: a filha',com='corte: o pé na marca do pai',recado='corte: a carta',últimas='a carta vem para perto',mãe='segue andando'),
+ 'buraco':dict(parou='os dois param na beira',ele='corte: os dois de perto',monstros='as bocas sobem',ideia='corte: o dedo levantado',distraía='aponta o buraco',eu='empurra o Donecker para trás',pulou='corte: o salto',gritando='corte: caindo, visto de baixo',salvar='ele levanta o rosto',pela='corte: a mão que não alcança'),
+ 'final-um':dict(vêm='a primeira porta abre',se='corte: a beira do buraco',acabo='o golpe',vive='ele abaixa a espada',mas='corte: a espada cai, ele se senta',fraqueza='ele abaixa a cabeça',termina='a luz diminui'),
+ 'final-dois':dict(pula='o golpe',machuca='cai de joelho',ele_1='corte: a espada e o elmo',últimas='uma luz sobe',palavras='a câmera sobe com a luz'),
+ 'final-tres':dict(gente='primeiro bicho',junto='segundo',bem='terceiro',parece='corte: a fogueira',feliz='ela chega correndo',encontra='o pai se vira para ela',entrega='a carta',mãe='ele abaixa a cabeça para a carta',parte='corte: ele acena e vai'),
+ 'praia':dict(tinha='corte: a armadura no chão',filha='corte: a praia inteira',parar='ele abaixa a cabeça'),
+ 'o-pedido':dict(jogo='o papel na areia',mas='corte: de pé, com o papel',ajuda='olha as próprias mãos',veio='corte: no portão',toda='corte: na rampa e no salão',resolvia='corte: no pântano',sabe='corte: o salão, depois da luta',próxima='corte: a mão no peito',chance='oferece o papel',plano='o Donecker sai andando',pediu_1='corte: o papel se abre inteiro',ouvi='corte: o rosto dele'),
+ 'premio':dict(pior='um brilho desce',você='corte: cai na mão',ganha='a pedra pousa na mão',raras='a pedra brilha',eu='corte: larga na areia',pra='corte: corre pela praia',naquele='corte: sobe a rampa',portão='corte: o pátio, e o quadro do começo')}
 DESC={
  'portao-dois':'O Donecker de antes, inclinado, oferece a mão ao cavaleiro-cebola sentado diante do portão. Outro Donecker entra correndo e tapa a boca dele. O chapéu voa e cai no elmo do cavaleiro, que nem percebe e já está cochilando.',
  'quatro-vezes':'Os dois riem, fogem de uma pedra, brindam e cochilam encostados. Na parede de pedra, quatro riscos de giz. O Donecker começa o quinto, a mão treme, e ele abaixa a cabeça.',

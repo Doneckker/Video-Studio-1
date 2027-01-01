@@ -175,6 +175,21 @@ def stance(am=1,low=0,**k):
     d={'bob':-.45*am-low,'spine':(8*am,-14*am,0),'head':(-6,12*am,0),'thighL':(-38*am-low*14,0,8),'shinL':(38*am+low*22,0,0),'thighR':(20*am-low*8,0,-10),'shinR':(26*am+low*22,0,0),'footR':(-14*am,0,0)};d.update(k);return d
 def sitp(t,**k):
     d={'bob':-3.05+.03*math.sin(t*2),'spine':(10,0,0),'head':(6+2*math.sin(t*.8),14,0),'thighL':(-78,0,7),'thighR':(-78,0,-7),'shinL':(74,0,0),'shinR':(74,0,0),'armL':(-28,0,3),'armR':(-28,0,-3),'foreL':(-42,0,0),'foreR':(-42,0,0)};d.update(k);return d
+# sentar e apoiar o pe sem furar o chao. Em cena nova, usar estas no lugar da sitp
+def pisa(p,n,P,o=(0,0,0),yaw=0,dedo=0.):
+    """leva a sola do pe n ate o ponto P do mundo, dobrando o joelho para a frente. dedo: inclinacao do pe (negativo = ponta para cima)"""
+    sg=1 if n=='L' else -1;W=mats(p,(0,0,0),0);R,b=W['hips'];q=R.T@(rot('y',-yaw)@(V(*P)-V(*o))-b)-V(sg*.56,4.3,0);a,c=1.6,2.66;z=math.degrees(math.atan2(q[0],-q[1]))
+    L=min(math.hypot(math.hypot(q[0],q[1]),q[2]),a+c-.01);f=math.degrees(math.atan2(q[2],math.hypot(q[0],q[1])));al=math.degrees(math.acos(np.clip((a*a+L*L-c*c)/(2*a*L),-1,1)));be=180-math.degrees(math.acos(np.clip((a*a+c*c-L*L)/(2*a*c),-1,1)));th=-(f+al)
+    p['thigh'+n]=(th,0,z);p['shin'+n]=(be,0,0);p['foot'+n]=(dedo-th-be-p.get('root',(0,0,0))[0]-p.get('hips',(0,0,0))[0],0,0);return p
+def pes_no_chao(p,o,yaw,x=.75,z=0.,zd=0.):
+    """os dois pes do Donecker retos no chao, dobrando o joelho o quanto precisar"""
+    R=rot('y',yaw);b=V(*o)*V(1,0,1);p=pisa(p,'L',b+R@V(x,0,z),o,yaw);return pisa(p,'R',b+R@V(-x,0,z+zd),o,yaw)
+def no_piso(t,o=(0,0,0),yaw=0,z=2.75,abre=.95,**k):
+    """o Donecker sentado no chao, joelhos dobrados e as solas em cima do chao"""
+    d={'bob':-3.42,'spine':(4+1.0*math.sin(t*2),0,0),'head':(0,0,0),'armL':(-10,0,18),'armR':(-10,0,-18),'foreL':(-20,0,0),'foreR':(-20,0,0)};d.update(k);return pes_no_chao(d,o,yaw,abre,z)
+def no_banco(t,h,o=(0,0,0),yaw=0,z=1.65,abre=.85,**k):
+    """o Donecker sentado num tronco ou degrau de altura h, com os pes no chao"""
+    d={'bob':h+.52-4.3+.03*math.sin(t*2),'spine':(7+.8*math.sin(t*2),0,0),'head':(3+2*math.sin(t*.8),0,0),'armL':(-28,0,3),'armR':(-28,0,-3),'foreL':(-42,0,0),'foreR':(-42,0,0)};d.update(k);return pes_no_chao(d,o,yaw,abre,z)
 GUARD=((-.05,4.75,1.55),(-.12,.80,.55))
 def DN(*a,**k):
     """malha do Donecker. Numa cena emprestada com usa(ator=...), quem entra no lugar dele vem de la"""

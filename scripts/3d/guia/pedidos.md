@@ -9,8 +9,7 @@ Aplicar já no próximo vídeo 3D e riscar daqui quando estiver feito.
 - **Para aprovar as cenas, bastam as imagens.** O dono só quer a prévia em vídeo se ela não gastar muito (31/12/2026). Ela já sai pronta do `revisa`: pode ir junto, mas sem render nem leitura
   a mais por causa dela.
 - **Sentado, o pé encosta no chão, não entra nele.** Visto pelo dono na `motivo` do Gundyr (30/12/2026). Resolvido no vídeo do cavaleiro-cebola: usar `no_banco(t,altura,o,yaw)` (tronco ou degrau)
-  ou `no_piso(t,o,yaw)` (no chão), em `cenas/dark_souls_cebola.py`, que dobram o joelho até a sola tocar em y = 0. A `sitp` e a `SIT`, de `pecas.py`, continuam furando o chão: não usar em cena nova.
-
+  ou `no_piso(t,o,yaw)` (no chão), em `pecas.py`, que dobram o joelho até a sola tocar em y = 0. `pes_no_chao` faz o mesmo em qualquer pose. A `sitp` e a `SIT` continuam furando o chão: não usar em cena nova.
 - **Vale sempre: NPC importante parecido com o original.** Pedido no vídeo do Bloodborne (Padre Gascoigne genérico) e repetido no do homem do pote, em que a
   Malenia saiu como uma silhueta qualquer. Quem conhece o jogo precisa reconhecer o personagem na hora. **O mais próximo possível do original, sempre**, também nos objetos marcantes dele.
   **Se o roteiro disser o contrário** ("desenho nosso", "sem copiar o desenho"), esta regra vale mais: fazer parecido e avisar o dono (ele repetiu o pedido em 30/12/2026, no vídeo do Gundyr). Ver "NPCs importantes", em `cena.md`.

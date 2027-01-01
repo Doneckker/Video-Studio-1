@@ -142,7 +142,6 @@ def carta(s=1.):
 # ---- poses
 def _pisa(p,n,P):
     """leva a sola do pe n ate P, no espaco dele (origem no chao, frente +z), dobrando o joelho para a frente"""
-    from cenas.dark_souls_3_gundyr import pisa
     sg=1 if n=='L' else -1;return pisa(p,n,V(P[0]-sg*(PER+.02),P[1],P[2]))
 def senta(t,h=2.0,pe=1.75,abre=1.05,cai_=0.,**k):
     """sentado num degrau de altura h (na medida dele, antes do tamanho): os pes ficam no chao, nunca dentro. pe: quanto as pernas vao para a frente; cai_: cochilo 0..1"""

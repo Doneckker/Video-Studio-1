@@ -190,4 +190,11 @@ foto('pt.corvo() ninho_()',no(pt.pedra_c(),pt.ninho_(),pt.corvo((0,1.0,0),t,-14,
 foto('pt.bau(ab,porta) chuva_m()',no(CM,pt.bau((0,0,0),-14,100,80),pt.chuva_m(.9,40,VP(0,0,0),4.2,7.4,4,.01)),(-2,8,27),(0,3.6,0),42,'sala',LP)
 foto('pt.camera_b() postal_()',no(CM,put(pt.postal_(t),(2.4,0,-3),-8,.72),pt.camera_b(VP(-3.2,0,1),VP(-3.2,7.2,1),7.2)),(0,7,28),(0,5.6,0),42,'sala',LP)
 foto('pt.moeda_b() chave_v() lista(3)',no(CM,put(pt.moeda_b(),(-2.2,1.6,1),20,1.5),put(pt.chave_v(),(.4,2.2,1.5),14,1.3),put(pt.lista(3),(2.9,3.0,-.5),-12)),(0,4.4,16),(.2,2.6,0),42,'sala',LP)
+import catarina as ct
+from cenas import dark_souls_cebola as ce
+foto('catarina()',no(CM,ct.catarina(idle(t),(0,0,0),18,t,espada=None,escudo=None)[0]),(2,8,30),(0,6.0,0),42,'tarde',LP);foto('catarina(senta) tora()',no(CM,ce.k_sentado(t,(0,0,0),-16)[0],put(slab((0,1.0,-.6),(7,2.0,2.4),'#6a5138',.1))),(2,7,28),(0,4.6,0),42,'tarde',LP)
+foto('no_banco(t,h) no_piso(t)',no(CM,put(slab((-3,.95,-.5),(4,1.9,2.2),'#6a5138',.1)),posed(no_banco(t,1.9,(-3,0,0),14),'feliz',(-3,0,0),14,t=t)[:3],posed(no_piso(t,(3.2,0,0),-14),'sereno',(3.2,0,0),-14,t=t)[:3]),(0,7,28),(0,4.0,0),42,'tarde',LP)
+foto('ct.elmo_c() escudo_c() espadona()',no(CM,put(ct.elmo_c(),(-3.0,.3,0),20),put(ct.escudo_c(),(1.0,2.4,0),-14),put(ct.espadona(),(4.0,5.4,0),0,1.0,R=rot('x',180))),(0,6,26),(.3,3.4,0),42,'tarde',LP)
+foto('ct.papel_plano(1) carta()',no(CM,put(ct.papel_plano(1.,1.6),(-1.9,3.4,0)),put(ct.carta(1.8),(2.3,3.2,0))),(0,4.4,16),(.2,3.2,0),42,'tarde',LP)
+foto('ce.comedor() ce.prata()',no(CM,ce.comedor((-3.2,0,0),(.1,1,.5),t),ce.prata(idle(t),(3,0,-1),-12,t)[0]),(0,8,32),(0,5.0,0),42,'tarde',LP)
 n=8;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalogo.png'),np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1],[cv2.IMWRITE_PNG_COMPRESSION,9])   # um terco menor, sem perda; demora uns 40 s a mais
