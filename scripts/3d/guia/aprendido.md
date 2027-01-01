@@ -190,3 +190,7 @@ Lição nova entra na parte certa, em até três linhas.
 - **Personagem que entra em plano parado** começa fora do quadro e anda até o lugar. Ligar o boneco já dentro do quadro faz ele surgir do nada.
 - **Espada na boca passando por cima de alguém:** medir a distância da lâmina quadro a quadro e erguer o pescoço, em vez de confiar na folha de imagens.
 - **Ver um lugar por dentro de um aro** (`buraco`): a câmera de dentro acompanha a distância da de fora; sem isso, quem está lá cresce demais e é cortado pela borda.
+- **Gente longe, no fim de tarde, some no fundo:** na primeira versão do `mapa-cheio` os cavaleiros saíram escuros e o aceno não se lia. Roupa e cavalo claros (`_clareia`), pano colorido no punho e braço esticado varrendo do alto ao lado resolveram.
+- **Criatura em contorno de luz precisa caber inteira no quadro:** cortada pela borda, vira um monte de riscos (o javali da cena `oito`). Conferir a silhueta toda no momento em que a fala diz o nome dela.
+- **Duas funções com o mesmo nome no arquivo das cenas:** a segunda apaga a primeira sem avisar. Ao escrever a outra metade do vídeo, procurar o nome antes de criar.
+- **Cena com dezenas de pessoas:** o `confere_bracos` levou 8 minutos na `procurando`. Deixar terminar, rodando junto com outra coisa, em vez de cortar com limite de tempo.

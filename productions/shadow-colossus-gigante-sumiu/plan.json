@@ -1,0 +1,190 @@
+{
+  "slug": "shadow-colossus-gigante-sumiu",
+  "title": "\"Shadow of the Colossus: o gigante que sumiu\"",
+  "tema": "Shadow of the Colossus",
+  "pesquisa": "Shadow of the Colossus unused colossi 17th colossus",
+  "createdAt": "2027-01-01T16:50:21.871Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Eu passei anos caçando um gigante que não existe. E a culpa é do lugar onde ele não tava.",
+      "script": "[dramatic] Eu passei anos caçando um gigante que não existe. [sarcastic] E a culpa é do lugar onde ele não tava.",
+      "title": "Não existe",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Era um lugar enorme, com cara de luta de chefe. Eu puxei a espada, esperei... e nada. Ninguém apareceu. Então quem morava ali?",
+      "script": "[curious] Era um lugar enorme, com cara de luta de chefe. Eu puxei a espada, esperei... e nada. Ninguém apareceu. [serious] Então quem morava ali?",
+      "title": "Lugar vazio",
+      "pose": "espada-sobre-ombro",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Ninguém"
+      ],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "E eu não era o único doido! Tinha um monte de gente, no mundo inteiro, procurando a mesma coisa. Por anos.",
+      "script": "[excited] E eu não era o único doido! Tinha um monte de gente, no mundo inteiro, procurando a mesma coisa. Por anos.",
+      "title": "Procurando",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Tinha"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "O jogo é Shadow of the Colossus. Um mundo gigante, quase sem ninguém, e só dezesseis inimigos. Cada um do tamanho de um prédio. Só que corria um boato: existia o décimo sétimo.",
+      "script": "[confident] O jogo é Shadow of the Colossus. Um mundo gigante, quase sem ninguém, e só dezesseis inimigos. [serious] Cada um do tamanho de um prédio. [curious] Só que corria um boato: existia o décimo sétimo.",
+      "title": "Dezesseis",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Shadow",
+        "Colossus"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Os fãs se juntaram num fórum, e se chamavam de caçadores de segredo. Quase seis mil mensagens. Um deles escreveu uma teoria de umas vinte e cinco mil palavras. Isso é um livro!",
+      "script": "[serious] Os fãs se juntaram num fórum, e se chamavam de caçadores de segredo. Quase seis mil mensagens. [amused] Um deles escreveu uma teoria de umas vinte e cinco mil palavras. Isso é um livro!",
+      "title": "O fórum",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Quase"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "E eles tentaram de tudo. Teve ideia de espetar a areia com uma espada especial. Teve ideia de esvaziar um lago, pra achar uma cidade no fundo! E gente usando o cavalo de trampolim, pra subir onde não dava.",
+      "script": "[amused] E eles tentaram de tudo. Teve ideia de espetar a areia com uma espada especial. Teve ideia de esvaziar um lago, pra achar uma cidade no fundo! [excited] E gente usando o cavalo de trampolim, pra subir onde não dava.",
+      "title": "Tentaram de tudo",
+      "pose": "irritado",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Teve"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "E sabe que eles acharam coisa? Fora do mapa, onde ninguém devia chegar, tinha uma represa gigante, pronta, esquecida. Mas o décimo sétimo, nada. Era só boato mesmo.",
+      "script": "[curious] E sabe que eles acharam coisa? Fora do mapa, onde ninguém devia chegar, tinha uma represa gigante, pronta, esquecida. [sad] Mas o décimo sétimo, nada. Era só boato mesmo.",
+      "title": "A represa",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Fora"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "Só que aí vem a parte que me arrepiou. Lá no começo, o criador do jogo imaginou quarenta e oito gigantes. Era impossível. Ele cortou pra vinte e quatro. E depois, pra dezesseis.",
+      "script": "[dramatic] Só que aí vem a parte que me arrepiou. Lá no começo, o criador do jogo imaginou quarenta e oito gigantes. [serious] Era impossível. Ele cortou pra vinte e quatro. E depois, pra dezesseis.",
+      "title": "Quarenta e oito",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "Faz a conta. Não faltava um gigante. Faltavam oito! Tinha uma aranha, um verme, uma fênix. Um fã revirou os arquivos do jogo, e acredita que achou onde eles iam morar. Aquela arena vazia? Pode ter sido a casa de um deles.",
+      "script": "[excited] Faz a conta. Não faltava um gigante. Faltavam oito! [curious] Tinha uma aranha, um verme, uma fênix. [serious] Um fã revirou os arquivos do jogo, e acredita que achou onde eles iam morar. [dramatic] Aquela arena vazia? Pode ter sido a casa de um deles.",
+      "title": "Os oito",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Faz",
+        "Faltavam",
+        "Tinha",
+        "Pode"
+      ],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "Os gigantes foram embora. O espaço deles ficou. Então aquela sensação não era loucura. Parecia que faltava alguém, porque faltava mesmo.",
+      "script": "[sad] Os gigantes foram embora. O espaço deles ficou. [serious] Então aquela sensação não era loucura. Parecia que faltava alguém, porque faltava mesmo.",
+      "title": "A casa ficou",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Parecia"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "E o mais doido: o criador contou que, com mais gigantes, o mundo ia parecer menor. Hoje, aquele vazio é uma das coisas que mais ficam na cabeça de quem jogou.",
+      "script": "[curious] E o mais doido: o criador contou que, com mais gigantes, o mundo ia parecer menor. [serious] Hoje, aquele vazio é uma das coisas que mais ficam na cabeça de quem jogou.",
+      "title": "O vazio",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "E os caçadores? Um deles, o Nomad Colossus, continuou estudando esse mundo por anos. Aí, em dois mil e dezoito, refizeram o jogo inteiro. E nos créditos, tinha um agradecimento. Pra ele!",
+      "script": "[serious] E os caçadores? Um deles, o Nomad Colossus, continuou estudando esse mundo por anos. [happy] Aí, em dois mil e dezoito, refizeram o jogo inteiro. E nos créditos, tinha um agradecimento. Pra ele!",
+      "title": "Os créditos",
+      "pose": "joinha",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Nomad Colossus",
+        "Pra"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "Eu nunca achei o meu gigante. Mas conheci cada canto daquele mundo, procurando por ele. Tem coisa que a gente só enxerga porque tava atrás de outra.",
+      "script": "[confident] Eu nunca achei o meu gigante. Mas conheci cada canto daquele mundo, procurando por ele. [serious] Tem coisa que a gente só enxerga porque tava atrás de outra.",
+      "title": "O que eu achei",
+      "pose": "espada-sobre-ombro",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Tem"
+      ],
+      "media": []
+    }
+  ]
+}
