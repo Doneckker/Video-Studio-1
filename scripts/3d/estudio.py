@@ -11,10 +11,12 @@
   python3 scripts/3d/estudio.py folhas <slug> [video.mp4]     folhas de quadros de um video pronto
   python3 scripts/3d/estudio.py confere <slug> [--fala] [video.mp4]   confere quadros, laco e volume; --fala transcreve e compara com o roteiro
   python3 scripts/3d/estudio.py planos <slug>                 depois do video pronto: poe as cenas dele no catalogo planos/
+  python3 scripts/3d/estudio.py fecha <slug>                  fim do video, tudo de uma vez: planos, lint, testes, build, variedade, pecas sem registro
+                                                              e dados pessoais nos arquivos mudados; mostra so o que falta ou falhou
   python3 scripts/3d/estudio.py compara [cena ...]            antes de trocar codigo antigo por um melhor: desenha as cenas prontas com a
                                                               versao do GitHub e com a sua, e mostra tempo e diferenca de imagem de cada uma
 Os arquivos saem em out/<slug>/."""
-import sys,os,re,subprocess,time,json,hashlib,glob,numpy as np
+import sys,os,re,subprocess,time,json,hashlib,glob,andamento,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from threading import Lock
 AQUI=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(AQUI+'/../..');NP=os.cpu_count() or 4
@@ -55,6 +57,7 @@ def nova(slug):
     s+='# def titulos(a,name,u,D,t): ...        textos grandes na tela (ver dark_souls_lenha.py)\n'
     s+="# ---- som: EV[cena] = lambda duracao: [(arquivo em public/audio/sfx, instante na cena, volume)]\nCORTE=.35   # sopro em cada troca de cena\nEV={}\n"
     open(out,'w').write(s);print(f'{os.path.relpath(out,ROOT)}: {len(L)} cenas iniciais, {len(U)} aproveitadas de outros videos. Ja da para rodar: estudio.py previa {slug}')
+    if andamento.cria(slug): print(f'productions/{slug}/PROGRESSO.md criado: preencher a mao so as decisoes do dono, o que falta e os cuidados')
 def voz(slug):
     """o WAV da narracao nao vai para o git; refaz a partir do MP3 quando falta"""
     V=f'{ROOT}/public/productions/{slug}/voice/narracao'
@@ -112,7 +115,7 @@ def reserva(P):
 def marcas(slug,tam,ss,cs,sc):
     """impressao digital do que cada cena mostra (tempos, falas, boca, tamanho) e do motor, para nao reaproveitar uma cena velha"""
     import film;h=lambda x:hashlib.sha1(repr(x).encode()).hexdigest()[:12];_,_,ws=film.timeline(slug);b=film.MOUTH or []
-    return {c:h((tam,ss,round(a,4),round(d,4),[w for w in ws if a-1<=w[1]<a+d+1],b[int(a*60):int((a+d)*60)+2])) for c,(a,d) in zip(cs,sc)},h([open(f,'rb').read() for f in sorted(glob.glob(AQUI+'/*.py')+[AQUI+'/r.c']) if os.path.basename(f) not in('estudio.py','mix.py','align.py','catalogo.py','sons.py')])
+    return {c:h((tam,ss,round(a,4),round(d,4),[w for w in ws if a-1<=w[1]<a+d+1],b[int(a*60):int((a+d)*60)+2])) for c,(a,d) in zip(cs,sc)},h([open(f,'rb').read() for f in sorted(glob.glob(AQUI+'/*.py')+[AQUI+'/r.c']) if os.path.basename(f) not in andamento.FERRAMENTAS])
 def monta(slug,tam,ss,pasta,saida,so=()):
     voz(slug);cs,sc,n=tempos(slug);P=f'{ROOT}/out/{slug}/{pasta}';os.makedirs(P,exist_ok=True);ruim=[c for c in so if c not in cs]
     if ruim: sys.exit(f"cena desconhecida: {', '.join(ruim)}. Cenas: {', '.join(cs)}")
@@ -214,7 +217,7 @@ def junta(cs,saltos,bracos,conf,pal,tela=50):
     return A
 def revisa(slug,so=()):
     """previa e todas as conferencias de uma vez, com uma lista so, por cena. Consertar tudo e rodar de novo ANTES de mandar as imagens ao dono"""
-    v=monta(slug,'270x480','1','partes-previa',f'{ROOT}/out/{slug}/previa.mp4',so);t0=time.time();O=f'{ROOT}/out/{slug}';cs=[c for c in tempos(slug)[0] if not so or c in so]
+    I=andamento.impressao(slug);v=monta(slug,'270x480','1','partes-previa',f'{ROOT}/out/{slug}/previa.mp4',so);t0=time.time();O=f'{ROOT}/out/{slug}';cs=[c for c in tempos(slug)[0] if not so or c in so]
     py=lambda f,*a: subprocess.run([sys.executable,f'{AQUI}/{f}',*a],capture_output=True,text=True)
     with ThreadPoolExecutor(4) as ex:   # nenhuma depende da outra
         F={k:ex.submit(py,*a) for k,a in dict(saltos=('confere_saltos.py',slug,*so),bracos=('confere_bracos.py',slug,*so),confere=('estudio.py','confere',slug,v),imagens=('estudio.py','cenas',slug,*so)).items()};folhas(slug,v);pal=palavras(slug)
@@ -225,7 +228,9 @@ def revisa(slug,so=()):
     for i,c in enumerate(tempos(slug)[0]):
         if c in cs: T+=[f'{i+1}. {c}'+('' if A[c] else ': nada a olhar'),*('   '+s for s in A[c])]
     with open(O+'/revisao.txt','w') as f: f.write('\n'.join(T)+''.join(f'\n\n===== {k}\n{r.stdout}{r.stderr}' for k,r in R.items()))
-    n=sum(s.split()[0] in('braco','salto','palavra','som') for c in cs for s in A[c])+len(A['']);print('\n'.join(T)+f'\n{n} pontos para olhar. Conferencias: {time.time()-t0:.0f}s. Em out/{slug}/: revisao.txt (completo), saltos.png, previa-folha*.png e cenas/pagina-*.jpg');return not parou
+    K={c:sum(s.split()[0] in('braco','salto','palavra','som') for s in A[c]) for c in cs};K['']=len(A['']);n=sum(K.values())
+    if not parou: andamento.anota(slug,'`revisa`'+(f" de {', '.join(so)}" if so else ''),I,so=so,pontos=K)   # conferencia que quebrou nao conta como revisao
+    print('\n'.join(T)+f'\n{n} pontos para olhar. Conferencias: {time.time()-t0:.0f}s. Em out/{slug}/: revisao.txt (completo), saltos.png, previa-folha*.png e cenas/pagina-*.jpg');return not parou
 URL='https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2'
 def transcreve(slug,v):
     """ouve o video pronto (whisper local, sem servico pago) e compara cada cena com o roteiro"""
@@ -268,7 +273,38 @@ def planos(slug):
     for c in cs: p=PLANOS[f'{slug}/{c}'];s+=f"| `{c}` | {DE.get(c,'')} | {p['dur'] or 'livre'} | {'<br>'.join(f'`{k}`: {MO.get(c,{}).get(k,"?")}' for k in p['fr']) or 'nenhum: acompanha a duração'} | {'sim' if p['som'] else 'só trilha'} |\n"
     falta=[f'{c}: {k}' for c in cs for k in PLANOS[f'{slug}/{c}']['fr'] if k not in MO.get(c,{})]
     if falta: print('falta dizer em MOMENTO, no arquivo do video, o que cada um dispara: '+', '.join(falta))
-    F=D+'/README.md';v=open(F).read() if os.path.exists(F) else '';v=re.sub(rf'(?ms)^## {re.escape(slug)}\n.*?(?=^## |\Z)','',v).rstrip()+'\n\n'+s;open(F,'w').write(v);print(f'{len(cs)} cenas de {slug} em scripts/3d/planos/')
+    F=D+'/README.md';v=open(F).read() if os.path.exists(F) else '';v=re.sub(rf'(?ms)^## {re.escape(slug)}\n.*?(?=^## |\Z)','',v).rstrip()+'\n\n'+s;open(F,'w').write(v);print(f'{len(cs)} cenas de {slug} em scripts/3d/planos/');return falta
+def fecha(slug):
+    """fim do video num comando so: cada conferencia destas era um passo da conversa. A saida inteira fica em out/<slug>/fecha.txt"""
+    t0=time.time();falta=planos(slug);T,E,_=andamento.partes(andamento.le(andamento.arquivo(slug)));O=f'{ROOT}/out/{slug}';os.makedirs(O,exist_ok=True);S=[]
+    for x in falta:   # onde a palavra aparece no codigo, para escrever o MOMENTO sem abrir o arquivo
+        c,k=x.split(': ',1);p=re.sub(r'(_\d+)?(_fim)?$','',k);l=next((l.strip() for _,s in andamento.alcance(c,T,E)[0] for l in s.split('\n') if f"'{p}'" in l),'');i=max(0,l.find(f"'{p}'")-70);S.append(f'   {c}: {k}  {l[i:i+170]}')
+    if S: S.insert(0,f'MOMENTO a preencher ({len(falta)}), com o codigo de cada um:')
+    P={'npm test':('npm','test'),'build':('npm','run','build')}   # os mais demorados primeiro
+    for f in sorted(glob.glob(ROOT+'/tests/test_*.py'),key=os.path.getsize,reverse=True): b=os.path.basename(f);P[b]=(sys.executable,'-W','ignore::ResourceWarning','-m','unittest','discover','tests','-p',b)   # um processo por arquivo: juntos, os das capas trazem o don.py de outra pasta
+    P.update({'lint':('npm','run','lint'),'variedade':('npm','run','-s','studio','--','variedade',slug)})
+    tempo={}
+    def um(c):
+        t=time.time()
+        try: return subprocess.run(c,cwd=ROOT,capture_output=True,text=True)
+        except OSError as e: return subprocess.CompletedProcess(c,1,'',f'nao rodou: {e}')
+        finally: tempo[c]=time.time()-t
+    with ThreadPoolExecutor(4) as ex: R=dict(zip(P,ex.map(um,P.values())))
+    for k,r in R.items():
+        if r.returncode and k!='variedade': S.append(f'FALHOU: {k}\n   '+'\n   '.join((r.stdout+r.stderr).strip().splitlines()[-15:]))
+    S.append('passaram: '+(', '.join(f'{k} {tempo[P[k]]:.0f}s' for k,r in R.items() if not r.returncode and k!='variedade') or 'nenhum'));S+=['variedade:',*('   '+l for l in (R['variedade'].stdout.strip() or R['variedade'].stderr.strip()).splitlines()[-8:])]
+    base=andamento.git('merge-base','origin/main','HEAD');novos=(andamento.git('ls-files','--others','--exclude-standard') or '').splitlines();M=sorted({*(andamento.git('diff','--name-only','--diff-filter=d',base or 'HEAD') or '').splitlines(),*novos})
+    dif=andamento.git('diff','-U0',base or 'HEAD','--','scripts/3d/*.py',':!scripts/3d/cenas',*(f':!scripts/3d/{x}' for x in andamento.FERRAMENTAS)) or '';D=re.findall(r'(?m)^\+def ([a-z]\w*)\(',dif);ja=andamento.le(AQUI+'/guia/pecas.md')+andamento.le(AQUI+'/catalogo.py');pess=[]
+    for f in M:
+        try: t=andamento.le(f'{ROOT}/{f}')
+        except (UnicodeDecodeError,OSError): continue
+        if f in novos and re.fullmatch(r'scripts/3d/\w+\.py',f) and os.path.basename(f) not in andamento.FERRAMENTAS: D+=re.findall(r'(?m)^def ([a-z]\w*)\(',t)
+        if m:=re.search(r'[\\/]Users[\\/]+(?!USUARIO\b|\*)[A-Za-z]|[\w.+-]+@(?!.*(?:noreply|example))[\w-]+\.(?:com|br|net)\b',t): pess.append(f'{f}: linha {t[:m.start()].count(chr(10))+1}')
+    if q:=[x for x in dict.fromkeys(D) if not re.search(rf'\b{x}\b',ja)]: S.append(f"funcoes novas sem registro em guia/pecas.md nem em catalogo.py ({len(q)}): {', '.join(q[:20])}")
+    if pess: S.append('dado pessoal (o repositorio e publico): '+'; '.join(pess[:8]))
+    S.append(f'arquivos mudados contra a main ({len(M)}): '+', '.join(M[:25])+(' ...' if len(M)>25 else ''));S.append('falta a mao: foto em catalogo.py para peca nova, licao nova em guia/aprendido.md, checagem.md e o PROGRESSO.md. Commit so com o sim do dono')
+    with open(O+'/fecha.txt','w') as g: g.write('\n'.join(S)+''.join(f'\n\n===== {k}\n{r.stdout}{r.stderr}' for k,r in R.items()))
+    print('\n'.join(S)+f'\n{time.time()-t0:.0f}s. Saida inteira em out/{slug}/fecha.txt');return not any(r.returncode for r in R.values())
 def mede(d,saida,pedidas):
     """(processo separado) desenha tres momentos de cada cena pronta com o codigo da pasta d e grava imagens e tempo por quadro"""
     sys.path[:]=[d]+[p for p in sys.path if os.path.abspath(p or '.')!=AQUI];import glob,film;P=film.pecas;P.W,P.H,P.SS=540,960,1.5;R={}
@@ -318,7 +354,10 @@ if __name__=='__main__':
     elif cmd=='cenas': cenas(slug,r)
     elif cmd=='previa': v=monta(slug,'270x480','1','partes-previa',f'{ROOT}/out/{slug}/previa.mp4',r);folhas(slug,v);palavras(slug)
     elif cmd=='revisa': sys.exit(0 if revisa(slug,r) else 1)
-    elif cmd=='final': confere(slug,monta(slug,'1080x1920','1.5','partes',fim,r))
+    elif cmd=='final':
+        I=andamento.impressao(slug)
+        ok=confere(slug,monta(slug,'1080x1920','1.5','partes',fim,r));andamento.anota(slug,'`final`'+('' if ok else ', com pontos do `confere` para ver'),I,final=True)
+    elif cmd=='fecha': sys.exit(0 if fecha(slug) else 1)
     elif cmd=='folhas': folhas(slug,vid)
     elif cmd=='planos': planos(slug)
     elif cmd=='confere': sys.exit(0 if confere(slug,vid,'--fala' in r) else 1)

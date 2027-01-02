@@ -1,12 +1,12 @@
 # Progresso: <slug>
 
-- Pasta e branch: <caminho completo da pasta> · <branch>
+- Pasta e branch: <nome da pasta> · <branch>
 - Etapa: <1 roteiro | 2 cenas | 3 correções | 4 final> · <terminada ou em que ponto parou>
-- Salvo no GitHub: <sim ou não>
+- Salvo no GitHub: não
 
 ## Pronto (não refazer)
 
-- <roteiro, narração, cenas aprovadas pelo dono, com os números>
+- <roteiro, narração, checagem. As cenas ficam no bloco automático do fim>
 
 ## Falta
 
@@ -14,13 +14,12 @@
 
 ## Decisões e pedidos do dono neste vídeo
 
-- <o que ele pediu, aprovou ou recusou>
+- <o que ele pediu, aprovou ou recusou, com as palavras dele>
 
-## Cenas
+## Criado neste vídeo
 
-- Novas: <nomes>. Prontas: <nomes>. Laço: <como o fim volta ao gancho>
-- Arquivo: `scripts/3d/cenas/<slug>.py`. Funções próprias que importam: <nomes>
+- <personagens, objetos e funções novas, com o arquivo>. Laço: <como o fim volta ao gancho>
 
-## Cuidado
+## Problemas abertos e cuidados
 
-- <defeito conhecido, ponto que quase deu errado>
+- <defeito ainda não resolvido, ponto que quase deu errado, aviso do `revisa` que já foi olhado e não é defeito>

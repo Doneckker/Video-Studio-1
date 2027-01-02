@@ -21,7 +21,7 @@ Ler na etapa 3. Os comandos estão no [README](../README.md).
    defeito: `contato` costuma ser mão segurando objeto. Só então mandar todas as páginas a ele e esperar o sim. Elas saem em `out/<slug>/cenas/`, uma a cada 4 cenas,
    com número, nome, fala e quatro momentos. Se quase todas as cenas forem novas, avisar logo no começo que vai demorar mais. Ele responde pelo número ("a 5 está escura"). Corrigir e mandar só as
    que mudaram: `estudio.py cenas <slug> cena`. Funciona sem narração: aprovar as imagens antes de gastar créditos da ElevenLabs.
-   Imagem não mostra movimento nem som: isso já foi conferido na prévia, na revisão única. Depois do sim, rodar o `final` uma vez, sozinho, sem build,
+   Imagem não mostra movimento nem som: isso já foi conferido na prévia, na revisão única. Depois do sim, anotar com `andamento.py <slug> --aprovadas todas` e rodar o `final` uma vez, sozinho, sem build,
    download ou outro render junto. Se mesmo assim a prévia obrigar a mudar o visual de uma cena aprovada, mostrar a imagem nova antes do `final`.
 8. Na entrega, dizer quais cenas são novas e quais são reaproveitadas, e citar os fatos que o roteiro simplifica. Defeito que nós vimos se conserta
    antes de entregar, em vez de virar pergunta para ele.
@@ -44,7 +44,8 @@ Pedido do dono do canal: todo vídeo entregue deixa o código guardado para o pr
 esperar ele pedir.** Guarda-se o código das cenas e das peças, não imagens delas.
 
 1. **Guardar o que é novo.** Preencher `MOMENTO` no arquivo do vídeo (o que cada palavra dispara) e rodar
-   `estudio.py planos <slug>`. Peça que serve para outros vídeos vai para `pecas.py`, com foto em `catalogo.py`.
+   `estudio.py fecha <slug>`: ele faz o `planos`, mostra o `MOMENTO` que falta com a linha do código, roda lint, testes, build e variedade juntos e aponta peça nova sem
+   registro e dado pessoal. Corrigir tudo e rodar de novo. Peça que serve para outros vídeos vai para `pecas.py`, com foto em `catalogo.py`.
 2. **Procurar repetidos.** Para cada função nova, ver com `busca.py` e em `catalogo.png` se já existe uma que faz o mesmo.
 3. **Trocar pelo mais eficiente.** Se a nova faz o mesmo e é melhor, o código dela entra no lugar do antigo, **com o mesmo
    nome e os mesmos parâmetros**, para tudo que já usava ganhar a melhora. O antigo é apagado, sem deixar duas versões:
