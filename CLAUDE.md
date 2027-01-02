@@ -12,19 +12,32 @@ Gastar menos sem baixar a qualidade: nenhuma conferência é pulada por economia
 - **Sem assistentes para fazer cenas.** Testado em 01/01/2027: três assistentes gastaram cerca de 2,6 vezes o vídeo do cavaleiro-cebola, com 293 passos e 201 imagens
   (contra 115 e 54). Cada um relê os guias e o código do anterior. A própria conversa faz tudo, do áudio ao final.
 - **Cada passo relê a conversa inteira: fazer mais em cada passo.** Escrever de três a cinco cenas de uma vez, desenhar todas e olhar juntas. Meta: até 120 passos por vídeo.
+  Editar, desenhar e abrir a imagem vão **no mesmo passo**, nessa ordem. Comando não vai sozinho quando o próximo já é conhecido: juntar leituras e buscas em um só.
+  Medido em 01/01/2027: cada passo relê cerca de 240 mil tokens, e num vídeo 15 dos 52 passos eram comandos avulsos seguidos.
 - **Meta de imagens: até 60 por vídeo.** Juntar em uma folha os momentos de várias cenas; primeiro ler a lista do `revisa`, depois olhar só o que ela aponta e as páginas.
   Abrir sozinha só a imagem com defeito que a folha não deixa entender. Passou da meta: terminar as conferências e contar ao dono, na entrega, o que causou.
 - **Até dois personagens ou criaturas feitos do zero por vídeo.** O roteiro pede mais? Antes de modelar, dizer ao dono quais e sugerir o que pode vir do catálogo
   ou aparecer em silhueta. Ele decide.
-- **Anotar o andamento** em `productions/<slug>/PROGRESSO.md` (modelo em `docs/PROGRESSO-modelo.md`) depois das cenas e depois do final, para poder continuar se a conversa parar.
-- **Conversa que começa com "continue o vídeo":** ler o `PROGRESSO.md` primeiro e não refazer o que está marcado como pronto.
-- **Buscar antes de abrir:** `python3 scripts/3d/busca.py palavra` acha cenas prontas, funções e lições. Não abrir inteiros `planos/README.md`,
+- **O registro do vídeo é o `productions/<slug>/PROGRESSO.md`.** O `nova` cria, e o `revisa` e o `final` anotam as cenas sozinhos. Escrever à mão só decisões do dono, o que falta, o que foi
+  criado e cuidados, antes de mandar as imagens e depois do final. Veio o sim: `andamento.py <slug> --aprovadas todas` (ou os números).
+- **Ao continuar um vídeo, depois de um resumo automático ou no outro computador:** o primeiro comando é `python3 scripts/3d/andamento.py <slug>`. Ele confere o registro com os arquivos e
+  o GitHub. Aviso `PARAR`: resolver antes. Não refazer o que está pronto nem reler guia, roteiro ou código inteiro.
+- **Pausa de mais de 1 hora regrava a conversa inteira** (até 272 mil tokens de uma vez). Ao mandar as imagens e ao entregar, com o registro em dia, dizer ao dono: se for voltar só mais tarde,
+  mandar antes `/compact seguir o PROGRESSO.md de <slug>`. Fora disso, não pedir: resumir também custa.
+- **Guias:** ler os da pasta do vídeo, criada da `main`. Pasta de vídeo antigo tem guia velho, até dez vezes maior.
+- **Buscar antes de abrir:** `python3 scripts/3d/busca.py palavra palavra` acha cenas prontas, funções e lições. Uma busca para o vídeo inteiro e um `--codigo` só, com todos os nomes. Não abrir inteiros `planos/README.md`,
   `guia/pecas.md`, `pecas.py`, `video3d.json` nem as cenas de outros vídeos: usar `--codigo nome` ou ler só as linhas indicadas.
 - **Não reler** arquivo que já está na conversa e não mudou. Editar só o trecho que muda, sem reescrever o arquivo.
 - **Consertar em lote:** juntar todos os defeitos do `revisa`, corrigir de uma vez e rodar só as cenas mexidas.
 - **Depois do conserto,** olhar só as cenas que mudaram. Começo, meio e fim de cada cena continuam sendo conferidos uma vez em tamanho que dê para ver mãos e pés.
+- **Fim do vídeo:** `estudio.py fecha <slug>` faz de uma vez o catálogo, lint, testes, build e variedade, e mostra só o que falta ou falhou.
 - **Comandos longos:** mandar a saída para um arquivo e mostrar só os erros e as últimas 30 linhas.
 - **Assistentes (subagentes):** só para checar fatos ou quando o dono pedir.
+
+## Compact Instructions (ao resumir a conversa)
+
+Guardar: decisões e pedidos do dono, com as palavras dele; slug, pasta e branch; cenas prontas, aprovadas e pendentes; defeitos abertos; nomes de arquivos e funções em uso;
+a próxima ação, com o comando. Deixar de fora: código, texto dos guias, saída de comandos e defeitos já consertados. Depois do resumo, começar pelo `andamento.py <slug>`.
 
 ## Formato: 3D ou 2D
 

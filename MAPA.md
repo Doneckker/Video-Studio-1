@@ -4,7 +4,8 @@ Achar a linha da tarefa e abrir só o que ela pede.
 
 | Preciso de | Onde |
 | --- | --- |
-| Continuar um vídeo | `productions/<slug>/PROGRESSO.md` |
+| Continuar um vídeo | `python3 scripts/3d/andamento.py <slug>` (mostra o `PROGRESSO.md` já conferido) |
+| Medir o consumo de tokens | `python3 scripts/consumo.py <slug>`; base e método em `docs/testes/consumo/README.md` |
 | Escrever ou revisar roteiro | `docs/ROTEIRO.md` |
 | Montar cenas 3D | `scripts/3d/README.md` |
 | Achar cena, peça, função ou lição | `python3 scripts/3d/busca.py palavra` |

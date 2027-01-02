@@ -48,6 +48,8 @@ Instalar uma vez: `pip install -r scripts/3d/requirements.txt` (também usa `gcc
     python3 scripts/3d/estudio.py revisa <slug>                    # revisão única: prévia, imagens e todas as conferências, numa lista só
     python3 scripts/3d/estudio.py final <slug>                     # 1080x1920, já conferido
     python3 scripts/3d/estudio.py confere <slug> --fala            # transcreve o vídeo e compara com o roteiro
+    python3 scripts/3d/estudio.py fecha <slug>                     # fim do vídeo: catálogo, lint, testes, build e variedade de uma vez
+    python3 scripts/3d/andamento.py <slug>                         # em que pé está, conferido nos arquivos; --aprovadas todas anota o sim
 
 O passo a passo completo, com o que conferir antes de mostrar as imagens ao dono, está em [`guia/entrega.md`](guia/entrega.md): ler a partir do item 1 quando for
 montar o vídeo e de novo antes do `final`.

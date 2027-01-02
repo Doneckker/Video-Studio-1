@@ -54,7 +54,9 @@ scripts/
     cabelo.py                   cabelo e barba em mechas, do Donecker e dos outros personagens
     confere_cabelo.py           procura pele aparecendo onde devia ter cabelo
     moderno.py                  coisas do mundo real: caixa de jogo com capa e disco, para falar de mídia, loja e jogadores
-    estudio.py                  atalhos: nova, cenas, previa, final, folhas, confere, planos
+    estudio.py                  atalhos: nova, cenas, previa, revisa, final, folhas, confere, planos, fecha, compara
+    andamento.py                em que pé está o vídeo, conferido nos arquivos; anota o bloco automático do PROGRESSO.md
+  consumo.py                    mede os tokens gastos em um vídeo e compara com os anteriores (docs/testes/consumo)
   tts/edge_tts_words.py         voz neural com tempos por palavra
   audio/generate-audio.mjs      síntese da trilha e dos efeitos
   lib/                          utilidades (PNG, tamanho de imagem, ffmpeg/navegador)
