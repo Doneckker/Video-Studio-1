@@ -194,8 +194,9 @@ Lição nova entra na parte certa, em até três linhas.
 - **Ver um lugar por dentro de um aro** (`buraco`): a câmera de dentro acompanha a distância da de fora; sem isso, quem está lá cresce demais e é cortado pela borda.
 - **Gente longe, no fim de tarde, some no fundo:** na primeira versão do `mapa-cheio` os cavaleiros saíram escuros e o aceno não se lia. Roupa e cavalo claros (`_clareia`), pano colorido no punho e braço esticado varrendo do alto ao lado resolveram.
 - **Criatura em contorno de luz precisa caber inteira no quadro:** cortada pela borda, vira um monte de riscos (o javali da cena `oito`). Conferir a silhueta toda no momento em que a fala diz o nome dela.
-- **Duas funções com o mesmo nome no arquivo das cenas:** a segunda apaga a primeira sem avisar. Ao escrever a outra metade do vídeo, procurar o nome antes de criar.
+- **Duas funções com o mesmo nome no arquivo das cenas:** a segunda apaga a primeira sem avisar. Ao escrever a outra metade do vídeo, procurar o nome antes de criar. Vale também para arquivo de peças trazido com `import *`: uma função nova chamada `vira` escondeu a que outra cena usava, e o erro só apareceu ao desenhar o vídeo inteiro. Mexeu em peça, rodar o `revisa` sem nome de cena.
 - **Cena com dezenas de pessoas:** o `confere_bracos` levou 8 minutos na `procurando`. Deixar terminar, rodando junto com outra coisa, em vez de cortar com limite de tempo.
 - **Cena pronta com o mesmo nome da nova:** dentro de `com` e `ator`, `em()` devolve os momentos da cena antiga (tudo 0). Usar `_em('cena','palavra')`, de `pecas`.
 - **`em('cena','e')` pega qualquer palavra que comece com `e`** (`então`, `enxergar`). Apoiar o momento numa palavra única e somar ou tirar alguns décimos.
 - **Nomes reservados:** função chamada `viajante`, `guerreiro` ou `catarina` no arquivo do vídeo faz o `confere_bracos.py` procurar um corpo próprio e parar com erro de `juntas`. Usar outro nome.
+- **Duas mãos no mesmo objeto do `yhorm`:** o `alvo` leva o pulso, não a palma, e a segunda mão fica no ar. Desenhar uma vez, medir onde a palma parou (`I_['mao']`) e corrigir o alvo, como faz `y_facao`.

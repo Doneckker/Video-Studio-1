@@ -57,4 +57,5 @@ brilhando no tamanho e no formato dos olhos do personagem ("Olhos acesos").
 
 - Não mude rosto, roupa, cores ou proporção do boneco sem o dono do canal pedir.
 - NPC importante é parecido com o original do jogo, mas modelado por nós em low poly, sem arquivo extraído do jogo.
+- A arma do personagem também segue o original: ver a imagem dela antes de modelar e, nas cenas, mostrar a parte que a identifica (pedido de 02/01/2027: o facão do Yhorm é um cutelo curvo de lâmina larga, e só o cabo aparecia).
 - Duração: cerca de 3 palavras por segundo com a voz do canal. Para 2min15, 405 palavras; o limite é 3 minutos.

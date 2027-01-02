@@ -27,18 +27,20 @@ simulado sobre os registros, compactar nas imagens e no final daria de 0% a 4,6%
 
 Até o final entregue. As duas referências são do fluxo de 01/01/2027, com 16 cenas e uma conversa só. Os outros vídeos medidos estão em `base.json`.
 
-| Métrica | Antes: Sif | Antes: Bloodborne | Depois: próximo vídeo |
+| Métrica | Antes: Sif | Antes: Bloodborne | Depois: Dark Souls 3, Cebolão |
 |---|---:|---:|---:|
-| Cenas (novas) | 16 (16) | 16 (15) | |
-| Tokens de entrada | 264 | 126 | |
-| Tokens de saída | 330.562 | 182.727 | |
-| Cache escrito | 1.334.593 | 631.390 | |
-| Cache de leitura | 24.549.425 | 12.633.426 | |
-| Etapas | 114 | 52 | |
-| Imagens analisadas | 106 | 18 | |
-| Chamadas de ferramentas | 331 | 75 | |
-| Peso | 6.777.202 | 3.439.884 | |
-| Qualidade visual | aprovado pelo dono | entregue sem parada para aprovar imagens | |
+| Cenas (novas) | 16 (16) | 16 (15) | 14 (14) |
+| Tokens de entrada | 264 | 126 | 128 |
+| Tokens de saída | 330.562 | 182.727 | 280.202 |
+| Cache escrito | 1.334.593 | 631.390 | 844.953 |
+| Cache de leitura | 24.549.425 | 12.633.426 | 10.501.484 |
+| Etapas | 114 | 52 | 47 |
+| Imagens analisadas | 106 | 18 | 46 |
+| Chamadas de ferramentas | 331 | 75 | 144 |
+| Peso | 6.777.202 | 3.439.884 | 4.141.192 |
+| Qualidade visual | aprovado pelo dono | entregue sem parada para aprovar imagens | aprovado pelo dono, com um pedido de correção (a arma do gigante) |
+
+**Primeira medida depois da mudança (02/01/2027):** peso 19% abaixo da média das duas referências, com todas as cenas novas e um pedido de correção. Fica dentro da diferença normal entre vídeos: ainda não prova economia.
 
 **Cuidado ao concluir:** as duas referências diferem quase duas vezes entre si. No Bloodborne, três peças foram modeladas antes, num teste na mesma conversa, e não houve parada para aprovação.
 Um vídeo só não prova economia menor que uns 30%; são precisos pelo menos três.
