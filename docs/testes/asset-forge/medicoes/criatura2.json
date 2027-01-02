@@ -1,0 +1,73 @@
+{
+ "status": "ok",
+ "count": 6,
+ "not_ok": [],
+ "assets": [
+  {
+   "name": "conceito_criatura2_ref_31",
+   "status": "ok",
+   "profile": "conceito_criatura",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_criatura2_ref_31.png",
+   "seed": 31,
+   "style_preset": "donecker_lowpoly",
+   "prompt": "A tall gaunt spider-like stone monster seen from the front, the colour of wet dark grey stone. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in long fingers. Long narrow bony torso, two short thin legs. Instead of a head it has a big old church bell: smooth dome on top, flared open rim at the bottom, several jagged cracks with small yellow lights glowing inside the cracks. No eyes, no face, no mouth, no nose, no clothes",
+   "image_prompt": "Draw a completely new and different object in exactly the same low-poly flat-shaded 3D style as the reference image. Do not copy the object of the reference. New object: A tall gaunt spider-like stone monster seen from the front, the colour of wet dark grey stone. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in long fingers. Long narrow bony torso, two short thin legs. Instead of a head it has a big old church bell: smooth dome on top, flared open rim at the bottom, several jagged cracks with small yellow lights glowing inside the cracks. No eyes, no face, no mouth, no nose, no clothes. Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents. A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background.",
+   "seconds": 15.7
+  },
+  {
+   "name": "conceito_criatura2_ref_32",
+   "status": "ok",
+   "profile": "conceito_criatura",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_criatura2_ref_32.png",
+   "seed": 32,
+   "style_preset": "donecker_lowpoly",
+   "prompt": "A tall gaunt spider-like stone monster seen from the front, the colour of wet dark grey stone. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in long fingers. Long narrow bony torso, two short thin legs. Instead of a head it has a big old church bell: smooth dome on top, flared open rim at the bottom, several jagged cracks with small yellow lights glowing inside the cracks. No eyes, no face, no mouth, no nose, no clothes",
+   "image_prompt": "Draw a completely new and different object in exactly the same low-poly flat-shaded 3D style as the reference image. Do not copy the object of the reference. New object: A tall gaunt spider-like stone monster seen from the front, the colour of wet dark grey stone. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in long fingers. Long narrow bony torso, two short thin legs. Instead of a head it has a big old church bell: smooth dome on top, flared open rim at the bottom, several jagged cracks with small yellow lights glowing inside the cracks. No eyes, no face, no mouth, no nose, no clothes. Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents. A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background.",
+   "seconds": 9.3
+  },
+  {
+   "name": "conceito_criatura2_ref_33",
+   "status": "ok",
+   "profile": "conceito_criatura",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_criatura2_ref_33.png",
+   "seed": 33,
+   "style_preset": "donecker_lowpoly",
+   "prompt": "A tall gaunt spider-like stone monster seen from the front, the colour of wet dark grey stone. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in long fingers. Long narrow bony torso, two short thin legs. Instead of a head it has a big old church bell: smooth dome on top, flared open rim at the bottom, several jagged cracks with small yellow lights glowing inside the cracks. No eyes, no face, no mouth, no nose, no clothes",
+   "image_prompt": "Draw a completely new and different object in exactly the same low-poly flat-shaded 3D style as the reference image. Do not copy the object of the reference. New object: A tall gaunt spider-like stone monster seen from the front, the colour of wet dark grey stone. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in long fingers. Long narrow bony torso, two short thin legs. Instead of a head it has a big old church bell: smooth dome on top, flared open rim at the bottom, several jagged cracks with small yellow lights glowing inside the cracks. No eyes, no face, no mouth, no nose, no clothes. Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents. A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background.",
+   "seconds": 9.5
+  },
+  {
+   "name": "conceito_criatura2_texto_31",
+   "status": "ok",
+   "profile": "conceito_texto",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_criatura2_texto_31.png",
+   "seed": 31,
+   "style_preset": "donecker_lowpoly",
+   "prompt": "A tall gaunt spider-like stone monster seen from the front, the colour of wet dark grey stone. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in long fingers. Long narrow bony torso, two short thin legs. Instead of a head it has a big old church bell: smooth dome on top, flared open rim at the bottom, several jagged cracks with small yellow lights glowing inside the cracks. No eyes, no face, no mouth, no nose, no clothes",
+   "image_prompt": "A tall gaunt spider-like stone monster seen from the front, the colour of wet dark grey stone. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in long fingers. Long narrow bony torso, two short thin legs. Instead of a head it has a big old church bell: smooth dome on top, flared open rim at the bottom, several jagged cracks with small yellow lights glowing inside the cracks. No eyes, no face, no mouth, no nose, no clothes. Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents. A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background.",
+   "seconds": 9.3
+  },
+  {
+   "name": "conceito_criatura2_texto_32",
+   "status": "ok",
+   "profile": "conceito_texto",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_criatura2_texto_32.png",
+   "seed": 32,
+   "style_preset": "donecker_lowpoly",
+   "prompt": "A tall gaunt spider-like stone monster seen from the front, the colour of wet dark grey stone. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in long fingers. Long narrow bony torso, two short thin legs. Instead of a head it has a big old church bell: smooth dome on top, flared open rim at the bottom, several jagged cracks with small yellow lights glowing inside the cracks. No eyes, no face, no mouth, no nose, no clothes",
+   "image_prompt": "A tall gaunt spider-like stone monster seen from the front, the colour of wet dark grey stone. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in long fingers. Long narrow bony torso, two short thin legs. Instead of a head it has a big old church bell: smooth dome on top, flared open rim at the bottom, several jagged cracks with small yellow lights glowing inside the cracks. No eyes, no face, no mouth, no nose, no clothes. Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents. A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background.",
+   "seconds": 7.0
+  },
+  {
+   "name": "conceito_criatura2_texto_33",
+   "status": "ok",
+   "profile": "conceito_texto",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_criatura2_texto_33.png",
+   "seed": 33,
+   "style_preset": "donecker_lowpoly",
+   "prompt": "A tall gaunt spider-like stone monster seen from the front, the colour of wet dark grey stone. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in long fingers. Long narrow bony torso, two short thin legs. Instead of a head it has a big old church bell: smooth dome on top, flared open rim at the bottom, several jagged cracks with small yellow lights glowing inside the cracks. No eyes, no face, no mouth, no nose, no clothes",
+   "image_prompt": "A tall gaunt spider-like stone monster seen from the front, the colour of wet dark grey stone. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in long fingers. Long narrow bony torso, two short thin legs. Instead of a head it has a big old church bell: smooth dome on top, flared open rim at the bottom, several jagged cracks with small yellow lights glowing inside the cracks. No eyes, no face, no mouth, no nose, no clothes. Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents. A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background.",
+   "seconds": 6.7
+  }
+ ]
+}

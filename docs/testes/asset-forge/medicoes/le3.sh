@@ -1,0 +1,2 @@
+cd "/mnt/c/Users/USUARIO/Documents/Alem Da Fogueira/Video-Studio-bloodborne"; P=/opt/video-studio-py/bin/python3
+for q in "cidade torre" "encapuzado gente" "lanterna" "corredor" "vela" "porta abre" "bilhete papel" "caveira cranio" "mao gigante dedos" "lapide cemiterio" "lua" "copo vidro" "barraca placa" "gota" "maca" "fumaca" "raio" "poeira telha" "estrada rua noite" "venda olhos" "preto branco"; do echo "#### $q"; $P scripts/3d/busca.py $q 2>/dev/null | cut -c1-230 | head -14; done

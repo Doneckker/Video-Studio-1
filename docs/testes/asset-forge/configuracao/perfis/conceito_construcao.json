@@ -1,0 +1,10 @@
+{
+  "id": "conceito_construcao",
+  "extends": "_klein_base",
+  "title": "Conceito construcao com referencia de estilo",
+  "status": "experimental",
+  "input_files": {
+    "estilo_ref": "estilo_construcao.png"
+  },
+  "prompt_template": "Draw a completely new and different object in exactly the same low-poly flat-shaded 3D style as the reference image. Do not copy the object of the reference. New object: {prompt}. {style} A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background."
+}

@@ -1,0 +1,88 @@
+{
+  "name": "vitrola",
+  "profile": "don_objeto",
+  "preset": "standard",
+  "style_preset": "donecker_lowpoly",
+  "status": "ok",
+  "seed": 7,
+  "settings_key": "{\"image\": true, \"params\": {\"ao_size\": 512, \"crease_angle\": 30.0, \"normal_map_size\": 512, \"postprocess\": [], \"remesh_resolution\": 512, \"remove_background\": true, \"shape_resolution\": 1024, \"shape_steps\": 20, \"structure_steps\": 12, \"texture_size\": 1024, \"texture_steps\": 12, \"trellis\": true, \"tris\": 1200, \"upsample_steps\": 12}, \"preset\": \"standard\", \"profile\": \"don_objeto\", \"seed\": 7, \"style\": \"donecker_lowpoly\"}",
+  "timings": {
+    "model_s": 310.2
+  },
+  "attempts": [
+    {
+      "seed": 7,
+      "seconds": 310.2,
+      "problems": [],
+      "slowest_steps": [
+        [
+          "23:KSampler",
+          103.0
+        ],
+        [
+          "12:KSampler",
+          55.7
+        ],
+        [
+          "18:KSampler",
+          32.4
+        ],
+        [
+          "241:RemeshMesh",
+          27.0
+        ],
+        [
+          "3:KSampler",
+          22.1
+        ],
+        [
+          "233:BakeAmbientOcclusion",
+          21.4
+        ]
+      ],
+      "params": {}
+    }
+  ],
+  "limited_by_vram": {
+    "remesh_resolution": {
+      "asked": 768,
+      "used": 512
+    }
+  },
+  "image_source": "supplied",
+  "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\modelos\\vitrola.png",
+  "mesh": {
+    "triangles": 1200,
+    "vertices": 1166,
+    "extents": [
+      0.622,
+      0.998,
+      0.753
+    ],
+    "longest_edge_ratio": 0.168,
+    "spike_triangle_ratio": 0.0,
+    "loose_pieces": 2,
+    "largest_piece_ratio": 0.532,
+    "thinnest_axis_ratio": 0.623
+  },
+  "problems": [],
+  "params": {
+    "tris": 1200,
+    "trellis": true,
+    "remove_background": true,
+    "shape_resolution": 1024,
+    "remesh_resolution": 512,
+    "crease_angle": 30.0,
+    "texture_size": 1024,
+    "normal_map_size": 512,
+    "ao_size": 512,
+    "structure_steps": 12,
+    "shape_steps": 20,
+    "upsample_steps": 12,
+    "texture_steps": 12,
+    "postprocess": []
+  },
+  "files": {},
+  "glb": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\modelos\\vitrola.glb",
+  "preview_error": "Blender was not found. Set blender in machine.json."
+}

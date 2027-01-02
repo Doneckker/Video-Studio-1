@@ -1,0 +1,13 @@
+{
+  "id": "donecker_lowpoly",
+  "title": "Donecker 3D (Video Studio)",
+  "status": "experimental",
+  "description": "Low poly facetado do Video Studio: uma cor chapada por triangulo, sem textura, poucas cores por material, tons apagados e escuros com acentos quentes.",
+  "concept": "Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents",
+  "params": {
+    "crease_angle": 30.0,
+    "texture_size": 1024,
+    "normal_map_size": 512,
+    "ao_size": 512
+  }
+}

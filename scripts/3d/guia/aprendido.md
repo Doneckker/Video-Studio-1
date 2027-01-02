@@ -80,6 +80,7 @@ Lição nova entra na parte certa, em até três linhas.
 - **Montar algo peça por peça:** as peças da chave voavam sozinhas até o lugar. O que resolveu: uma caixa de peças na mesa, a peça presa à palma da mão no caminho e só então encaixada (`s_madrugadas`,
   com `chave23(so=i)`). Quem monta fica em pé ao lado da peça, não atrás dela, senão o braço não alcança e a cabeça tapa.
 - **Tirar o chapéu:** ele gira preso à mão pela aba, para fora, e desce ao lado do corpo (`ele`, dentro de `s_janela`). Levar em linha reta até o peito atravessa a cabeça.
+- **Copo de vidro low poly:** barras em volta inteira viram gaiola. Bastam os dois aros, as duas bordas de lado e dois ou três reflexos finos virados para a câmera (`copo_i` e `az_`, no vídeo do Bloodborne).
 
 ## Luz, cor e sombra
 
@@ -111,6 +112,7 @@ Lição nova entra na parte certa, em até três linhas.
 - **Texto em placa:** palavra comprida sai pela lateral no quadro vertical. `placa_m` aceita duas linhas (`'NÃO\nPERDOEI'`), com a altura maior.
 - **Nome na tela fica na frente de tudo.** No celular, os corações passavam por cima das últimas letras do apelido. O enfeite vai atrás da placa do nome.
 - **Relógio com hora escrita:** `crono` tem a plaquinha embaixo do ponteiro, e a legenda passa por cima dela em plano fechado. Com `py=.46` ela sobe para a metade de cima do mostrador.
+- **Número ou ícone no canto da tela:** some quando alguma coisa importante sobe para trás dele. No Bloodborne ele cobria a cabeça das criaturas; bastou `al` cair para zero naquela palavra.
 
 ## História, piada e pessoas
 
@@ -194,3 +196,6 @@ Lição nova entra na parte certa, em até três linhas.
 - **Criatura em contorno de luz precisa caber inteira no quadro:** cortada pela borda, vira um monte de riscos (o javali da cena `oito`). Conferir a silhueta toda no momento em que a fala diz o nome dela.
 - **Duas funções com o mesmo nome no arquivo das cenas:** a segunda apaga a primeira sem avisar. Ao escrever a outra metade do vídeo, procurar o nome antes de criar.
 - **Cena com dezenas de pessoas:** o `confere_bracos` levou 8 minutos na `procurando`. Deixar terminar, rodando junto com outra coisa, em vez de cortar com limite de tempo.
+- **Cena pronta com o mesmo nome da nova:** dentro de `com` e `ator`, `em()` devolve os momentos da cena antiga (tudo 0). Usar `_em('cena','palavra')`, de `pecas`.
+- **`em('cena','e')` pega qualquer palavra que comece com `e`** (`então`, `enxergar`). Apoiar o momento numa palavra única e somar ou tirar alguns décimos.
+- **Nomes reservados:** função chamada `viajante`, `guerreiro` ou `catarina` no arquivo do vídeo faz o `confere_bracos.py` procurar um corpo próprio e parar com erro de `juntas`. Usar outro nome.

@@ -1,0 +1,15 @@
+{
+    "comfy_root":  "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\ComfyUI",
+    "comfy_url":  "http://127.0.0.1:8188",
+    "comfy_python":  "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\ComfyUI\\venv\\Scripts\\python.exe",
+    "comfy_launch_args":  [
+
+                          ],
+    "blender":  "",
+    "gpu":  {
+                "vram_gb":  8,
+                "name":  "NVIDIA GeForce RTX 3070"
+            },
+    "ram_gb":  32,
+    "tier":  8
+}

@@ -1,0 +1,44 @@
+[
+    {
+        "name":  "conceito_criatura3_ref_41",
+        "kind":  "image",
+        "profile":  "conceito_criatura",
+        "prompt":  "A tall gaunt spider-like monster seen from the front, dark blue-grey skin. Its HEAD is a big tall oval egg shape, like an almond-shaped cage woven from thick dark ridges with many irregular holes, and inside the holes there are more than twenty round glowing pale yellow eyeballs with small dark pupils. Thin short spines stick out of the top and the sides of the head. Many long thin tentacles hang down from the bottom of the head like a beard. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in a hand with long fingers. Long narrow bony torso, two short thin legs. No mouth, no nose, no human face, no clothes",
+        "seed":  41
+    },
+    {
+        "name":  "conceito_criatura3_ref_42",
+        "kind":  "image",
+        "profile":  "conceito_criatura",
+        "prompt":  "A tall gaunt spider-like monster seen from the front, dark blue-grey skin. Its HEAD is a big tall oval egg shape, like an almond-shaped cage woven from thick dark ridges with many irregular holes, and inside the holes there are more than twenty round glowing pale yellow eyeballs with small dark pupils. Thin short spines stick out of the top and the sides of the head. Many long thin tentacles hang down from the bottom of the head like a beard. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in a hand with long fingers. Long narrow bony torso, two short thin legs. No mouth, no nose, no human face, no clothes",
+        "seed":  42
+    },
+    {
+        "name":  "conceito_criatura3_ref_43",
+        "kind":  "image",
+        "profile":  "conceito_criatura",
+        "prompt":  "A tall gaunt spider-like monster seen from the front, dark blue-grey skin. Its HEAD is a big tall oval egg shape, like an almond-shaped cage woven from thick dark ridges with many irregular holes, and inside the holes there are more than twenty round glowing pale yellow eyeballs with small dark pupils. Thin short spines stick out of the top and the sides of the head. Many long thin tentacles hang down from the bottom of the head like a beard. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in a hand with long fingers. Long narrow bony torso, two short thin legs. No mouth, no nose, no human face, no clothes",
+        "seed":  43
+    },
+    {
+        "name":  "conceito_criatura3_texto_41",
+        "kind":  "image",
+        "profile":  "conceito_texto",
+        "prompt":  "A tall gaunt spider-like monster seen from the front, dark blue-grey skin. Its HEAD is a big tall oval egg shape, like an almond-shaped cage woven from thick dark ridges with many irregular holes, and inside the holes there are more than twenty round glowing pale yellow eyeballs with small dark pupils. Thin short spines stick out of the top and the sides of the head. Many long thin tentacles hang down from the bottom of the head like a beard. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in a hand with long fingers. Long narrow bony torso, two short thin legs. No mouth, no nose, no human face, no clothes",
+        "seed":  41
+    },
+    {
+        "name":  "conceito_criatura3_texto_42",
+        "kind":  "image",
+        "profile":  "conceito_texto",
+        "prompt":  "A tall gaunt spider-like monster seen from the front, dark blue-grey skin. Its HEAD is a big tall oval egg shape, like an almond-shaped cage woven from thick dark ridges with many irregular holes, and inside the holes there are more than twenty round glowing pale yellow eyeballs with small dark pupils. Thin short spines stick out of the top and the sides of the head. Many long thin tentacles hang down from the bottom of the head like a beard. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in a hand with long fingers. Long narrow bony torso, two short thin legs. No mouth, no nose, no human face, no clothes",
+        "seed":  42
+    },
+    {
+        "name":  "conceito_criatura3_texto_43",
+        "kind":  "image",
+        "profile":  "conceito_texto",
+        "prompt":  "A tall gaunt spider-like monster seen from the front, dark blue-grey skin. Its HEAD is a big tall oval egg shape, like an almond-shaped cage woven from thick dark ridges with many irregular holes, and inside the holes there are more than twenty round glowing pale yellow eyeballs with small dark pupils. Thin short spines stick out of the top and the sides of the head. Many long thin tentacles hang down from the bottom of the head like a beard. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in a hand with long fingers. Long narrow bony torso, two short thin legs. No mouth, no nose, no human face, no clothes",
+        "seed":  43
+    }
+]

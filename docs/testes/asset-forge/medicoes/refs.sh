@@ -1,0 +1,3 @@
+export PYTHONDONTWRITEBYTECODE=1
+T="/mnt/c/Users/USUARIO/Documents/Alem Da Fogueira/Teste-Asset-Forge"; cd "$T/referencia-copia/scripts/3d"; P=/opt/video-studio-py/bin/python3
+$P "$T/medicoes/render_motor.py" "$T/estilo/ref_criatura.png" gigantes.colosso & $P "$T/medicoes/render_motor.py" "$T/estilo/ref_objeto.png" moderno.moto & $P "$T/medicoes/render_motor.py" "$T/estilo/ref_construcao.png" casa & $P "$T/medicoes/render_motor.py" "$T/estilo/ref_templo.png" japao.templo_fora & wait

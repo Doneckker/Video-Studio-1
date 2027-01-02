@@ -1,0 +1,29 @@
+{
+  "id": "_klein_sem_ref",
+  "abstract": true,
+  "kind": "image",
+  "graph": "../../graphs/user/flux2_klein_txt.json",
+  "vram_group": "klein",
+  "min_vram_gb": 8,
+  "params": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 4
+  },
+  "set": {
+    "4.text": "{full_prompt}",
+    "11.steps": "{steps}",
+    "11.width": "{width}",
+    "11.height": "{height}",
+    "14.width": "{width}",
+    "14.height": "{height}",
+    "13.noise_seed": "{seed}"
+  },
+  "outputs": {
+    "image": {
+      "node": "17",
+      "input": "filename_prefix",
+      "ext": ".png"
+    }
+  }
+}

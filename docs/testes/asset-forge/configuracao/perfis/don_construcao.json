@@ -1,0 +1,14 @@
+{
+  "id": "don_construcao",
+  "extends": "prop_native_trellis2",
+  "title": "Donecker 3D: construcao (8 GB)",
+  "status": "experimental",
+  "min_vram_gb": 8,
+  "image_profile": "conceito_construcao",
+  "params": {
+    "tris": 2500
+  },
+  "set": {
+    "319.unet_name": "trellis_2_int8_convrot.safetensors"
+  }
+}

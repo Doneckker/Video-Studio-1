@@ -1,0 +1,4 @@
+cd "/mnt/c/Users/USUARIO/Documents/Alem Da Fogueira/Video-Studio-bloodborne"; P=/opt/video-studio-py/bin/python3; M="/mnt/c/Users/USUARIO/Documents/Alem Da Fogueira/Teste-Asset-Forge/medicoes"
+$P scripts/3d/confere_bracos.py bloodborne-invisivel berco outro-caminho agarrado > /tmp/br.log 2>&1 &
+bash "$M/folha.sh" c2 berco:0.90 berco:0.925 berco:0.94 berco:0.955 berco:0.97 berco:0.99 outro-caminho:0.24 outro-caminho:0.34 outro-caminho:0.42 outro-caminho:0.5 outro-caminho:0.55 outro-caminho:0.72 numero-sobe:0.215 numero-sobe:0.31 um-ponto:0.42 canto:0.5 copo:0.62 agarrado:0.35
+wait; cut -c1-170 /tmp/br.log | tail -25

@@ -1,0 +1,7 @@
+import json,sys
+T=sys.argv[1]
+c="A tall gaunt spider-like stone monster seen from the front, the colour of wet dark grey stone. It has SIX arms: three very long thin arms on the left side placed one above the other, and three very long thin arms on the right side placed one above the other, all six arms clearly visible, spread wide apart like spider legs, bent at the elbows, each ending in long fingers. Long narrow bony torso, two short thin legs. Instead of a head it has a big old church bell: smooth dome on top, flared open rim at the bottom, several jagged cracks with small yellow lights glowing inside the cracks. No eyes, no face, no mouth, no nose, no clothes"
+J=[{"name":f"conceito_criatura2_ref_{s}","kind":"image","profile":"conceito_criatura","prompt":c,"seed":s} for s in(31,32,33)]+[{"name":f"conceito_criatura2_texto_{s}","kind":"image","profile":"conceito_texto","prompt":c,"seed":s} for s in(31,32,33)]
+json.dump(J,open(T+r'\estilo\lote_criatura2.json','w'),indent=2)
+D=T+r'\resultados\conceitos'
+json.dump([{"name":"vitrola","profile":"don_objeto","image":D+r'\conceito_vitrola_ref_22.png',"seed":7},{"name":"igreja","profile":"don_construcao","image":D+r'\conceito_igreja_ref_22.png',"seed":7}],open(T+r'\estilo\lote_3d_a.json','w'),indent=2)

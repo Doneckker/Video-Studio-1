@@ -1,0 +1,12 @@
+[
+    {
+        "name":  "criatura_jogo",
+        "profile":  "don_criatura",
+        "image":  "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_criatura3_ref_43.png",
+        "seed":  7,
+        "preset":  "fast",
+        "params":  {
+                       "tris":  7000
+                   }
+    }
+]

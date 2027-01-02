@@ -1,0 +1,106 @@
+{
+ "status": "ok",
+ "count": 9,
+ "not_ok": [],
+ "assets": [
+  {
+   "name": "conceito_criatura_ref_11",
+   "status": "ok",
+   "profile": "conceito_criatura",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_criatura_ref_11.png",
+   "seed": 11,
+   "style_preset": "donecker_lowpoly",
+   "prompt": "A gigantic gaunt crouching creature the colour of wet dark grey stone, thin elongated torso, exactly six very long thin arms, three on each side, with long fingers, all curved forward as if hugging an invisible column, short thin legs, round head shaped like a cracked church bell with small dim yellow glowing lights inside the cracks, no face, no mouth, no clothes",
+   "image_prompt": "Draw a completely new and different object in exactly the same low-poly flat-shaded 3D style as the reference image. Do not copy the object of the reference. New object: A gigantic gaunt crouching creature the colour of wet dark grey stone, thin elongated torso, exactly six very long thin arms, three on each side, with long fingers, all curved forward as if hugging an invisible column, short thin legs, round head shaped like a cracked church bell with small dim yellow glowing lights inside the cracks, no face, no mouth, no clothes. Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents. A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background.",
+   "seconds": 19.9
+  },
+  {
+   "name": "conceito_criatura_ref_22",
+   "status": "ok",
+   "profile": "conceito_criatura",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_criatura_ref_22.png",
+   "seed": 22,
+   "style_preset": "donecker_lowpoly",
+   "prompt": "A gigantic gaunt crouching creature the colour of wet dark grey stone, thin elongated torso, exactly six very long thin arms, three on each side, with long fingers, all curved forward as if hugging an invisible column, short thin legs, round head shaped like a cracked church bell with small dim yellow glowing lights inside the cracks, no face, no mouth, no clothes",
+   "image_prompt": "Draw a completely new and different object in exactly the same low-poly flat-shaded 3D style as the reference image. Do not copy the object of the reference. New object: A gigantic gaunt crouching creature the colour of wet dark grey stone, thin elongated torso, exactly six very long thin arms, three on each side, with long fingers, all curved forward as if hugging an invisible column, short thin legs, round head shaped like a cracked church bell with small dim yellow glowing lights inside the cracks, no face, no mouth, no clothes. Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents. A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background.",
+   "seconds": 9.4
+  },
+  {
+   "name": "conceito_criatura_texto_11",
+   "status": "ok",
+   "profile": "conceito_texto",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_criatura_texto_11.png",
+   "seed": 11,
+   "style_preset": "donecker_lowpoly",
+   "prompt": "A gigantic gaunt crouching creature the colour of wet dark grey stone, thin elongated torso, exactly six very long thin arms, three on each side, with long fingers, all curved forward as if hugging an invisible column, short thin legs, round head shaped like a cracked church bell with small dim yellow glowing lights inside the cracks, no face, no mouth, no clothes",
+   "image_prompt": "A gigantic gaunt crouching creature the colour of wet dark grey stone, thin elongated torso, exactly six very long thin arms, three on each side, with long fingers, all curved forward as if hugging an invisible column, short thin legs, round head shaped like a cracked church bell with small dim yellow glowing lights inside the cracks, no face, no mouth, no clothes. Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents. A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background.",
+   "seconds": 10.4
+  },
+  {
+   "name": "conceito_vitrola_ref_11",
+   "status": "ok",
+   "profile": "conceito_objeto",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_vitrola_ref_11.png",
+   "seed": 11,
+   "style_preset": "donecker_lowpoly",
+   "prompt": "An old wind-up gramophone: square dark wooden box base with a small metal crank on its side, flat turntable with a black record on top, tonearm, and one big wide flower-shaped amber brass horn rising from the back",
+   "image_prompt": "Draw a completely new and different object in exactly the same low-poly flat-shaded 3D style as the reference image. Do not copy the object of the reference. New object: An old wind-up gramophone: square dark wooden box base with a small metal crank on its side, flat turntable with a black record on top, tonearm, and one big wide flower-shaped amber brass horn rising from the back. Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents. A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background.",
+   "seconds": 12.5
+  },
+  {
+   "name": "conceito_vitrola_ref_22",
+   "status": "ok",
+   "profile": "conceito_objeto",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_vitrola_ref_22.png",
+   "seed": 22,
+   "style_preset": "donecker_lowpoly",
+   "prompt": "An old wind-up gramophone: square dark wooden box base with a small metal crank on its side, flat turntable with a black record on top, tonearm, and one big wide flower-shaped amber brass horn rising from the back",
+   "image_prompt": "Draw a completely new and different object in exactly the same low-poly flat-shaded 3D style as the reference image. Do not copy the object of the reference. New object: An old wind-up gramophone: square dark wooden box base with a small metal crank on its side, flat turntable with a black record on top, tonearm, and one big wide flower-shaped amber brass horn rising from the back. Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents. A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background.",
+   "seconds": 9.3
+  },
+  {
+   "name": "conceito_vitrola_texto_11",
+   "status": "ok",
+   "profile": "conceito_texto",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_vitrola_texto_11.png",
+   "seed": 11,
+   "style_preset": "donecker_lowpoly",
+   "prompt": "An old wind-up gramophone: square dark wooden box base with a small metal crank on its side, flat turntable with a black record on top, tonearm, and one big wide flower-shaped amber brass horn rising from the back",
+   "image_prompt": "An old wind-up gramophone: square dark wooden box base with a small metal crank on its side, flat turntable with a black record on top, tonearm, and one big wide flower-shaped amber brass horn rising from the back. Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents. A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background.",
+   "seconds": 9.2
+  },
+  {
+   "name": "conceito_igreja_ref_11",
+   "status": "ok",
+   "profile": "conceito_construcao",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_igreja_ref_11.png",
+   "seed": 11,
+   "style_preset": "donecker_lowpoly",
+   "prompt": "A tall gothic stone church seen as one building: a high plain front wall of grey-purple stone blocks, one large pointed arch window glowing warm amber, a heavy dark wooden door below it, a steep dark slate roof, and one tall square bell tower with a pointed roof on the right side",
+   "image_prompt": "Draw a completely new and different object in exactly the same low-poly flat-shaded 3D style as the reference image. Do not copy the object of the reference. New object: A tall gothic stone church seen as one building: a high plain front wall of grey-purple stone blocks, one large pointed arch window glowing warm amber, a heavy dark wooden door below it, a steep dark slate roof, and one tall square bell tower with a pointed roof on the right side. Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents. A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background.",
+   "seconds": 12.7
+  },
+  {
+   "name": "conceito_igreja_ref_22",
+   "status": "ok",
+   "profile": "conceito_construcao",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_igreja_ref_22.png",
+   "seed": 22,
+   "style_preset": "donecker_lowpoly",
+   "prompt": "A tall gothic stone church seen as one building: a high plain front wall of grey-purple stone blocks, one large pointed arch window glowing warm amber, a heavy dark wooden door below it, a steep dark slate roof, and one tall square bell tower with a pointed roof on the right side",
+   "image_prompt": "Draw a completely new and different object in exactly the same low-poly flat-shaded 3D style as the reference image. Do not copy the object of the reference. New object: A tall gothic stone church seen as one building: a high plain front wall of grey-purple stone blocks, one large pointed arch window glowing warm amber, a heavy dark wooden door below it, a steep dark slate roof, and one tall square bell tower with a pointed roof on the right side. Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents. A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background.",
+   "seconds": 9.4
+  },
+  {
+   "name": "conceito_igreja_texto_11",
+   "status": "ok",
+   "profile": "conceito_texto",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_igreja_texto_11.png",
+   "seed": 11,
+   "style_preset": "donecker_lowpoly",
+   "prompt": "A tall gothic stone church seen as one building: a high plain front wall of grey-purple stone blocks, one large pointed arch window glowing warm amber, a heavy dark wooden door below it, a steep dark slate roof, and one tall square bell tower with a pointed roof on the right side",
+   "image_prompt": "A tall gothic stone church seen as one building: a high plain front wall of grey-purple stone blocks, one large pointed arch window glowing warm amber, a heavy dark wooden door below it, a steep dark slate roof, and one tall square bell tower with a pointed roof on the right side. Low-poly faceted 3D style made of large flat triangular facets, one flat matte colour per facet, hard edges, only a few plain colours per material, no texture, no noise, no fine detail, no gradients, no gloss. Simple chunky geometric forms built from boxes, cones and prisms. Dark medieval fantasy palette: muted grey-purple stone, dark brown wood, warm amber accents. A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background.",
+   "seconds": 9.2
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+cd "/mnt/c/Users/USUARIO/Documents/Alem Da Fogueira/Video-Studio-bloodborne"; P=/opt/video-studio-py/bin/python3
+(npm run build > /tmp/build.log 2>&1; echo "build $?" >> /tmp/build.log) & (npm run lint > /tmp/lint.log 2>&1; echo "lint $?" >> /tmp/lint.log) & ($P scripts/3d/estudio.py planos bloodborne-invisivel > /tmp/planos.log 2>&1; echo "planos $?" >> /tmp/planos.log) &
+D="/mnt/c/Users/USUARIO/.claude/projects/C--Users-USUARIO-Documents-Alem-Da-Fogueira"
+for f in 323b41d8 60ca4ec6 f2c3f94c d5056ee9 f9691ba7 05541864 ae1d9700 714b5c66; do (echo "$f $(grep -oh 'final [a-z0-9]*-[a-z0-9-]*' "$D"/$f*.jsonl | sort | uniq -c | sort -rn | head -2 | tr '\n' ';') thumbs $(grep -c 'capas' "$D"/$f*.jsonl)" > /tmp/s_$f) & done
+wait; cat /tmp/s_*; tail -2 /tmp/build.log; tail -1 /tmp/lint.log; tail -3 /tmp/planos.log | cut -c1-300; export GIT_OPTIONAL_LOCKS=0; git status --short; git log --oneline -1

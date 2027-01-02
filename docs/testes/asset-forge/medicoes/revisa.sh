@@ -1,0 +1,4 @@
+cd "/mnt/c/Users/USUARIO/Documents/Alem Da Fogueira/Video-Studio-bloodborne"; P=/opt/video-studio-py/bin/python3
+$P scripts/3d/estudio.py revisa bloodborne-invisivel > /tmp/rev.log 2>&1; echo "revisa $?"
+grep -v "(.*s)$" /tmp/rev.log | cut -c1-260; sed -n '/===== confere/,/===== imagens/p' out/bloodborne-invisivel/revisao.txt | cut -c1-300
+bash "/mnt/c/Users/USUARIO/Documents/Alem Da Fogueira/Teste-Asset-Forge/medicoes/folha.sh" c1 agarrado:0.05 agarrado:0.52 agarrado:0.73 numero-sobe:0.24 numero-sobe:0.44 vazios:0.3 vazios:0.8 outra-rua:0.5 outra-rua:0.58 berco:0.95 copo:0.95 vendado:0.15 vendado:0.95 lua:0.7 lua:0.93 gastar:0.2 outro-caminho:0.4 outro-caminho:0.62

@@ -1,0 +1,14 @@
+[
+  {
+    "name": "vitrola",
+    "profile": "don_objeto",
+    "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_vitrola_ref_22.png",
+    "seed": 7
+  },
+  {
+    "name": "igreja",
+    "profile": "don_construcao",
+    "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\conceitos\\conceito_igreja_ref_22.png",
+    "seed": 7
+  }
+]
