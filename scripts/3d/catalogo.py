@@ -222,4 +222,16 @@ foto('co.cacador(i,acao) cacador_cavalo(i)',no(co.planicie(t),co.cacador(0,'proc
 e_=V(0,13,41);foto('co.aranha verme fenix (luz)',no(co.arena(t,gno=False),co.aranha(e_,(-11,0,2),25,.34,t,w=.2,k=1.),co.verme(e_,(1,0,-14),0,.36,t,w=.2,k=1.,sai=1.),co.fenix(e_,(11,7,0),-30,.30,t,w=.2,k=1.,asa=1.)),e_,(0,10,-6),60,'arena_noite',ext=60,cen=(0,8,0))
 foto('co.represa() mar_n(t)',no(co.mar_n(t),put(co.represa(),(-34,0,-250),8)),(2.6,9.9,0),(-9,30,-90),58,'mar_nevoa',ext=150,cen=(-34,50,-240))
 foto('co.maquete(f,t)',co.maquete(1.,t),(-250,300,640),(12,92,-60),43,'mesa_n',[(40,420,60,1.05,.78,.50,560)],ext=380,cen=(0,0,-40))
+# ---- a promessa do Cebolao (video do Dark Souls 3): siegward.py. Os climas trono, frio_c e lembra vem do arquivo do video
+import siegward as sw
+from cenas import dark_souls_3_cebolao as d3
+foto('d3.y_trono(t) sw.trono()',no(sw.sala_y(),put(sw.trono(),(0,0,-40)),d3.y_trono(t)[0]),(1,8,24),(0,15,-34),47,'trono',d3.luz_y(t,1.1))
+y_,Iy=d3.y_facao(sw.y_pe(t),VP(0,0,-27),t,(-2.4,17.4,11.5),(.12,1,-.14));foto('d3.y_facao(y_pe) brasas_y',no(sw.sala_y(),y_,sw.brasas_y(Iy,t)),(1,6,27),(0,15,-20),48,'trono',d3.luz_y(t,1.1,-18))
+foto('sw.yhorm(y_joelho,inteiro=1)',no(sw.sala_y(),sw.yhorm(sw.y_joelho(t),(1.5,0,-12),0,1.,t,0.,.3,1.,'aberta')[0]),(-1,17,27),(0,15,-4),47,'lembra',[(-7,16,14,1.5,1.2,.9,26),(8,10,12,1.1,.9,.7,20)])
+foto('sw.facao() tempestade()',no(CM,put(sw.facao(),(-3.0,8.6,0),0,.5),put(sw.tempestade(),(4.0,2.6,0),0,.8)),(0,7,32),(.4,6.6,0),42,'tarde',LP)
+foto('sw.sem_armadura() canecao()',no(CM,sw.sem_armadura(idle(t),(-1.6,0,0),14,t)[0],put(sw._canecao(1),(3.4,1.5,2),20,1.5)),(0,7,28),(.2,5.4,0),42,'tarde',LP)
+foto('d3.cozinha() caldeirao()',no(d3.cozinha(),put(d3.caldeirao(),tuple(d3.CALD)),d3.vapor(VP(*d3.CALD)+VP(0,3.5,0),t)),(0,8,27),(0,7,0),42,'masmorra',[(-3,8,11,1.1,.86,.56,15),(5,8,10,.9,.7,.5,14)])
+foto('d3.prisao() grade_c()',no(d3.prisao(),put(d3.grade_c(),(2.35,0,-.9),230)),(0,7.4,24),(.1,6.7,0),42,'masmorra',[(-2,8,11,1.0,.8,.58,16)]);foto('d3.encruzilhada()',d3.encruzilhada(),(0,8.6,25),(0,6.5,-4),42,'masmorra',[(4.5,8,-4.5,2.3,1.75,.95,12),(-3.85,-2,-15,3.6,1.15,.34,16),(0,9,12,.75,.7,.8,15)])
+foto('d3.demonio_f(t,1) cinzas()',no(d3.cinzas(),d3.demonio_f(t,1.,(0,0,-18),.72)[0]),(0,9,24),(0,12,-12),47,'cova',[(0,24,-4,4.6,2.4,1.0,34)]);foto('d3.casca() degrau_y()',no(sw.sala_y(),d3.degrau_y(),d3.casca()),(1,7,24),(.8,5.4,0),42,'ash_f',[(-5,9,12,.7,.78,.95,16),(5,8,11,.5,.6,.8,15)])
+foto('d3.duas_portas()',d3.duas_portas(),(0,8,25),(0,7.6,0),42,'forno',[(-4,9,13,1.3,1.05,.8,18)]);foto('d3.portas_y(a) entrada_y()',no(d3.entrada_y(),*d3.portas_y(.8)),(1,7,24),(0,9,-8),46,'trono',[(0,9,-12,3.8,2.6,1.2,22),(-4,8,13,.72,.76,1.,14)])
 n=8;K+=[np.zeros_like(K[0])]*(-len(K)%n);cv2.imwrite(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalogo.png'),np.vstack([np.hstack(K[i:i+n]) for i in range(0,len(K),n)])[:,:,::-1],[cv2.IMWRITE_PNG_COMPRESSION,9])   # um terco menor, sem perda; demora uns 40 s a mais

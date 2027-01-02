@@ -161,10 +161,10 @@ def ri(t,k=1.,**a):
     """gargalhada de barriga: o corpo sobe e desce junto com o elmo"""
     h=abs(math.sin(t*9.5));d={'bob':-.05+.12*h*k,'spine':(-7*k+5*h*k,0,2*math.sin(t*2)*k),'head':(-12*k+8*h*k,0,3*math.sin(t*2)*k),'armL':(-10,0,16),'armR':(-10,0,-16),'foreL':(-50,0,0),'foreR':(-50,0,0)};d.update(a);return d
 BARRIGA=(('R',(-1.35,4.75,2.05)),('L',(1.35,4.75,2.05)));PB={'R':((.9,-.1,.45),(.35,0,-1)),'L':((-.9,-.1,.45),(-.35,0,-1))}   # maos na barriga
-def catarina(pose=None,o=(0,0,0),yaw=0,t=0,s=ST,hand=None,maos=None,pulso=None,espada='costas',escudo='costas',eixo=(0,1,.15),giro=0.,mao_='R',filha=False,elmo=True,R=None,cor=None,desce=0.,braco='L',extra=()):
+def catarina(pose=None,o=(0,0,0),yaw=0,t=0,s=ST,hand=None,maos=None,pulso=None,espada='costas',escudo='costas',eixo=(0,1,.15),giro=0.,mao_='R',filha=False,elmo=True,R=None,cor=None,desce=0.,braco='L',extra=(),arma=None):
     """um cavaleiro de Catarina, em pe na origem dele, olhando para +z (perto de 9.8 de altura vezes s). Recebe as poses, hand, maos e pulso do Donecker.
     espada: 'costas', 'mao' (eixo: para onde aponta a lamina, no espaco dele; mao_: lado) ou None. escudo: 'costas', 'braco' (lado em braco) ou None.
-    extra: [(malha, junta)] presa ao corpo. Devolve malha e dict: W, g (ponto dele -> mundo), sp (ponto do peito -> mundo), mao (centro das palmas), cab, topo, juntas"""
+    arma: outra espada no lugar da espadona (funcao, punho na origem, lamina para +y). extra: [(malha, junta)] presa ao corpo. Devolve malha e dict: W, g (ponto dele -> mundo), sp (ponto do peito -> mundo), mao (centro das palmas), cab, topo, juntas"""
     T,C,E,Jn=_corpo_c();pose=pose or idle(t);W=mats(pose,(0,0,0),yaw);A,b=W['spine'];I_={'W':W,'pose':pose}
     for h in(() if not hand else (hand,) if isinstance(hand[0],str) else hand): sg=1 if h[0]=='L' else -1;reach(W,h[0],A@(V(*h[1])-V(sg*OMB,0,0))+b)
     for sg,n in((1,'L'),(-1,'R')):   # os ombros vao para fora, com o braco inteiro
@@ -187,7 +187,7 @@ def catarina(pose=None,o=(0,0,0),yaw=0,t=0,s=ST,hand=None,maos=None,pulso=None,e
     def poe(q,j): L.append(q);jj.append(np.full(len(q[2]),j))
     if espada=='costas': q=xf(espadona(),rot('z',180-34),V(.62,6.55,-2.05 if escudo!='costas' else -2.55));poe((q[0]@A.T+b,q[1],q[2]),'sword')
     elif espada=='mao':
-        c,_=palma(W,mao_,.12);ex=W['root'][0]@(V(*eixo)/np.linalg.norm(eixo));Q=align(Y_,ex)@rot('y',yaw+giro);q=espadona();poe((q[0]@Q.T+c+ex*desce,q[1],q[2]),'sword');I_['ponta']=c+ex*(8.4+desce);I_['Rm']=Q
+        c,_=palma(W,mao_,.12);ex=W['root'][0]@(V(*eixo)/np.linalg.norm(eixo));Q=align(Y_,ex)@rot('y',yaw+giro);q=(arma or espadona)();poe((q[0]@Q.T+c+ex*desce,q[1],q[2]),'sword');I_['ponta']=c+ex*(8.4+desce);I_['Rm']=Q
     if escudo=='costas': q=escudo_c();q=((q[0]@rot('y',180).T)+V(0,5.35,-1.92),q[1],q[2]);poe((q[0]@A.T+b,q[1],q[2]),'spine')
     elif escudo=='braco': n=braco;sg=1 if n=='L' else -1;Rf,bf=W['fore'+n];Rz=rot('z',sg*13);q=escudo_c();q=(q[0]@(Rz@rot('y',sg*72)).T+V(sg*1.12,6.3,0)+Rz@V(sg*.62,-1.75,.10),q[1],q[2]);poe((q[0]@Rf.T+bf,q[1],q[2]),'fore'+n)
     for q,j in extra: poe((q[0]@W[j][0].T+W[j][1],q[1],q[2]),j)

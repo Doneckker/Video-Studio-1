@@ -54,6 +54,7 @@ def instala():
         for nome in('guerreiro','viajante','catarina'):
             if ('/3d/cenas/' in (getattr(m,'__file__',None) or '') or m.__name__==nome) and getattr(vars(m).get(nome),'__module__','')==m.__name__: pronto(nome,m)
     if 'colossos' in sys.modules: pronto('valus',sys.modules['colossos'])
+    if 'siegward' in sys.modules: pronto('sem_armadura',sys.modules['siegward'])
 def cruza(P,Q,tri):
     """quais segmentos PQ furam os triangulos: devolve (segmento, triangulo, ponto)"""
     A,B,C=tri[:,0],tri[:,1],tri[:,2];e1,e2=B-A,C-A;S,R=[],[];D=Q-P

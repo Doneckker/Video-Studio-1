@@ -1,0 +1,206 @@
+{
+  "slug": "dark-souls-3-cebolao",
+  "title": "\"Dark Souls 3: a promessa do Cebolão\"",
+  "tema": "Dark Souls 3",
+  "pesquisa": "Dark Souls 3 Siegward of Catarina Yhorm promise",
+  "createdAt": "2027-01-02T04:31:07.777Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Você vai rir com esse Cebolão o jogo inteiro. E só no fim vai descobrir pra onde ele tava indo.",
+      "script": "[happy] Você vai rir com esse Cebolão o jogo inteiro. [dramatic] E só no fim vai descobrir pra onde ele tava indo.",
+      "title": "Um brinde!",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Cebolão"
+      ],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Ele é a pessoa mais feliz de um mundo que tá acabando. Ri alto, brinda por qualquer coisa, e depois do brinde, dorme. Mas repara: ele tá sempre indo pra algum lugar.",
+      "script": "[amused] Ele é a pessoa mais feliz de um mundo que tá acabando. Ri alto, brinda por qualquer coisa, e depois do brinde, dorme. [curious] Mas repara: ele tá sempre indo pra algum lugar.",
+      "title": "Feliz demais",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "E ele é tão azarado, que roubaram a armadura dele! Eu achei o coitado no fundo de um poço. Quase pelado.",
+      "script": "[excited] E ele é tão azarado, que roubaram a armadura dele! Eu achei o coitado no fundo de um poço. [amused] Quase pelado.",
+      "title": "Cadê a roupa?",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Quase"
+      ],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "O nome dele é Siegward, de Dark Souls três. Mas fala esse nome pra alguém, e ninguém sabe quem é. Fala Cebolão, e todo mundo sabe! É por causa do formato da armadura. Aqui no Brasil, a comunidade chama assim desde o primeiro jogo.",
+      "script": "[confident] O nome dele é Siegward, de Dark Souls três. [amused] Mas fala esse nome pra alguém, e ninguém sabe quem é. Fala Cebolão, e todo mundo sabe! É por causa do formato da armadura. Aqui no Brasil, a comunidade chama assim desde o primeiro jogo.",
+      "title": "Cebolão",
+      "pose": "gargalhada",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Siegward",
+        "Dark Souls",
+        "Fala Cebolão",
+        "Brasil"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "E não confunde com o Cebolão do primeiro jogo. Aquele é o Siegmeyer. A mesma terra, a mesma armadura, a mesma risada. Até o dublador é o mesmo! Mas são dois.",
+      "script": "[serious] E não confunde com o Cebolão do primeiro jogo. Aquele é o Siegmeyer. [amused] A mesma terra, a mesma armadura, a mesma risada. Até o dublador é o mesmo! [serious] Mas são dois.",
+      "title": "Dois Cebolões",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Cebolão",
+        "Siegmeyer",
+        "Até"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "A gente se conheceu num elevador, e ele tava perdido. Depois, derrubamos juntos um demônio de fogo. E quando acabou? Brinde, e cochilo.",
+      "script": "[happy] A gente se conheceu num elevador, e ele tava perdido. Depois, derrubamos juntos um demônio de fogo. E quando acabou? Brinde, e cochilo.",
+      "title": "Brinde e cochilo",
+      "pose": "posicao-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Brinde"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "A armadura, eu comprei de volta do próprio ladrão. Joguei no poço, e deu pra ouvir a risada lá de cima.",
+      "script": "[sarcastic] A armadura, eu comprei de volta do próprio ladrão. [happy] Joguei no poço, e deu pra ouvir a risada lá de cima.",
+      "title": "Comprei de volta",
+      "pose": "irritado",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Joguei"
+      ],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "Lá na frente, numa cidade congelada, ele fez sopa pra mim. E foi ali que ele parou de rir, só por um instante. Falou que tinha uma promessa séria pra cumprir. Aí pediu desculpa por estragar o clima, brindou, e dormiu.",
+      "script": "[happy] Lá na frente, numa cidade congelada, ele fez sopa pra mim. [serious] E foi ali que ele parou de rir, só por um instante. Falou que tinha uma promessa séria pra cumprir. [amused] Aí pediu desculpa por estragar o clima, brindou, e dormiu.",
+      "title": "A sopa",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Falou"
+      ],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "Depois, eu achei ele trancado numa cela. Abri a porta, e pensei que ele ia embora. Mas ele disse que ainda tinha um dever. E desceu mais.",
+      "script": "[sad] Depois, eu achei ele trancado numa cela. Abri a porta, e pensei que ele ia embora. Mas ele disse que ainda tinha um dever. E desceu mais.",
+      "title": "A cela",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Abri"
+      ],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "Lá no fundo, tinha um gigante. Yhorm, um rei que se jogou no fogo pra salvar um povo que nem gostava dele de verdade. E voltou assim.",
+      "script": "[fearful] Lá no fundo, tinha um gigante. Yhorm, um rei que se jogou no fogo pra salvar um povo que nem gostava dele de verdade. E voltou assim.",
+      "title": "O gigante",
+      "pose": "posicao-de-combate",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Yhorm"
+      ],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "Aí a porta abriu atrás de mim. Era o Cebolão! Ele olhou pro gigante, e chamou ele de velho amigo. E disse: eu vim cumprir a minha promessa.",
+      "script": "[excited] Aí a porta abriu atrás de mim. Era o Cebolão! [dramatic] Ele olhou pro gigante, e chamou ele de velho amigo. [serious] E disse: eu vim cumprir a minha promessa.",
+      "title": "Velho amigo",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Cebolão"
+      ],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "Aquela espada derruba gigante. E o Yhorm tinha duas. Uma, ele deu pro povo que desconfiava dele. A outra, deixou com um grande amigo. O jogo não conta essa conversa. Mas a espada conta: se um dia eu me perder, é você que me para.",
+      "script": "[curious] Aquela espada derruba gigante. E o Yhorm tinha duas. Uma, ele deu pro povo que desconfiava dele. [sad] A outra, deixou com um grande amigo. [serious] O jogo não conta essa conversa. Mas a espada conta: se um dia eu me perder, é você que me para.",
+      "title": "Duas espadas",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Yhorm"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "E o Cebolão parou. Aí eu entendi. Cada risada, cada brinde, cada sopa, era no caminho pra isso. Ele não ria porque era bobo.",
+      "script": "[sad] E o Cebolão parou. [serious] Aí eu entendi. Cada risada, cada brinde, cada sopa, era no caminho pra isso. Ele não ria porque era bobo.",
+      "title": "Cumpriu",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Cebolão"
+      ],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "No fim, ele fez mais um brinde, pro velho amigo. E disse que ia tirar um cochilo, como sempre. Quando eu voltei, só tinha a armadura dele no chão.",
+      "script": "[serious] No fim, ele fez mais um brinde, pro velho amigo. E disse que ia tirar um cochilo, como sempre. [sad] Quando eu voltei, só tinha a armadura dele no chão.",
+      "title": "O último brinde",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    }
+  ]
+}
