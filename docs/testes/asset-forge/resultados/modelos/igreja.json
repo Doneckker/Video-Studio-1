@@ -1,0 +1,88 @@
+{
+  "name": "igreja",
+  "profile": "don_construcao",
+  "preset": "standard",
+  "style_preset": "donecker_lowpoly",
+  "status": "ok",
+  "seed": 7,
+  "settings_key": "{\"image\": true, \"params\": {\"ao_size\": 512, \"crease_angle\": 30.0, \"normal_map_size\": 512, \"postprocess\": [], \"remesh_resolution\": 512, \"remove_background\": true, \"shape_resolution\": 1024, \"shape_steps\": 20, \"structure_steps\": 12, \"texture_size\": 1024, \"texture_steps\": 12, \"trellis\": true, \"tris\": 2500, \"upsample_steps\": 12}, \"preset\": \"standard\", \"profile\": \"don_construcao\", \"seed\": 7, \"style\": \"donecker_lowpoly\"}",
+  "timings": {
+    "model_s": 366.5
+  },
+  "attempts": [
+    {
+      "seed": 7,
+      "seconds": 366.5,
+      "problems": [],
+      "slowest_steps": [
+        [
+          "23:KSampler",
+          139.0
+        ],
+        [
+          "12:KSampler",
+          76.1
+        ],
+        [
+          "241:RemeshMesh",
+          36.5
+        ],
+        [
+          "18:KSampler",
+          34.3
+        ],
+        [
+          "3:KSampler",
+          19.0
+        ],
+        [
+          "233:BakeAmbientOcclusion",
+          16.0
+        ]
+      ],
+      "params": {}
+    }
+  ],
+  "limited_by_vram": {
+    "remesh_resolution": {
+      "asked": 768,
+      "used": 512
+    }
+  },
+  "image_source": "supplied",
+  "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\modelos\\igreja.png",
+  "mesh": {
+    "triangles": 2500,
+    "vertices": 2368,
+    "extents": [
+      0.724,
+      1.0,
+      0.531
+    ],
+    "longest_edge_ratio": 0.127,
+    "spike_triangle_ratio": 0.0,
+    "loose_pieces": 1,
+    "largest_piece_ratio": 1.0,
+    "thinnest_axis_ratio": 0.531
+  },
+  "problems": [],
+  "params": {
+    "tris": 2500,
+    "trellis": true,
+    "remove_background": true,
+    "shape_resolution": 1024,
+    "remesh_resolution": 512,
+    "crease_angle": 30.0,
+    "texture_size": 1024,
+    "normal_map_size": 512,
+    "ao_size": 512,
+    "structure_steps": 12,
+    "shape_steps": 20,
+    "upsample_steps": 12,
+    "texture_steps": 12,
+    "postprocess": []
+  },
+  "files": {},
+  "glb": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\modelos\\igreja.glb",
+  "preview_error": "Blender was not found. Set blender in machine.json."
+}

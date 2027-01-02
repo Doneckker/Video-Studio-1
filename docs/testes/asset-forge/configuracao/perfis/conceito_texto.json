@@ -1,0 +1,7 @@
+{
+  "id": "conceito_texto",
+  "extends": "_klein_sem_ref",
+  "title": "Conceito so por texto",
+  "status": "experimental",
+  "prompt_template": "{prompt}. {style} A single object, whole object visible and centered, filling about 80% of the frame, three-quarter front view from slightly above. Chunky solid readable shapes, every part thick and sturdy, parts fused into one solid piece, no loose floating pieces. Soft even studio lighting, no cast shadows, no ground, no text. Plain white background."
+}

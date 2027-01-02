@@ -1,0 +1,216 @@
+{
+  "slug": "bloodborne-invisivel",
+  "title": "\"Bloodborne: o monstro que você não vê\"",
+  "tema": "Bloodborne",
+  "pesquisa": "Bloodborne Insight invisible creature",
+  "createdAt": "2027-01-02T00:52:05.987Z",
+  "scenes": [
+    {
+      "id": "c01",
+      "layout": "host",
+      "text": "Uma coisa invisível te agarra, te levanta do chão, e te esmaga. E ela sempre esteve ali.",
+      "script": "[dramatic] Uma coisa invisível te agarra, te levanta do chão, e te esmaga. [fearful] E ela sempre esteve ali.",
+      "title": "Não tem nada ali",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c02",
+      "layout": "host",
+      "text": "Você olha pra cima, e não tem nada. Só a parede de uma igreja. Você já passou ali um monte de vezes. Então o que foi que te pegou?",
+      "script": "[curious] Você olha pra cima, e não tem nada. Só a parede de uma igreja. Você já passou ali um monte de vezes. Então o que foi que te pegou?",
+      "title": "O que foi isso?",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c03",
+      "layout": "host",
+      "text": "E o mais estranho é o que você ganha. Não é dinheiro, nem arma. É um ponto de conhecimento. Como se o jogo falasse: pronto, agora você sabe um pouquinho mais.",
+      "script": "[serious] E o mais estranho é o que você ganha. Não é dinheiro, nem arma. [dramatic] É um ponto de conhecimento. Como se o jogo falasse: pronto, agora você sabe um pouquinho mais.",
+      "title": "Mais um ponto",
+      "pose": "leitura",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c04",
+      "layout": "host",
+      "text": "O jogo é Bloodborne, e esse número muda tudo. Ele sobe quando você encara um chefe, ou quando descobre coisa que era melhor não ter descoberto. Tem até um item que é o crânio de um louco: você usa, e fica sabendo mais. Que ideia boa. E conforme o número sobe, o mundo muda.",
+      "script": "[serious] O jogo é Bloodborne, e esse número muda tudo. [curious] Ele sobe quando você encara um chefe, ou quando descobre coisa que era melhor não ter descoberto. [amused] Tem até um item que é o crânio de um louco: você usa, e fica sabendo mais. Que ideia boa. [serious] E conforme o número sobe, o mundo muda.",
+      "title": "O número sobe",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Bloodborne",
+        "Tem"
+      ],
+      "media": []
+    },
+    {
+      "id": "c05",
+      "layout": "host",
+      "text": "Com quinze, aquele inimigo que só carregava uma lanterna começa a atirar magia com ela. Obrigado, conhecimento.",
+      "script": "[amused] Com quinze, aquele inimigo que só carregava uma lanterna começa a atirar magia com ela. Obrigado, conhecimento.",
+      "title": "Quinze",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Obrigado"
+      ],
+      "media": []
+    },
+    {
+      "id": "c06",
+      "layout": "host",
+      "text": "Com trinta, tem monstro que começa a cantar. Desafinado, no escuro, antes de você ver de onde vem.",
+      "script": "[fearful] Com trinta, tem monstro que começa a cantar. Desafinado, no escuro, antes de você ver de onde vem.",
+      "title": "Trinta",
+      "pose": "defesa-bracos-abertos",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Desafinado"
+      ],
+      "media": []
+    },
+    {
+      "id": "c07",
+      "layout": "host",
+      "text": "Com quarenta, você volta naquela igreja, olha pra mesma parede, e ela tá lá. Do tamanho da torre, cheia de braço, pendurada, olhando pra você.",
+      "script": "[dramatic] Com quarenta, você volta naquela igreja, olha pra mesma parede, e ela tá lá. Do tamanho da torre, cheia de braço, pendurada, olhando pra você.",
+      "title": "Quarenta",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c08",
+      "layout": "host",
+      "text": "E ela não chegou agora. Já tava ali na primeira vez que você passou, e na segunda. E quando você parou bem embaixo dela, pra descansar.",
+      "script": "[serious] E ela não chegou agora. Já tava ali na primeira vez que você passou, e na segunda. E quando você parou bem embaixo dela, pra descansar.",
+      "title": "Desde o começo",
+      "pose": "descanso-com-caneca",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c09",
+      "layout": "host",
+      "text": "E não é só uma. Tem várias, agarradas nos prédios da cidade. Tem gente se escondendo do perigo bem embaixo delas. E ninguém faz ideia.",
+      "script": "[curious] E não é só uma. Tem várias, agarradas nos prédios da cidade. Tem gente se escondendo do perigo bem embaixo delas. [sad] E ninguém faz ideia.",
+      "title": "E não é só uma",
+      "pose": "apontando-direita",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Tem"
+      ],
+      "media": []
+    },
+    {
+      "id": "c10",
+      "layout": "host",
+      "text": "Em outra rua, se você tiver uma certa pedra, uma delas te pega, mas você não morre. Você abre o olho, e tá dentro de um pesadelo.",
+      "script": "[curious] Em outra rua, se você tiver uma certa pedra, uma delas te pega, mas você não morre. [dramatic] Você abre o olho, e tá dentro de um pesadelo.",
+      "title": "Pra outro lugar",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c11",
+      "layout": "host",
+      "text": "Com cinquenta, muda até a música do lugar mais seguro do jogo. Com sessenta, às vezes você escuta um bebê chorando, bem longe. Procura, e não acha bebê nenhum.",
+      "script": "[serious] Com cinquenta, muda até a música do lugar mais seguro do jogo. [fearful] Com sessenta, às vezes você escuta um bebê chorando, bem longe. Procura, e não acha bebê nenhum.",
+      "title": "Sessenta",
+      "pose": "surpreso",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Procura"
+      ],
+      "media": []
+    },
+    {
+      "id": "c12",
+      "layout": "host",
+      "text": "Então é só juntar bastante, e enxergar tudo, né? Não. Quanto mais você sabe, menos a sua cabeça aguenta. E tem bicho ali que te machuca só de você olhar pra ele.",
+      "script": "[confident] Então é só juntar bastante, e enxergar tudo, né? [dramatic] Não. Quanto mais você sabe, menos a sua cabeça aguenta. E tem bicho ali que te machuca só de você olhar pra ele.",
+      "title": "O preço",
+      "pose": "maos-abertas",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Quanto"
+      ],
+      "media": []
+    },
+    {
+      "id": "c13",
+      "layout": "host",
+      "text": "É uma conta cruel. Quem não sabe de nada anda tranquilo, embaixo do monstro. Quem sabe, treme.",
+      "script": "[serious] É uma conta cruel. Quem não sabe de nada anda tranquilo, embaixo do monstro. Quem sabe, treme.",
+      "title": "Sem saber",
+      "pose": "bracos-cruzados",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c14",
+      "layout": "host",
+      "text": "Lá na frente, a lua muda, e aí não tem mais escolha. Elas aparecem, você querendo ou não.",
+      "script": "[dramatic] Lá na frente, a lua muda, e aí não tem mais escolha. Elas aparecem, você querendo ou não.",
+      "title": "A lua",
+      "pose": "meditacao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [
+        "Elas"
+      ],
+      "media": []
+    },
+    {
+      "id": "c15",
+      "layout": "host",
+      "text": "Só que, antes disso, dá pra gastar esse conhecimento, igual dinheiro. Se gastar bastante, a parede fica vazia de novo. Eu pensei nisso. Não ver nada, e andar tranquilo.",
+      "script": "[curious] Só que, antes disso, dá pra gastar esse conhecimento, igual dinheiro. Se gastar bastante, a parede fica vazia de novo. [serious] Eu pensei nisso. Não ver nada, e andar tranquilo.",
+      "title": "Dá pra gastar",
+      "pose": "reflexao",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    },
+    {
+      "id": "c16",
+      "layout": "host",
+      "text": "Mas eu prefiro saber onde ela tá. E ir pelo outro lado.",
+      "script": "[confident] Mas eu prefiro saber onde ela tá. [amused] E ir pelo outro lado.",
+      "title": "Eu prefiro saber",
+      "pose": "aceno",
+      "background": "open",
+      "poseLocked": true,
+      "keywords": [],
+      "media": []
+    }
+  ]
+}

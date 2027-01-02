@@ -1,0 +1,65 @@
+[
+  {
+    "name": "conceito_criatura_ref_11",
+    "kind": "image",
+    "profile": "conceito_criatura",
+    "prompt": "A gigantic gaunt crouching creature the colour of wet dark grey stone, thin elongated torso, exactly six very long thin arms, three on each side, with long fingers, all curved forward as if hugging an invisible column, short thin legs, round head shaped like a cracked church bell with small dim yellow glowing lights inside the cracks, no face, no mouth, no clothes",
+    "seed": 11
+  },
+  {
+    "name": "conceito_criatura_ref_22",
+    "kind": "image",
+    "profile": "conceito_criatura",
+    "prompt": "A gigantic gaunt crouching creature the colour of wet dark grey stone, thin elongated torso, exactly six very long thin arms, three on each side, with long fingers, all curved forward as if hugging an invisible column, short thin legs, round head shaped like a cracked church bell with small dim yellow glowing lights inside the cracks, no face, no mouth, no clothes",
+    "seed": 22
+  },
+  {
+    "name": "conceito_criatura_texto_11",
+    "kind": "image",
+    "profile": "conceito_texto",
+    "prompt": "A gigantic gaunt crouching creature the colour of wet dark grey stone, thin elongated torso, exactly six very long thin arms, three on each side, with long fingers, all curved forward as if hugging an invisible column, short thin legs, round head shaped like a cracked church bell with small dim yellow glowing lights inside the cracks, no face, no mouth, no clothes",
+    "seed": 11
+  },
+  {
+    "name": "conceito_vitrola_ref_11",
+    "kind": "image",
+    "profile": "conceito_objeto",
+    "prompt": "An old wind-up gramophone: square dark wooden box base with a small metal crank on its side, flat turntable with a black record on top, tonearm, and one big wide flower-shaped amber brass horn rising from the back",
+    "seed": 11
+  },
+  {
+    "name": "conceito_vitrola_ref_22",
+    "kind": "image",
+    "profile": "conceito_objeto",
+    "prompt": "An old wind-up gramophone: square dark wooden box base with a small metal crank on its side, flat turntable with a black record on top, tonearm, and one big wide flower-shaped amber brass horn rising from the back",
+    "seed": 22
+  },
+  {
+    "name": "conceito_vitrola_texto_11",
+    "kind": "image",
+    "profile": "conceito_texto",
+    "prompt": "An old wind-up gramophone: square dark wooden box base with a small metal crank on its side, flat turntable with a black record on top, tonearm, and one big wide flower-shaped amber brass horn rising from the back",
+    "seed": 11
+  },
+  {
+    "name": "conceito_igreja_ref_11",
+    "kind": "image",
+    "profile": "conceito_construcao",
+    "prompt": "A tall gothic stone church seen as one building: a high plain front wall of grey-purple stone blocks, one large pointed arch window glowing warm amber, a heavy dark wooden door below it, a steep dark slate roof, and one tall square bell tower with a pointed roof on the right side",
+    "seed": 11
+  },
+  {
+    "name": "conceito_igreja_ref_22",
+    "kind": "image",
+    "profile": "conceito_construcao",
+    "prompt": "A tall gothic stone church seen as one building: a high plain front wall of grey-purple stone blocks, one large pointed arch window glowing warm amber, a heavy dark wooden door below it, a steep dark slate roof, and one tall square bell tower with a pointed roof on the right side",
+    "seed": 22
+  },
+  {
+    "name": "conceito_igreja_texto_11",
+    "kind": "image",
+    "profile": "conceito_texto",
+    "prompt": "A tall gothic stone church seen as one building: a high plain front wall of grey-purple stone blocks, one large pointed arch window glowing warm amber, a heavy dark wooden door below it, a steep dark slate roof, and one tall square bell tower with a pointed roof on the right side",
+    "seed": 11
+  }
+]

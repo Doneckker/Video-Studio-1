@@ -1,0 +1,14 @@
+{
+  "id": "don_criatura",
+  "extends": "prop_native_trellis2",
+  "title": "Donecker 3D: criatura (8 GB)",
+  "status": "experimental",
+  "min_vram_gb": 8,
+  "image_profile": "conceito_criatura",
+  "params": {
+    "tris": 4000
+  },
+  "set": {
+    "319.unet_name": "trellis_2_int8_convrot.safetensors"
+  }
+}

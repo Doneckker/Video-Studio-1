@@ -18,6 +18,7 @@ Achar a linha da tarefa e abrir só o que ela pede.
 | Vídeo 2D, voz e poses | `docs/2D.md`; etapas em `docs/PRODUCAO.md` |
 | Cores, letras e identidade | `STYLE_GUIDE.md` |
 | Pastas do projeto | `docs/ESTRUTURA.md` |
+| Teste do gerador de modelos 3D (Asset Forge) | `docs/testes/asset-forge/README.md` |
 
 **Grandes demais para abrir inteiros:** `scripts/3d/planos/README.md`, `scripts/3d/pecas.py`, `scripts/3d/cenas/*.py`, `productions/*/video3d.json`,
 `productions/*/voice.json` e `package-lock.json`.

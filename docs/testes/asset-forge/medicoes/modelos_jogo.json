@@ -1,0 +1,89 @@
+{
+ "status": "ok",
+ "count": 1,
+ "not_ok": [],
+ "assets": [
+  {
+   "name": "criatura_jogo",
+   "profile": "don_criatura",
+   "preset": "fast",
+   "style_preset": "donecker_lowpoly",
+   "status": "ok",
+   "seed": 7,
+   "settings_key": "{\"image\": true, \"params\": {\"ao_size\": 512, \"crease_angle\": 30.0, \"normal_map_size\": 512, \"postprocess\": [], \"remesh_resolution\": 512, \"remove_background\": true, \"shape_resolution\": 1024, \"shape_steps\": 12, \"structure_steps\": 8, \"texture_size\": 1024, \"texture_steps\": 8, \"trellis\": true, \"tris\": 7000, \"upsample_steps\": 8}, \"preset\": \"fast\", \"profile\": \"don_criatura\", \"seed\": 7, \"style\": \"donecker_lowpoly\"}",
+   "timings": {
+    "model_s": 166.8
+   },
+   "attempts": [
+    {
+     "seed": 7,
+     "seconds": 166.8,
+     "problems": [],
+     "slowest_steps": [
+      [
+       "23:KSampler",
+       39.5
+      ],
+      [
+       "12:KSampler",
+       20.7
+      ],
+      [
+       "241:RemeshMesh",
+       20.4
+      ],
+      [
+       "233:BakeAmbientOcclusion",
+       19.7
+      ],
+      [
+       "3:KSampler",
+       14.7
+      ],
+      [
+       "18:KSampler",
+       12.7
+      ]
+     ],
+     "params": {}
+    }
+   ],
+   "image_source": "supplied",
+   "image": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\modelos\\criatura_jogo.png",
+   "mesh": {
+    "triangles": 6996,
+    "vertices": 9530,
+    "extents": [
+     0.998,
+     0.95,
+     0.576
+    ],
+    "longest_edge_ratio": 0.1,
+    "spike_triangle_ratio": 0.0,
+    "loose_pieces": 1,
+    "largest_piece_ratio": 1.0,
+    "thinnest_axis_ratio": 0.577
+   },
+   "problems": [],
+   "params": {
+    "tris": 7000,
+    "trellis": true,
+    "remove_background": true,
+    "shape_resolution": 1024,
+    "remesh_resolution": 512,
+    "crease_angle": 30.0,
+    "texture_size": 1024,
+    "normal_map_size": 512,
+    "ao_size": 512,
+    "structure_steps": 8,
+    "shape_steps": 12,
+    "upsample_steps": 8,
+    "texture_steps": 8,
+    "postprocess": []
+   },
+   "files": {},
+   "glb": "C:\\Users\\USUARIO\\Documents\\Alem Da Fogueira\\Teste-Asset-Forge\\resultados\\modelos\\criatura_jogo.glb",
+   "preview_error": "Blender was not found. Set blender in machine.json."
+  }
+ ]
+}

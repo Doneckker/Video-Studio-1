@@ -1,0 +1,8 @@
+cd "/mnt/c/Users/USUARIO/Documents/Alem Da Fogueira/Video-Studio-bloodborne/scripts/3d"; P=/opt/video-studio-py/bin/python3
+c(){ for n in "$@"; do echo "--- $n"; $P busca.py --codigo $n 2>/dev/null | cut -c1-${L:-420} | sed 1d | head -${H:-7}; done; }
+$P busca.py chapeu solto | grep "\.py:" | cut -c1-170 | head -8; $P busca.py plaquinha | grep "\.py:" | cut -c1-170 | head -8; $P busca.py berco cama | grep "\.py:" | cut -c1-150 | head -6; $P busca.py estrelas tontura | grep "\.py:" | cut -c1-150 | head -5; $P busca.py notas musica | grep "\.py:" | cut -c1-150 | head -6; $P busca.py sombra parede | grep "\.py:" | cut -c1-170 | head -8; $P busca.py flor jardim | grep "\.py:" | cut -c1-150 | head -6
+c duelo:chapeu duelo:letras japao:plaquinha povo:aventureiro povo:torre bloodborne_monstro:torre bloodborne_monstro:tumba quarenta_e_oito:s_vazios truques:segura truques:pega pecas:unico pecas:em_ pecas:sombra pecas:mascara povo:rumo pecas:casa
+H=3 c eng:proj eng:render pecas:lente pecas:brilho pecas:pinta duelo:no_ar duelo:rota pecas:pisa
+grep -n "TIPOS=" -A3 povo.py | cut -c1-300; grep -o "'[a-z]*':dict(alt" povo.py | head -40 | tr '\n' ' '; grep -n "TRAJES" povo.py | head -3 | cut -c1-200; grep -n "^OBJ" povo.py | cut -c1-300
+grep -n "VOZ\b" film.py pecas.py | head -8 | cut -c1-220; grep -n "def quadro\|def stills\|titulos(\|legenda" film.py | head -20 | cut -c1-240
+ls ../../public/audio/sfx/3d | sed 's/.wav//' | tr '\n' ' ' | cut -c560-; ls ../../public/audio/sfx | tr '\n' ' '; sed -n '/^def curvas/,$p' cenas/dark_souls_3_gundyr.py | cut -c1-600 | head -14
